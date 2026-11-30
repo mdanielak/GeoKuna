@@ -192,9 +192,13 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
   }
 
   /// A Dziś series is a „wyprawa”; a hand-picked training is a „quiz”.
-  ({String accusative, String genitive}) get _noun => widget.daily
+  ({String accusative, String genitive}) get _noun => widget.daily && !_errors
       ? (accusative: 'wyprawę', genitive: 'wyprawy')
       : (accusative: 'quiz', genitive: 'quizu');
+
+  /// „Przećwicz dzisiejsze błędy”: a quiz started from Today.
+  bool get _errors =>
+      _session?.isErrorsPractice ?? widget.dailyMode == DailyMode.errors;
 
   @override
   Widget build(BuildContext context) {
@@ -203,8 +207,7 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       appBar: regionAppBar(
         context,
         continent: continent,
-        title:
-            (_session?.isErrorsPractice ?? widget.dailyMode == DailyMode.errors)
+        title: _errors
             ? 'Dzisiejsze błędy · ${continent.label}'
             : widget.daily
             ? 'Wyprawa · ${continent.label}'
@@ -355,12 +358,17 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Na dziś wszystko.',
+              _errors ? 'Błędy przećwiczone.' : 'Na dziś wszystko.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
-            Text(nextDueMessage, textAlign: TextAlign.center),
+            Text(
+              _errors
+                  ? 'Dziś nie ma już błędów do przećwiczenia.'
+                  : nextDueMessage,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 20),
             FilledButton(
               onPressed: () => context.go('/'),
