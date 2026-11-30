@@ -61,7 +61,7 @@ i zakres repozytorium; ID krajów i kart są kanoniczne (bez prefiksu kontynentu
 - Relief to lokalne kafelki XYZ (`TileLayer` + `AssetTileProvider`, z2–6; Polska do z8, USA do z7; `reliefTileTemplate`) pod interaktywnymi poligonami; poza oknem kontynentu maska morza.
 - Papierowy atlas: `coastRings` (linie wody), `MapGraticule`, `PaperAtlasFrame`, `CompassRose` (lewy górny róg) — wszystko w `map_style.dart`, bez gestów.
 
-## Schemat SQLite (wersja 11)
+## Schemat SQLite (wersja 12)
 
 | Tabela | Klucz | Zawartość |
 |---|---|---|
@@ -70,7 +70,7 @@ i zakres repozytorium; ID krajów i kart są kanoniczne (bez prefiksu kontynentu
 | `map_guesses` | `(session_id, question_index, guess_index)` | do 3 wyborów: `selected_country_id`, `correct`, `assisted`, `guessed_at` |
 | `memory_cards` | `id` = `topic:country:difficulty` | `state` (JSON FSRS lub null), `due` (UTC), `introduced_at`, `review_count` |
 | `memory_reviews` | `(session_id, question_index)` | `skill_id`, `rating`, `reviewed_at`, `was_new`, `applied`, `origin` (`daily`/`manual`/`retry`/`autoDemoted`/`control`/`placement`/historyczne `scaffold`, `assisted`, `recognition`), `review_log`, `auto_event` (`demoted`/`promoted`/`hit`/`miss`) i `auto_level` — krok poziomu Automatycznego tej odpowiedzi |
-| `auto_levels` | `item_id` (`kategoria:country`) | `country_id`, `level`, `miss_streak`, `hit_streak`, `due_now`, `last_transition`, `updated_at` |
+| `auto_levels` | `item_id` (`kategoria:country`) | `country_id`, `level`, `miss_streak`, `hit_streak`, `due_now`, `updated_at` |
 | `memory_meta` | `key` | m.in. znacznik jednorazowego importu historii |
 | `app_preference_entries` | `key` | `map_appearance`, `difficulty_<kontynent>`; nieznane wartości → relief/auto |
 | `activity_days` | `(continent, local_date)` | `recorded_at` (UTC), `offset_minutes` |
@@ -111,8 +111,9 @@ Uwagi:
 | 8→9 | `streak_saves` (żetony Nieprzykunowanie); kopia z v8 wczytuje się bez tej tabeli |
 | 9→10 | `auto_levels` (poziom Automatyczny per hasło); kopia z v9 wczytuje się bez tej tabeli |
 | 10→11 | `memory_reviews.auto_event`, `auto_level` (komunikat poziomu w feedbacku bez porównywania czasu); starsze kopie mają tam null |
+| 11→12 | przebudowa `auto_levels` bez `last_transition` (nieczytana od v11); kopie z v10–v11 wczytują się, nadmiarowe pole jest pomijane |
 
-`test/database_migration_test.dart` otwiera prawdziwe pliki schematu 1, 2 i 10
+`test/database_migration_test.dart` otwiera prawdziwe pliki schematu 1, 2 i 10 (z wierszem `auto_levels`)
 i sprawdza przejście do bieżącej wersji.
 
 Web: Drift wybiera OPFS lub IndexedDB (GitHub Pages bez nagłówków COOP/COEP,

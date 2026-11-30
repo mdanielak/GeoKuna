@@ -148,10 +148,6 @@ class AutoLevels extends Table {
   IntColumn get missStreak => integer().withDefault(const Constant(0))();
   IntColumn get hitStreak => integer().withDefault(const Constant(0))();
   BoolColumn get dueNow => boolean().withDefault(const Constant(false))();
-
-  /// Unused since v11 (the step is kept on memory_reviews); kept so old
-  /// copies still load. Drop with the next table rebuild.
-  TextColumn get lastTransition => text().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
   @override
   Set<Column> get primaryKey => {itemId};
@@ -205,7 +201,7 @@ class AppDatabase extends _$AppDatabase {
   /// Resolves after the first query opens the database.
   final Future<ProgressStorage> storage;
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
@@ -261,6 +257,11 @@ class AppDatabase extends _$AppDatabase {
         // Before v3 the table is created above with these columns.
         await m.addColumn(memoryReviews, memoryReviews.autoEvent);
         await m.addColumn(memoryReviews, memoryReviews.autoLevel);
+      }
+      if (from >= 10 && from < 12) {
+        // Rebuild without last_transition (the step moved to memory_reviews);
+        // from < 10 the table is created above already without it.
+        await m.alterTable(TableMigration(autoLevels));
       }
     },
     beforeOpen: (_) async {

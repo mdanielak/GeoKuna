@@ -64,7 +64,7 @@ void main() {
           (await db.customSelect('PRAGMA user_version').getSingle()).read<int>(
             'user_version',
           ),
-          11,
+          12,
         );
         expect(await db.select(db.autoLevels).get(), isEmpty);
         expect(
@@ -120,7 +120,7 @@ void main() {
           (await db.customSelect('PRAGMA user_version').getSingle()).read<int>(
             'user_version',
           ),
-          11,
+          12,
         );
         expect(await db.select(db.autoLevels).get(), isEmpty);
         expect(
@@ -138,15 +138,21 @@ void main() {
       }
     },
   );
-  test('schema 10 gains the Automatyczny step on reviews', () async {
+  test('schema 10 gains review steps and drops last_transition', () async {
     final directory = await Directory.systemTemp.createTemp('geokuna_v10_');
     final file = File('${directory.path}/progress.sqlite');
     final fresh = AppDatabase(NativeDatabase(file));
-    await fresh.customSelect('SELECT 1').get(); // creates schema 11
+    await fresh.customSelect('SELECT 1').get(); // creates the current schema
     await fresh.close();
     final old = sqlite3.open(file.path)
       ..execute('ALTER TABLE memory_reviews DROP COLUMN auto_event')
       ..execute('ALTER TABLE memory_reviews DROP COLUMN auto_level')
+      ..execute('ALTER TABLE auto_levels ADD COLUMN last_transition TEXT')
+      ..execute(
+        "INSERT INTO auto_levels (item_id, country_id, level, miss_streak, "
+        "hit_streak, due_now, last_transition, updated_at) "
+        "VALUES ('map:POL', 'POL', 'easy', 0, 1, 0, 'demoted', 1794510000)",
+      )
       ..execute('PRAGMA user_version = 10');
     old.close();
     final db = AppDatabase(NativeDatabase(file));
@@ -156,6 +162,13 @@ void main() {
           .map((r) => r.read<String>('name'))
           .get();
       expect(columns, containsAll(['auto_event', 'auto_level']));
+      final autoColumns = await db
+          .customSelect("SELECT name FROM pragma_table_info('auto_levels')")
+          .map((r) => r.read<String>('name'))
+          .get();
+      expect(autoColumns, isNot(contains('last_transition')));
+      final row = (await db.select(db.autoLevels).get()).single;
+      expect((row.itemId, row.level, row.hitStreak), ('map:POL', 'easy', 1));
     } finally {
       await db.close();
       await directory.delete(recursive: true);

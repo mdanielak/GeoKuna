@@ -4434,17 +4434,6 @@ class $AutoLevelsTable extends AutoLevels
     ),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _lastTransitionMeta = const VerificationMeta(
-    'lastTransition',
-  );
-  @override
-  late final GeneratedColumn<String> lastTransition = GeneratedColumn<String>(
-    'last_transition',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -4464,7 +4453,6 @@ class $AutoLevelsTable extends AutoLevels
     missStreak,
     hitStreak,
     dueNow,
-    lastTransition,
     updatedAt,
   ];
   @override
@@ -4521,15 +4509,6 @@ class $AutoLevelsTable extends AutoLevels
         dueNow.isAcceptableOrUnknown(data['due_now']!, _dueNowMeta),
       );
     }
-    if (data.containsKey('last_transition')) {
-      context.handle(
-        _lastTransitionMeta,
-        lastTransition.isAcceptableOrUnknown(
-          data['last_transition']!,
-          _lastTransitionMeta,
-        ),
-      );
-    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -4571,10 +4550,6 @@ class $AutoLevelsTable extends AutoLevels
         DriftSqlType.bool,
         data['${effectivePrefix}due_now'],
       )!,
-      lastTransition: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}last_transition'],
-      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -4595,7 +4570,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
   final int missStreak;
   final int hitStreak;
   final bool dueNow;
-  final String? lastTransition;
   final DateTime updatedAt;
   const AutoLevel({
     required this.itemId,
@@ -4604,7 +4578,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
     required this.missStreak,
     required this.hitStreak,
     required this.dueNow,
-    this.lastTransition,
     required this.updatedAt,
   });
   @override
@@ -4616,9 +4589,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
     map['miss_streak'] = Variable<int>(missStreak);
     map['hit_streak'] = Variable<int>(hitStreak);
     map['due_now'] = Variable<bool>(dueNow);
-    if (!nullToAbsent || lastTransition != null) {
-      map['last_transition'] = Variable<String>(lastTransition);
-    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -4631,9 +4601,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
       missStreak: Value(missStreak),
       hitStreak: Value(hitStreak),
       dueNow: Value(dueNow),
-      lastTransition: lastTransition == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastTransition),
       updatedAt: Value(updatedAt),
     );
   }
@@ -4650,7 +4617,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
       missStreak: serializer.fromJson<int>(json['missStreak']),
       hitStreak: serializer.fromJson<int>(json['hitStreak']),
       dueNow: serializer.fromJson<bool>(json['dueNow']),
-      lastTransition: serializer.fromJson<String?>(json['lastTransition']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -4664,7 +4630,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
       'missStreak': serializer.toJson<int>(missStreak),
       'hitStreak': serializer.toJson<int>(hitStreak),
       'dueNow': serializer.toJson<bool>(dueNow),
-      'lastTransition': serializer.toJson<String?>(lastTransition),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -4676,7 +4641,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
     int? missStreak,
     int? hitStreak,
     bool? dueNow,
-    Value<String?> lastTransition = const Value.absent(),
     DateTime? updatedAt,
   }) => AutoLevel(
     itemId: itemId ?? this.itemId,
@@ -4685,9 +4649,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
     missStreak: missStreak ?? this.missStreak,
     hitStreak: hitStreak ?? this.hitStreak,
     dueNow: dueNow ?? this.dueNow,
-    lastTransition: lastTransition.present
-        ? lastTransition.value
-        : this.lastTransition,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   AutoLevel copyWithCompanion(AutoLevelsCompanion data) {
@@ -4700,9 +4661,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
           : this.missStreak,
       hitStreak: data.hitStreak.present ? data.hitStreak.value : this.hitStreak,
       dueNow: data.dueNow.present ? data.dueNow.value : this.dueNow,
-      lastTransition: data.lastTransition.present
-          ? data.lastTransition.value
-          : this.lastTransition,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -4716,7 +4674,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
           ..write('missStreak: $missStreak, ')
           ..write('hitStreak: $hitStreak, ')
           ..write('dueNow: $dueNow, ')
-          ..write('lastTransition: $lastTransition, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -4730,7 +4687,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
     missStreak,
     hitStreak,
     dueNow,
-    lastTransition,
     updatedAt,
   );
   @override
@@ -4743,7 +4699,6 @@ class AutoLevel extends DataClass implements Insertable<AutoLevel> {
           other.missStreak == this.missStreak &&
           other.hitStreak == this.hitStreak &&
           other.dueNow == this.dueNow &&
-          other.lastTransition == this.lastTransition &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -4754,7 +4709,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
   final Value<int> missStreak;
   final Value<int> hitStreak;
   final Value<bool> dueNow;
-  final Value<String?> lastTransition;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const AutoLevelsCompanion({
@@ -4764,7 +4718,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
     this.missStreak = const Value.absent(),
     this.hitStreak = const Value.absent(),
     this.dueNow = const Value.absent(),
-    this.lastTransition = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4775,7 +4728,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
     this.missStreak = const Value.absent(),
     this.hitStreak = const Value.absent(),
     this.dueNow = const Value.absent(),
-    this.lastTransition = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
   }) : itemId = Value(itemId),
@@ -4789,7 +4741,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
     Expression<int>? missStreak,
     Expression<int>? hitStreak,
     Expression<bool>? dueNow,
-    Expression<String>? lastTransition,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -4800,7 +4751,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
       if (missStreak != null) 'miss_streak': missStreak,
       if (hitStreak != null) 'hit_streak': hitStreak,
       if (dueNow != null) 'due_now': dueNow,
-      if (lastTransition != null) 'last_transition': lastTransition,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4813,7 +4763,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
     Value<int>? missStreak,
     Value<int>? hitStreak,
     Value<bool>? dueNow,
-    Value<String?>? lastTransition,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -4824,7 +4773,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
       missStreak: missStreak ?? this.missStreak,
       hitStreak: hitStreak ?? this.hitStreak,
       dueNow: dueNow ?? this.dueNow,
-      lastTransition: lastTransition ?? this.lastTransition,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -4851,9 +4799,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
     if (dueNow.present) {
       map['due_now'] = Variable<bool>(dueNow.value);
     }
-    if (lastTransition.present) {
-      map['last_transition'] = Variable<String>(lastTransition.value);
-    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -4872,7 +4817,6 @@ class AutoLevelsCompanion extends UpdateCompanion<AutoLevel> {
           ..write('missStreak: $missStreak, ')
           ..write('hitStreak: $hitStreak, ')
           ..write('dueNow: $dueNow, ')
-          ..write('lastTransition: $lastTransition, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -8123,7 +8067,6 @@ typedef $$AutoLevelsTableCreateCompanionBuilder = AutoLevelsCompanion Function({
   Value<int> missStreak,
   Value<int> hitStreak,
   Value<bool> dueNow,
-  Value<String?> lastTransition,
   required DateTime updatedAt,
   Value<int> rowid,
 });
@@ -8134,7 +8077,6 @@ typedef $$AutoLevelsTableUpdateCompanionBuilder = AutoLevelsCompanion Function({
   Value<int> missStreak,
   Value<int> hitStreak,
   Value<bool> dueNow,
-  Value<String?> lastTransition,
   Value<DateTime> updatedAt,
   Value<int> rowid,
 });
@@ -8175,11 +8117,6 @@ class $$AutoLevelsTableFilterComposer
 
   ColumnFilters<bool> get dueNow => $composableBuilder(
     column: $table.dueNow,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get lastTransition => $composableBuilder(
-    column: $table.lastTransition,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8228,11 +8165,6 @@ class $$AutoLevelsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get lastTransition => $composableBuilder(
-    column: $table.lastTransition,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -8267,11 +8199,6 @@ class $$AutoLevelsTableAnnotationComposer
 
   GeneratedColumn<bool> get dueNow =>
       $composableBuilder(column: $table.dueNow, builder: (column) => column);
-
-  GeneratedColumn<String> get lastTransition => $composableBuilder(
-    column: $table.lastTransition,
-    builder: (column) => column,
-  );
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -8314,7 +8241,6 @@ class $$AutoLevelsTableTableManager
                 Value<int> missStreak = const Value.absent(),
                 Value<int> hitStreak = const Value.absent(),
                 Value<bool> dueNow = const Value.absent(),
-                Value<String?> lastTransition = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AutoLevelsCompanion(
@@ -8324,7 +8250,6 @@ class $$AutoLevelsTableTableManager
                 missStreak: missStreak,
                 hitStreak: hitStreak,
                 dueNow: dueNow,
-                lastTransition: lastTransition,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -8336,7 +8261,6 @@ class $$AutoLevelsTableTableManager
                 Value<int> missStreak = const Value.absent(),
                 Value<int> hitStreak = const Value.absent(),
                 Value<bool> dueNow = const Value.absent(),
-                Value<String?> lastTransition = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => AutoLevelsCompanion.insert(
@@ -8346,7 +8270,6 @@ class $$AutoLevelsTableTableManager
                 missStreak: missStreak,
                 hitStreak: hitStreak,
                 dueNow: dueNow,
-                lastTransition: lastTransition,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
