@@ -132,7 +132,13 @@ wskazano na mapie (np. „Wpisano: Makozia”).
   dla wszystkich kontynentów i poziomów**, z rezerwacją rozpoczętych wypraw.
   Przy 10+ zaległościach seria ma 9 powtórek i 1 nową kartę, by nauka nie stanęła.
 - Seria nie jest dopychana: gdy niewiele jest do zrobienia, jest krótsza.
-- **Kolejna wyprawa** (ten sam dzień, gdy plan Dziś jest pusty lub po podsumowaniu):
+- **Przećwicz dzisiejsze błędy (N)** (gdy plan Dziś jest pusty): umiejętności obszaru
+  z dzisiejszym ocenionym błędem (bez ćwiczeń), najwyżej 10, w formacie błędu
+  (`DailyMode.errors`, `origin=errors`). Oceniane jak trening: błąd = Again,
+  trafienie przed terminem nie przesuwa harmonogramu. Umiejętność znika z listy
+  po przećwiczeniu; nowy błąd przywraca ją. Podsumowanie z błędem proponuje to
+  ćwiczenie, bez błędu — „Nową wyprawę!”.
+- **Nowa wyprawa!** (ten sam dzień, gdy plan Dziś jest pusty i nie ma błędów do przećwiczenia lub po podsumowaniu):
   zaległe i trudne, do 3 nowych, a resztę do 10 wypełniają **pytania kontrolne**
   — najsłabsze opanowane karty, każda najwyżej raz na ~20 h. To okresowa
   kontrola pewniaków i sposób na utrzymanie passy, gdy wszystko jest opanowane.

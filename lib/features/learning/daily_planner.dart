@@ -44,6 +44,9 @@ enum DailyMode {
 
   /// "Kuna checks what you know": unseen facts; hits do not use the budget.
   placement,
+
+  /// Today's graded misses in this area, not yet practised since the miss.
+  errors,
 }
 
 /// Chooses what Today asks: due FSRS cards, the new-card budget, extra and
@@ -253,6 +256,35 @@ class DailyPlanner {
           );
     }
 
+    // Today's graded misses (practice excluded), unless a later answer in
+    // „Przećwicz dzisiejsze błędy” already went over them.
+    final lastMiss = <String, DateTime>{};
+    final lastPractised = <String, DateTime>{};
+    for (final r in reviews) {
+      final origin = ReviewOrigin.fromDb(r.origin);
+      if (origin.isPractice) continue;
+      final into = r.rating == 1
+          ? lastMiss
+          : origin == ReviewOrigin.errors
+          ? lastPractised
+          : null;
+      final last = into?[r.skillId];
+      if (into != null && (last == null || r.reviewedAt.isAfter(last))) {
+        into[r.skillId] = r.reviewedAt;
+      }
+    }
+    final errorCards =
+        allCards
+            .where(
+              (c) =>
+                  known.contains(c.countryId) &&
+                  (c.topic != 'flags' || flags != null) &&
+                  lastMiss[c.id] != null &&
+                  !(lastPractised[c.id]?.isAfter(lastMiss[c.id]!) ?? false),
+            )
+            .toList()
+          ..sort((a, b) => lastMiss[a.id]!.compareTo(lastMiss[b.id]!));
+
     final epochUtc = DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
     final due =
         cards
@@ -330,6 +362,8 @@ class DailyPlanner {
         take(control, seriesSize, ReviewOrigin.control.name);
       case DailyMode.placement:
         take(fresh, seriesSize, ReviewOrigin.placement.name);
+      case DailyMode.errors:
+        take(errorCards, seriesSize, ReviewOrigin.errors.name);
     }
     final future =
         cards
@@ -368,6 +402,7 @@ class DailyPlanner {
           .length,
       cards.where((c) => c.state != null).length,
       easierCardIds,
+      errorCards.length,
     );
   }
 
@@ -548,8 +583,12 @@ class DailyPlan {
     this.otherDueCount,
     this.learnedCount,
     this.easierCardIds,
+    this.errorsPending,
   );
   final List<MemoryCard> cards;
+
+  /// Skills „Przećwicz dzisiejsze błędy” would ask.
+  final int errorsPending;
 
   /// Selected cards temporarily served below Normalny in Automatyczny mode.
   final Set<String> easierCardIds;

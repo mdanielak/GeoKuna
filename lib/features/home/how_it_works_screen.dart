@@ -69,7 +69,7 @@ class HowItWorksScreen extends StatelessWidget {
                   title: 'Dzisiejsza wyprawa i powtórki',
                   paragraphs: [
                     'Każda wyprawa ma do 10 pytań. Najpierw wracają zaległe powtórki (trudne w pierwszej kolejności), a potem dochodzi do 3 nowych pytań dziennie wspólnie dla wszystkich obszarów.',
-                    'Gdy zaległości jest dużo, zostawiamy miejsce na 1 nowe pytanie, aby nauka nie stanęła. Po ukończeniu planu możesz uruchomić „Kolejną rundę”, która dorzuca także pytania kontrolne z najsłabszych pewniaków.',
+                    'Gdy zaległości jest dużo, zostawiamy miejsce na 1 nowe pytanie, aby nauka nie stanęła. Po ukończeniu planu możesz przećwiczyć dzisiejsze błędy (liczą się jak trening), a potem ruszyć w „Nową wyprawę” z kilkoma nowymi pytaniami i sprawdzeniem najsłabszych pewniaków.',
                     'Ręczny trening (Mapa, Stolice, Flagi i herby) jest zawsze dostępny i nie zużywa dziennego limitu nowości.',
                   ],
                 ),

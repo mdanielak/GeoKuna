@@ -203,7 +203,10 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       appBar: regionAppBar(
         context,
         continent: continent,
-        title: widget.daily
+        title:
+            (_session?.isErrorsPractice ?? widget.dailyMode == DailyMode.errors)
+            ? 'Dzisiejsze błędy · ${continent.label}'
+            : widget.daily
             ? 'Wyprawa · ${continent.label}'
             : widget.flagDifficulty != null
             ? '${continent.symbolsLabel} ${continent.genitive}'

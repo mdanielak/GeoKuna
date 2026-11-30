@@ -159,6 +159,30 @@ Future<void> _openAndRefresh(
   if (context.mounted) invalidateProgressProviders(ref.invalidate);
 }
 
+/// The calm paper pill on the Today banner once the plan is done.
+class _SecondaryStart extends StatelessWidget {
+  const _SecondaryStart({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.tonalIcon(
+    style: FilledButton.styleFrom(
+      backgroundColor: GeoTheme.paper.withValues(alpha: .94),
+      minimumSize: const Size.fromHeight(48),
+      shape: const StadiumBorder(),
+    ),
+    onPressed: onPressed,
+    icon: Icon(icon),
+    label: Text(label),
+  );
+}
+
 /// Shown only when the browser cannot keep progress after the app closes.
 class _StorageWarning extends ConsumerWidget {
   const _StorageWarning();
@@ -255,8 +279,9 @@ class _Expedition extends ConsumerWidget {
     final theme = Theme.of(context);
     final active = overview.activeSession;
     final canStart = overview.plannedCount > 0 || active != null;
-    final extra =
-        active == null && overview.plannedCount == 0 && overview.canStartExtra;
+    final planDone = active == null && overview.plannedCount == 0;
+    final errors = planDone ? overview.errorsPending : 0;
+    final extra = planDone && errors == 0 && overview.canStartExtra;
     final headline = active != null
         ? 'Wracasz na szlak?'
         : canStart
@@ -284,19 +309,21 @@ class _Expedition extends ConsumerWidget {
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=placement'),
             )
+          : errors > 0
+          ? _SecondaryStart(
+              icon: Icons.replay,
+              label: 'Przećwicz dzisiejsze błędy ($errors)',
+              onPressed: () =>
+                  _openAndRefresh(context, ref, '/daily?mode=errors'),
+            )
           : !(canStart || extra)
           ? null
           : extra
-          ? FilledButton.tonalIcon(
-              style: FilledButton.styleFrom(
-                backgroundColor: GeoTheme.paper.withValues(alpha: .94),
-                minimumSize: const Size.fromHeight(48),
-                shape: const StadiumBorder(),
-              ),
+          ? _SecondaryStart(
+              icon: Icons.explore_outlined,
+              label: 'Nowa wyprawa!',
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=extra'),
-              icon: const Icon(Icons.replay),
-              label: const Text('Kolejna wyprawa'),
             )
           : _StartButton(
               label: active == null ? 'Rozpocznij wyprawę' : 'Wznów wyprawę',

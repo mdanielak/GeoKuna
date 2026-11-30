@@ -75,7 +75,10 @@ enum ReviewOrigin {
   placement,
   assisted,
   recognition,
-  autoDemoted;
+  autoDemoted,
+
+  /// „Przećwicz dzisiejsze błędy”: graded like a hand-picked training.
+  errors;
 
   static ReviewOrigin fromDb(String value) => values.byName(value);
 

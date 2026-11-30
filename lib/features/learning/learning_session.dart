@@ -42,6 +42,10 @@ class LearningSession {
   int get index => row.currentIndex;
   bool get isDaily => row.topic == QuizTopic.daily.name;
 
+  /// „Przećwicz dzisiejsze błędy” rather than a regular expedition.
+  bool get isErrorsPractice =>
+      isDaily && originAt(0) == ReviewOrigin.errors.name;
+
   String topicAt(int i) =>
       isDaily ? _questions[i]['topic'] as String : row.topic;
 
@@ -178,8 +182,12 @@ class MemoryOverview {
     this.reservedNewElsewhere = 0,
     this.otherDueCount = 0,
     this.learnedCount = 0,
+    this.errorsPending = 0,
     this.firstVisit = false,
   });
+
+  /// Today's misses in this area still to practise.
+  final int errorsPending;
 
   /// Nothing was ever started in this area (see [SessionRepository.firstVisit]).
   final bool firstVisit;

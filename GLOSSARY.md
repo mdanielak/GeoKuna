@@ -57,8 +57,12 @@ _Avoid_: odznaka, nagroda (to nagrody za passę)
 ## Nauka
 
 **Wyprawa**:
-Seria pytań z ekranu Dziś: zwykła, pierwsza (wstępna) albo kolejna tego samego dnia.
+Seria pytań z ekranu Dziś: zwykła, pierwsza (wstępna) albo nowa (kolejna tego samego dnia, z pytaniami kontrolnymi).
 _Avoid_: runda, quiz (w kontekście Dziś), seria (w tekstach UI)
+
+**Przećwiczenie błędów**:
+Quiz z umiejętności obszaru, w których dziś padł oceniony błąd; liczy się jak trening, a umiejętność znika z listy po przećwiczeniu.
+_Avoid_: kolejna wyprawa, powtórka błędu (to ćwiczenie w wyprawie)
 
 **Quiz**:
 Trening wybrany ręcznie (Mapa, Stolice, Flagi), poza planem Dziś.

@@ -59,6 +59,8 @@ class QuizSummaryView extends ConsumerWidget {
             Text(
               isPartial
                   ? (daily ? 'Wyprawa zakończona' : 'Quiz zakończony')
+                  : session.isErrorsPractice
+                  ? 'Błędy przećwiczone!'
                   : daily
                   ? 'Dzisiejsza wyprawa ukończona!'
                   : 'Quiz ukończony!',
@@ -122,11 +124,19 @@ class QuizSummaryView extends ConsumerWidget {
             // One primary action: another round after real answers,
             // otherwise going back.
             if (daily && confirmedCount > 0) ...[
-              FilledButton.icon(
-                onPressed: () => context.pushReplacement('/daily?mode=extra'),
-                icon: const Icon(Icons.replay),
-                label: const Text('Kolejna wyprawa'),
-              ),
+              scoredAttempts.any((a) => !a.correct)
+                  ? FilledButton.icon(
+                      onPressed: () =>
+                          context.pushReplacement('/daily?mode=errors'),
+                      icon: const Icon(Icons.replay),
+                      label: const Text('Przećwicz dzisiejsze błędy'),
+                    )
+                  : FilledButton.icon(
+                      onPressed: () =>
+                          context.pushReplacement('/daily?mode=extra'),
+                      icon: const Icon(Icons.explore_outlined),
+                      label: const Text('Nowa wyprawa!'),
+                    ),
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () => context.go('/'),

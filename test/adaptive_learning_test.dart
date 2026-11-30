@@ -163,6 +163,49 @@ void main() {
     expect(next.insight?.recovery, 1);
   });
 
+  test('today errors: practised once, a new miss brings them back', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    var now = DateTime(2026, 11, 1, 9);
+    final repo = SessionRepository(db, clock: () => now);
+    Future<int> pending() async => (await repo.memoryOverview(
+      catalog,
+      capitals,
+      flags: flags,
+    )).errorsPending;
+    var s = (await repo.startDaily(
+      catalog,
+      capitals,
+      flags: flags,
+      mode: DailyMode.placement,
+    ))!;
+    final missed = s.skillIdAt(0);
+    await finishSeries(repo, s, correct: (q) => q.skillIdAt(q.index) != missed);
+    expect(await pending(), 1);
+
+    now = now.add(const Duration(minutes: 5));
+    var errors = (await repo.startDaily(
+      catalog,
+      capitals,
+      flags: flags,
+      mode: DailyMode.errors,
+    ))!;
+    expect(errors.isErrorsPractice, isTrue);
+    expect(errors.skillIdAt(0), missed);
+    await finishSeries(repo, errors, correct: (_) => false);
+    expect(await pending(), 1, reason: 'missed again: still to practise');
+
+    now = now.add(const Duration(minutes: 5));
+    errors = (await repo.startDaily(
+      catalog,
+      capitals,
+      flags: flags,
+      mode: DailyMode.errors,
+    ))!;
+    await finishSeries(repo, errors);
+    expect(await pending(), 0);
+  });
+
   test('automatyczny: 3 misses demote one item without blocking normal items or budget, 2 hits climb back', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);

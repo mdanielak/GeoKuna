@@ -760,6 +760,7 @@ class SessionRepository {
       reservedNewElsewhere: plan.reservedNewElsewhere,
       otherDueCount: plan.otherDueCount,
       learnedCount: plan.learnedCount,
+      errorsPending: plan.errorsPending,
       firstVisit: await firstVisit(),
     );
   });
