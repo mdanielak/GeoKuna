@@ -1826,6 +1826,28 @@ class $MemoryReviewsTable extends MemoryReviews
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _autoEventMeta = const VerificationMeta(
+    'autoEvent',
+  );
+  @override
+  late final GeneratedColumn<String> autoEvent = GeneratedColumn<String>(
+    'auto_event',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _autoLevelMeta = const VerificationMeta(
+    'autoLevel',
+  );
+  @override
+  late final GeneratedColumn<String> autoLevel = GeneratedColumn<String>(
+    'auto_level',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     sessionId,
@@ -1837,6 +1859,8 @@ class $MemoryReviewsTable extends MemoryReviews
     applied,
     origin,
     reviewLog,
+    autoEvent,
+    autoLevel,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1923,6 +1947,18 @@ class $MemoryReviewsTable extends MemoryReviews
         reviewLog.isAcceptableOrUnknown(data['review_log']!, _reviewLogMeta),
       );
     }
+    if (data.containsKey('auto_event')) {
+      context.handle(
+        _autoEventMeta,
+        autoEvent.isAcceptableOrUnknown(data['auto_event']!, _autoEventMeta),
+      );
+    }
+    if (data.containsKey('auto_level')) {
+      context.handle(
+        _autoLevelMeta,
+        autoLevel.isAcceptableOrUnknown(data['auto_level']!, _autoLevelMeta),
+      );
+    }
     return context;
   }
 
@@ -1968,6 +2004,14 @@ class $MemoryReviewsTable extends MemoryReviews
         DriftSqlType.string,
         data['${effectivePrefix}review_log'],
       ),
+      autoEvent: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}auto_event'],
+      ),
+      autoLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}auto_level'],
+      ),
     );
   }
 
@@ -1987,6 +2031,11 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
   final bool applied;
   final String origin;
   final String? reviewLog;
+
+  /// Automatyczny step this answer caused (`demoted`, `promoted`, `hit`,
+  /// `miss`) and the item's level after it; null when the level was untouched.
+  final String? autoEvent;
+  final String? autoLevel;
   const MemoryReview({
     required this.sessionId,
     required this.questionIndex,
@@ -1997,6 +2046,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
     required this.applied,
     required this.origin,
     this.reviewLog,
+    this.autoEvent,
+    this.autoLevel,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2011,6 +2062,12 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
     map['origin'] = Variable<String>(origin);
     if (!nullToAbsent || reviewLog != null) {
       map['review_log'] = Variable<String>(reviewLog);
+    }
+    if (!nullToAbsent || autoEvent != null) {
+      map['auto_event'] = Variable<String>(autoEvent);
+    }
+    if (!nullToAbsent || autoLevel != null) {
+      map['auto_level'] = Variable<String>(autoLevel);
     }
     return map;
   }
@@ -2028,6 +2085,12 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
       reviewLog: reviewLog == null && nullToAbsent
           ? const Value.absent()
           : Value(reviewLog),
+      autoEvent: autoEvent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(autoEvent),
+      autoLevel: autoLevel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(autoLevel),
     );
   }
 
@@ -2046,6 +2109,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
       applied: serializer.fromJson<bool>(json['applied']),
       origin: serializer.fromJson<String>(json['origin']),
       reviewLog: serializer.fromJson<String?>(json['reviewLog']),
+      autoEvent: serializer.fromJson<String?>(json['autoEvent']),
+      autoLevel: serializer.fromJson<String?>(json['autoLevel']),
     );
   }
   @override
@@ -2061,6 +2126,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
       'applied': serializer.toJson<bool>(applied),
       'origin': serializer.toJson<String>(origin),
       'reviewLog': serializer.toJson<String?>(reviewLog),
+      'autoEvent': serializer.toJson<String?>(autoEvent),
+      'autoLevel': serializer.toJson<String?>(autoLevel),
     };
   }
 
@@ -2074,6 +2141,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
     bool? applied,
     String? origin,
     Value<String?> reviewLog = const Value.absent(),
+    Value<String?> autoEvent = const Value.absent(),
+    Value<String?> autoLevel = const Value.absent(),
   }) => MemoryReview(
     sessionId: sessionId ?? this.sessionId,
     questionIndex: questionIndex ?? this.questionIndex,
@@ -2084,6 +2153,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
     applied: applied ?? this.applied,
     origin: origin ?? this.origin,
     reviewLog: reviewLog.present ? reviewLog.value : this.reviewLog,
+    autoEvent: autoEvent.present ? autoEvent.value : this.autoEvent,
+    autoLevel: autoLevel.present ? autoLevel.value : this.autoLevel,
   );
   MemoryReview copyWithCompanion(MemoryReviewsCompanion data) {
     return MemoryReview(
@@ -2100,6 +2171,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
       applied: data.applied.present ? data.applied.value : this.applied,
       origin: data.origin.present ? data.origin.value : this.origin,
       reviewLog: data.reviewLog.present ? data.reviewLog.value : this.reviewLog,
+      autoEvent: data.autoEvent.present ? data.autoEvent.value : this.autoEvent,
+      autoLevel: data.autoLevel.present ? data.autoLevel.value : this.autoLevel,
     );
   }
 
@@ -2114,7 +2187,9 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
           ..write('wasNew: $wasNew, ')
           ..write('applied: $applied, ')
           ..write('origin: $origin, ')
-          ..write('reviewLog: $reviewLog')
+          ..write('reviewLog: $reviewLog, ')
+          ..write('autoEvent: $autoEvent, ')
+          ..write('autoLevel: $autoLevel')
           ..write(')'))
         .toString();
   }
@@ -2130,6 +2205,8 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
     applied,
     origin,
     reviewLog,
+    autoEvent,
+    autoLevel,
   );
   @override
   bool operator ==(Object other) =>
@@ -2143,7 +2220,9 @@ class MemoryReview extends DataClass implements Insertable<MemoryReview> {
           other.wasNew == this.wasNew &&
           other.applied == this.applied &&
           other.origin == this.origin &&
-          other.reviewLog == this.reviewLog);
+          other.reviewLog == this.reviewLog &&
+          other.autoEvent == this.autoEvent &&
+          other.autoLevel == this.autoLevel);
 }
 
 class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
@@ -2156,6 +2235,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
   final Value<bool> applied;
   final Value<String> origin;
   final Value<String?> reviewLog;
+  final Value<String?> autoEvent;
+  final Value<String?> autoLevel;
   final Value<int> rowid;
   const MemoryReviewsCompanion({
     this.sessionId = const Value.absent(),
@@ -2167,6 +2248,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
     this.applied = const Value.absent(),
     this.origin = const Value.absent(),
     this.reviewLog = const Value.absent(),
+    this.autoEvent = const Value.absent(),
+    this.autoLevel = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MemoryReviewsCompanion.insert({
@@ -2179,6 +2262,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
     required bool applied,
     required String origin,
     this.reviewLog = const Value.absent(),
+    this.autoEvent = const Value.absent(),
+    this.autoLevel = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : sessionId = Value(sessionId),
        questionIndex = Value(questionIndex),
@@ -2198,6 +2283,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
     Expression<bool>? applied,
     Expression<String>? origin,
     Expression<String>? reviewLog,
+    Expression<String>? autoEvent,
+    Expression<String>? autoLevel,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2210,6 +2297,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
       if (applied != null) 'applied': applied,
       if (origin != null) 'origin': origin,
       if (reviewLog != null) 'review_log': reviewLog,
+      if (autoEvent != null) 'auto_event': autoEvent,
+      if (autoLevel != null) 'auto_level': autoLevel,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2224,6 +2313,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
     Value<bool>? applied,
     Value<String>? origin,
     Value<String?>? reviewLog,
+    Value<String?>? autoEvent,
+    Value<String?>? autoLevel,
     Value<int>? rowid,
   }) {
     return MemoryReviewsCompanion(
@@ -2236,6 +2327,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
       applied: applied ?? this.applied,
       origin: origin ?? this.origin,
       reviewLog: reviewLog ?? this.reviewLog,
+      autoEvent: autoEvent ?? this.autoEvent,
+      autoLevel: autoLevel ?? this.autoLevel,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2270,6 +2363,12 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
     if (reviewLog.present) {
       map['review_log'] = Variable<String>(reviewLog.value);
     }
+    if (autoEvent.present) {
+      map['auto_event'] = Variable<String>(autoEvent.value);
+    }
+    if (autoLevel.present) {
+      map['auto_level'] = Variable<String>(autoLevel.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2288,6 +2387,8 @@ class MemoryReviewsCompanion extends UpdateCompanion<MemoryReview> {
           ..write('applied: $applied, ')
           ..write('origin: $origin, ')
           ..write('reviewLog: $reviewLog, ')
+          ..write('autoEvent: $autoEvent, ')
+          ..write('autoLevel: $autoLevel, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6219,6 +6320,8 @@ typedef $$MemoryReviewsTableCreateCompanionBuilder =
       required bool applied,
       required String origin,
       Value<String?> reviewLog,
+      Value<String?> autoEvent,
+      Value<String?> autoLevel,
       Value<int> rowid,
     });
 typedef $$MemoryReviewsTableUpdateCompanionBuilder =
@@ -6232,6 +6335,8 @@ typedef $$MemoryReviewsTableUpdateCompanionBuilder =
       Value<bool> applied,
       Value<String> origin,
       Value<String?> reviewLog,
+      Value<String?> autoEvent,
+      Value<String?> autoLevel,
       Value<int> rowid,
     });
 
@@ -6319,6 +6424,16 @@ class $$MemoryReviewsTableFilterComposer
 
   ColumnFilters<String> get reviewLog => $composableBuilder(
     column: $table.reviewLog,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get autoEvent => $composableBuilder(
+    column: $table.autoEvent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get autoLevel => $composableBuilder(
+    column: $table.autoLevel,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6413,6 +6528,16 @@ class $$MemoryReviewsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get autoEvent => $composableBuilder(
+    column: $table.autoEvent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get autoLevel => $composableBuilder(
+    column: $table.autoLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$SessionsTableOrderingComposer get sessionId {
     final $$SessionsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6493,6 +6618,12 @@ class $$MemoryReviewsTableAnnotationComposer
 
   GeneratedColumn<String> get reviewLog =>
       $composableBuilder(column: $table.reviewLog, builder: (column) => column);
+
+  GeneratedColumn<String> get autoEvent =>
+      $composableBuilder(column: $table.autoEvent, builder: (column) => column);
+
+  GeneratedColumn<String> get autoLevel =>
+      $composableBuilder(column: $table.autoLevel, builder: (column) => column);
 
   $$SessionsTableAnnotationComposer get sessionId {
     final $$SessionsTableAnnotationComposer composer = $composerBuilder(
@@ -6578,6 +6709,8 @@ class $$MemoryReviewsTableTableManager
                 Value<bool> applied = const Value.absent(),
                 Value<String> origin = const Value.absent(),
                 Value<String?> reviewLog = const Value.absent(),
+                Value<String?> autoEvent = const Value.absent(),
+                Value<String?> autoLevel = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MemoryReviewsCompanion(
                 sessionId: sessionId,
@@ -6589,6 +6722,8 @@ class $$MemoryReviewsTableTableManager
                 applied: applied,
                 origin: origin,
                 reviewLog: reviewLog,
+                autoEvent: autoEvent,
+                autoLevel: autoLevel,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6602,6 +6737,8 @@ class $$MemoryReviewsTableTableManager
                 required bool applied,
                 required String origin,
                 Value<String?> reviewLog = const Value.absent(),
+                Value<String?> autoEvent = const Value.absent(),
+                Value<String?> autoLevel = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MemoryReviewsCompanion.insert(
                 sessionId: sessionId,
@@ -6613,6 +6750,8 @@ class $$MemoryReviewsTableTableManager
                 applied: applied,
                 origin: origin,
                 reviewLog: reviewLog,
+                autoEvent: autoEvent,
+                autoLevel: autoLevel,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

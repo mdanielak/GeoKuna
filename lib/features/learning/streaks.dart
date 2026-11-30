@@ -76,6 +76,22 @@ class StreakStore {
   const StreakStore(this.db);
   final AppDatabase db;
 
+  /// Marks the local calendar day of [time] as practised on [continent].
+  Future<void> recordActivity(String continent, DateTime time) {
+    final local = time.toLocal();
+    return db
+        .into(db.activityDays)
+        .insert(
+          ActivityDaysCompanion.insert(
+            continent: continent,
+            localDate: dateKey(local),
+            recordedAt: time.toUtc(),
+            offsetMinutes: local.timeZoneOffset.inMinutes,
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+  }
+
   /// Replays the continent's calendar day by day: practice extends the
   /// streak and fills the token counter, a saved day only bridges the gap,
   /// a missed day ends the streak. Missed days right before today are not

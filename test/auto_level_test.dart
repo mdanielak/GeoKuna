@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/catalog.dart';
 import 'package:geokuna/features/atlas/continent.dart';
+import 'package:geokuna/features/learning/answer_consequences.dart';
 import 'package:geokuna/features/learning/auto_level.dart';
 import 'package:geokuna/features/learning/capitals.dart';
 import 'package:geokuna/features/learning/flags.dart';
 import 'package:geokuna/features/learning/learning_session.dart';
+import 'package:geokuna/features/learning/learning_types.dart';
 import 'package:geokuna/features/learning/widgets/text_quiz_view.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,12 +19,52 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('graded answer: one rule for Automatyczny step, retry and origin', () {
+    AnswerConsequences decide({
+      ReviewOrigin origin = ReviewOrigin.daily,
+      bool practice = false,
+      bool correct = false,
+      bool withHelp = false,
+    }) => AnswerConsequences.decide(
+      questionOrigin: origin,
+      isDaily: true,
+      practice: practice,
+      autoMode: true,
+      correct: correct,
+      withHelp: withHelp,
+    );
+    final miss = decide();
+    expect(
+      (miss.origin, miss.stepsAutoLevel, miss.queuesRetry),
+      (ReviewOrigin.daily, true, true),
+    );
+    // A retry in the series still counts towards the level, without a retry.
+    final retry = decide(origin: ReviewOrigin.retry, practice: true);
+    expect((retry.stepsAutoLevel, retry.queuesRetry), (true, false));
+    final contrast = decide(origin: ReviewOrigin.contrast, practice: true);
+    expect((contrast.stepsAutoLevel, contrast.queuesRetry), (false, false));
+    final helped = decide(withHelp: true);
+    expect(
+      (helped.origin, helped.stepsAutoLevel, helped.queuesRetry),
+      (ReviewOrigin.assisted, false, false),
+    );
+    expect(decide(correct: true).queuesRetry, isFalse);
+    expect(autoLevelNotice('demoted', 'easy'), 'Następnym razem łatwiej.');
+    expect(autoLevelNotice('promoted', 'easy'), 'Wracasz do poziomu Łatwy.');
+    expect(
+      autoLevelNotice('hit', 'veryEasy'),
+      'Jeszcze 1 trafienie — wrócisz do poziomu Łatwy.',
+    );
+    expect(autoLevelNotice('hit', 'normal'), isNull);
+    expect(autoLevelNotice('miss', 'easy'), isNull);
+  });
+
   group('stepAutoLevel state machine', () {
     test('3 consecutive misses demote normal -> easy -> veryEasy and cap at veryEasy', () {
       var state = const AutoLevelState.initial();
       for (var i = 0; i < 2; i++) {
         final t = stepAutoLevel(state, correct: false);
-        expect(t.event, isNull);
+        expect(t.event, AutoLevelEvent.miss);
         expect(t.next.level, LearningDifficulty.normal);
         expect(t.next.missStreak, i + 1);
         expect(t.next.dueNow, isFalse);
@@ -50,7 +92,7 @@ void main() {
       var floored = toVeryEasy.next;
       for (var i = 0; i < 4; i++) {
         final stays = stepAutoLevel(floored, correct: false);
-        expect(stays.event, isNull);
+        expect(stays.event, AutoLevelEvent.miss);
         expect(stays.next.level, LearningDifficulty.veryEasy);
         expect(stays.next.dueNow, isFalse);
         floored = stays.next;
@@ -65,7 +107,7 @@ void main() {
           dueNow: true,
         );
         final hit1 = stepAutoLevel(state, correct: true);
-        expect(hit1.event, isNull);
+        expect(hit1.event, AutoLevelEvent.hit);
         expect(hit1.next.level, LearningDifficulty.veryEasy);
         expect(hit1.next.hitStreak, 1);
         expect(hit1.next.dueNow, isFalse);
@@ -83,7 +125,7 @@ void main() {
         expect(toEasy.next.missStreak, 0);
 
         final easyHit1 = stepAutoLevel(toEasy.next, correct: true);
-        expect(easyHit1.event, isNull);
+        expect(easyHit1.event, AutoLevelEvent.hit);
         expect(easyHit1.next.hitStreak, 1);
 
         final toNormal = stepAutoLevel(easyHit1.next, correct: true);
@@ -94,7 +136,7 @@ void main() {
           stepAutoLevel(toNormal.next, correct: true).next,
           correct: true,
         );
-        expect(capped.event, isNull);
+        expect(capped.event, AutoLevelEvent.hit);
         expect(capped.next.level, LearningDifficulty.normal);
       },
     );

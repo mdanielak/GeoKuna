@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../core/database/database.dart';
 import 'achievements.dart';
+import 'answer_consequences.dart';
 import 'auto_level.dart';
 import 'capitals.dart';
 import 'flags.dart';
@@ -17,6 +18,7 @@ import '../settings/app_preferences.dart';
 import 'learning_session.dart';
 import 'learning_types.dart';
 import 'daily_planner.dart';
+import 'streaks.dart';
 
 export 'learning_session.dart'
     show LearningSession, MemoryOverview, QuestionInsight;
@@ -124,38 +126,8 @@ class SessionRepository {
         confusedName = attempt.answer;
       }
     }
-    String? autoNotice;
-    if ((level.isAuto || session.isAutoAt(index)) &&
-        _origin(session, index) != ReviewOrigin.contrast.name &&
-        !(session.isMapAt(index) && session.assistedIndices.contains(index))) {
-      final answerTime =
-          (session.isMapAt(index) && session.currentMapGuesses.isNotEmpty
-                  ? session.currentMapGuesses.first.guessedAt
-                  : attempt.answeredAt)
-              .toUtc();
-      final itemId = autoItemId(
-        session.topicAt(index),
-        session.targetId,
-        session.difficultyNameAt(index),
-      );
-      final autoRow = await AutoLevelStore(db).find(itemId);
-      if (autoRow != null &&
-          autoRow.updatedAt.toUtc().isAtSameMomentAs(answerTime)) {
-        final rowLevel = AutoLevelStore.parseLevel(autoRow.level);
-        if (autoRow.lastTransition == AutoLevelEvent.demoted.name) {
-          autoNotice = 'Następnym razem łatwiej.';
-        } else if (autoRow.lastTransition == AutoLevelEvent.promoted.name) {
-          autoNotice = 'Wracasz do poziomu ${rowLevel.label}.';
-        } else if (autoRow.hitStreak == 1 &&
-            rowLevel != LearningDifficulty.normal) {
-          final nextLevel = rowLevel == LearningDifficulty.veryEasy
-              ? LearningDifficulty.easy
-              : LearningDifficulty.normal;
-          autoNotice =
-              'Jeszcze 1 trafienie — wrócisz do poziomu ${nextLevel.label}.';
-        }
-      }
-    }
+    final review = await _memory.reviewAt(session.row.id, index);
+    final autoNotice = autoLevelNotice(review?.autoEvent, review?.autoLevel);
     if (recovery == null &&
         confused == null &&
         confusedName == null &&
@@ -390,10 +362,6 @@ class SessionRepository {
   /// again after 3–5 other questions. The repeat is practice, never graded.
   /// Without room for the gap, the next round or day takes it via FSRS.
   Future<void> _queueRetry(LearningSession session, int index) async {
-    // A missed ladder step needs no retry: the real question follows.
-    if (!session.isDaily || session.isPracticeAt(index)) {
-      return;
-    }
     final questions = jsonDecode(session.row.questionData) as List;
     final question = Map<String, dynamic>.of(
       questions[index] as Map<String, dynamic>,
@@ -419,15 +387,49 @@ class SessionRepository {
     );
   }
 
-  String _origin(LearningSession session, int index, {bool assisted = false}) =>
-      assisted
-      ? ReviewOrigin.assisted.name
-      : session.isRetryAt(index)
-      ? ReviewOrigin.retry.name
-      : session.originAt(index) ??
-            (session.isDaily
-                ? ReviewOrigin.daily.name
-                : ReviewOrigin.manual.name);
+  ReviewOrigin _origin(LearningSession session, int index) =>
+      session.isRetryAt(index)
+      ? ReviewOrigin.retry
+      : switch (session.originAt(index)) {
+          final String origin => ReviewOrigin.fromDb(origin),
+          null => session.isDaily ? ReviewOrigin.daily : ReviewOrigin.manual,
+        };
+
+  /// Applies every consequence of a graded answer („oceniona odpowiedź”) in
+  /// the caller's transaction: Automatyczny step, FSRS review, practised day
+  /// and the retry later in the series.
+  Future<void> _recordGraded(
+    LearningSession session,
+    int index,
+    Attempt attempt, {
+    bool withHelp = false,
+  }) async {
+    final consequences = AnswerConsequences.decide(
+      questionOrigin: _origin(session, index),
+      isDaily: session.isDaily,
+      practice: session.isPracticeAt(index),
+      autoMode: level.isAuto || session.isAutoAt(index),
+      correct: attempt.correct,
+      withHelp: withHelp,
+    );
+    final step = consequences.stepsAutoLevel
+        ? await AutoLevelStore(db).recordAnswer(
+            topic: attempt.topic,
+            countryId: attempt.countryId,
+            difficulty: attempt.difficulty,
+            correct: attempt.correct,
+            now: attempt.answeredAt,
+          )
+        : null;
+    await _memory.record(
+      attempt,
+      origin: consequences.origin.name,
+      autoStep: step,
+    );
+    await StreakStore(db)
+        .recordActivity(session.row.continent, attempt.answeredAt);
+    if (consequences.queuesRetry) await _queueRetry(session, index);
+  }
 
   /// [gaveUp]: „Nie wiem, pomóż” — a graded error with an empty answer.
   Future<LearningSession> answerFlag(
@@ -507,8 +509,7 @@ class SessionRepository {
         ? (input.trim(), AnswerEvaluation(input.trim() == canonicalAnswer))
         : (input.trim(), evaluate(input.trim()));
     await _memory.importHistoryOnce();
-    final activityTime = _clock();
-    final answeredAt = activityTime.toUtc();
+    final answeredAt = _clock().toUtc();
     await db
         .into(db.attempts)
         .insert(
@@ -525,22 +526,7 @@ class SessionRepository {
           ),
         );
     final answered = await byId(id);
-    await _memory.record(
-      activityTime: activityTime,
-      answered.currentAttempt!,
-      origin: _origin(session, index),
-    );
-    if ((level.isAuto || session.isAutoAt(index)) &&
-        _origin(session, index) != ReviewOrigin.contrast.name) {
-      await AutoLevelStore(db).recordAnswer(
-        topic: topic.name,
-        countryId: session.targetId,
-        difficulty: difficultyName,
-        correct: evaluation.correct,
-        now: answeredAt,
-      );
-    }
-    if (!evaluation.correct) await _queueRetry(session, index);
+    await _recordGraded(session, index, answered.currentAttempt!);
     return byId(id);
   });
 
@@ -567,8 +553,7 @@ class SessionRepository {
     if (!allowed.contains(selected)) throw ArgumentError('Nieznane państwo');
     if (guesses.any((g) => g.selectedCountryId == selected)) return session;
     await _memory.importHistoryOnce();
-    final activityTime = _clock();
-    final now = activityTime.toUtc();
+    final now = _clock().toUtc();
     final withHelp = assisted || guesses.any((g) => g.assisted);
     final correct = selected == session.targetId;
     await db
@@ -585,8 +570,9 @@ class SessionRepository {
           ),
         );
     if (guesses.isEmpty) {
-      await _memory.record(
-        activityTime: activityTime,
+      await _recordGraded(
+        session,
+        index,
         Attempt(
           sessionId: id,
           questionIndex: index,
@@ -598,20 +584,8 @@ class SessionRepository {
           topic: session.topicAt(index),
           difficulty: session.difficultyNameAt(index),
         ),
-        origin: _origin(session, index, assisted: withHelp),
+        withHelp: withHelp,
       );
-      if (!withHelp &&
-          (level.isAuto || session.isAutoAt(index)) &&
-          _origin(session, index) != ReviewOrigin.contrast.name) {
-        await AutoLevelStore(db).recordAnswer(
-          topic: session.topicAt(index),
-          countryId: session.targetId,
-          difficulty: session.difficultyNameAt(index),
-          correct: correct,
-          now: now,
-        );
-      }
-      if (!correct && !withHelp) await _queueRetry(session, index);
     }
     if (correct || guesses.length == 2) {
       await _completeMapQuestion(session, selected, correct, now);

@@ -1,4 +1,13 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # GeoKuna — kontekst dla Claude Code
+
+Offline'owa aplikacja Flutter (Web/PWA + Android) do nauki geografii z powtórkami FSRS.
+Przepływ: UI → Riverpod → repozytorium → Drift; reguły nauki to czyste funkcje poza
+widgetami; `Continent` wybiera paczki danych, providery i zakres repozytorium.
+Szczegóły: `docs/ARCHITECTURE.md`, `docs/LEARNING.md`, `docs/CONTENT.md`, `docs/DEVELOPMENT.md`.
 
 Zasady produktu i weryfikacji: `AGENTS.md` (wczytywany automatycznie). Jego role
 Sol/Luna/Terra/Astra, modele GPT i skille `dart-flutter:*` dotyczą Codexa — Claude pracuje
@@ -6,8 +15,11 @@ sam; subagenci tylko na prośbę użytkownika. Odpowiadaj po polsku.
 Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, historia w `docs/archive/`.
 
 ## Komendy
-- `export PATH="$HOME/.local/share/geokuna/flutter/bin:$PATH"` — SDK nie jest w PATH (Flutter 3.50)
-- `flutter test 2>&1 | grep -E "^\s+/home.*_test.dart: |All tests passed" | sort -u` — wszystkie porażki (`tail -1` pokazuje tylko ostatnią)
+- SDK (Flutter 3.50): Linux — `export PATH="$HOME/.local/share/geokuna/flutter/bin:$PATH"`; Windows — `I:\ai\flutter\bin` jest już w PATH
+- `flutter test test/auto_level_test.dart --plain-name "fragment nazwy"` — pojedynczy plik/test; pełny zestaw raz przy integracji
+- `flutter test 2>&1 | grep -E "^\s+\S+_test\.dart: |All tests passed" | sort -u` — wszystkie porażki (`tail -1` pokazuje tylko ostatnią)
+- `dart format --output=none --set-exit-if-changed lib test && flutter analyze` — przed integracją
+- Wydanie na GitHub Pages: skill `.agents/skills/geokuna-release/SKILL.md` (`--web-content-hash` obowiązkowe)
 - `for s in map capitals capitals_en flags africa asia relief trivia context; do python3 tools/data_pipeline/build_$s.py --check; done`
 - `for r in north_america south_america oceania; do python3 tools/data_pipeline/build_region.py $r --check; done; for r in poland usa; do python3 tools/data_pipeline/build_subdivisions.py $r --check; python3 tools/data_pipeline/build_subdivision_symbols.py $r --check; done; python3 tools/data_pipeline/build_relief_hd.py --check`
 - `dart run build_runner build` — po zmianie tabel; `database.g.dart` jest w repo
@@ -16,6 +28,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 ## Kluczowe pliki
 - `lib/features/learning/memory.dart` — adapter FSRS (oceny, Easy/Hard, limit 60 dni), `recoveringSkills`
 - `lib/features/learning/session_repository.dart` — sesje i odpowiedzi, powtórki w serii, ręczny dobór
+- `lib/features/learning/answer_consequences.dart` — jedna reguła skutków ocenionej odpowiedzi (origin, krok Automatycznego, powtórka); repozytorium tylko zapisuje (`_recordGraded`)
 - `lib/features/learning/auto_level.dart` — automatyczny poziom trudności per hasło (`Automatyczny`: 3 błędy w dół / 2 trafienia w górę)
 - `lib/features/learning/daily_planner.dart` — `plan` Dziś (regular/extra/placement), poziom automatyczny, mylone pary, stałe serii
 - `lib/features/learning/quiz_controller.dart` — otwarcie/odpowiedź/koniec serii; drogie widoki (plan, medale) odświeża dopiero na końcu serii
@@ -36,7 +49,9 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - Zmiana reguł harmonogramu przesuwa terminy w testach — szukaj `Duration(days:` w `test/`
 - Wielokąt flutter_map szerszy niż 180° długości jest „rozwijany” jak przez antypołudnik — dziel na pasy (`_outsideWindow`)
 - Zrzuty z kafelkami rzeźby: najpierw `precacheImage` kafelków w `runAsync` i większy `imageCache`, inaczej mapa pusta
-- Hook po edycji formatuje pliki `.dart` (`.claude/hooks/dart-format.sh`)
+- Drift nie generuje `database.g.dart`, gdy w `database.dart` jest enum — trzymaj go w osobnym pliku (`progress_storage.dart`)
+- Hook po edycji formatuje pliki `.dart` (`.claude/hooks/dart-format.sh`) — wywołuje SDK ze ścieżki
+  linuksowej, więc na Windows nic nie formatuje: uruchom `dart format` ręcznie
 
 ## Skille zewnętrzne (`.claude/skills/`)
 14 oficjalnych z `flutter/skills` @e5a88d2 (BSD, `LICENSE-flutter-skills`) i `flutter-ui` z
@@ -47,3 +62,17 @@ ponowne skopiowanie. Zasady projektu mają pierwszeństwo: offline (bez `http`),
 ## Zrzuty ekranu bez Chrome
 Skill `/shots`: test złoty w scratchpadzie z `--update-goldens`; fonty Roboto i MaterialIcons
 z `$SDK/bin/cache/artifacts/material_fonts/`. Zrzutów nie dodawaj do repozytorium.
+
+## Agent skills
+
+### Issue tracker
+
+Zgłoszenia w GitHub Issues (mdanielak/GeoKuna, CLI `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Domyślne etykiety: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Jeden kontekst: `GLOSSARY.md` + `docs/adr/` w katalogu głównym. See `docs/agents/domain.md`.

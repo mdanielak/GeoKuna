@@ -82,6 +82,11 @@ class MemoryReviews extends Table {
   BoolColumn get applied => boolean()();
   TextColumn get origin => text()();
   TextColumn get reviewLog => text().nullable()();
+
+  /// Automatyczny step this answer caused (`demoted`, `promoted`, `hit`,
+  /// `miss`) and the item's level after it; null when the level was untouched.
+  TextColumn get autoEvent => text().nullable()();
+  TextColumn get autoLevel => text().nullable()();
   @override
   Set<Column> get primaryKey => {sessionId, questionIndex};
 }
@@ -196,7 +201,7 @@ class AppDatabase extends _$AppDatabase {
   /// Resolves after the first query opens the database.
   final Future<ProgressStorage> storage;
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
@@ -247,6 +252,11 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 10) {
         await m.createTable(autoLevels);
+      }
+      if (from >= 3 && from < 11) {
+        // Before v3 the table is created above with these columns.
+        await m.addColumn(memoryReviews, memoryReviews.autoEvent);
+        await m.addColumn(memoryReviews, memoryReviews.autoLevel);
       }
     },
     beforeOpen: (_) async {

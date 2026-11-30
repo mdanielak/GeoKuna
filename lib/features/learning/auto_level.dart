@@ -15,7 +15,8 @@ String autoItemId(String topic, String countryId, String difficulty) {
   return '$category:$countryId';
 }
 
-enum AutoLevelEvent { demoted, promoted }
+/// What one answer did to an item: a tier change, or a hit/miss within it.
+enum AutoLevelEvent { demoted, promoted, hit, miss }
 
 class AutoLevelState {
   const AutoLevelState({
@@ -38,9 +39,9 @@ class AutoLevelState {
 }
 
 class AutoLevelTransition {
-  const AutoLevelTransition({required this.next, this.event});
+  const AutoLevelTransition({required this.next, required this.event});
   final AutoLevelState next;
-  final AutoLevelEvent? event;
+  final AutoLevelEvent event;
 }
 
 /// Pure state transition for one item under „Automatyczny” mode:
@@ -56,12 +57,9 @@ AutoLevelTransition stepAutoLevel(
     final misses = current.missStreak + 1;
     if (misses >= autoDemoteAfterMisses &&
         level != LearningDifficulty.veryEasy) {
-      final lower = level == LearningDifficulty.normal
-          ? LearningDifficulty.easy
-          : LearningDifficulty.veryEasy;
       return AutoLevelTransition(
         next: AutoLevelState(
-          level: lower,
+          level: level.easier,
           missStreak: 0,
           hitStreak: 0,
           dueNow: true,
@@ -76,17 +74,15 @@ AutoLevelTransition stepAutoLevel(
         hitStreak: 0,
         dueNow: false,
       ),
+      event: AutoLevelEvent.miss,
     );
   }
 
   final hits = current.hitStreak + 1;
   if (hits >= autoPromoteAfterHits && level != LearningDifficulty.normal) {
-    final higher = level == LearningDifficulty.veryEasy
-        ? LearningDifficulty.easy
-        : LearningDifficulty.normal;
     return AutoLevelTransition(
       next: AutoLevelState(
-        level: higher,
+        level: level.harder,
         missStreak: 0,
         hitStreak: 0,
         dueNow: false,
@@ -101,6 +97,7 @@ AutoLevelTransition stepAutoLevel(
       hitStreak: hits,
       dueNow: false,
     ),
+    event: AutoLevelEvent.hit,
   );
 }
 
@@ -156,7 +153,7 @@ class AutoLevelStore {
             missStreak: Value(transition.next.missStreak),
             hitStreak: Value(transition.next.hitStreak),
             dueNow: Value(transition.next.dueNow),
-            lastTransition: Value(transition.event?.name),
+            lastTransition: Value(transition.event.name),
             updatedAt: now.toUtc(),
           ),
         );

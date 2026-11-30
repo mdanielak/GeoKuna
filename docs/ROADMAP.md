@@ -31,8 +31,9 @@ Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
     z mocniejszym gradientem, ciemne ikony systemowego paska Androida oraz wyrównane
     podsumowanie serii (kategorie mapy, żółta ikona błędnych powtórek);
   - atlas z wyszukiwarką i klawiaturą, trzy style map, reset z potwierdzeniem.
-- SQLite v10 (`auto_levels`, indeksy historii, żetony passy) z migracjami od v1
-  oraz kopią postępu zgodną z v9 i v10.
+- SQLite v11 (`auto_levels`, krok poziomu przy recenzji, indeksy historii, żetony passy)
+  z migracjami od v1 oraz kopią postępu zgodną z v9–v11; PWA ostrzega, gdy
+  przeglądarka nie zapisuje postępu.
 - „Nie wiem, pomóż” w pytaniach pisanych (stolica, flaga → nazwa): błąd bez wpisywania,
   potem nieoceniane A–D; karta z passą po każdej serii; przesunięcie banera Dziś
   działa też wolnym ruchem (prędkość lub 60 pkt); PWA na GitHub Pages z

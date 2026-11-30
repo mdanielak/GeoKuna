@@ -36,6 +36,10 @@ enum LearningDifficulty {
 
   bool get isAuto => this == auto;
   LearningDifficulty get effectiveFixed => isAuto ? normal : this;
+
+  /// One fixed tier down / up (`veryEasy`…`normal`), clamped at the ends.
+  LearningDifficulty get easier => effectiveFixed == normal ? easy : veryEasy;
+  LearningDifficulty get harder => effectiveFixed == veryEasy ? easy : normal;
 }
 
 class AppPreferences {

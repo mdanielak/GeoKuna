@@ -64,7 +64,7 @@ void main() {
           (await db.customSelect('PRAGMA user_version').getSingle()).read<int>(
             'user_version',
           ),
-          10,
+          11,
         );
         expect(await db.select(db.autoLevels).get(), isEmpty);
         expect(
@@ -120,7 +120,7 @@ void main() {
           (await db.customSelect('PRAGMA user_version').getSingle()).read<int>(
             'user_version',
           ),
-          10,
+          11,
         );
         expect(await db.select(db.autoLevels).get(), isEmpty);
         expect(
@@ -138,4 +138,27 @@ void main() {
       }
     },
   );
+  test('schema 10 gains the Automatyczny step on reviews', () async {
+    final directory = await Directory.systemTemp.createTemp('geokuna_v10_');
+    final file = File('${directory.path}/progress.sqlite');
+    final fresh = AppDatabase(NativeDatabase(file));
+    await fresh.customSelect('SELECT 1').get(); // creates schema 11
+    await fresh.close();
+    final old = sqlite3.open(file.path)
+      ..execute('ALTER TABLE memory_reviews DROP COLUMN auto_event')
+      ..execute('ALTER TABLE memory_reviews DROP COLUMN auto_level')
+      ..execute('PRAGMA user_version = 10');
+    old.close();
+    final db = AppDatabase(NativeDatabase(file));
+    try {
+      final columns = await db
+          .customSelect("SELECT name FROM pragma_table_info('memory_reviews')")
+          .map((r) => r.read<String>('name'))
+          .get();
+      expect(columns, containsAll(['auto_event', 'auto_level']));
+    } finally {
+      await db.close();
+      await directory.delete(recursive: true);
+    }
+  });
 }

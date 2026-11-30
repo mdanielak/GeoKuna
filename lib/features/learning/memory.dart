@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 
 import '../../core/database/database.dart';
+import 'auto_level.dart';
 import 'learning_types.dart';
 
 class ScheduledMemory {
@@ -116,20 +117,24 @@ class MemoryStore {
         );
   }
 
+  /// The review of question [index] in session [sessionId], if graded.
+  Future<MemoryReview?> reviewAt(String sessionId, int index) =>
+      (db.select(db.memoryReviews)..where(
+            (r) =>
+                r.sessionId.equals(sessionId) & r.questionIndex.equals(index),
+          ))
+          .getSingleOrNull();
+
+  /// [autoStep]: the Automatyczny step this answer caused, kept for feedback.
   Future<void> record(
     Attempt attempt, {
     required String origin,
     bool scheduleRecognition = true,
-    DateTime? activityTime,
+    AutoLevelTransition? autoStep,
   }) async {
-    final existing =
-        await (db.select(db.memoryReviews)..where(
-              (r) =>
-                  r.sessionId.equals(attempt.sessionId) &
-                  r.questionIndex.equals(attempt.questionIndex),
-            ))
-            .getSingleOrNull();
-    if (existing != null) return;
+    if (await reviewAt(attempt.sessionId, attempt.questionIndex) != null) {
+      return;
+    }
     await ensureCard(attempt.countryId, attempt.topic, attempt.difficulty);
     final id = '${attempt.topic}:${attempt.countryId}:${attempt.difficulty}';
     final card = await (db.select(
@@ -183,27 +188,10 @@ class MemoryStore {
             applied: applied,
             origin: parsedOrigin.name,
             reviewLog: Value(result?.reviewLog),
+            autoEvent: Value(autoStep?.event.name),
+            autoLevel: Value(autoStep?.next.level.name),
           ),
         );
-    if (activityTime != null) {
-      final session = await (db.select(
-        db.sessions,
-      )..where((s) => s.id.equals(attempt.sessionId))).getSingle();
-      final local = activityTime.toLocal();
-      final date =
-          '${local.year.toString().padLeft(4, '0')}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
-      await db
-          .into(db.activityDays)
-          .insert(
-            ActivityDaysCompanion.insert(
-              continent: session.continent,
-              localDate: date,
-              recordedAt: activityTime.toUtc(),
-              offsetMinutes: local.timeZoneOffset.inMinutes,
-            ),
-            mode: InsertMode.insertOrIgnore,
-          );
-    }
   }
 }
 
