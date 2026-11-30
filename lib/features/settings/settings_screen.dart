@@ -483,9 +483,11 @@ class _AppearanceCard extends StatelessWidget {
         'Góry, rzeki i jeziora jak na mapie terenu.',
       ),
     };
+    final scheme = Theme.of(context).colorScheme;
     return Card.filled(
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
+      color: selected ? scheme.secondaryContainer : null,
       child: RadioListTile<MapAppearance>(
         value: appearance,
         title: Text(appearance.label),
@@ -493,6 +495,9 @@ class _AppearanceCard extends StatelessWidget {
         secondary: Icon(icon, size: 30),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         selected: selected,
+        // The default (secondary) is lighter than unselected text, so the
+        // chosen style looked disabled.
+        activeColor: scheme.primary,
         controlAffinity: ListTileControlAffinity.trailing,
       ),
     );

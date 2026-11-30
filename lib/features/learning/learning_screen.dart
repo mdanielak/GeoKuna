@@ -151,18 +151,18 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       final shouldFinish = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Zakończyć quiz?'),
+          title: Text('Zakończyć ${_noun.accusative}?'),
           content: const Text(
-            'Zachowamy zatwierdzone odpowiedzi. Pozostałe pytania nie będą ocenione. Tej serii nie wznowisz.',
+            'Zachowamy zatwierdzone odpowiedzi. Pozostałe pytania nie będą ocenione i nie wrócisz do nich.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Wróć do quizu'),
+              child: Text('Wróć do ${_noun.genitive}'),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Zakończ quiz'),
+              child: Text('Zakończ ${_noun.accusative}'),
             ),
           ],
         ),
@@ -179,8 +179,10 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       debugPrint('LearningScreen finish error: $e\n$st');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Nie udało się zakończyć quizu. Spróbuj ponownie.'),
+          SnackBar(
+            content: Text(
+              'Nie udało się zakończyć ${_noun.genitive}. Spróbuj ponownie.',
+            ),
           ),
         );
       }
@@ -188,6 +190,11 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// A Dziś series is a „wyprawa”; a hand-picked training is a „quiz”.
+  ({String accusative, String genitive}) get _noun => widget.daily
+      ? (accusative: 'wyprawę', genitive: 'wyprawy')
+      : (accusative: 'quiz', genitive: 'quizu');
 
   @override
   Widget build(BuildContext context) {
@@ -201,14 +208,14 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
             : widget.flagDifficulty != null
             ? '${continent.symbolsLabel} ${continent.genitive}'
             : widget.capitalDifficulty == null
-            ? 'Wyprawa po ${continent.journey}'
+            ? 'Mapa ${continent.genitive}'
             : continent == Continent.usa
             ? 'Stolice stanów USA'
             : '${continent.capitalsLabel} ${continent.genitive}',
         actions: _hasLoadedSession && _session != null && !_session!.completed
             ? [
                 IconButton(
-                  tooltip: 'Zakończ quiz',
+                  tooltip: 'Zakończ ${_noun.accusative}',
                   onPressed: _busy ? null : _finishQuiz,
                   style: IconButton.styleFrom(
                     backgroundColor: GeoTheme.paper.withValues(alpha: .9),

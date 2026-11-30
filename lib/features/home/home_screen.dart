@@ -266,7 +266,7 @@ class _Expedition extends ConsumerWidget {
     final placement =
         overview.firstVisit && active == null && overview.newAvailable > 0;
     final subtitle = placement
-        ? '${continent.label} · krótki quiz na start'
+        ? '${continent.label} · krótka wyprawa na start'
         : '${continent.label} · '
               '${_planText(context, overview).replaceFirst('Na dziś wszystko. ', '').replaceFirst(RegExp(r'\.$'), '')}';
     final banner = _Banner(
@@ -280,7 +280,7 @@ class _Expedition extends ConsumerWidget {
           ref.read(selectedContinentProvider.notifier).select(area),
       action: placement
           ? _StartButton(
-              label: 'Wstępny quiz',
+              label: 'Pierwsza wyprawa',
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=placement'),
             )
@@ -296,7 +296,7 @@ class _Expedition extends ConsumerWidget {
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=extra'),
               icon: const Icon(Icons.replay),
-              label: const Text('Kolejna runda'),
+              label: const Text('Kolejna wyprawa'),
             )
           : _StartButton(
               label: active == null ? 'Rozpocznij wyprawę' : 'Wznów wyprawę',
@@ -877,7 +877,7 @@ String _planText(BuildContext context, MemoryOverview overview) {
         (active.currentAttempt == null ? 0 : 1);
     final verb = pluralPl(left, 'Zostało', 'Zostały', 'Zostało');
     return '$verb $left ${pluralPl(left, 'pytanie', 'pytania', 'pytań')} '
-        'w rozpoczętej serii.';
+        'w rozpoczętej wyprawie.';
   }
   if (overview.plannedCount == 0) {
     return _calmMessage(context, overview.nextDue);

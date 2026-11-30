@@ -58,10 +58,10 @@ class QuizSummaryView extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               isPartial
-                  ? 'Quiz zakończony'
+                  ? (daily ? 'Wyprawa zakończona' : 'Quiz zakończony')
                   : daily
                   ? 'Dzisiejsza wyprawa ukończona!'
-                  : 'Wyprawa ukończona!',
+                  : 'Quiz ukończony!',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
@@ -100,7 +100,7 @@ class QuizSummaryView extends ConsumerWidget {
             if (retryCount > 0) ...[
               const SizedBox(height: 8),
               Text(
-                'Ćwiczenia w serii (powtórki i pary): $retryCount — nie liczą się do wyniku.',
+                'Ćwiczenia w wyprawie (powtórki i pary): $retryCount — nie liczą się do wyniku.',
               ),
             ],
             if (session.assistedIndices.isNotEmpty) ...[
@@ -125,7 +125,7 @@ class QuizSummaryView extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: () => context.pushReplacement('/daily?mode=extra'),
                 icon: const Icon(Icons.replay),
-                label: const Text('Kolejna runda'),
+                label: const Text('Kolejna wyprawa'),
               ),
               const SizedBox(height: 12),
               OutlinedButton(

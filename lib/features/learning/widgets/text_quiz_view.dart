@@ -408,6 +408,11 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
+            // Flush with the text above; the 48 px tap height stays.
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 48),
+            ),
             onPressed: () => showAnswerRulesDialog(context),
             child: const Text('Jak sprawdzamy odpowiedzi?'),
           ),

@@ -170,9 +170,9 @@ void main() {
     await shot(tester, '09_today_after');
     go(tester, '/daily?mode=extra');
     await settle(tester);
-    await tester.tap(find.byTooltip('Zakończ quiz'));
+    await tester.tap(find.byTooltip('Zakończ wyprawę'));
     await settle(tester);
-    await tester.tap(find.text('Zakończ quiz').last);
+    await tester.tap(find.text('Zakończ wyprawę').last);
     await shot(tester, '10_summary_partial');
   });
 

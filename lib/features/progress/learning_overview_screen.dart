@@ -476,15 +476,18 @@ class _RegionOverviewCard extends ConsumerWidget {
                                               fontWeight: FontWeight.w700,
                                             ),
                                       ),
-                                      Text(
-                                        level.label,
-                                        style: theme.textTheme.labelSmall
-                                            ?.copyWith(
-                                              color: theme
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
-                                            ),
-                                      ),
+                                      // Only a level other than the default
+                                      // is worth repeating on every card.
+                                      if (!level.isAuto)
+                                        Text(
+                                          level.label,
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: theme
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                        ),
                                     ],
                                   ),
                                 ),

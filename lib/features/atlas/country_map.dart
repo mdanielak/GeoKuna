@@ -343,9 +343,14 @@ class _CountryMapState extends State<CountryMap> {
                 Positioned(
                   right: 8,
                   // In a quiz the top and bottom belong to the question and
-                  // the feedback panel; keep the controls mid-height.
+                  // the feedback panel; keep the controls mid-height, above
+                  // the panel once the answer is shown.
                   top: widget.quizMode ? 0 : 8,
-                  bottom: widget.quizMode ? 0 : null,
+                  bottom: !widget.quizMode
+                      ? null
+                      : widget.correctId != null
+                      ? widget.revealBottomInset
+                      : 0,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

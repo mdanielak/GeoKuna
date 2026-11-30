@@ -2,6 +2,16 @@
 
 Offline'owa aplikacja do nauki geografii: pyta o mapę, stolice i flagi, a powtórki planuje FSRS.
 
+## Nauka
+
+**Wyprawa**:
+Seria pytań z ekranu Dziś: zwykła, pierwsza (wstępna) albo kolejna tego samego dnia.
+_Avoid_: runda, quiz (w kontekście Dziś), seria (w tekstach UI)
+
+**Quiz**:
+Trening wybrany ręcznie (Mapa, Stolice, Flagi), poza planem Dziś.
+_Avoid_: wyprawa (dla treningu)
+
 ## Odpowiedzi
 
 **Oceniona odpowiedź**:

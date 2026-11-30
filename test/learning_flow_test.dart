@@ -59,7 +59,7 @@ void main() {
       await tester.ensureVisible(find.text('Zobacz wynik'));
       await tester.tap(find.text('Zobacz wynik'));
       await tester.pumpAndSettle();
-      expect(find.text('Wyprawa ukończona!'), findsOneWidget);
+      expect(find.text('Quiz ukończony!'), findsOneWidget);
       expect(
         find.text('2 z 2 ocenianych odpowiedzi poprawnych.'),
         findsOneWidget,

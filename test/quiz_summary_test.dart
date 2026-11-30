@@ -153,13 +153,13 @@ void main() {
 
       await tester.scrollUntilVisible(
         find.text(
-          'Ćwiczenia w serii (powtórki i pary): 1 — nie liczą się do wyniku.',
+          'Ćwiczenia w wyprawie (powtórki i pary): 1 — nie liczą się do wyniku.',
         ),
         200,
       );
       expect(
         find.text(
-          'Ćwiczenia w serii (powtórki i pary): 1 — nie liczą się do wyniku.',
+          'Ćwiczenia w wyprawie (powtórki i pary): 1 — nie liczą się do wyniku.',
         ),
         findsOneWidget,
       );

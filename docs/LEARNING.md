@@ -132,11 +132,11 @@ wskazano na mapie (np. „Wpisano: Makozia”).
   dla wszystkich kontynentów i poziomów**, z rezerwacją rozpoczętych wypraw.
   Przy 10+ zaległościach seria ma 9 powtórek i 1 nową kartę, by nauka nie stanęła.
 - Seria nie jest dopychana: gdy niewiele jest do zrobienia, jest krótsza.
-- **Kolejna runda** (ten sam dzień, gdy plan Dziś jest pusty lub po podsumowaniu):
+- **Kolejna wyprawa** (ten sam dzień, gdy plan Dziś jest pusty lub po podsumowaniu):
   zaległe i trudne, do 3 nowych, a resztę do 10 wypełniają **pytania kontrolne**
   — najsłabsze opanowane karty, każda najwyżej raz na ~20 h. To okresowa
   kontrola pewniaków i sposób na utrzymanie passy, gdy wszystko jest opanowane.
-- **Wstępny quiz:** główny przycisk Dziś przy pierwszej wizycie obszaru (żadna
+- **Pierwsza wyprawa** (wstępna): główny przycisk Dziś przy pierwszej wizycie obszaru (żadna
   seria jeszcze nie ruszyła). Działa na aktywnym poziomie obszaru (domyślnie
   normalnym przy starcie w trybie Automatycznym): seria do 10 niewidzianych kart. Trafienia od razu dostają Easy
   i **nie zużywają limitu nowości**; zużywają go tylko błędy. Znawca może więc
@@ -150,7 +150,7 @@ wskazano na mapie (np. „Wpisano: Makozia”).
   tylko resztę miejsc, od najsłabszych.
 - Terminy w UTC, limit dobowy według lokalnego dnia, bez synchronizacji zegara.
 
-Zakończenie: „Zakończ quiz” zamyka serię z częściowym wynikiem (pytania bez
+Zakończenie: „Zakończ wyprawę” (w treningu „Zakończ quiz”) zamyka serię z częściowym wynikiem (pytania bez
 odpowiedzi nie są błędami); Wstecz zostawia serię do wznowienia.
 
 ## Postęp „na bieżąco”

@@ -16,6 +16,9 @@ z lokalną geometrią GeoJSON — bez kafelków i bez backendu.
 | `features/progress/` | Moja nauka (kontynent → kraje dla aktywnego poziomu z dziedziczeniem) i szczegóły umiejętności (`/progress?continent=...&country=...`) |
 | `features/settings/` | preferencje (`app_preferences.dart`), arkusz wyboru poziomu (`difficulty_sheet.dart`), kopia postępu (`progress_backup.dart`), ekran ustawień z resetem |
 
+Kształty: przyciski akcji mają promień 16, karty 20, dialogi 24 (motyw); pigułki tylko
+dla chipów obszarów i przycisku na ilustracji Dziś.
+
 Kolory: role Material z jednego ziarna (`GeoTheme.seed`) na papierowym tle;
 role spoza Material (odpowiedź dobra/zła/literówka, ciekawostka, ramka flagi,
 dymek kuny, passa, medale) tylko w `GeoColors`. `GeoTheme.systemOverlayStyle`

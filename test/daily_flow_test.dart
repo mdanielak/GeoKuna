@@ -50,15 +50,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     // First visit: the main button is the placement quiz at the area's active level.
-    expect(find.text('Europa · krótki quiz na start'), findsOneWidget);
+    expect(find.text('Europa · krótka wyprawa na start'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Wstępny quiz'),
+      find.text('Pierwsza wyprawa'),
       150,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.ensureVisible(find.text('Wstępny quiz'));
+    await tester.ensureVisible(find.text('Pierwsza wyprawa'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Wstępny quiz'));
+    await tester.tap(find.text('Pierwsza wyprawa'));
     await tester.pumpAndSettle();
     expect(find.text('Pytanie 1 z 10'), findsOneWidget);
     final series = await db.select(db.sessions).getSingle();
