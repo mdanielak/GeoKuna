@@ -56,7 +56,8 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 ## Skille zewnętrzne (`.claude/skills/`)
 14 oficjalnych z `flutter/skills` @e5a88d2 (BSD, `LICENSE-flutter-skills`) i `flutter-ui` z
 `Naimehossein77/claude-flutter-ui-skills` @da647c4 (MIT). Kopie, nie submoduły; aktualizacja =
-ponowne skopiowanie. Zasady projektu mają pierwszeństwo: offline (bez `http`), zwięzłe testy
+ponowne skopiowanie. `ui-taste` (Uizze, Apache-2.0) to kopia z `.agents/skills/` (źródło w
+`skills-lock.json`); pisany pod web/iOS, płatny MCP Uizze niepotrzebny. Zasady projektu mają pierwszeństwo: offline (bez `http`), zwięzłe testy
 (skille testowe proponują więcej), kolory jako tokeny dopiero w etapie motywu.
 
 ## Zrzuty ekranu bez Chrome
