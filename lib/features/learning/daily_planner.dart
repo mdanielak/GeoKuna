@@ -52,8 +52,9 @@ enum DailyMode {
 
 /// Chooses what Today asks: due FSRS cards, the new-card budget, extra and
 /// placement rounds, and which hard skills get the easier ladder steps.
-/// Reads the database (and adds cards a content update introduced); the
-/// session itself is written by [SessionRepository.startDaily].
+/// [prepare] writes (cards a content update introduced, the one-time history
+/// import); [plan] only reads. The session is written by
+/// [SessionRepository.startDaily].
 class DailyPlanner {
   DailyPlanner(
     this.db, {
@@ -66,11 +67,11 @@ class DailyPlanner {
   final LearningDifficulty level;
   final DateTime Function() clock;
 
-  Future<DailyPlan> plan(
+  /// Makes sure every skill of the area has its card; call before [plan].
+  Future<void> prepare(
     Catalog catalog,
     CapitalCatalog capitals, {
     FlagCatalog? flags,
-    DailyMode mode = DailyMode.regular,
   }) async {
     await MemoryStore(db).importHistoryOnce();
     final wanted = <MemoryCardsCompanion>[
@@ -106,6 +107,14 @@ class DailyPlanner {
         ),
       );
     }
+  }
+
+  Future<DailyPlan> plan(
+    Catalog catalog,
+    CapitalCatalog capitals, {
+    FlagCatalog? flags,
+    DailyMode mode = DailyMode.regular,
+  }) async {
     final now = clock();
     final start = DateTime(now.year, now.month, now.day).toUtc();
     final end = DateTime(now.year, now.month, now.day + 1).toUtc();
@@ -223,34 +232,14 @@ class DailyPlanner {
     bool coveredByStronger(MemoryCard card) =>
         _skill(card).stronger.any((s) => qualified.contains(s.id));
 
-    // Today's graded misses (practice excluded), unless a later answer in
-    // „Przećwicz dzisiejsze błędy” already went over them.
-    final lastMiss = <String, DateTime>{};
-    final lastPractised = <String, DateTime>{};
-    for (final r in reviews) {
-      final origin = ReviewOrigin.fromDb(r.origin);
-      if (origin.isPractice) continue;
-      final into = r.rating == 1
-          ? lastMiss
-          : origin == ReviewOrigin.errors
-          ? lastPractised
-          : null;
-      final last = into?[r.skillId];
-      if (into != null && (last == null || r.reviewedAt.isAfter(last))) {
-        into[r.skillId] = r.reviewedAt;
-      }
-    }
-    final errorCards =
-        allCards
-            .where(
-              (c) =>
-                  known.contains(c.countryId) &&
-                  (c.topic != 'flags' || flags != null) &&
-                  lastMiss[c.id] != null &&
-                  !(lastPractised[c.id]?.isAfter(lastMiss[c.id]!) ?? false),
-            )
-            .toList()
-          ..sort((a, b) => lastMiss[a.id]!.compareTo(lastMiss[b.id]!));
+    final errorCards = todaysErrors(
+      reviews,
+      allCards.where(
+        (c) =>
+            known.contains(c.countryId) &&
+            (c.topic != 'flags' || flags != null),
+      ),
+    );
 
     final epochUtc = DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
     final due =
@@ -418,13 +407,20 @@ class DailyPlanner {
       counts.update((target, partner), (n) => n + 1, ifAbsent: () => 1);
     }
 
-    final guesses = await (db.select(db.mapGuesses).join([
-      innerJoin(
-        db.attempts,
-        db.attempts.sessionId.equalsExp(db.mapGuesses.sessionId) &
-            db.attempts.questionIndex.equalsExp(db.mapGuesses.questionIndex),
-      ),
-    ])..where(db.mapGuesses.correct.equals(false))).get();
+    final guesses =
+        await (db.select(db.mapGuesses).join([
+              innerJoin(
+                db.attempts,
+                db.attempts.sessionId.equalsExp(db.mapGuesses.sessionId) &
+                    db.attempts.questionIndex.equalsExp(
+                      db.mapGuesses.questionIndex,
+                    ),
+              ),
+            ])..where(
+              db.mapGuesses.correct.equals(false) &
+                  db.attempts.countryId.isIn(known),
+            ))
+            .get();
     for (final row in guesses) {
       final attempt = row.readTable(db.attempts);
       final guess = row.readTable(db.mapGuesses);
@@ -441,9 +437,14 @@ class DailyPlanner {
           for (final name in [fact.countryName, ...fact.aliases])
             normalizeAnswer(name): fact.countryId,
       };
-      final wrong = await (db.select(
-        db.attempts,
-      )..where((a) => a.topic.equals('flags') & a.correct.equals(false))).get();
+      final wrong =
+          await (db.select(db.attempts)..where(
+                (a) =>
+                    a.topic.equals('flags') &
+                    a.correct.equals(false) &
+                    a.countryId.isIn(known),
+              ))
+              .get();
       for (final attempt in wrong) {
         if (SkillDifficulty.fromDb(attempt.difficulty).isMap ||
             attempt.answer.isEmpty) {
@@ -534,6 +535,38 @@ void addContrasts(
     added++;
     i++;
   }
+}
+
+/// Cards with a graded miss among today's [reviews] (practice excluded),
+/// unless a later answer in „Przećwicz dzisiejsze błędy” went over them;
+/// oldest miss first.
+List<MemoryCard> todaysErrors(
+  List<MemoryReview> reviews,
+  Iterable<MemoryCard> cards,
+) {
+  final lastMiss = <String, DateTime>{};
+  final lastPractised = <String, DateTime>{};
+  for (final r in reviews) {
+    final origin = ReviewOrigin.fromDb(r.origin);
+    if (origin.isPractice) continue;
+    final into = r.rating == 1
+        ? lastMiss
+        : origin == ReviewOrigin.errors
+        ? lastPractised
+        : null;
+    final last = into?[r.skillId];
+    if (into != null && (last == null || r.reviewedAt.isAfter(last))) {
+      into[r.skillId] = r.reviewedAt;
+    }
+  }
+  return cards
+      .where(
+        (c) =>
+            lastMiss[c.id] != null &&
+            !(lastPractised[c.id]?.isAfter(lastMiss[c.id]!) ?? false),
+      )
+      .toList()
+    ..sort((a, b) => lastMiss[a.id]!.compareTo(lastMiss[b.id]!));
 }
 
 Skill _skill(MemoryCard card) =>

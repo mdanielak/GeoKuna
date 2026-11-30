@@ -119,6 +119,11 @@ Web: Drift wybiera OPFS lub IndexedDB (GitHub Pages bez nagłówków COOP/COEP,
 więc na iOS IndexedDB, zapis po każdej transakcji). Bez nich przechodzi na bazę
 w pamięci — `AppDatabase.storage` (`ProgressStorage`) zgłasza to, a Dziś
 pokazuje ostrzeżenie; `web/index.html` prosi o `navigator.storage.persist()`.
+Bez SharedWorker (Chrome na Androidzie) Drift używa `unsafeIndexedDb`: dwie karty
+mogą nadpisać sobie zapis, więc Ustawienia proszą o jedną kartę (`browserOneTab`).
+`sqlite3.wasm`, `drift_worker.dart.js` i `flutter.js` nie mają hasha w nazwie —
+`web/sw.js` pobiera je najpierw z sieci, inaczej telefon zostałby ze starym
+silnikiem bazy po aktualizacji Drift.
 
 ## Paczki
 

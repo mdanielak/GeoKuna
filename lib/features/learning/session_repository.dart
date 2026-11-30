@@ -511,9 +511,9 @@ class SessionRepository {
         : (input.trim(), evaluate(input.trim()));
     await _memory.importHistoryOnce();
     final answeredAt = _clock().toUtc();
-    await db
+    final attempt = await db
         .into(db.attempts)
-        .insert(
+        .insertReturning(
           AttemptsCompanion.insert(
             sessionId: id,
             questionIndex: index,
@@ -526,8 +526,7 @@ class SessionRepository {
             difficulty: Value(difficultyName),
           ),
         );
-    final answered = await byId(id);
-    await _recordGraded(session, index, answered.currentAttempt!);
+    await _recordGraded(session, index, attempt);
     return byId(id);
   });
 
@@ -738,6 +737,7 @@ class SessionRepository {
     CapitalCatalog capitals, {
     FlagCatalog? flags,
   }) => db.transaction(() async {
+    await _planner.prepare(catalog, capitals, flags: flags);
     final plan = await _planner.plan(catalog, capitals, flags: flags);
     return MemoryOverview(
       dueCount: plan.dueCount,
@@ -764,6 +764,7 @@ class SessionRepository {
   }) => db.transaction(() async {
     final existing = await active(topic: 'daily');
     if (existing != null) return existing;
+    await _planner.prepare(catalog, capitals, flags: flags);
     final plan = await _planner.plan(
       catalog,
       capitals,

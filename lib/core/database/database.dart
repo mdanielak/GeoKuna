@@ -148,6 +148,9 @@ class AutoLevels extends Table {
   IntColumn get missStreak => integer().withDefault(const Constant(0))();
   IntColumn get hitStreak => integer().withDefault(const Constant(0))();
   BoolColumn get dueNow => boolean().withDefault(const Constant(false))();
+
+  /// Unused since v11 (the step is kept on memory_reviews); kept so old
+  /// copies still load. Drop with the next table rebuild.
   TextColumn get lastTransition => text().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
   @override
@@ -186,11 +189,12 @@ class AppDatabase extends _$AppDatabase {
           driftWorker: Uri.parse('drift_worker.dart.js'),
           onResult: (result) {
             if (storage.isCompleted) return;
-            storage.complete(
-              result.chosenImplementation == WasmStorageImplementation.inMemory
-                  ? ProgressStorage.memoryOnly
-                  : ProgressStorage.browser,
-            );
+            storage.complete(switch (result.chosenImplementation) {
+              WasmStorageImplementation.inMemory => ProgressStorage.memoryOnly,
+              WasmStorageImplementation.unsafeIndexedDb =>
+                ProgressStorage.browserOneTab,
+              _ => ProgressStorage.browser,
+            });
           },
         ),
       ),

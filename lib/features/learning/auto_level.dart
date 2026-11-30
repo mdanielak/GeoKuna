@@ -145,7 +145,6 @@ class AutoLevelStore {
             missStreak: Value(transition.next.missStreak),
             hitStreak: Value(transition.next.hitStreak),
             dueNow: Value(transition.next.dueNow),
-            lastTransition: Value(transition.event.name),
             updatedAt: now.toUtc(),
           ),
         );

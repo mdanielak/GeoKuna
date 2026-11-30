@@ -606,13 +606,17 @@ class _StorageNote extends ConsumerWidget {
     final where = switch (storage) {
       ProgressStorage.device => 'na tym urządzeniu',
       ProgressStorage.browser => 'w pamięci przeglądarki',
+      ProgressStorage.browserOneTab =>
+        'w pamięci przeglądarki — otwieraj GeoKunę tylko w jednej karcie',
       ProgressStorage.memoryOnly => 'tylko do zamknięcia aplikacji',
     };
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
         'Postęp jest zapisany $where.',
-        style: storage == ProgressStorage.memoryOnly
+        style:
+            storage == ProgressStorage.memoryOnly ||
+                storage == ProgressStorage.browserOneTab
             ? TextStyle(color: Theme.of(context).colorScheme.error)
             : Theme.of(context).textTheme.bodySmall,
       ),

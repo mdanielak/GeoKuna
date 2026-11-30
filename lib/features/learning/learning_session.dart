@@ -57,7 +57,7 @@ class LearningSession {
 
   bool isMapAt(int i) =>
       topicAt(i) == QuizTopic.map.name ||
-      (isFlagAt(i) && mapDifficulties.contains(difficultyNameAt(i)));
+      (isFlagAt(i) && SkillDifficulty.fromDb(difficultyNameAt(i)).isMap);
 
   FlagDifficulty get flagDifficulty => isMapAt(index)
       ? FlagDifficulty.map

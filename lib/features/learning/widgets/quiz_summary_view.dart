@@ -216,7 +216,7 @@ _Result _resultRow(Catalog catalog, LearningSession session, Attempt attempt) {
     detail = '${session.capitalQuestionAt(i).fact.name}$typo';
     given = '$verb: ${attempt.answer}';
   } else if (attempt.topic == 'flags' &&
-      !mapDifficulties.contains(attempt.difficulty)) {
+      !SkillDifficulty.fromDb(attempt.difficulty).isMap) {
     detail = '$symbolLower$typo';
     given = '$verb: ${nameOf(attempt.answer)}';
   } else {

@@ -90,7 +90,5 @@ enum ReviewOrigin {
       this == recognition;
 }
 
-const mapDifficulties = ['mapVeryEasy', 'mapEasy', 'map'];
-
 String mapDifficultyFor(LearningDifficulty level) =>
     SkillCategory.map.difficultyFor(level).name;
