@@ -77,17 +77,19 @@ class HowItWorksScreen extends StatelessWidget {
                   icon: Icons.verified_outlined,
                   title: 'Kiedy kraj jest zaliczony?',
                   paragraphs: [
-                    'Zaliczony — po 2 poprawnych pierwszych odpowiedziach w różne dni, oddalonych o co najmniej 24 godziny i bez błędu pomiędzy nimi. Ten licznik widać na ekranie Dziś i w medalach.',
+                    'Umiejętność to jedna rzecz do zapamiętania: kategoria × kraj × poziom, np. Polska na mapie na poziomie Łatwym.',
+                    'Zaliczona umiejętność — 2 poprawne odpowiedzi w różne dni, co najmniej 24 godziny od siebie, bez błędu pomiędzy.',
+                    'Zaliczony kraj — jego umiejętność jest zaliczona na wybranym poziomie albo wyższym. Ten licznik widać na ekranie Dziś i w medalach.',
                     'W nauce — po pierwszej poprawnej odpowiedzi, gdy czekasz na kolejną powtórkę (jeśli od razu znasz odpowiedź na poziomie Normalnym, kolejna powtórka wypadnie za ok. 2 tygodnie).',
                     'Na bieżąco (w zakładce Moja nauka) — wszystkie umiejętności, na które odpowiedziano poprawnie i których termin powtórki jest w przyszłości. Gdy termin minie lub padnie błąd, trafiają do „Do powtórki”.',
                   ],
                 ),
                 const _GuideSection(
                   icon: Icons.psychology_outlined,
-                  title: 'Błędy, trudne kraje i podpowiedzi',
+                  title: 'Błędy, utrwalanie i podpowiedzi',
                   paragraphs: [
                     'Błędne pytanie w Dzisiejszej wyprawie wraca po 3–5 innych pytaniach jako nieoceniana „powtórka błędu”.',
-                    'Trudny kraj potrzebuje 3 ocenionych trafień z rzędu rozłożonych w czasie. Na poziomie Automatycznym 3 błędy z rzędu w jednym haśle schodzą o poziom niżej, a 2 trafienia z rzędu pozwalają wrócić wyżej. Przy często mylonych parach oba miejsca pojawiają się jedno po drugim do porównania.',
+                    'Umiejętność po błędzie jest „do utrwalenia”, dopóki nie padną 3 ocenione trafienia z rzędu rozłożone w czasie. Na poziomie Automatycznym 3 błędy z rzędu w jednym haśle schodzą o poziom niżej, a 2 trafienia z rzędu pozwalają wrócić wyżej. Przy często mylonych parach oba miejsca pojawiają się jedno po drugim do porównania.',
                     'Na mapie masz do 3 prób (oceniane jest pierwsze wskazanie). Przy wpisywaniu akceptujemy jedną literówkę bez polskich znaków, a przycisk „Nie wiem, pomóż” pokazuje ćwiczenie A–D.',
                   ],
                 ),

@@ -46,16 +46,16 @@ nie gwarantuje 90% pamięci.
 - Odpowiedź, karta i dziennik zapisują się w jednej transakcji. Ponowne
   wysłanie tego samego pytania nie tworzy drugiej oceny.
 
-### Błędy i trudne kraje
+### Błędy i umiejętności do utrwalenia
 
 - Błąd w serii dziennej: to samo pytanie wraca **po 3–5 innych pytaniach**
   (nigdy zaraz), najwyżej 3 powtórki na serię, oznaczone „powtórka błędu”.
   Powtórka to ćwiczenie (`origin=retry`, bez oceny FSRS) i nie wlicza się do wyniku.
   Gdy w serii brak miejsca na odstęp, kraj przejmuje kolejna runda lub dzień.
-- **Trudny kraj:** karta z błędem pozostaje trudna, dopóki nie padną
+- **Trudna umiejętność** (do utrwalenia): karta z błędem pozostaje trudna, dopóki nie padną
   **3 ocenione trafienia z rzędu** — rozłożone w czasie przez FSRS (seria,
   kolejna runda, kolejne dni). Kolejny błąd zeruje licznik. Trudne karty mają
-  pierwszeństwo wśród zaległych; feedback pokazuje „Trudny kraj: 2 z 3”.
+  pierwszeństwo wśród zaległych; feedback pokazuje „Do utrwalenia: 2 z 3 trafień z rzędu”.
 - **Poziom „Automatyczny” (domyślny):** działa per hasło (`kategoria × kraj`),
   zaczynając od poziomu normalnego. **3 błędy z rzędu** (pierwsze wskazanie
   pytania, także w powtórce błędu w serii; bez ćwiczeń kontrastowych i kolejnych

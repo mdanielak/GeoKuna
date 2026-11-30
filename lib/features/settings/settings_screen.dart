@@ -156,7 +156,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         title: const Text('Rozpocząć naukę od nowa?'),
         content: Text(
           _all
-              ? 'Usuniemy wszystkie wyniki, historię, rozpoczęte quizy i terminy powtórek ze wszystkich kontynentów. Tego nie można cofnąć.'
+              ? 'Usuniemy wszystkie wyniki, historię, rozpoczęte quizy i terminy powtórek ze wszystkich obszarów. Tego nie można cofnąć.'
               : 'Usuniemy sesje z zakresu ${continent.label} i postęp jej krajów. Kraje wspólne z innymi kontynentami także stracą postęp. Tego nie można cofnąć.',
         ),
         actions: [
@@ -428,7 +428,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 value: true,
                                 title: Text('Cała nauka'),
                                 subtitle: Text(
-                                  'Wszystkie kontynenty i wszystkie rozpoczęte quizy.',
+                                  'Wszystkie obszary i wszystkie rozpoczęte quizy.',
                                 ),
                               ),
                             ],

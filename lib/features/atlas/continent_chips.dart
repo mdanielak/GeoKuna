@@ -100,7 +100,7 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
       ),
     );
     return Semantics(
-      label: 'Wybierz kontynent',
+      label: 'Wybierz obszar',
       container: true,
       child: !_canScrollLeft && !_canScrollRight
           ? list

@@ -53,15 +53,6 @@ enum Continent {
   String get capitalGenitive =>
       _poland ? 'miasta wojewódzkiego' : (_usa ? 'stolicy stanu' : 'stolicy');
 
-  /// Recovery-note prefix for hard items.
-  String get hardAreaLabel =>
-      _poland ? 'Trudne województwo' : (_usa ? 'Trudny stan' : 'Trudny kraj');
-
-  /// Recovery-note prefix once mastered (3 consecutive graded hits).
-  String get hardAreaMasteredLabel => _poland
-      ? 'Trudne województwo opanowane'
-      : (_usa ? 'Trudny stan opanowany' : 'Trudny kraj opanowany');
-
   /// Screen-reader label for small-area markers during a map quiz.
   String get smallAreaMarkerLabel => _poland
       ? 'Małe województwo — znacznik'

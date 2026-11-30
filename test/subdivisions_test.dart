@@ -64,8 +64,6 @@ void main() {
     expect(Continent.poland.capitalGenitive, 'miasta wojewódzkiego');
     expect(Continent.usa.capitalGenitive, 'stolicy stanu');
     expect(Continent.europe.capitalGenitive, 'stolicy');
-    expect(Continent.poland.hardAreaLabel, 'Trudne województwo');
-    expect(Continent.usa.hardAreaMasteredLabel, 'Trudny stan opanowany');
     expect(Continent.usa.smallAreaMarkerLabel, 'Mały stan — znacznik');
   });
 
