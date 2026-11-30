@@ -1,5 +1,12 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+
+import 'progress_storage.dart';
+
+export 'progress_storage.dart';
 
 part 'database.g.dart';
 
@@ -158,17 +165,36 @@ class AutoLevels extends Table {
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase(super.executor);
-  AppDatabase.local()
-    : super(
-        driftDatabase(
-          name: 'geokuna',
-          web: DriftWebOptions(
-            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
-            driftWorker: Uri.parse('drift_worker.dart.js'),
-          ),
+  AppDatabase(super.executor, {Future<ProgressStorage>? storage})
+    : storage = storage ?? Future.value(ProgressStorage.device);
+
+  /// On the web, drift silently falls back to an in-memory database when the
+  /// browser lacks IndexedDB/OPFS; [storage] reports the choice once opened.
+  static AppDatabase local() {
+    final storage = Completer<ProgressStorage>();
+    if (!kIsWeb) storage.complete(ProgressStorage.device);
+    return AppDatabase(
+      driftDatabase(
+        name: 'geokuna',
+        web: DriftWebOptions(
+          sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+          driftWorker: Uri.parse('drift_worker.dart.js'),
+          onResult: (result) {
+            if (storage.isCompleted) return;
+            storage.complete(
+              result.chosenImplementation == WasmStorageImplementation.inMemory
+                  ? ProgressStorage.memoryOnly
+                  : ProgressStorage.browser,
+            );
+          },
         ),
-      );
+      ),
+      storage: storage.future,
+    );
+  }
+
+  /// Resolves after the first query opens the database.
+  final Future<ProgressStorage> storage;
   @override
   int get schemaVersion => 10;
   @override

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../core/database/database.dart' show ProgressStorage;
 import '../../core/polish_plurals.dart';
 import '../atlas/continent.dart';
 import '../atlas/continent_chips.dart';
@@ -91,6 +92,7 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 ContinentChips(continent: continent),
                 const SizedBox(height: 8),
+                const _StorageWarning(),
                 _StreakRescueCard(continent: continent),
                 buildExpedition(expandBanner: !compact),
                 const SizedBox(height: 4),
@@ -155,6 +157,36 @@ Future<void> _openAndRefresh(
 ) async {
   await context.push(path);
   if (context.mounted) invalidateProgressProviders(ref.invalidate);
+}
+
+/// Shown only when the browser cannot keep progress after the app closes.
+class _StorageWarning extends ConsumerWidget {
+  const _StorageWarning();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(progressStorageProvider).asData?.value !=
+        ProgressStorage.memoryOnly) {
+      return const SizedBox.shrink();
+    }
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Card.filled(
+        margin: EdgeInsets.zero,
+        color: scheme.errorContainer,
+        child: ListTile(
+          leading: Icon(Icons.warning_amber, color: scheme.onErrorContainer),
+          textColor: scheme.onErrorContainer,
+          title: const Text('Ta przeglądarka nie zapisuje postępu'),
+          subtitle: const Text(
+            'Po zamknięciu aplikacji nauka zacznie się od nowa. '
+            'Otwórz GeoKunę w innej przeglądarce lub zapisz kopię w Ustawieniach.',
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Light green panel shared by load and error states of Today's expedition.

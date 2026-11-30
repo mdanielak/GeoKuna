@@ -62,6 +62,10 @@
         navigator.serviceWorker.register('sw.js').catch(function () {});
       });
     }
+    // Ask the browser not to evict progress (IndexedDB) under storage pressure.
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function () {});
+    }
   </script>
   <script
     data-goatcounter="https://brodacz.goatcounter.com/count"

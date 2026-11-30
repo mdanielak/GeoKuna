@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/version.dart';
+import '../../core/database/database.dart' show ProgressStorage;
 import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import 'app_preferences.dart';
@@ -339,6 +340,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           'Cała nauka w jednym pliku: postęp, powtórki, passa, medale i '
                           'ustawienia. Przyda się przy zmianie telefonu lub przeglądarki.',
                         ),
+                        const _StorageNote(),
                         const SizedBox(height: 14),
                         Wrap(
                           spacing: 8,
@@ -584,6 +586,31 @@ class _AboutApp extends ConsumerWidget {
         const SizedBox(height: 6),
         Text('Autor: Maciej Danielak', style: small),
       ],
+    );
+  }
+}
+
+/// Where progress is kept; red when the browser keeps it only until closing.
+class _StorageNote extends ConsumerWidget {
+  const _StorageNote();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final storage = ref.watch(progressStorageProvider).asData?.value;
+    if (storage == null) return const SizedBox.shrink();
+    final where = switch (storage) {
+      ProgressStorage.device => 'na tym urządzeniu',
+      ProgressStorage.browser => 'w pamięci przeglądarki',
+      ProgressStorage.memoryOnly => 'tylko do zamknięcia aplikacji',
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        'Postęp jest zapisany $where.',
+        style: storage == ProgressStorage.memoryOnly
+            ? TextStyle(color: Theme.of(context).colorScheme.error)
+            : Theme.of(context).textTheme.bodySmall,
+      ),
     );
   }
 }

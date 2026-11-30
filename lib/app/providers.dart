@@ -56,6 +56,11 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   ref.onDispose(db.close);
   return db;
 });
+
+/// Resolves once the database is opened by any other query.
+final progressStorageProvider = FutureProvider<ProgressStorage>(
+  (ref) => ref.watch(databaseProvider).storage,
+);
 final backupProvider = Provider<ProgressBackup>(
   (ref) => ProgressBackup(ref.watch(databaseProvider)),
 );
