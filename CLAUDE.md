@@ -51,8 +51,8 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - Wielokąt flutter_map szerszy niż 180° długości jest „rozwijany” jak przez antypołudnik — dziel na pasy (`_outsideWindow`)
 - Zrzuty z kafelkami rzeźby: najpierw `precacheImage` kafelków w `runAsync` i większy `imageCache`, inaczej mapa pusta
 - Drift nie generuje `database.g.dart`, gdy w `database.dart` jest enum — trzymaj go w osobnym pliku (`progress_storage.dart`)
-- Hook po edycji formatuje pliki `.dart` (`.claude/hooks/dart-format.sh`) — wywołuje SDK ze ścieżki
-  linuksowej, więc na Windows nic nie formatuje: uruchom `dart format` ręcznie
+- Hook po edycji formatuje pliki `.dart` (`.claude/hooks/dart-format.sh`): SDK z `~/.local/share/geokuna`
+  albo `dart` z PATH; bez `jq` czyta ścieżkę `sed`-em (Windows). Edycje skryptami Pythona go omijają
 
 ## Skille zewnętrzne (`.claude/skills/`)
 14 oficjalnych z `flutter/skills` @e5a88d2 (BSD, `LICENSE-flutter-skills`) i `flutter-ui` z
