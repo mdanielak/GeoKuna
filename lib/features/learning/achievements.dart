@@ -4,10 +4,11 @@ import '../../core/database/database.dart';
 import '../atlas/catalog.dart';
 import '../settings/app_preferences.dart';
 import 'learning_types.dart';
+import 'skill.dart';
 
 /// Maximum medal points per area (categories × concrete difficulty levels × 3 tiers).
 final maxMedalPoints =
-    AchievementCategory.all.length * LearningDifficulty.fixed.length * 3;
+    SkillCategory.all.length * LearningDifficulty.fixed.length * 3;
 
 class CategoryAchievement {
   const CategoryAchievement({
@@ -65,12 +66,12 @@ class AchievementStore {
     final qualified = qualifiedSkillIds(
       reviews,
       onQualified: (skills, at) {
-        for (final category in AchievementCategory.all) {
+        for (final category in SkillCategory.all) {
           for (final level in LearningDifficulty.fixed) {
             final count = _effectiveCountries(
               skills,
               countryIds,
-              category.name,
+              category,
               level,
             ).length;
             for (final (medal, threshold) in [(1, 50), (2, 80), (3, 100)]) {
@@ -91,20 +92,20 @@ class AchievementStore {
     )..where((m) => m.continent.equals(catalog.continent.name))).get();
     final answered = reviews.map((r) => r.skillId).toSet();
     final result = <CategoryAchievement>[];
-    for (final category in AchievementCategory.all) {
+    for (final category in SkillCategory.all) {
       final topic = category.name;
       for (final level in LearningDifficulty.fixed) {
         final direct = _effectiveCountries(
           qualified,
           countryIds,
-          topic,
+          category,
           level,
           directOnly: true,
         );
         final effective = _effectiveCountries(
           qualified,
           countryIds,
-          topic,
+          category,
           level,
         );
         for (final medal in [1, 2, 3]) {
@@ -158,7 +159,7 @@ class AchievementStore {
             learningCount: _effectiveCountries(
               answered,
               countryIds,
-              topic,
+              category,
               level,
               directOnly: true,
             ).difference(effective).length,
@@ -204,27 +205,20 @@ Set<String> qualifiedSkillIds(
   return qualified;
 }
 
+/// Zaliczone kraje: the skill at [level] or (unless [directOnly]) a higher
+/// one of the same entry is qualified.
 Set<String> _effectiveCountries(
   Set<String> qualified,
   Set<String> countryIds,
-  String topic,
+  SkillCategory category,
   LearningDifficulty level, {
   bool directOnly = false,
 }) {
-  final storageTopic = topic == 'flagMap' ? 'flags' : topic;
+  bool done(Skill skill) => qualified.contains(skill.id);
   return {
     for (final country in countryIds)
-      if (LearningDifficulty.fixed
-          .where(
-            (candidate) => directOnly
-                ? candidate == level
-                : candidate.index >= level.index,
-          )
-          .any(
-            (candidate) => qualified.contains(
-              '$storageTopic:$country:${difficultyForCategory(topic, candidate)}',
-            ),
-          ))
+      if (Skill(category, country, level) case final skill
+          when done(skill) || (!directOnly && skill.stronger.any(done)))
         country,
   };
 }

@@ -2,6 +2,7 @@ import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import '../settings/app_preferences.dart';
 import 'learning_types.dart';
+import 'skill.dart';
 
 // These describe observed practice, never a percentage of mastered geography.
 enum LearningProgressStatus {
@@ -77,9 +78,11 @@ List<LearningProgressEntry> effectiveEntriesForLevel(
   for (final entry in entries) {
     final diff = SkillDifficulty.fromDb(entry.difficulty);
     if (diff.level.index < target.index) continue;
-    final category = entry.topic == 'flags' && diff.isMap
-        ? 'flagMap'
-        : entry.topic;
+    final category = Skill.of(
+      entry.topic,
+      entry.country.id,
+      entry.difficulty,
+    ).category.name;
     grouped.putIfAbsent((entry.country.id, category), () => []).add(entry);
   }
   int rank(LearningProgressStatus s) => switch (s) {

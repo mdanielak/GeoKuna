@@ -11,7 +11,7 @@ enum QuizTopic {
 }
 
 /// Achievement / medal category; `flagMap` maps to `flags` in storage.
-enum AchievementCategory {
+enum SkillCategory {
   map,
   capitals,
   flags,
@@ -20,20 +20,20 @@ enum AchievementCategory {
   static const all = values;
 
   QuizTopic get storageTopic => switch (this) {
-    AchievementCategory.map => QuizTopic.map,
-    AchievementCategory.capitals => QuizTopic.capitals,
-    AchievementCategory.flags || AchievementCategory.flagMap => QuizTopic.flags,
+    SkillCategory.map => QuizTopic.map,
+    SkillCategory.capitals => QuizTopic.capitals,
+    SkillCategory.flags || SkillCategory.flagMap => QuizTopic.flags,
   };
 
   SkillDifficulty difficultyFor(LearningDifficulty level) => switch (this) {
-    AchievementCategory.map ||
-    AchievementCategory.flagMap => switch (level.effectiveFixed) {
+    SkillCategory.map ||
+    SkillCategory.flagMap => switch (level.effectiveFixed) {
       LearningDifficulty.veryEasy => SkillDifficulty.mapVeryEasy,
       LearningDifficulty.easy => SkillDifficulty.mapEasy,
       _ => SkillDifficulty.map,
     },
-    AchievementCategory.capitals ||
-    AchievementCategory.flags => switch (level.effectiveFixed) {
+    SkillCategory.capitals ||
+    SkillCategory.flags => switch (level.effectiveFixed) {
       LearningDifficulty.veryEasy => SkillDifficulty.choice,
       LearningDifficulty.easy => SkillDifficulty.firstLetter,
       _ => SkillDifficulty.write,
@@ -93,10 +93,4 @@ enum ReviewOrigin {
 const mapDifficulties = ['mapVeryEasy', 'mapEasy', 'map'];
 
 String mapDifficultyFor(LearningDifficulty level) =>
-    AchievementCategory.map.difficultyFor(level).name;
-
-LearningDifficulty levelForDifficulty(String difficulty) =>
-    SkillDifficulty.fromDb(difficulty).level;
-
-String difficultyForCategory(String topic, LearningDifficulty level) =>
-    AchievementCategory.values.byName(topic).difficultyFor(level).name;
+    SkillCategory.map.difficultyFor(level).name;

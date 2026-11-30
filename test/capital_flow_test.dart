@@ -88,7 +88,9 @@ _openCapitals(WidgetTester tester, CapitalDifficulty difficulty) async {
     expect(find.text('Polska'), findsOneWidget);
     expect(find.text('Stolica?'), findsOneWidget);
     expect(
-      find.text('Polska · ${levelForDifficulty(difficulty.name).label}'),
+      find.text(
+        'Polska · ${SkillDifficulty.fromDb(difficulty.name).level.label}',
+      ),
       findsNothing,
     );
   }

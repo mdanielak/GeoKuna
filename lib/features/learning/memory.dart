@@ -6,6 +6,7 @@ import 'package:fsrs/fsrs.dart' as fsrs;
 import '../../core/database/database.dart';
 import 'auto_level.dart';
 import 'learning_types.dart';
+import 'skill.dart';
 
 class ScheduledMemory {
   const ScheduledMemory(this.state, this.due, this.rating, this.reviewLog);
@@ -86,7 +87,7 @@ class MemoryStore {
         .into(db.memoryCards)
         .insert(
           MemoryCardsCompanion.insert(
-            id: '$topic:$country:$difficulty',
+            id: Skill.of(topic, country, difficulty).id,
             countryId: country,
             topic: topic,
             difficulty: difficulty,
@@ -136,7 +137,11 @@ class MemoryStore {
       return;
     }
     await ensureCard(attempt.countryId, attempt.topic, attempt.difficulty);
-    final id = '${attempt.topic}:${attempt.countryId}:${attempt.difficulty}';
+    final id = Skill.of(
+      attempt.topic,
+      attempt.countryId,
+      attempt.difficulty,
+    ).id;
     final card = await (db.select(
       db.memoryCards,
     )..where((c) => c.id.equals(id))).getSingle();

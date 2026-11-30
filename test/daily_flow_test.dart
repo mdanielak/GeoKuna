@@ -64,7 +64,7 @@ void main() {
     final series = await db.select(db.sessions).getSingle();
     for (final q in jsonDecode(series.questionData) as List) {
       expect(
-        levelForDifficulty((q as Map)['difficulty'] as String),
+        SkillDifficulty.fromDb((q as Map)['difficulty'] as String).level,
         LearningDifficulty.normal,
       );
     }

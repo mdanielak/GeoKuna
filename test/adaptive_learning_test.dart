@@ -11,6 +11,7 @@ import 'package:geokuna/features/learning/flags.dart';
 import 'package:geokuna/features/learning/learning_types.dart';
 import 'package:geokuna/features/learning/memory.dart';
 import 'package:geokuna/features/learning/session_repository.dart';
+import 'package:geokuna/features/learning/skill.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
 
 /// Simulated learners checking the core rule: do not ask about what the user
@@ -218,22 +219,22 @@ void main() {
     var s = (await repo.startDaily(catalog, capitals, flags: flags))!;
     final targetCountry = s.targetId;
     final targetTopic = s.topicAt(0);
-    final targetItem = autoItemId(
+    final targetItem = Skill.of(
       targetTopic,
       targetCountry,
       s.difficultyNameAt(0),
-    );
+    ).entryId;
 
     // Miss item 0 in day 1 round 1, then miss again when its retry appears or in extra rounds.
     var misses = 0;
     LearningSession? demotedAt;
     while (!s.completed) {
       final isTarget =
-          autoItemId(
+          Skill.of(
             s.topicAt(s.index),
             s.targetId,
             s.difficultyNameAt(s.index),
-          ) ==
+          ).entryId ==
           targetItem;
       s = await answer(repo, s, correct: !isTarget);
       if (isTarget) {
@@ -252,11 +253,11 @@ void main() {
       ))!;
       while (!s.completed) {
         final isTarget =
-            autoItemId(
+            Skill.of(
               s.topicAt(s.index),
               s.targetId,
               s.difficultyNameAt(s.index),
-            ) ==
+            ).entryId ==
             targetItem;
         s = await answer(repo, s, correct: !isTarget);
         if (isTarget) {
@@ -279,25 +280,29 @@ void main() {
     now = now.add(const Duration(minutes: 10));
     var next = (await repo.startDaily(catalog, capitals, flags: flags))!;
     expect(
-      autoItemId(next.topicAt(0), next.targetId, next.difficultyNameAt(0)),
+      Skill.of(
+        next.topicAt(0),
+        next.targetId,
+        next.difficultyNameAt(0),
+      ).entryId,
       targetItem,
     );
     expect(next.isAutoEasierAt(0), isTrue);
     expect(next.originAt(0), 'autoDemoted');
     expect(
-      levelForDifficulty(next.difficultyNameAt(0)),
+      SkillDifficulty.fromDb(next.difficultyNameAt(0)).level,
       LearningDifficulty.easy,
     );
     // Other items without misses stay on normal.
     for (var i = 1; i < next.countryIds.length; i++) {
-      if (autoItemId(
+      if (Skill.of(
             next.topicAt(i),
             next.targetId,
             next.difficultyNameAt(i),
-          ) !=
+          ).entryId !=
           targetItem) {
         expect(
-          levelForDifficulty(next.difficultyNameAt(i)),
+          SkillDifficulty.fromDb(next.difficultyNameAt(i)).level,
           LearningDifficulty.normal,
         );
       }
@@ -321,11 +326,11 @@ void main() {
     ))!;
     final idx = List.generate(day2.countryIds.length, (i) => i).firstWhere(
       (i) =>
-          autoItemId(
+          Skill.of(
             day2.topicAt(i),
             day2.countryIds[i],
             day2.difficultyNameAt(i),
-          ) ==
+          ).entryId ==
           targetItem,
     );
     while (day2.index < idx) {

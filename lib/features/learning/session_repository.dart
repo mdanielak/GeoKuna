@@ -19,6 +19,7 @@ import 'learning_session.dart';
 import 'learning_types.dart';
 import 'daily_planner.dart';
 import 'streaks.dart';
+import 'skill.dart';
 
 export 'learning_session.dart'
     show LearningSession, MemoryOverview, QuestionInsight;
@@ -323,7 +324,7 @@ class SessionRepository {
     Random random, {
     int count = seriesSize,
   }) async {
-    final skillIds = [for (final id in ids) '$topic:$id:$difficulty'];
+    final skillIds = [for (final id in ids) Skill.of(topic, id, difficulty).id];
     final cards = {
       for (final card in await (db.select(
         db.memoryCards,
@@ -694,21 +695,11 @@ class SessionRepository {
     final now = _clock().toUtc();
     return [
       for (final country in catalog.countries)
-        for (final spec in [
-          for (final difficulty in mapDifficulties) ('map', difficulty),
-          ('capitals', 'choice'),
-          ('capitals', 'firstLetter'),
-          ('capitals', 'write'),
-          if (flags != null) ...[
-            ('flags', 'choice'),
-            ('flags', 'firstLetter'),
-            ('flags', 'write'),
-            for (final difficulty in mapDifficulties) ('flags', difficulty),
-          ],
-        ])
+        for (final skill in Skill.allFor(country.id, flags: flags != null))
           (() {
-            final (topic, difficulty) = spec;
-            final id = '$topic:${country.id}:$difficulty';
+            final id = skill.id;
+            final topic = skill.category.storageTopic.name;
+            final difficulty = skill.format.name;
             final card = cards[id];
             final log = latest[id];
             final status = card?.state == null || log == null

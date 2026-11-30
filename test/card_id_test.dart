@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geokuna/features/learning/learning_types.dart';
 import 'package:geokuna/features/learning/memory.dart';
+import 'package:geokuna/features/learning/skill.dart';
+import 'package:geokuna/features/settings/app_preferences.dart';
 
 void main() {
   test(
@@ -36,4 +39,20 @@ void main() {
       }
     },
   );
+
+  test('Skill: one key scheme, flaga → mapa under flags, higher levels', () {
+    final flagMap = Skill.parse('flags:POL:mapEasy');
+    expect(flagMap.category, SkillCategory.flagMap);
+    expect(flagMap.level, LearningDifficulty.easy);
+    expect(flagMap.entryId, 'flagMap:POL');
+    expect(flagMap.stronger.map((s) => s.id), ['flags:POL:map']);
+    expect(Skill.parse('capitals:POL:choice').stronger.map((s) => s.id), [
+      'capitals:POL:firstLetter',
+      'capitals:POL:write',
+    ]);
+    final all = Skill.allFor('POL');
+    expect(all, hasLength(12));
+    expect(all.every((s) => Skill.parse(s.id) == s), isTrue);
+    expect(Skill.allFor('POL', capitals: false, flags: false), hasLength(3));
+  });
 }

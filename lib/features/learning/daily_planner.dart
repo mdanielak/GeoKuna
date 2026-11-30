@@ -13,6 +13,7 @@ import 'capitals.dart';
 import 'flags.dart';
 import 'learning_types.dart';
 import 'memory.dart';
+import 'skill.dart';
 
 /// Questions in one series; a series is shorter when nothing useful is left.
 const seriesSize = 10;
@@ -73,36 +74,18 @@ class DailyPlanner {
   }) async {
     await MemoryStore(db).importHistoryOnce();
     final wanted = <MemoryCardsCompanion>[
-      for (final country in catalog.countries) ...[
-        for (final difficulty in mapDifficulties)
+      for (final country in catalog.countries)
+        for (final skill in Skill.allFor(
+          country.id,
+          capitals: capitals.facts.any((f) => f.countryId == country.id),
+          flags: flags?.facts.any((f) => f.countryId == country.id) ?? false,
+        ))
           MemoryCardsCompanion.insert(
-            id: 'map:${country.id}:$difficulty',
+            id: skill.id,
             countryId: country.id,
-            topic: 'map',
-            difficulty: difficulty,
+            topic: skill.category.storageTopic.name,
+            difficulty: skill.format.name,
           ),
-        if (capitals.facts.any((f) => f.countryId == country.id))
-          for (final mode in CapitalDifficulty.values)
-            MemoryCardsCompanion.insert(
-              id: 'capitals:${country.id}:${mode.name}',
-              countryId: country.id,
-              topic: 'capitals',
-              difficulty: mode.name,
-            ),
-      ],
-      if (flags != null)
-        for (final fact in flags.facts)
-          for (final difficulty in [
-            ...FlagDifficulty.values.map((m) => m.name),
-            'mapEasy',
-            'mapVeryEasy',
-          ])
-            MemoryCardsCompanion.insert(
-              id: 'flags:${fact.countryId}:$difficulty',
-              countryId: fact.countryId,
-              topic: 'flags',
-              difficulty: difficulty,
-            ),
     ];
     // Cards exist after the first visit; insert only what a content update
     // added instead of rewriting hundreds of rows on every Today view.
@@ -201,15 +184,14 @@ class DailyPlanner {
         : const <String, AutoLevel>{};
     LearningDifficulty activeLevelFor(MemoryCard card) {
       if (!level.isAuto) return level;
-      final row =
-          autoLevels[autoItemId(card.topic, card.countryId, card.difficulty)];
+      final row = autoLevels[_skill(card).entryId];
       return row == null
           ? LearningDifficulty.normal
           : AutoLevelStore.parseLevel(row.level);
     }
 
     bool isCardActive(MemoryCard card) =>
-        levelForDifficulty(card.difficulty) == activeLevelFor(card);
+        _skill(card).level == activeLevelFor(card);
 
     final lastReviewed = <String, DateTime>{};
     for (final review in appliedReviews) {
@@ -228,10 +210,7 @@ class DailyPlanner {
         .toList();
     final demotedDueIds = {
       for (final c in cards)
-        if (level.isAuto &&
-            (autoLevels[autoItemId(c.topic, c.countryId, c.difficulty)]
-                    ?.dueNow ??
-                false))
+        if (level.isAuto && (autoLevels[_skill(c).entryId]?.dueNow ?? false))
           c.id,
     };
     final scheduler = MemoryScheduler();
@@ -241,20 +220,8 @@ class DailyPlanner {
         : recovering.containsKey(card.id)
         ? -1
         : scheduler.retrievability(card.state, now);
-    bool coveredByStronger(MemoryCard card) {
-      final category =
-          card.topic == 'flags' && mapDifficulties.contains(card.difficulty)
-          ? 'flagMap'
-          : card.topic;
-      final cardLevel = levelForDifficulty(card.difficulty);
-      return LearningDifficulty.fixed
-          .where((candidate) => candidate.index > cardLevel.index)
-          .any(
-            (candidate) => qualified.contains(
-              '${card.topic}:${card.countryId}:${difficultyForCategory(category, candidate)}',
-            ),
-          );
-    }
+    bool coveredByStronger(MemoryCard card) =>
+        _skill(card).stronger.any((s) => qualified.contains(s.id));
 
     // Today's graded misses (practice excluded), unless a later answer in
     // „Przećwicz dzisiejsze błędy” already went over them.
@@ -560,7 +527,7 @@ void addContrasts(
       ...contrastData,
       'topic': topic,
       'difficulty': difficulty,
-      'skill_id': '$topic:$partner:$difficulty',
+      'skill_id': Skill.of(topic, partner, difficulty).id,
       'country_id': partner,
       'origin': ReviewOrigin.contrast.name,
     });
@@ -568,6 +535,9 @@ void addContrasts(
     i++;
   }
 }
+
+Skill _skill(MemoryCard card) =>
+    Skill.of(card.topic, card.countryId, card.difficulty);
 
 /// Today's series before it becomes a session, plus the counts Today shows.
 class DailyPlan {

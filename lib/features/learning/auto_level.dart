@@ -2,18 +2,10 @@ import 'package:drift/drift.dart';
 
 import '../../core/database/database.dart';
 import '../settings/app_preferences.dart';
-import 'learning_types.dart';
+import 'skill.dart';
 
 const autoDemoteAfterMisses = 3;
 const autoPromoteAfterHits = 2;
-
-/// Canonical item key `category:countryId` for per-item automatic difficulty.
-String autoItemId(String topic, String countryId, String difficulty) {
-  final category = topic == 'flags' && SkillDifficulty.fromDb(difficulty).isMap
-      ? 'flagMap'
-      : topic;
-  return '$category:$countryId';
-}
 
 /// What one answer did to an item: a tier change, or a hit/miss within it.
 enum AutoLevelEvent { demoted, promoted, hit, miss }
@@ -131,7 +123,7 @@ class AutoLevelStore {
     required bool correct,
     required DateTime now,
   }) async {
-    final id = autoItemId(topic, countryId, difficulty);
+    final id = Skill.of(topic, countryId, difficulty).entryId;
     final existing = await find(id);
     if (existing == null && correct) return null;
     final current = existing == null

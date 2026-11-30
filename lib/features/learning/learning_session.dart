@@ -4,6 +4,7 @@ import '../../core/database/database.dart';
 import 'capitals.dart';
 import 'flags.dart';
 import 'learning_types.dart';
+import 'skill.dart';
 
 class LearningSession {
   LearningSession(
@@ -120,7 +121,7 @@ class LearningSession {
       : null;
 
   String skillIdAt(int i) =>
-      '${topicAt(i)}:${countryIds[i]}:${difficultyNameAt(i)}';
+      Skill.of(topicAt(i), countryIds[i], difficultyNameAt(i)).id;
 
   List<Attempt> get scoredAttempts => attempts
       .where(
