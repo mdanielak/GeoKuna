@@ -31,7 +31,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - `lib/features/learning/answer_consequences.dart` — jedna reguła skutków ocenionej odpowiedzi (origin, krok Automatycznego, powtórka); repozytorium tylko zapisuje (`_recordGraded`)
 - `lib/features/learning/skill.dart` — umiejętność (`Skill`: kategoria × kraj × poziom): jedyne miejsce kluczy `topic:kraj:format`, hasła (`entryId`), wyższych poziomów i 12 umiejętności kraju
 - `lib/features/learning/auto_level.dart` — automatyczny poziom trudności per hasło (`Automatyczny`: 3 błędy w dół / 2 trafienia w górę)
-- `lib/features/learning/daily_planner.dart` — `plan` Dziś (regular/extra/placement), poziom automatyczny, mylone pary, stałe serii
+- `lib/features/learning/daily_planner.dart` — `plan` Dziś (regular/extra/placement/errors), poziom automatyczny, mylone pary, stałe serii
 - `lib/features/learning/quiz_controller.dart` — otwarcie/odpowiedź/koniec serii; drogie widoki (plan, medale) odświeża dopiero na końcu serii
 - `lib/features/learning/achievements.dart` — zaliczenia i medale; `streaks.dart` — passa
 - `lib/app/theme.dart` — tokeny: role Material + `GeoColors` (nie wpisuj `Color(0x…)` w UI; mapy: `map_style.dart`)
