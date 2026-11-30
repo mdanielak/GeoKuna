@@ -23,6 +23,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - `for s in map capitals capitals_en flags africa asia relief trivia context; do python3 tools/data_pipeline/build_$s.py --check; done`
 - `for r in north_america south_america oceania; do python3 tools/data_pipeline/build_region.py $r --check; done; for r in poland usa; do python3 tools/data_pipeline/build_subdivisions.py $r --check; python3 tools/data_pipeline/build_subdivision_symbols.py $r --check; done; python3 tools/data_pipeline/build_relief_hd.py --check`
 - Na Windows skrypty `tools/data_pipeline` uruchamiaj z `PYTHONUTF8=1` (inaczej czytają JSON jako cp1250)
+- APK na Windows: `flutter build apk --release --android-project-arg=kotlin.incremental=false` (projekt na `I:`, pub cache na `C:` psuje przyrostowy Kotlin)
 - `dart run build_runner build` — po zmianie tabel; `database.g.dart` jest w repo
 - `/shots` — zrzuty kluczowych ekranów do przeglądu wyglądu (skill w `.claude/skills/shots/`)
 
