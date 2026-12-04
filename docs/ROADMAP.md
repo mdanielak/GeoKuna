@@ -1,6 +1,6 @@
 # Stan i plan
 
-## Stan — 2026-11-26 (wersja 0.7.0)
+## Stan — 2026-12-04 (wersja 0.8.0)
 
 Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
 
@@ -38,6 +38,8 @@ Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
   potem nieoceniane A–D; karta z passą po każdej serii; przesunięcie banera Dziś
   działa też wolnym ruchem (prędkość lub 60 pkt); PWA na GitHub Pages z
   bezciasteczkowym skryptem GoatCounter wyłącznie dla wersji webowej.
+- „Przećwicz dzisiejsze błędy” (quiz z błędów dnia) i „Nowa wyprawa!”; jedna reguła
+  skutków ocenionej odpowiedzi; PWA na świeżym silniku bazy z ostrzeżeniem o jednej karcie.
 - Nagrody za passę (3–90 dni) i żetony Nieprzykunowanie per kontynent; plan Dziś wydzielony do `daily_planner.dart`.
 - Nauka adaptacyjna (2026-11-14): Easy przy znanym od razu, limit 60 dni,
   powtórka błędu po 3–5 pytaniach, trudny kraj 3/3, kolejna runda z kontrolą
