@@ -2,267 +2,267 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.3a814261.bin",
-      "hash": "3a814261",
+      "url": "assets/AssetManifest.9d05c0fb.bin",
+      "hash": "9d05c0fb",
       "size": 561174,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.f3dc291e.json",
-      "hash": "f3dc291e",
+      "url": "assets/AssetManifest.bin.77fb3ca7.json",
+      "hash": "77fb3ca7",
       "size": 748234,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.71f085b8.json",
-      "hash": "71f085b8",
+      "url": "assets/FontManifest.b33d0fa6.json",
+      "hash": "b33d0fa6",
       "size": 176,
       "urlHashed": true
     },
     {
-      "url": "assets/NOTICES.a744c988",
-      "hash": "a744c988",
-      "size": 1469086,
+      "url": "assets/NOTICES.1f8770f0",
+      "hash": "1f8770f0",
+      "size": 1469111,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/africa/capitals.cfd05b18.json",
-      "hash": "cfd05b18",
-      "size": 12708,
+      "url": "assets/assets/content/africa/capitals.b18e3338.json",
+      "hash": "b18e3338",
+      "size": 13256,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/africa/countries.1e8e0ca1.json",
-      "hash": "1e8e0ca1",
-      "size": 5824,
+      "url": "assets/assets/content/africa/countries.6c84aee7.json",
+      "hash": "6c84aee7",
+      "size": 5825,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/africa/flags.af9ce90f.json",
-      "hash": "af9ce90f",
-      "size": 18594,
+      "url": "assets/assets/content/africa/flags.ece28f17.json",
+      "hash": "ece28f17",
+      "size": 18595,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/africa/manifest.c39618eb.json",
-      "hash": "c39618eb",
-      "size": 13940,
+      "url": "assets/assets/content/africa/manifest.f632c296.json",
+      "hash": "f632c296",
+      "size": 14069,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/asia/capitals.4bdbcff2.json",
-      "hash": "4bdbcff2",
-      "size": 12325,
+      "url": "assets/assets/content/asia/capitals.c9463526.json",
+      "hash": "c9463526",
+      "size": 12857,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/asia/countries.73e23d92.json",
-      "hash": "73e23d92",
-      "size": 5347,
+      "url": "assets/assets/content/asia/countries.bc27942c.json",
+      "hash": "bc27942c",
+      "size": 5348,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/asia/flags.7b88aad8.json",
-      "hash": "7b88aad8",
-      "size": 17112,
+      "url": "assets/assets/content/asia/flags.4313547a.json",
+      "hash": "4313547a",
+      "size": 17113,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/asia/manifest.db5fd4ea.json",
-      "hash": "db5fd4ea",
-      "size": 12806,
+      "url": "assets/assets/content/asia/manifest.c216304a.json",
+      "hash": "c216304a",
+      "size": 12927,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/capital_trivia.2d8b0abc.json",
-      "hash": "2d8b0abc",
-      "size": 300458,
+      "url": "assets/assets/content/capital_trivia.51a3c690.json",
+      "hash": "51a3c690",
+      "size": 306523,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/capitals.4eaffb91.json",
-      "hash": "4eaffb91",
-      "size": 10944,
+      "url": "assets/assets/content/capitals.a4821e69.json",
+      "hash": "a4821e69",
+      "size": 11431,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/capitals_en.fae921bb.json",
-      "hash": "fae921bb",
-      "size": 1175,
+      "url": "assets/assets/content/capitals_en.5872b73b.json",
+      "hash": "5872b73b",
+      "size": 1245,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/capitals_manifest.2fbd54ee.json",
-      "hash": "2fbd54ee",
-      "size": 328,
+      "url": "assets/assets/content/capitals_manifest.960f4888.json",
+      "hash": "960f4888",
+      "size": 335,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/countries.17ffa298.json",
-      "hash": "17ffa298",
-      "size": 5015,
+      "url": "assets/assets/content/countries.9780f512.json",
+      "hash": "9780f512",
+      "size": 5016,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/country_trivia.e8e52f20.json",
-      "hash": "e8e52f20",
-      "size": 301415,
+      "url": "assets/assets/content/country_trivia.4837ac77.json",
+      "hash": "4837ac77",
+      "size": 307470,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/flag_trivia.ab24409f.json",
-      "hash": "ab24409f",
-      "size": 317071,
+      "url": "assets/assets/content/flag_trivia.3a1dfa93.json",
+      "hash": "3a1dfa93",
+      "size": 323126,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/flags.c7b426a3.json",
-      "hash": "c7b426a3",
-      "size": 15815,
+      "url": "assets/assets/content/flags.24638b7a.json",
+      "hash": "24638b7a",
+      "size": 15816,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/flags_manifest.4dcf3108.json",
-      "hash": "4dcf3108",
-      "size": 11221,
+      "url": "assets/assets/content/flags_manifest.1e923d41.json",
+      "hash": "1e923d41",
+      "size": 11329,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/manifest.d0193c89.json",
-      "hash": "d0193c89",
-      "size": 412,
+      "url": "assets/assets/content/manifest.ae54c47a.json",
+      "hash": "ae54c47a",
+      "size": 413,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/northAmerica/capitals.1455a7ea.json",
-      "hash": "1455a7ea",
-      "size": 4980,
+      "url": "assets/assets/content/northAmerica/capitals.872a6187.json",
+      "hash": "872a6187",
+      "size": 5198,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/northAmerica/countries.3404b472.json",
-      "hash": "3404b472",
-      "size": 2513,
+      "url": "assets/assets/content/northAmerica/countries.587a1b03.json",
+      "hash": "587a1b03",
+      "size": 2514,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/northAmerica/flags.ac952608.json",
-      "hash": "ac952608",
-      "size": 7880,
+      "url": "assets/assets/content/northAmerica/flags.71253065.json",
+      "hash": "71253065",
+      "size": 7881,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/northAmerica/manifest.28a3128f.json",
-      "hash": "28a3128f",
-      "size": 6865,
+      "url": "assets/assets/content/northAmerica/manifest.1018df08.json",
+      "hash": "1018df08",
+      "size": 6930,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/oceania/capitals.88f46003.json",
-      "hash": "88f46003",
-      "size": 3190,
+      "url": "assets/assets/content/oceania/capitals.723125d8.json",
+      "hash": "723125d8",
+      "size": 3326,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/oceania/countries.7df80fad.json",
-      "hash": "7df80fad",
-      "size": 1765,
+      "url": "assets/assets/content/oceania/countries.d98215e3.json",
+      "hash": "d98215e3",
+      "size": 1766,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/oceania/flags.3bd5f306.json",
-      "hash": "3bd5f306",
-      "size": 4950,
+      "url": "assets/assets/content/oceania/flags.4c731f6f.json",
+      "hash": "4c731f6f",
+      "size": 4951,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/oceania/manifest.f028555b.json",
-      "hash": "f028555b",
-      "size": 4733,
+      "url": "assets/assets/content/oceania/manifest.e04e211e.json",
+      "hash": "e04e211e",
+      "size": 4782,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/poland/capitals.184ecbad.json",
-      "hash": "184ecbad",
-      "size": 2817,
+      "url": "assets/assets/content/poland/capitals.567100e7.json",
+      "hash": "567100e7",
+      "size": 2818,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/poland/countries.64780c62.json",
-      "hash": "64780c62",
-      "size": 2609,
+      "url": "assets/assets/content/poland/countries.1bc9b427.json",
+      "hash": "1bc9b427",
+      "size": 2610,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/poland/flags.4a32838b.json",
-      "hash": "4a32838b",
-      "size": 7960,
+      "url": "assets/assets/content/poland/flags.ad13ec45.json",
+      "hash": "ad13ec45",
+      "size": 7961,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/poland/manifest.b8338ec4.json",
-      "hash": "b8338ec4",
-      "size": 967,
+      "url": "assets/assets/content/poland/manifest.9ff6beb2.json",
+      "hash": "9ff6beb2",
+      "size": 968,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/poland/manifest_symbols.3af648b4.json",
-      "hash": "3af648b4",
-      "size": 3927,
+      "url": "assets/assets/content/poland/manifest_symbols.4eef4103.json",
+      "hash": "4eef4103",
+      "size": 3928,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/southAmerica/capitals.43938025.json",
-      "hash": "43938025",
-      "size": 3030,
+      "url": "assets/assets/content/southAmerica/capitals.5b7f59bd.json",
+      "hash": "5b7f59bd",
+      "size": 3159,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/southAmerica/countries.99c2ec18.json",
-      "hash": "99c2ec18",
-      "size": 1553,
+      "url": "assets/assets/content/southAmerica/countries.60b8a657.json",
+      "hash": "60b8a657",
+      "size": 1554,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/southAmerica/flags.7fe009ef.json",
-      "hash": "7fe009ef",
-      "size": 4683,
+      "url": "assets/assets/content/southAmerica/flags.74fe454c.json",
+      "hash": "74fe454c",
+      "size": 4684,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/southAmerica/manifest.7115eaa6.json",
-      "hash": "7115eaa6",
-      "size": 4669,
+      "url": "assets/assets/content/southAmerica/manifest.2f9d5ceb.json",
+      "hash": "2f9d5ceb",
+      "size": 4716,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/usa/capitals.60c9157d.json",
-      "hash": "60c9157d",
-      "size": 7270,
+      "url": "assets/assets/content/usa/capitals.61f26fa1.json",
+      "hash": "61f26fa1",
+      "size": 7271,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/usa/countries.71e83bf0.json",
-      "hash": "71e83bf0",
-      "size": 6966,
+      "url": "assets/assets/content/usa/countries.42995d36.json",
+      "hash": "42995d36",
+      "size": 6967,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/usa/flags.f9d3241b.json",
-      "hash": "f9d3241b",
-      "size": 23527,
+      "url": "assets/assets/content/usa/flags.707f43f0.json",
+      "hash": "707f43f0",
+      "size": 23528,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/usa/manifest.ecfc7a94.json",
-      "hash": "ecfc7a94",
-      "size": 1197,
+      "url": "assets/assets/content/usa/manifest.70bd4c0c.json",
+      "hash": "70bd4c0c",
+      "size": 1198,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/usa/manifest_symbols.2b43f5d8.json",
-      "hash": "2b43f5d8",
-      "size": 11339,
+      "url": "assets/assets/content/usa/manifest_symbols.5de2a8f3.json",
+      "hash": "5de2a8f3",
+      "size": 11340,
       "urlHashed": true
     },
     {
@@ -1862,111 +1862,111 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/africa.1397788b.geojson",
-      "hash": "1397788b",
-      "size": 278974,
+      "url": "assets/assets/maps/africa.5415cff2.geojson",
+      "hash": "5415cff2",
+      "size": 278975,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/asia.97d266bd.geojson",
-      "hash": "97d266bd",
-      "size": 678988,
+      "url": "assets/assets/maps/asia.52efac31.geojson",
+      "hash": "52efac31",
+      "size": 678989,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/africa.13ec1352.geojson",
-      "hash": "13ec1352",
-      "size": 102579,
+      "url": "assets/assets/maps/context/africa.a75f9391.geojson",
+      "hash": "a75f9391",
+      "size": 102580,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/asia.c2524364.geojson",
-      "hash": "c2524364",
-      "size": 398225,
+      "url": "assets/assets/maps/context/asia.4d0d9396.geojson",
+      "hash": "4d0d9396",
+      "size": 398226,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/europe.5b75ca9d.geojson",
-      "hash": "5b75ca9d",
-      "size": 110187,
+      "url": "assets/assets/maps/context/europe.a83c791a.geojson",
+      "hash": "a83c791a",
+      "size": 110188,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/manifest.10e478dd.json",
-      "hash": "10e478dd",
-      "size": 852,
+      "url": "assets/assets/maps/context/manifest.d3cd6389.json",
+      "hash": "d3cd6389",
+      "size": 853,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/northAmerica.4bb328d6.geojson",
-      "hash": "4bb328d6",
-      "size": 52597,
+      "url": "assets/assets/maps/context/northAmerica.963ab4a6.geojson",
+      "hash": "963ab4a6",
+      "size": 52598,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/oceania.3a37cbbd.geojson",
-      "hash": "3a37cbbd",
-      "size": 116008,
+      "url": "assets/assets/maps/context/oceania.1df324e7.geojson",
+      "hash": "1df324e7",
+      "size": 116009,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/poland.d720c48e.geojson",
-      "hash": "d720c48e",
-      "size": 51526,
+      "url": "assets/assets/maps/context/poland.9f842511.geojson",
+      "hash": "9f842511",
+      "size": 51527,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/southAmerica.0479cb51.geojson",
-      "hash": "0479cb51",
-      "size": 30673,
+      "url": "assets/assets/maps/context/southAmerica.00a48bd3.geojson",
+      "hash": "00a48bd3",
+      "size": 30674,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/context/usa.68bd99d4.geojson",
-      "hash": "68bd99d4",
-      "size": 447203,
+      "url": "assets/assets/maps/context/usa.00b34a1d.geojson",
+      "hash": "00b34a1d",
+      "size": 447204,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/europe.2b5a2f64.geojson",
-      "hash": "2b5a2f64",
-      "size": 347138,
+      "url": "assets/assets/maps/europe.0124dec3.geojson",
+      "hash": "0124dec3",
+      "size": 347139,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/northAmerica.bb32ecaa.geojson",
-      "hash": "bb32ecaa",
-      "size": 467700,
+      "url": "assets/assets/maps/northAmerica.14cb7833.geojson",
+      "hash": "14cb7833",
+      "size": 467701,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/oceania.4713a9c4.geojson",
-      "hash": "4713a9c4",
-      "size": 106334,
+      "url": "assets/assets/maps/oceania.45ff9052.geojson",
+      "hash": "45ff9052",
+      "size": 106335,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/poland.bd607eda.geojson",
-      "hash": "bd607eda",
-      "size": 70227,
+      "url": "assets/assets/maps/poland.d7467b4f.geojson",
+      "hash": "d7467b4f",
+      "size": 70228,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/southAmerica.91680809.geojson",
-      "hash": "91680809",
-      "size": 195177,
+      "url": "assets/assets/maps/southAmerica.7f132751.geojson",
+      "hash": "7f132751",
+      "size": 195178,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/styles/relief/manifest.53eb693b.json",
-      "hash": "53eb693b",
-      "size": 1786,
+      "url": "assets/assets/maps/styles/relief/manifest.e282566f.json",
+      "hash": "e282566f",
+      "size": 1869,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/styles/relief/manifest_hd.f09dfd92.json",
-      "hash": "f09dfd92",
-      "size": 3323,
+      "url": "assets/assets/maps/styles/relief/manifest_hd.cf68513f.json",
+      "hash": "cf68513f",
+      "size": 3404,
       "urlHashed": true
     },
     {
@@ -27572,9 +27572,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/maps/usa.8be29a2c.geojson",
-      "hash": "8be29a2c",
-      "size": 781509,
+      "url": "assets/assets/maps/usa.b12003ca.geojson",
+      "hash": "b12003ca",
+      "size": 781510,
       "urlHashed": true
     },
     {
@@ -27848,9 +27848,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.641fcf64.otf",
-      "hash": "641fcf64",
-      "size": 7060,
+      "url": "assets/fonts/MaterialIcons-Regular.f87aa01b.otf",
+      "hash": "f87aa01b",
+      "size": 7292,
       "urlHashed": true
     },
     {
@@ -27909,26 +27909,26 @@
     },
     {
       "url": "canvaskit/skwasm.js",
-      "hash": "373ad56a",
-      "size": 63858,
+      "hash": "02e82120",
+      "size": 63987,
       "urlHashed": false
     },
     {
       "url": "canvaskit/skwasm.wasm",
-      "hash": "8cc8a3a9",
-      "size": 3612036,
+      "hash": "eee8d996",
+      "size": 3612593,
       "urlHashed": false
     },
     {
       "url": "canvaskit/skwasm_heavy.js",
-      "hash": "0c22eeac",
-      "size": 63971,
+      "hash": "545e678b",
+      "size": 64100,
       "urlHashed": false
     },
     {
       "url": "canvaskit/skwasm_heavy.wasm",
-      "hash": "08274767",
-      "size": 5232173,
+      "hash": "7f038b46",
+      "size": 5232730,
       "urlHashed": false
     },
     {
@@ -27945,20 +27945,20 @@
     },
     {
       "url": "canvaskit/wimp.js",
-      "hash": "e4bc298d",
-      "size": 59546,
+      "hash": "7a8fd95f",
+      "size": 59634,
       "urlHashed": false
     },
     {
       "url": "canvaskit/wimp.wasm",
-      "hash": "f2850c85",
-      "size": 3604253,
+      "hash": "01d9aac3",
+      "size": 3604775,
       "urlHashed": false
     },
     {
       "url": "drift_worker.dart.js",
-      "hash": "48c950cd",
-      "size": 363283,
+      "hash": "9853c989",
+      "size": 376994,
       "urlHashed": false
     },
     {
@@ -27975,7 +27975,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "55316861",
+      "hash": "36addf1e",
       "size": 14688,
       "urlHashed": false
     },
@@ -28005,20 +28005,20 @@
     },
     {
       "url": "index.html",
-      "hash": "81aa6b87",
-      "size": 2544,
+      "hash": "cde93e4b",
+      "size": 2822,
       "urlHashed": false
     },
     {
-      "url": "main.dart.0591128f.js",
-      "hash": "0591128f",
-      "size": 4155786,
+      "url": "main.dart.6ae1029f.js",
+      "hash": "6ae1029f",
+      "size": 4167360,
       "urlHashed": true
     },
     {
       "url": "manifest.json",
-      "hash": "40c0ed15",
-      "size": 803,
+      "hash": "16750c6c",
+      "size": 838,
       "urlHashed": false
     },
     {
@@ -28029,13 +28029,13 @@
     },
     {
       "url": "sw.js",
-      "hash": "f575819a",
-      "size": 5035,
+      "hash": "c7d3ced5",
+      "size": 5415,
       "urlHashed": false
     },
     {
       "url": "version.json",
-      "hash": "57ab72c2",
+      "hash": "2443c093",
       "size": 84,
       "urlHashed": false
     }

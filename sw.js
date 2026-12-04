@@ -16,6 +16,11 @@ const NETWORK_FIRST_PATHS = new Set([
   '/flutter_bootstrap.js',
   '/version.json',
   '/manifest.json',
+  // Same name in every build (not content-hashed): cache-first would keep
+  // an old database engine next to a new app after an update.
+  '/flutter.js',
+  '/sqlite3.wasm',
+  '/drift_worker.dart.js',
 ]);
 
 function isCorePrecacheUrl(url) {
