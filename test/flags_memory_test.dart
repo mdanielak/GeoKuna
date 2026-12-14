@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geokuna/features/settings/app_preferences.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/catalog.dart';
 import 'package:geokuna/features/learning/capitals.dart';
@@ -26,7 +27,7 @@ void main() {
         flags: flags,
       );
       expect(overview.newAvailable, 47 * 4);
-      expect(overview.newRemainingToday, 3);
+      expect(overview.newRemainingToday, DailyPace.medium.newCards);
       final manual = await repo.startFlags(
         flags,
         FlagDifficulty.write,

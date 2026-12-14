@@ -68,7 +68,7 @@ class HowItWorksScreen extends StatelessWidget {
                   icon: Icons.today_outlined,
                   title: 'Dzisiejsza wyprawa i powtórki',
                   paragraphs: [
-                    'Każda wyprawa ma do 10 pytań. Najpierw wracają zaległe powtórki (trudne w pierwszej kolejności), a potem dochodzi do 3 nowych pytań dziennie wspólnie dla wszystkich obszarów.',
+                    'Każda wyprawa ma do 12 pytań, a dochodzi w niej do 5 nowych pytań dziennie wspólnie dla wszystkich obszarów (Ustawienia → Dzienna nauka: mało 10 i 3, dużo 15 i 7). Najpierw wracają zaległe powtórki, trudne w pierwszej kolejności.',
                     'Gdy zaległości jest dużo, zostawiamy miejsce na 1 nowe pytanie, aby nauka nie stanęła. Po ukończeniu planu możesz przećwiczyć dzisiejsze błędy (liczą się jak trening), a potem ruszyć w „Nową wyprawę” z kilkoma nowymi pytaniami i sprawdzeniem najsłabszych pewniaków.',
                     'Ręczny trening (Mapa, Stolice, Flagi i herby) jest zawsze dostępny i nie zużywa dziennego limitu nowości.',
                   ],
@@ -78,7 +78,7 @@ class HowItWorksScreen extends StatelessWidget {
                   title: 'Kiedy kraj jest zaliczony?',
                   paragraphs: [
                     'Umiejętność to jedna rzecz do zapamiętania: kategoria × kraj × poziom, np. Polska na mapie na poziomie Łatwym.',
-                    'Zaliczona umiejętność — 2 poprawne odpowiedzi w różne dni, co najmniej 24 godziny od siebie, bez błędu pomiędzy.',
+                    'Zaliczona umiejętność — 2 poprawne odpowiedzi w różne dni kalendarzowe (dzień zmienia się o północy), bez błędu pomiędzy.',
                     'Zaliczony kraj — jego umiejętność jest zaliczona na wybranym poziomie albo wyższym. Ten licznik widać na ekranie Dziś i w medalach.',
                     'W nauce — po pierwszej poprawnej odpowiedzi, gdy czekasz na kolejną powtórkę (jeśli od razu znasz odpowiedź na poziomie Normalnym, kolejna powtórka wypadnie za ok. 2 tygodnie).',
                     'Na bieżąco (w zakładce Moja nauka) — wszystkie umiejętności, na które odpowiedziano poprawnie i których termin powtórki jest w przyszłości. Gdy termin minie lub padnie błąd, trafiają do „Do powtórki”.',

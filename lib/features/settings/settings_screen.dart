@@ -106,27 +106,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         '${summary.days} dni nauki.';
   });
 
-  Future<void> _setAppearance(MapAppearance value) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await ref.read(appPreferencesProvider.notifier).setAppearance(value);
-    } catch (e, st) {
-      debugPrint('SettingsScreen appearance error: $e\n$st');
-      if (mounted) {
-        setState(() => _error = 'Nie udało się zapisać ustawienia mapy.');
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _setDifficulty(
-    Continent continent,
-    LearningDifficulty value,
+  Future<void> _savePreference(
+    Future<void> Function(AppPreferencesController) save,
+    String error,
   ) async {
     if (_busy) return;
     setState(() {
@@ -134,18 +116,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _error = null;
     });
     try {
-      await ref
-          .read(appPreferencesProvider.notifier)
-          .setDifficulty(continent, value);
+      await save(ref.read(appPreferencesProvider.notifier));
     } catch (e, st) {
-      debugPrint('SettingsScreen difficulty error: $e\n$st');
-      if (mounted) {
-        setState(() => _error = 'Nie udało się zapisać poziomu trudności.');
-      }
+      debugPrint('SettingsScreen preference error: $e\n$st');
+      if (mounted) setState(() => _error = error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  Future<void> _setAppearance(MapAppearance value) => _savePreference(
+    (p) => p.setAppearance(value),
+    'Nie udało się zapisać ustawienia mapy.',
+  );
+
+  Future<void> _setPace(DailyPace value) => _savePreference(
+    (p) => p.setPace(value),
+    'Nie udało się zapisać dziennej nauki.',
+  );
+
+  Future<void> _setDifficulty(Continent continent, LearningDifficulty value) =>
+      _savePreference(
+        (p) => p.setDifficulty(continent, value),
+        'Nie udało się zapisać poziomu trudności.',
+      );
 
   Future<void> _reset() async {
     final continent = _resetContinent;
@@ -262,6 +256,47 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
+                      Card.filled(
+                        margin: EdgeInsets.zero,
+                        clipBehavior: Clip.antiAlias,
+                        child: ExpansionTile(
+                          title: const Text('Dzienna nauka'),
+                          subtitle: Text(
+                            '${value.pace.label}: do ${value.pace.questions} pytań, '
+                            '${value.pace.newCards} nowości dziennie',
+                          ),
+                          childrenPadding: const EdgeInsets.only(bottom: 8),
+                          children: [
+                            RadioGroup<DailyPace>(
+                              groupValue: value.pace,
+                              onChanged: (pace) {
+                                if (!_busy &&
+                                    pace != null &&
+                                    pace != value.pace) {
+                                  _setPace(pace);
+                                }
+                              },
+                              child: AbsorbPointer(
+                                absorbing: _busy,
+                                child: Column(
+                                  children: [
+                                    for (final pace in DailyPace.values)
+                                      RadioListTile<DailyPace>(
+                                        value: pace,
+                                        title: Text(pace.label),
+                                        subtitle: Text(
+                                          'Do ${pace.questions} pytań w rundzie, '
+                                          '${pace.newCards} nowości dziennie',
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       Card.filled(
                         margin: EdgeInsets.zero,
                         clipBehavior: Clip.antiAlias,

@@ -126,25 +126,29 @@ wskazano na mapie (np. „Wpisano: Makozia”).
 
 - Na Dziś wybieramy kontynent; poziom pochodzi z ustawień kontynentu
   (domyślnie: Automatyczny). Wyprawa planuje aktywną kartę dla każdego hasła.
-- Do 10 pytań: najpierw zaległe (najpierw świeżo ułatwione w trybie
+- **Dzienna nauka** (Ustawienia, jedno tempo dla całej aplikacji, `DailyPace`):
+  Mało 10 pytań / 3 nowości, **Średnio 12 / 5 (domyślne)**, Dużo 15 / 7. Długość
+  dotyczy wszystkich rund Dziś (wyprawa, kolejna, wstępna, błędy); ręczny trening
+  ma 10 pytań. Tempo działa od następnej rundy.
+- Do N pytań (tempo): najpierw zaległe (najpierw świeżo ułatwione w trybie
   Automatycznym, potem trudne, potem według najniższej szansy przypomnienia
-  FSRS), potem **najwyżej 3 nowe karty na lokalny dzień, wspólnie
+  FSRS), potem **najwyżej N nowych kart (tempo) na lokalny dzień, wspólnie
   dla wszystkich kontynentów i poziomów**, z rezerwacją rozpoczętych wypraw.
-  Przy 10+ zaległościach seria ma 9 powtórek i 1 nową kartę, by nauka nie stanęła.
+  Przy N+ zaległościach seria ma N−1 powtórek i 1 nową kartę, by nauka nie stanęła.
 - Seria nie jest dopychana: gdy niewiele jest do zrobienia, jest krótsza.
 - **Przećwicz dzisiejsze błędy (N)** (gdy plan Dziś jest pusty): umiejętności obszaru
-  z dzisiejszym ocenionym błędem (bez ćwiczeń), najwyżej 10, w formacie błędu
+  z dzisiejszym ocenionym błędem (bez ćwiczeń), najwyżej tyle, ile pytań ma runda, w formacie błędu
   (`DailyMode.errors`, `origin=errors`). Oceniane jak trening: błąd = Again,
   trafienie przed terminem nie przesuwa harmonogramu. Umiejętność znika z listy
   po przećwiczeniu; nowy błąd przywraca ją. Podsumowanie z błędem proponuje to
   ćwiczenie, bez błędu — „Nową wyprawę!”.
 - **Nowa wyprawa!** (ten sam dzień, gdy plan Dziś jest pusty i nie ma błędów do przećwiczenia lub po podsumowaniu):
-  zaległe i trudne, do 3 nowych, a resztę do 10 wypełniają **pytania kontrolne**
+  zaległe i trudne, do 3 nowych, a resztę do długości rundy wypełniają **pytania kontrolne**
   — najsłabsze opanowane karty, każda najwyżej raz na ~20 h. To okresowa
   kontrola pewniaków i sposób na utrzymanie passy, gdy wszystko jest opanowane.
 - **Pierwsza wyprawa** (wstępna): główny przycisk Dziś przy pierwszej wizycie obszaru (żadna
   seria jeszcze nie ruszyła). Działa na aktywnym poziomie obszaru (domyślnie
-  normalnym przy starcie w trybie Automatycznym): seria do 10 niewidzianych kart. Trafienia od razu dostają Easy
+  normalnym przy starcie w trybie Automatycznym): seria do N niewidzianych kart (tempo). Trafienia od razu dostają Easy
   i **nie zużywają limitu nowości**; zużywają go tylko błędy. Znawca może więc
   odkryć znany kontynent w jeden wieczór.
 - Kraj pojawia się w serii najwyżej raz, aby pytania nie podpowiadały odpowiedzi.
@@ -173,8 +177,8 @@ odpowiedzi nie są błędami); Wstecz zostawia serię do wznowienia.
 Plakietka na *Dziś* pod banerem (na całą jego szerokość, żeby nie zasłaniać
 ilustracji) pokazuje liczbę krajów zaliczonych na mapie, licznik **W nauce**
 (kraje odpowiedziane na tym poziomie, które czekają jeszcze na drugą ocenę
-po ≥ 24 h) oraz dwukolorowy pasek postępu. W prawym górnym rogu banera pigułka
-passy pozostaje widoczna od `0 dni` (stonowana przy zerze, wyróżniona od 1 dnia)
+innego dnia) oraz dwukolorowy pasek postępu. W prawym górnym rogu banera pigułka
+passy pozostaje widoczna od `0 dni` (płomień blady i pusty, dopóki dziś nie było nauki)
 i po dotknięciu otwiera postęp obszaru.
 
 Zaokrąglamy w dół, więc 100% wymaga kompletu. To stan treningu, nie
@@ -186,7 +190,8 @@ Brąz / srebro / złoto = **50 / 80 / 100%** zaliczonych krajów całego katalog
 kontynentu w danej kategorii i poziomie (nie wynik jednego quizu).
 
 - **Zaliczenie** karty: dwie poprawne pierwsze odpowiedzi z zastosowaną oceną
-  FSRS, w różne lokalne dni i co najmniej 24 h od siebie, bez błędu pomiędzy.
+  FSRS, w różne lokalne dni kalendarzowe (dzień zmienia się o północy, bez
+  wymogu 24 h), bez błędu pomiędzy.
   Błąd wymaga ponownego utrwalenia.
 - Dziedziczenie: normalny zalicza łatwy i bardzo łatwy tej samej kategorii,
   łatwy zalicza bardzo łatwy. To obliczenie widoku — karty FSRS nie są kopiowane.

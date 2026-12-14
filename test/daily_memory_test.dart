@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geokuna/features/settings/app_preferences.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/catalog.dart';
 import 'package:geokuna/features/learning/capitals.dart';
@@ -74,10 +75,10 @@ void main() {
     'daily session resumes its snapshot and limits new cards per local day',
     () async {
       final before = await repository.memoryOverview(catalog, capitals);
-      expect(before.newRemainingToday, 3);
+      expect(before.newRemainingToday, DailyPace.medium.newCards);
       var session = (await repository.startDaily(catalog, capitals))!;
       expect(session.isDaily, isTrue);
-      expect(session.countryIds, hasLength(3));
+      expect(session.countryIds, hasLength(DailyPace.medium.newCards));
       expect(session.countryIds.toSet(), hasLength(session.countryIds.length));
       final originalId = session.row.id;
       final originalOrder = List<String>.of(session.countryIds);
@@ -95,7 +96,7 @@ void main() {
       expect(after.newRemainingToday, 0);
       now = DateTime(2026, 11, 13, 12);
       final tomorrow = await repository.memoryOverview(catalog, capitals);
-      expect(tomorrow.newRemainingToday, 3);
+      expect(tomorrow.newRemainingToday, DailyPace.medium.newCards);
     },
   );
 
@@ -169,8 +170,11 @@ void main() {
     final manual = await repository.start(['POL']);
     await answerCorrect(manual);
     await repository.advance(manual.row.id, 0);
-    // Copy a valid scheduler state to ten cards belonging to different countries.
-    final countries = catalog.countries.take(10).map((c) => c.id).toList();
+    // Copy a valid scheduler state to a full round of cards from different countries.
+    final countries = catalog.countries
+        .take(DailyPace.medium.questions)
+        .map((c) => c.id)
+        .toList();
     for (final id in countries) {
       await db.customStatement(
         "UPDATE memory_cards SET state = (SELECT state FROM memory_cards WHERE id = 'map:POL:map'), due = ? WHERE id = ?",
@@ -185,16 +189,16 @@ void main() {
       );
     }
     final overview = await repository.memoryOverview(catalog, capitals);
-    expect(overview.dueCount, greaterThanOrEqualTo(10));
+    expect(overview.dueCount, greaterThanOrEqualTo(DailyPace.medium.questions));
     expect(overview.plannedNewCount, 1);
     final daily = (await repository.startDaily(catalog, capitals))!;
-    expect(daily.countryIds, hasLength(10));
-    expect(daily.countryIds.toSet(), hasLength(10));
+    expect(daily.countryIds, hasLength(DailyPace.medium.questions));
+    expect(daily.countryIds.toSet(), hasLength(DailyPace.medium.questions));
     expect(
       daily.countryIds.toSet().intersection(countries.toSet()),
-      hasLength(9),
+      hasLength(DailyPace.medium.questions - 1),
     );
-    for (var i = 0; i < 9; i++) {
+    for (var i = 0; i < DailyPace.medium.questions - 1; i++) {
       expect(daily.isMapAt(i), isTrue, reason: 'due reviews come first');
     }
   });

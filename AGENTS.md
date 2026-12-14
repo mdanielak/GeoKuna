@@ -185,10 +185,11 @@ Pełne reguły: `docs/LEARNING.md` (nauka) i `docs/CONTENT.md` (źródła). Nie 
   z losowym przesunięciem, nigdy idealnie na środku.
 - Błąd w serii wraca po 3–5 pytaniach jako nieoceniane ćwiczenie; trudny kraj
   wymaga 3 trafień z rzędu rozłożonych w czasie.
-- Limit 3 nowości dziennie jest globalny (trafienia we „Wstępnym quizie” go nie zużywają);
+- Tempo „Dzienna nauka” (Mało 10/3, Średnio 12/5 domyślnie, Dużo 15/7: pytań w rundzie /
+  nowości dziennie) jest jedno dla aplikacji; limit nowości jest globalny (trafienia we „Wstępnym quizie” go nie zużywają);
   kolejna runda i pytania kontrolne nie są dopychane na siłę; rozpoczęta seria
   zachowuje format i migawkę.
-- Medale 50/80/100%, zaliczenie: dwie poprawne oceny w różne dni, ≥24 h, bez błędu
+- Medale 50/80/100%, zaliczenie: dwie poprawne oceny w różne dni kalendarzowe (od północy), bez błędu
   pomiędzy; dziedziczenie poziomów bez kopiowania FSRS. Passa per kontynent sesji.
 - Kuna, medale, passy i ciekawostki nie zmieniają wyniku, FSRS ani dostępu do powtórek;
   ciekawostka (także po 3. błędzie) nie zdradza przyszłych pytań.

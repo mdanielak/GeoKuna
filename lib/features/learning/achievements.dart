@@ -190,8 +190,8 @@ Set<String> qualifiedSkillIds(
       qualified.remove(review.skillId);
     } else if (review.rating >= 2) {
       final previous = first[review.skillId];
-      if (previous != null &&
-          review.reviewedAt.difference(previous) >= const Duration(hours: 24)) {
+      // Another local calendar day is enough: the day turns at midnight.
+      if (previous != null) {
         final a = previous.toLocal();
         final b = review.reviewedAt.toLocal();
         if ((a.year != b.year || a.month != b.month || a.day != b.day) &&

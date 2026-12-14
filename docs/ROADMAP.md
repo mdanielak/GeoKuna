@@ -1,6 +1,6 @@
 # Stan i plan
 
-## Stan — 2026-12-04 (wersja 0.8.0)
+## Stan — 2026-12-14 (wersja 0.9.0)
 
 Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
 
@@ -14,13 +14,13 @@ Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
   wystawiają łatwiejszą kartę bez zużywania budżetu nowości, a 2 trafienia z rzędu
   wracają wyżej; badge „Łatwiej” w pytaniu (bez nazwy kraju na flagach) i komunikaty
   w feedbacku; zastąpił dawny krok `origin=scaffold`.
-- Dziś: zaległe najpierw (świeżo ułatwione, potem trudne), globalny limit 3 nowości,
+- Dziś: zaległe najpierw (świeżo ułatwione, potem trudne), globalny limit nowości zależny od tempa (domyślnie 5),
   poziom per kontynent; mylone pary do porównania jedno po drugim.
 - Quiz mapy: trzy próby, etykieta błędnego kraju, przybliżenie rozwiązania po 3. błędzie,
   lekki kadr podpowiedzi na łatwych poziomach, ukrycie nazw stanów we wstawkach
   Alaski i Hawajów podczas quizu.
 - Medale 50/80/100% z dziedziczeniem poziomów, passa per kontynent na Dziś
-  (pigułka widoczna od `0 dni`, stonowana przy zerze), ciekawostki po trafieniu
+  (pigułka widoczna od `0 dni`, płomień blady przed dzisiejszą nauką), ciekawostki po trafieniu
   i po 3. błędzie, pięć emocji kuny z trzema tekstami.
 - Dolny pasek **Dziś / Atlas / Moja nauka**:
   - przewodnik **„Jak działa GeoKuna?”** (`HowItWorksScreen`, otwierany z Dziś,
@@ -40,6 +40,8 @@ Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
   bezciasteczkowym skryptem GoatCounter wyłącznie dla wersji webowej.
 - „Przećwicz dzisiejsze błędy” (quiz z błędów dnia) i „Nowa wyprawa!”; jedna reguła
   skutków ocenionej odpowiedzi; PWA na świeżym silniku bazy z ostrzeżeniem o jednej karcie.
+- Tempo „Dzienna nauka” (Mało 10/3, Średnio 12/5 domyślnie, Dużo 15/7); zaliczenie
+  w różne dni kalendarzowe (od północy, bez 24 h); płomień passy blady przed dzisiejszą nauką.
 - Nagrody za passę (3–90 dni) i żetony Nieprzykunowanie per kontynent; plan Dziś wydzielony do `daily_planner.dart`.
 - Nauka adaptacyjna (2026-11-14): Easy przy znanym od razu, limit 60 dni,
   powtórka błędu po 3–5 pytaniach, trudny kraj 3/3, kolejna runda z kontrolą

@@ -33,8 +33,7 @@ export 'daily_planner.dart'
         retryGapMax,
         confusionThreshold,
         maxContrastsPerSeries,
-        extraNewPerRound,
-        dailyNewBudget;
+        extraNewPerRound;
 
 class SessionRepository {
   SessionRepository(
@@ -42,13 +41,20 @@ class SessionRepository {
     DateTime Function()? clock,
     this.continent = Continent.europe,
     this.level = LearningDifficulty.normal,
+    this.pace = DailyPace.medium,
   }) : _clock = clock ?? DateTime.now;
   final Continent continent;
   final LearningDifficulty level;
+  final DailyPace pace;
   final DateTime Function() _clock;
   MemoryStore get _memory => MemoryStore(db);
-  DailyPlanner get _planner =>
-      DailyPlanner(db, continent: continent, level: level, clock: _clock);
+  DailyPlanner get _planner => DailyPlanner(
+    db,
+    continent: continent,
+    level: level,
+    clock: _clock,
+    pace: pace,
+  );
   final AppDatabase db;
 
   Future<LearningSession> _load(Session row) async {

@@ -525,6 +525,7 @@ class _StreakBadge extends ConsumerWidget {
     final current = streak?.current ?? 0;
     final tokens = streak?.tokens ?? 0;
     final next = streak?.nextReward;
+    final lit = current > 0 && streak!.practisedToday;
     final text = Theme.of(context).textTheme.labelLarge?.copyWith(
       fontWeight: current > 0 ? FontWeight.w800 : FontWeight.w700,
       color: current > 0 ? GeoTheme.ink : GeoTheme.mutedInk,
@@ -546,12 +547,13 @@ class _StreakBadge extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Lit only once today's practice is done; otherwise a pale outline.
             Icon(
-              current > 0
+              lit
                   ? Icons.local_fire_department
                   : Icons.local_fire_department_outlined,
-              size: current > 0 ? 20 : 19,
-              color: current > 0 ? colors.streak : GeoTheme.mutedInk,
+              size: lit ? 20 : 19,
+              color: lit ? colors.streak : GeoTheme.mutedInk,
             ),
             const SizedBox(width: 2),
             Text(daysLabel(current), style: text),

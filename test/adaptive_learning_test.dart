@@ -126,7 +126,7 @@ void main() {
       mode: DailyMode.placement,
     ))!;
     final planned = s.countryIds.length;
-    expect(planned, seriesSize);
+    expect(planned, DailyPace.medium.questions);
     final missed = s.skillIdAt(0);
     s = await answer(repo, s, correct: false);
     expect(s.countryIds, hasLength(planned + 1));
@@ -149,7 +149,7 @@ void main() {
         capitals,
         flags: flags,
       )).newRemainingToday,
-      dailyNewBudget - 1,
+      DailyPace.medium.newCards - 1,
     );
 
     now = now.add(const Duration(minutes: 30));
@@ -211,9 +211,11 @@ void main() {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     var now = DateTime(2026, 11, 1, 9);
+    // A 10-question round: the demoting miss is the last ask of the target.
     final repo = SessionRepository(
       db,
       level: LearningDifficulty.auto,
+      pace: DailyPace.few,
       clock: () => now,
     );
     var s = (await repo.startDaily(catalog, capitals, flags: flags))!;
@@ -416,6 +418,23 @@ void main() {
     expect(s.targetId, hard);
   });
 
+  test('daily pace sets the round length', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final now = DateTime(2026, 11, 1, 9);
+    for (final pace in DailyPace.values) {
+      final repo = SessionRepository(db, pace: pace, clock: () => now);
+      final s = await repo.startDaily(
+        catalog,
+        capitals,
+        flags: flags,
+        mode: DailyMode.placement,
+      );
+      expect(s!.countryIds, hasLength(pace.questions), reason: pace.name);
+      await repo.finish(s.row.id);
+    }
+  });
+
   test('placement on easy grants Rating.easy and schedules >= 7 days while misses consume budget', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -438,7 +457,10 @@ void main() {
     }
     final reviews = await db.select(db.memoryReviews).get();
     final graded = reviews.where((r) => r.applied).toList();
-    expect(graded.where((r) => r.rating == 4), hasLength(seriesSize - 1));
+    expect(
+      graded.where((r) => r.rating == 4),
+      hasLength(DailyPace.medium.questions - 1),
+    );
     expect(graded.where((r) => r.rating == 1), hasLength(1));
     final cards = {
       for (final c in await db.select(db.memoryCards).get()) c.id: c,
@@ -450,7 +472,7 @@ void main() {
       );
     }
     final after = await repo.memoryOverview(catalog, capitals, flags: flags);
-    expect(after.newRemainingToday, dailyNewBudget - 1);
+    expect(after.newRemainingToday, DailyPace.medium.newCards - 1);
   });
 
   test(

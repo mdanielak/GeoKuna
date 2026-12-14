@@ -15,7 +15,8 @@ import 'learning_types.dart';
 import 'memory.dart';
 import 'skill.dart';
 
-/// Questions in one series; a series is shorter when nothing useful is left.
+/// Questions in one manual training series. Today's rounds take their
+/// length from [DailyPace.questions].
 const seriesSize = 10;
 
 /// Missed questions repeated later in one daily series.
@@ -32,9 +33,6 @@ const maxContrastsPerSeries = 2;
 
 /// New cards an extra round may introduce beyond the daily budget.
 const extraNewPerRound = 3;
-
-/// Daily new-card budget shared by all continents and levels.
-const dailyNewBudget = 3;
 
 enum DailyMode {
   /// Today's expedition: due reviews, then the new-card budget.
@@ -61,10 +59,15 @@ class DailyPlanner {
     required this.continent,
     required this.level,
     required this.clock,
+    this.pace = DailyPace.medium,
   });
   final AppDatabase db;
   final Continent continent;
   final LearningDifficulty level;
+
+  /// Round length and daily new-card budget; a round is shorter when nothing
+  /// useful is left.
+  final DailyPace pace;
   final DateTime Function() clock;
 
   /// Makes sure every skill of the area has its card; call before [plan].
@@ -163,7 +166,7 @@ class DailyPlanner {
     // Facts already known in the knowledge check do not use the budget.
     final budget = max(
       0,
-      dailyNewBudget -
+      pace.newCards -
           reviews
               .where(
                 (r) =>
@@ -277,7 +280,7 @@ class DailyPlanner {
     void take(Iterable<MemoryCard> pool, int limit, [String? origin]) {
       var added = 0;
       for (final card in pool) {
-        if (selected.length == seriesSize || added >= limit) break;
+        if (selected.length == pace.questions || added >= limit) break;
         if (countries.add(card.countryId)) {
           selected.add(card);
           added++;
@@ -293,9 +296,9 @@ class DailyPlanner {
     switch (mode) {
       case DailyMode.regular:
         // A large backlog still lets one new fact in, so learning never stalls.
-        final backlog = due.length >= seriesSize;
+        final backlog = due.length >= pace.questions;
         final newSlots = backlog ? (budget > 0 ? 1 : 0) : budget;
-        take(due, seriesSize - (backlog ? newSlots : 0));
+        take(due, pace.questions - (backlog ? newSlots : 0));
         take(fresh, newSlots);
       case DailyMode.extra:
         // Known facts are checked weakest first, at most once a day each.
@@ -313,13 +316,13 @@ class DailyPlanner {
                 )
                 .toList()
               ..sort((a, b) => priority(a).compareTo(priority(b)));
-        take(due, seriesSize);
+        take(due, pace.questions);
         take(fresh, extraNewPerRound);
-        take(control, seriesSize, ReviewOrigin.control.name);
+        take(control, pace.questions, ReviewOrigin.control.name);
       case DailyMode.placement:
-        take(fresh, seriesSize, ReviewOrigin.placement.name);
+        take(fresh, pace.questions, ReviewOrigin.placement.name);
       case DailyMode.errors:
-        take(errorCards, seriesSize, ReviewOrigin.errors.name);
+        take(errorCards, pace.questions, ReviewOrigin.errors.name);
     }
     final future =
         cards

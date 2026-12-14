@@ -42,12 +42,27 @@ enum LearningDifficulty {
   LearningDifficulty get harder => effectiveFixed == veryEasy ? easy : normal;
 }
 
+/// How much Today asks per round: series length and daily new-card budget
+/// (shared by all continents and levels).
+enum DailyPace {
+  few('Mało', 10, 3),
+  medium('Średnio', 12, 5),
+  many('Dużo', 15, 7);
+
+  const DailyPace(this.label, this.questions, this.newCards);
+  final String label;
+  final int questions;
+  final int newCards;
+}
+
 class AppPreferences {
   AppPreferences({
     this.appearance = MapAppearance.relief,
+    this.pace = DailyPace.medium,
     Map<Continent, LearningDifficulty> difficulties = const {},
   }) : difficulties = Map.unmodifiable(difficulties);
   final MapAppearance appearance;
+  final DailyPace pace;
   final Map<Continent, LearningDifficulty> difficulties;
   LearningDifficulty difficultyFor(Continent continent) =>
       difficulties[continent] ?? LearningDifficulty.auto;
@@ -68,6 +83,11 @@ class AppPreferencesStore {
               .where((v) => v.name == entries['map_appearance'])
               .firstOrNull ??
           MapAppearance.relief,
+      pace:
+          DailyPace.values
+              .where((v) => v.name == entries['daily_pace'])
+              .firstOrNull ??
+          DailyPace.medium,
       difficulties: {
         for (final continent in Continent.values)
           continent:
@@ -88,6 +108,7 @@ class AppPreferencesStore {
       );
   Future<void> setAppearance(MapAppearance appearance) =>
       _write('map_appearance', appearance.name);
+  Future<void> setPace(DailyPace pace) => _write('daily_pace', pace.name);
   Future<void> setDifficulty(
     Continent continent,
     LearningDifficulty difficulty,
@@ -117,6 +138,7 @@ class AppPreferencesController extends AsyncNotifier<AppPreferences> {
 
   Future<void> setAppearance(MapAppearance appearance) =>
       _save(() => _store.setAppearance(appearance));
+  Future<void> setPace(DailyPace pace) => _save(() => _store.setPace(pace));
   Future<void> setDifficulty(
     Continent continent,
     LearningDifficulty difficulty,

@@ -78,6 +78,9 @@ final repositoryProvider = Provider<SessionRepository>(
             ?.value
             .difficultyFor(ref.watch(selectedContinentProvider)) ??
         LearningDifficulty.auto,
+    pace:
+        ref.watch(appPreferencesProvider).asData?.value.pace ??
+        DailyPace.medium,
   ),
 );
 final dashboardProvider = FutureProvider((ref) async {
@@ -152,6 +155,7 @@ final dailyOverviewProvider = FutureProvider.autoDispose<MemoryOverview>((
     db,
     continent: continent,
     level: preferences.difficultyFor(continent),
+    pace: preferences.pace,
   );
   return repository.memoryOverview(catalog, capitals, flags: flags);
 });

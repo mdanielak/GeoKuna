@@ -8,8 +8,8 @@ import 'package:geokuna/features/settings/app_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('qualification requires delayed applied successes without intervening error', () {
-    final start = DateTime.utc(2026, 11, 14, 12);
+  test('qualification requires applied successes on two local days without intervening error', () {
+    final start = DateTime(2026, 11, 14, 20).toUtc();
     MemoryReview review(int hours, int rating, {bool applied = true}) =>
         MemoryReview(
           sessionId: '$hours-$rating',
@@ -22,7 +22,11 @@ void main() {
           origin: 'manual',
           reviewLog: null,
         );
-    expect(qualifiedSkillIds([review(0, 3), review(23, 3)]), isEmpty);
+    // Same day is not enough; the next day counts from midnight, not 24 h.
+    expect(qualifiedSkillIds([review(0, 3), review(3, 3)]), isEmpty);
+    expect(qualifiedSkillIds([review(0, 3), review(23, 3)]), {
+      'capitals:POL:choice',
+    });
     expect(
       qualifiedSkillIds([review(0, 3), review(24, 3, applied: false)]),
       isEmpty,

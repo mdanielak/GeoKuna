@@ -84,7 +84,7 @@ void main() {
       final capitals = await CapitalCatalog.load();
       final flags = await FlagCatalog.load();
       final daily = (await repo.startDaily(catalog, capitals, flags: flags))!;
-      expect(daily.countryIds, hasLength(3));
+      expect(daily.countryIds, hasLength(DailyPace.medium.newCards));
       for (var index = 0; index < daily.countryIds.length; index++) {
         expect([
           'choice',

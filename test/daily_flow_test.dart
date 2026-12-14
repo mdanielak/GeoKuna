@@ -60,7 +60,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pierwsza wyprawa'));
     await tester.pumpAndSettle();
-    expect(find.text('Pytanie 1 z 10'), findsOneWidget);
+    expect(find.text('Pytanie 1 z 12'), findsOneWidget);
     final series = await db.select(db.sessions).getSingle();
     for (final q in jsonDecode(series.questionData) as List) {
       expect(

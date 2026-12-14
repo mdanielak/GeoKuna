@@ -43,7 +43,7 @@ _Avoid_: poziom (gdy chodzi o sposób pytania), typ
 ## Postęp
 
 **Zaliczona umiejętność**:
-Umiejętność z dwiema poprawnymi ocenionymi odpowiedziami w różne dni, co najmniej 24 h od siebie, bez błędu pomiędzy; błąd wymaga ponownego zaliczenia.
+Umiejętność z dwiema poprawnymi ocenionymi odpowiedziami w różne dni kalendarzowe (dzień zmienia się o północy), bez błędu pomiędzy; błąd wymaga ponownego zaliczenia.
 _Avoid_: opanowana, nauczona
 
 **Zaliczony kraj**:
