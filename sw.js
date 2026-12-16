@@ -62,6 +62,7 @@ self.addEventListener('install', (event) => {
       try {
         const manifestRes = await fetch('precache_manifest.json', { cache: 'no-store' });
         if (manifestRes.ok) {
+          await cache.put('precache_manifest.json', manifestRes.clone());
           const manifest = await manifestRes.json();
           if (manifest && Array.isArray(manifest.entries)) {
             const manifestUrls = manifest.entries
@@ -85,22 +86,24 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key.startsWith('geokuna-pwa-') && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       );
 
       try {
         const manifestRes = await fetch('precache_manifest.json', { cache: 'no-store' });
         if (manifestRes.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put('precache_manifest.json', manifestRes.clone());
           const manifest = await manifestRes.json();
           if (manifest && Array.isArray(manifest.entries)) {
             const validUrls = new Set(
               manifest.entries.map((entry) => new URL(entry.url, self.registration.scope).href)
             );
+            validUrls.add(new URL('precache_manifest.json', self.registration.scope).href);
             for (const shellUrl of APP_SHELL_URLS) {
               validUrls.add(new URL(shellUrl, self.registration.scope).href);
             }
-            const cache = await caches.open(CACHE_NAME);
             const cachedRequests = await cache.keys();
             await Promise.all(
               cachedRequests
@@ -176,4 +179,52 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(cacheFirst(request));
+});
+
+
+// Explicit, resumable download. Report only files actually present in CacheStorage.
+async function materials(port, download) {
+  const cache = await caches.open(CACHE_NAME);
+  const scope = self.registration.scope;
+  const manifestUrl = new URL('precache_manifest.json', scope).href;
+  const response = await networkFirst(manifestUrl);
+  if (!response.ok) throw new Error('Manifest unavailable');
+  const { entries } = await response.json();
+  if (!entries?.length) throw new Error('Empty manifest');
+  const files = entries.filter(e => e.url !== 'sw.js').map(e => ({
+    url: new URL(e.url, scope).href, size: e.size
+  }));
+  if (files.some(f => !f.url.startsWith(scope))) throw new Error('Unexpected origin');
+  const missing = async () => {
+    const saved = new Set((await cache.keys()).map(req => req.url));
+    return files.filter(f => !saved.has(f.url));
+  };
+  let pending = await missing();
+  if (download && pending.length) {
+    let next = 0, done = 0;
+    async function worker() {
+      while (next < pending.length) {
+        const { url } = pending[next++];
+        try {
+          const result = await fetch(url);
+          if (result.ok) await cache.put(url, result);
+        } catch (_) { /* Retry only missing files next time. */ }
+        if (++done % 10 === 0 || done === pending.length) {
+          port.postMessage({ progress: done / pending.length });
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: 6 }, worker));
+    pending = await missing();
+  }
+  const mb = list => (list.reduce((sum, f) => sum + f.size, 0) / 1e6).toFixed(1).replace('.', ',');
+  const status = pending.length
+    ? 'Brakuje ' + pending.length + ' z ' + files.length + ' plików (' + mb(pending) + ' MB).'
+    : 'Zapisano wszystkie materiały do nauki offline.';
+  port.postMessage({ status: status + ' Cała paczka zajmuje ' + mb(files) + ' MB.' });
+}
+self.addEventListener('message', event => {
+  const port = event.ports[0];
+  if (event.data?.type !== 'materials' || !port) return;
+  event.waitUntil(materials(port, event.data.download).catch(() => port.postMessage({ error: true })));
 });

@@ -57,6 +57,30 @@
   -->
   <script src="flutter_bootstrap.js" async></script>
   <script>
+    window.geoKunaMaterials = async function(download, progress) {
+      const worker = navigator.serviceWorker?.controller;
+      if (!worker) throw new Error('Refresh to activate the service worker');
+      const channel = new MessageChannel();
+      return new Promise((resolve, reject) => {
+        let timer;
+        const finish = (callback, result) => {
+          clearTimeout(timer);
+          channel.port1.close();
+          callback(result);
+        };
+        const timeout = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => finish(reject, 'timeout'), 60000);
+        };
+        channel.port1.onmessage = ({ data }) => {
+          if (data.error) finish(reject, data.error);
+          else if (data.status) finish(resolve, data.status);
+          else { timeout(); progress(data.progress); }
+        };
+        timeout();
+        worker.postMessage({ type: 'materials', download }, [channel.port2]);
+      });
+    };
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});
