@@ -175,14 +175,14 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Poziom: Łatwy'), findsOneWidget);
-      expect(find.text('Wznów: flaga na mapie'), findsOneWidget);
+      expect(find.text('Wznów: Wskaż na mapie'), findsOneWidget);
 
       await tester.tap(find.text('Poziom: Łatwy'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Normalny'));
       await tester.pumpAndSettle();
       expect(find.text('Poziom: Normalny'), findsOneWidget);
-      expect(find.text('Rozpocznij: flaga na mapie'), findsOneWidget);
+      expect(find.text('Wskaż na mapie'), findsOneWidget);
     },
   );
 }

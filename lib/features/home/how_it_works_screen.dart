@@ -68,8 +68,9 @@ class HowItWorksScreen extends StatelessWidget {
                   icon: Icons.today_outlined,
                   title: 'Dzisiejsza wyprawa i powtórki',
                   paragraphs: [
-                    'Każda wyprawa ma do 12 pytań, a dochodzi w niej do 5 nowych pytań dziennie wspólnie dla wszystkich obszarów (Ustawienia → Dzienna nauka: mało 10 i 3, dużo 15 i 7). Najpierw wracają zaległe powtórki, trudne w pierwszej kolejności.',
-                    'Gdy zaległości jest dużo, zostawiamy miejsce na 1 nowe pytanie, aby nauka nie stanęła. Po ukończeniu planu możesz przećwiczyć dzisiejsze błędy (liczą się jak trening), a potem ruszyć w „Nową wyprawę” z kilkoma nowymi pytaniami i sprawdzeniem najsłabszych pewniaków.',
+                    'Pierwsza wyprawa sprawdza, co już wiesz. Tylko błędy zużywają dzienny limit nowości. Po trafieniu z podpowiedzią powtórka przyjdzie szybciej niż po samodzielnym przypomnieniu.',
+                    'Zalecane tempo to do 12 pytań w rundzie i do 5 nowych pytań dziennie wspólnie dla wszystkich obszarów (Ustawienia → Dzienna nauka: mało 10 i 3, dużo 15 i 7). Najpierw wracają zaległe powtórki, trudne w pierwszej kolejności.',
+                    'Gdy zaległości jest dużo, zostawiamy miejsce na 1 nowe pytanie, aby nauka nie stanęła. Po ukończeniu planu możesz przećwiczyć dzisiejsze błędy (liczą się jak trening), a potem ruszyć w „Nową wyprawę”. Może ona dodać do 3 nowych pytań ponad dzienny limit i sprawdzić najsłabsze pewniaki.',
                     'Ręczny trening (Mapa, Stolice, Flagi i herby) jest zawsze dostępny i nie zużywa dziennego limitu nowości.',
                   ],
                 ),
@@ -90,7 +91,8 @@ class HowItWorksScreen extends StatelessWidget {
                   paragraphs: [
                     'Błędne pytanie w Dzisiejszej wyprawie wraca po 3–5 innych pytaniach jako nieoceniana „powtórka błędu”.',
                     'Umiejętność po błędzie jest „do utrwalenia”, dopóki nie padną 3 ocenione trafienia z rzędu rozłożone w czasie. Na poziomie Automatycznym 3 błędy z rzędu w jednym haśle schodzą o poziom niżej, a 2 trafienia z rzędu pozwalają wrócić wyżej. Przy często mylonych parach oba miejsca pojawiają się jedno po drugim do porównania.',
-                    'Na mapie masz do 3 prób (oceniane jest pierwsze wskazanie). Przy wpisywaniu akceptujemy jedną literówkę bez polskich znaków, a przycisk „Nie wiem, pomóż” pokazuje ćwiczenie A–D.',
+                    'Na mapie masz do 3 prób. Oceniamy pierwsze wskazanie. W pisaniu możesz pominąć polskie znaki i zrobić jedną literówkę. Nazwa innego miejsca z tej samej paczki, np. Irak zamiast Iranu, to błąd.',
+                    '„Nie wiem, pomóż” zapisuje błąd. Potem możesz wybrać odpowiedź A–D lub odsłonić rozwiązanie. Ćwiczenie nie zmienia wyniku.',
                   ],
                 ),
                 const _GuideSection(

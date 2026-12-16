@@ -7,6 +7,7 @@ import 'package:geokuna/features/atlas/catalog.dart';
 import 'package:geokuna/features/atlas/continent.dart';
 import 'package:geokuna/features/learning/achievements.dart';
 import 'package:geokuna/features/learning/learning_progress.dart';
+import 'package:geokuna/features/learning/retention.dart';
 import 'package:geokuna/features/learning/streaks.dart';
 import 'package:geokuna/features/progress/learning_overview_screen.dart';
 import 'package:geokuna/features/progress/progress_screen.dart';
@@ -224,11 +225,11 @@ void main() {
                   continent == Continent.europe ? achievements : const [],
             ),
             continentStreakProvider.overrideWith(
-              (ref, _) async => const StreakSummary(
-                current: 5,
-                best: 7,
-                practisedToday: true,
-                tokens: 1,
+              (ref, area) async => StreakSummary(
+                current: area == Continent.europe ? 5 : 0,
+                best: area == Continent.europe ? 7 : 0,
+                practisedToday: area == Continent.europe,
+                tokens: area == Continent.europe ? 1 : 0,
               ),
             ),
           ],
@@ -236,10 +237,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(
-        find.text('Mapa: 47/47 zaliczonych · Na bieżąco 0%'),
-        findsOneWidget,
-      );
+      expect(find.text('Mapa: 47/47 zaliczonych'), findsOneWidget);
+      expect(find.text('Jeszcze nie zaczęto'), findsWidgets);
       expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(const SizedBox());
@@ -251,6 +250,16 @@ void main() {
                 .overrideWith((ref) async => const []),
             continentAchievementsProvider(Continent.europe)
                 .overrideWith((ref) async => achievements),
+            retentionProvider(Continent.europe).overrideWith(
+              (ref) async => const Retention(
+                Sample(2, 3),
+                Sample(0, 0),
+                Sample(4, 5),
+                Sample(1, 5),
+                Sample(1, 2),
+                1,
+              ),
+            ),
             continentStreakProvider(Continent.europe).overrideWith(
               (ref) async => const StreakSummary(
                 current: 5,
@@ -278,6 +287,14 @@ void main() {
         200,
       );
       expect(find.textContaining('Nieprzykunowanie:'), findsOneWidget);
+      final retention = find.text('Co pamiętasz po przerwie?');
+      await tester.scrollUntilVisible(retention, 150);
+      await tester.ensureVisible(retention);
+      await tester.pumpAndSettle();
+      await tester.tap(retention);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('67% (2 z 3)'), findsOneWidget);
+      expect(find.textContaining('30 dniach — Brak prób'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -136,6 +136,64 @@ class LearningOverviewScreen extends ConsumerWidget {
               _medalsSection(ref, region),
               const SizedBox(height: 12),
               _StreakRewards(region: region),
+              const SizedBox(height: 12),
+              Card.outlined(
+                margin: EdgeInsets.zero,
+                child: ExpansionTile(
+                  title: const Text('Co pamiętasz po przerwie?'),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  children: [
+                    Consumer(
+                      builder: (context, ref, _) => ref
+                          .watch(retentionProvider(region))
+                          .when(
+                            loading: () => const LinearProgressIndicator(),
+                            error: (_, _) => TextButton(
+                              onPressed: () =>
+                                  ref.invalidate(retentionProvider(region)),
+                              child: const Text('Ponów odczyt'),
+                            ),
+                            data: (stats) => Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const Text(
+                                  'Pełne pisanie i mapa normalna. Liczy się pierwsza próba po przerwie od ćwiczenia danego hasła.',
+                                ),
+                                for (final (label, value) in [
+                                  ('Po co najmniej 7 dniach', stats.week.label),
+                                  (
+                                    'Po co najmniej 30 dniach',
+                                    stats.month.label,
+                                  ),
+                                  (
+                                    'Wszystkie samodzielne próby',
+                                    stats.recall.label,
+                                  ),
+                                  ('Pomoc przy pisaniu', stats.help.label),
+                                  (
+                                    'Trafienia w powtórce po błędzie',
+                                    stats.afterMiss.label,
+                                  ),
+                                  (
+                                    'Karty z kolejnymi błędami',
+                                    stats.repeated.toString(),
+                                  ),
+                                ])
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 12),
+                                    child: Text('$label — $value'),
+                                  ),
+                                const SizedBox(height: 12),
+                                const Text(
+                                  'Dane ze wszystkich poziomów od początku nauki w tym obszarze. Ćwiczenia bez oceny nie zwiększają wyniku. Próby po 30 dniach wchodzą też do wyniku po 7 dniach.',
+                                ),
+                              ],
+                            ),
+                          ),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 16),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,
@@ -239,7 +297,21 @@ class LearningOverviewScreen extends ConsumerWidget {
             margin: EdgeInsets.zero,
             clipBehavior: Clip.antiAlias,
             child: ExpansionTile(
-              leading: const Icon(Icons.workspace_premium_outlined),
+              leading: earned == maxMedalPoints
+                  ? Image.asset(
+                      'assets/v2/pose_summit.webp',
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.contain,
+                    )
+                  : earned > 0
+                  ? Image.asset(
+                      'assets/v2/pose_medal.webp',
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.contain,
+                    )
+                  : const Icon(Icons.workspace_premium_outlined),
               title: const Text('Medale za naukę'),
               subtitle: Text(
                 '$earned z $maxMedalPoints zdobytych · progi 50%, 80% i 100%',
@@ -353,8 +425,7 @@ class _RegionSummaryCard extends ConsumerWidget {
   }
 }
 
-/// Look v2 region progress card with miniature, dual progress bar (map
-/// qualified + practice on track), medals and streak summary.
+/// Region progress card with an explicit learning status, medals and streak.
 class _RegionOverviewCard extends ConsumerWidget {
   const _RegionOverviewCard({required this.region});
   final Continent region;
@@ -415,17 +486,34 @@ class _RegionOverviewCard extends ConsumerWidget {
                 .asData
                 ?.value;
             final streakRewardsEarned = streak?.earnedRewards.length ?? 0;
-            final practisingRatio = (summary.percent / 100).clamp(0.0, 1.0);
-            final qualifiedRatio = map != null && map.totalCount > 0
-                ? (map.qualifiedCount / map.totalCount).clamp(0.0, 1.0)
-                : 0.0;
             final statusParts = [
               if (map != null && map.totalCount > 0)
                 'Mapa: ${map.qualifiedCount}/${map.totalCount} zaliczonych',
-              'Na bieżąco ${summary.percent}%',
+              if (summary.entries.isNotEmpty)
+                'Na bieżąco: ${summary.ready}/${summary.entries.length}',
               if (summary.review > 0) 'Do powtórki: ${summary.review}',
               if (summary.hard > 0) 'Trudne: ${summary.hard}',
             ];
+            final started =
+                entries.any((entry) => entry.reviewCount > 0 || entry.isHard) ||
+                (earned ?? 0) > 0 ||
+                (streak?.best ?? 0) > 0 ||
+                (map?.qualifiedCount ?? 0) > 0;
+            final mastered =
+                summary.entries.isNotEmpty &&
+                summary.qualified == summary.entries.length &&
+                summary.review == 0 &&
+                summary.hard == 0;
+            final nextDue = mastered
+                ? summary.entries
+                      .map((entry) => entry.due)
+                      .nonNulls
+                      .fold<DateTime?>(
+                        null,
+                        (first, due) =>
+                            first == null || due.isBefore(first) ? due : first,
+                      )
+                : null;
 
             return Card.filled(
               margin: EdgeInsets.zero,
@@ -495,106 +583,78 @@ class _RegionOverviewCard extends ConsumerWidget {
                               ],
                             ),
                             const SizedBox(height: 8),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(6),
-                              child: SizedBox(
-                                height: 6,
-                                child: Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    ColoredBox(
-                                      color: GeoTheme.border.withValues(
-                                        alpha: .55,
-                                      ),
-                                    ),
-                                    if (practisingRatio > 0)
-                                      FractionallySizedBox(
-                                        alignment: Alignment.centerLeft,
-                                        widthFactor: practisingRatio,
-                                        child: ColoredBox(
-                                          color: theme.colorScheme.primary
-                                              .withValues(alpha: .35),
-                                        ),
-                                      ),
-                                    if (qualifiedRatio > 0)
-                                      FractionallySizedBox(
-                                        alignment: Alignment.centerLeft,
-                                        widthFactor: qualifiedRatio,
-                                        child: ColoredBox(
-                                          color: theme.colorScheme.primary,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
                             Text(
-                              statusParts.join(' · '),
+                              started
+                                  ? mastered
+                                        ? [
+                                            'Opanowano',
+                                            if (nextDue != null)
+                                              'Kolejna powtórka: ${MaterialLocalizations.of(context).formatMediumDate(nextDue.toLocal())}',
+                                          ].join(' · ')
+                                        : statusParts.join(' · ')
+                                  : 'Jeszcze nie zaczęto',
                               style: theme.textTheme.bodySmall,
                             ),
-                            const SizedBox(height: 8),
-                            Wrap(
-                              spacing: 12,
-                              runSpacing: 4,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                Semantics(
-                                  label: earned == null
-                                      ? 'Medale: ładowanie'
-                                      : 'Medale: $earned z $maxMedalPoints',
-                                  excludeSemantics: true,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(
-                                        Icons.workspace_premium_outlined,
-                                        size: 16,
+                            if (started) ...[
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 12,
+                                runSpacing: 4,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  if ((earned ?? 0) > 0)
+                                    Semantics(
+                                      label:
+                                          'Medale za naukę: $earned z $maxMedalPoints',
+                                      excludeSemantics: true,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(
+                                            Icons.workspace_premium_outlined,
+                                            size: 16,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Flexible(
+                                            child: Text(
+                                              'Medale: $earned/$maxMedalPoints',
+                                              style:
+                                                  theme.textTheme.labelMedium,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(width: 4),
-                                      Flexible(
-                                        child: Text(
-                                          earned == null
-                                              ? '…'
-                                              : '$earned/$maxMedalPoints',
-                                          style: theme.textTheme.labelMedium,
-                                        ),
+                                    ),
+                                  if (streakRewardsEarned > 0 ||
+                                      (streak?.current ?? 0) > 0)
+                                    Semantics(
+                                      label:
+                                          'Nagrody za passę: $streakRewardsEarned z ${streakRewards.length}'
+                                          '${(streak?.current ?? 0) > 0 ? ', aktualna passa ${daysLabel(streak!.current)}' : ''}',
+                                      excludeSemantics: true,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.local_fire_department,
+                                            size: 16,
+                                            color: colors.streak,
+                                          ),
+                                          const SizedBox(width: 3),
+                                          Flexible(
+                                            child: Text(
+                                              'Passa: $streakRewardsEarned/${streakRewards.length}'
+                                              '${(streak?.current ?? 0) > 0 ? ' · ${daysLabel(streak!.current)}' : ''}',
+                                              style:
+                                                  theme.textTheme.labelMedium,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
-                                ),
-                                Semantics(
-                                  label:
-                                      'Nagrody za passę: $streakRewardsEarned z ${streakRewards.length}'
-                                      '${(streak?.current ?? 0) > 0 ? ', aktualna passa ${daysLabel(streak!.current)}' : ''}',
-                                  excludeSemantics: true,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.local_fire_department,
-                                        size: 16,
-                                        color:
-                                            streakRewardsEarned > 0 ||
-                                                (streak?.current ?? 0) > 0
-                                            ? colors.streak
-                                            : theme
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
-                                      ),
-                                      const SizedBox(width: 3),
-                                      Flexible(
-                                        child: Text(
-                                          '$streakRewardsEarned/${streakRewards.length}'
-                                          '${(streak?.current ?? 0) > 0 ? ' · ${daysLabel(streak!.current)}' : ''}',
-                                          style: theme.textTheme.labelMedium,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                                    ),
+                                ],
+                              ),
+                            ],
                           ],
                         ),
                       ),

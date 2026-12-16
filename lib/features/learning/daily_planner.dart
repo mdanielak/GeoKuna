@@ -7,7 +7,6 @@ import '../../core/database/database.dart';
 import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import '../settings/app_preferences.dart';
-import 'achievements.dart';
 import 'auto_level.dart';
 import 'capitals.dart';
 import 'flags.dart';
@@ -158,7 +157,11 @@ class DailyPlanner {
       ) {
         if (answeredElsewhere.contains('${session.id}:$index')) continue;
         final question = questions[index] as Map<String, dynamic>;
-        if (question['origin'] == ReviewOrigin.autoDemoted.name) continue;
+        if (question['origin'] == ReviewOrigin.autoDemoted.name ||
+            question['origin'] == ReviewOrigin.contrast.name ||
+            question['retry'] == true) {
+          continue;
+        }
         final skill = question['skill_id'];
         if (skill is String && freshIds.contains(skill)) reserved.add(skill);
       }
@@ -178,19 +181,43 @@ class DailyPlanner {
           reserved.length,
     );
     final known = catalog.countries.map((c) => c.id).toSet();
-    final appliedReviews =
-        await (db.select(db.memoryReviews)..where(
-              (r) =>
-                  r.applied.equals(true) &
-                  r.skillId.isIn(
-                    allCards
-                        .where((c) => known.contains(c.countryId))
-                        .map((c) => c.id),
-                  ),
-            ))
-            .get();
-    final qualified = qualifiedSkillIds(appliedReviews);
-    final recovering = analyzeRecovery(appliedReviews).recovering;
+    final qualified = <String>{};
+    final recovering = <String>{};
+    final lastReviewed = <String, DateTime>{};
+    // Only the run after the latest miss affects current qualification and
+    // recovery. Aggregate in SQLite instead of loading every FSRS log.
+    final runs = await db.customSelect('''
+      WITH latest AS MATERIALIZED (
+        SELECT c.id, (SELECT r.rowid FROM memory_reviews r
+          WHERE r.skill_id=c.id AND r.applied=1 AND r.rating=1
+          ORDER BY r.reviewed_at DESC, r.session_id DESC LIMIT 1) AS miss
+        FROM memory_cards c
+        WHERE c.country_id IN (${List.filled(known.length, '?').join(',')})
+      )
+      SELECT l.id, m.reviewed_at AS missed, MIN(h.reviewed_at) AS first_hit,
+             MAX(h.reviewed_at) AS last_hit, COUNT(h.rating) AS hits
+      FROM latest l LEFT JOIN memory_reviews m ON m.rowid=l.miss
+      LEFT JOIN memory_reviews h ON h.skill_id=l.id AND h.applied=1 AND h.rating>=2
+        AND (l.miss IS NULL OR (h.reviewed_at,h.session_id) > (m.reviewed_at,m.session_id))
+      GROUP BY l.id
+    ''', variables: known.map(Variable.withString).toList()).get();
+    for (final row in runs) {
+      final id = row.read<String>('id');
+      final miss = row.readNullable<DateTime>('missed');
+      final first = row.readNullable<DateTime>('first_hit')?.toLocal();
+      final last = row.readNullable<DateTime>('last_hit')?.toLocal();
+      if (miss != null && row.read<int>('hits') < recoveryTarget) {
+        recovering.add(id);
+      }
+      if (last != null || miss != null) lastReviewed[id] = last ?? miss!;
+      if (first != null &&
+          last != null &&
+          (first.year != last.year ||
+              first.month != last.month ||
+              first.day != last.day)) {
+        qualified.add(id);
+      }
+    }
     final autoLevels = level.isAuto
         ? await AutoLevelStore(db).loadForCountries(known)
         : const <String, AutoLevel>{};
@@ -205,13 +232,6 @@ class DailyPlanner {
     bool isCardActive(MemoryCard card) =>
         _skill(card).level == activeLevelFor(card);
 
-    final lastReviewed = <String, DateTime>{};
-    for (final review in appliedReviews) {
-      final last = lastReviewed[review.skillId];
-      if (last == null || review.reviewedAt.isAfter(last)) {
-        lastReviewed[review.skillId] = review.reviewedAt;
-      }
-    }
     final cards = allCards
         .where(
           (c) =>
@@ -227,9 +247,11 @@ class DailyPlanner {
     };
     final scheduler = MemoryScheduler();
     // Demoted cards first, then recovering hard skills, then weakest memory.
-    double priority(MemoryCard card) => demotedDueIds.contains(card.id)
+    final scores = <String, double>{};
+    double priority(MemoryCard card) =>
+        scores[card.id] ??= demotedDueIds.contains(card.id)
         ? -2
-        : recovering.containsKey(card.id)
+        : recovering.contains(card.id)
         ? -1
         : scheduler.retrievability(card.state, now);
     bool coveredByStronger(MemoryCard card) =>
@@ -309,7 +331,7 @@ class DailyPlanner {
                       c.state != null &&
                       c.due != null &&
                       c.due!.isAfter(now.toUtc()) &&
-                      !recovering.containsKey(c.id) &&
+                      !recovering.contains(c.id) &&
                       (lastReviewed[c.id] == null ||
                           now.toUtc().difference(lastReviewed[c.id]!) >=
                               const Duration(hours: 20)),
@@ -365,49 +387,61 @@ class DailyPlanner {
     );
   }
 
-  /// Target country → the country most often given instead of it, once the
+  /// Category and target → the country most often given instead of it, once the
   /// same wrong answer happened [confusionThreshold] times since the last
   /// full recovery (3 consecutive graded hits). Map guesses and flag names
   /// are reliable; a typed capital does not name a country.
   Future<Map<String, String>> confusions(
     Catalog catalog,
-    FlagCatalog? flags,
-  ) async {
+    FlagCatalog? flags, {
+    Iterable<MemoryCard>? selected,
+  }) async {
     final known = catalog.countries.map((c) => c.id).toSet();
-    final appliedReviews = await (db.select(
+    final targets =
+        selected
+            ?.where((c) => c.topic != 'capitals')
+            .map((c) => c.countryId)
+            .toSet() ??
+        known;
+    if (targets.isEmpty) return {};
+    final relevant = selected == null
+        ? [for (final id in targets) ...Skill.allFor(id, capitals: false)]
+        : [
+            for (final card in selected)
+              if (card.topic != 'capitals')
+                for (final level in LearningDifficulty.fixed)
+                  Skill(_skill(card).category, card.countryId, level),
+          ];
+    final reviews = await (db.select(
       db.memoryReviews,
-    )..where((r) => r.applied.equals(true))).get();
-    final recovery = analyzeRecovery(appliedReviews);
-    final lastRecoveredAt = <(String, String), DateTime>{};
+    )..where((r) => r.skillId.isIn(relevant.map((s) => s.id)))).get();
+    final recovery = analyzeRecovery(reviews);
+    final lastRecoveredAt = <String, DateTime>{};
     for (final MapEntry(key: skillId, value: at)
         in recovery.lastRecoveredAt.entries) {
       final parts = skillId.split(':');
       if (parts.length != 3 || !known.contains(parts[1])) continue;
-      final key = (parts[0], parts[1]);
+      final key = Skill.parse(skillId).entryId;
       final prev = lastRecoveredAt[key];
       if (prev == null || at.isAfter(prev)) lastRecoveredAt[key] = at;
     }
     final practiceKeys = {
-      for (final r
-          in await (db.select(db.memoryReviews)..where(
-                (r) => r.origin.isIn([
-                  ReviewOrigin.retry.name,
-                  ReviewOrigin.scaffold.name,
-                  ReviewOrigin.contrast.name,
-                  ReviewOrigin.assisted.name,
-                ]),
-              ))
-              .get())
-        (r.sessionId, r.questionIndex),
+      for (final r in reviews)
+        if (ReviewOrigin.fromDb(r.origin).isPractice)
+          (r.sessionId, r.questionIndex),
     };
     final counts = <(String, String), int>{};
-    void add(String target, String partner) {
+    void add(Attempt attempt, String partner, DateTime at) {
+      final target = attempt.countryId;
       if (target == partner ||
           !known.contains(target) ||
           !known.contains(partner)) {
         return;
       }
-      counts.update((target, partner), (n) => n + 1, ifAbsent: () => 1);
+      final key = Skill.of(attempt.topic, target, attempt.difficulty).entryId;
+      final recovered = lastRecoveredAt[key];
+      if (recovered != null && !at.isAfter(recovered)) return;
+      counts.update((key, partner), (n) => n + 1, ifAbsent: () => 1);
     }
 
     final guesses =
@@ -421,7 +455,7 @@ class DailyPlanner {
               ),
             ])..where(
               db.mapGuesses.correct.equals(false) &
-                  db.attempts.countryId.isIn(known),
+                  db.attempts.countryId.isIn(targets),
             ))
             .get();
     for (final row in guesses) {
@@ -430,9 +464,7 @@ class DailyPlanner {
       if (practiceKeys.contains((attempt.sessionId, attempt.questionIndex))) {
         continue;
       }
-      final recovered = lastRecoveredAt[(attempt.topic, attempt.countryId)];
-      if (recovered != null && !guess.guessedAt.isAfter(recovered)) continue;
-      add(attempt.countryId, guess.selectedCountryId);
+      add(attempt, guess.selectedCountryId, guess.guessedAt);
     }
     if (flags != null) {
       final byName = {
@@ -445,7 +477,7 @@ class DailyPlanner {
                 (a) =>
                     a.topic.equals('flags') &
                     a.correct.equals(false) &
-                    a.countryId.isIn(known),
+                    a.countryId.isIn(targets),
               ))
               .get();
       for (final attempt in wrong) {
@@ -456,12 +488,8 @@ class DailyPlanner {
         if (practiceKeys.contains((attempt.sessionId, attempt.questionIndex))) {
           continue;
         }
-        final recovered = lastRecoveredAt[('flags', attempt.countryId)];
-        if (recovered != null && !attempt.answeredAt.isAfter(recovered)) {
-          continue;
-        }
         final partner = byName[normalizeAnswer(attempt.answer)];
-        if (partner != null) add(attempt.countryId, partner);
+        if (partner != null) add(attempt, partner, attempt.answeredAt);
       }
     }
     final best = <String, (String, int)>{};
@@ -487,7 +515,8 @@ void addContrasts(
     if (added == maxContrastsPerSeries) break;
     final question = questions[i];
     final topic = question['topic'] as String;
-    final partner = confusions[question['country_id']];
+    final partner =
+        confusions[Skill.parse(question['skill_id'] as String).entryId];
     if (partner == null ||
         topic == 'capitals' ||
         (topic == 'flags' && flags == null) ||
@@ -534,6 +563,7 @@ void addContrasts(
       'skill_id': Skill.of(topic, partner, difficulty).id,
       'country_id': partner,
       'origin': ReviewOrigin.contrast.name,
+      'contrast_target': question['country_id'],
     });
     added++;
     i++;

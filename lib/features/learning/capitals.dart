@@ -12,6 +12,7 @@ enum CapitalDifficulty { choice, firstLetter, write }
 class CapitalFact {
   CapitalFact.fromJson(Map<String, dynamic> json)
     : countryId = json['country_id'] as String,
+      conflicts = (json['conflicts'] as List? ?? const []).cast<String>(),
       name = json['name'] as String,
       aliases = (json['aliases'] as List).cast<String>(),
       prompt = json['prompt'] as String? ?? 'Jaka jest stolica tego państwa?',
@@ -20,7 +21,7 @@ class CapitalFact {
 
   final String countryId;
   final String name;
-  final List<String> aliases;
+  final List<String> aliases, conflicts;
   final String prompt;
   final String note;
   final int sourcePage;
@@ -30,6 +31,7 @@ class CapitalFact {
     'country_id': countryId,
     'name': name,
     'aliases': aliases,
+    if (conflicts.isNotEmpty) 'conflicts': conflicts,
     'prompt': prompt,
     'note': note,
     'source_page': sourcePage,
@@ -73,7 +75,16 @@ class CapitalCatalog {
     if (options.toSet().length != 4) {
       throw StateError('Niejednoznaczne odpowiedzi');
     }
-    return CapitalQuestion(fact, options);
+    return CapitalQuestion(
+      CapitalFact.fromJson({
+        ...fact.toJson(),
+        'conflicts': conflictingNames(
+          accepted,
+          facts.expand((f) => [f.name, ...f.aliases]),
+        ),
+      }),
+      options,
+    );
   }).toList();
 
   static Future<CapitalCatalog> load({
@@ -124,19 +135,24 @@ class AnswerEvaluation {
 }
 
 AnswerEvaluation evaluateCapitalAnswer(String input, CapitalFact fact) {
-  return evaluateTextAnswer(input, [fact.name, ...fact.aliases]);
+  return evaluateTextAnswer(input, [
+    fact.name,
+    ...fact.aliases,
+  ], conflicts: fact.conflicts);
 }
 
 AnswerEvaluation evaluateTextAnswer(
   String input,
-  List<String> acceptedAnswers,
-) {
+  List<String> acceptedAnswers, {
+  Iterable<String> conflicts = const [],
+}) {
   final answer = normalizeAnswer(input);
   if (answer.isEmpty || answer.length > 100) {
     return const AnswerEvaluation(false);
   }
   final accepted = acceptedAnswers.map(normalizeAnswer).toList();
   if (accepted.contains(answer)) return const AnswerEvaluation(true);
+  if (conflicts.contains(answer)) return const AnswerEvaluation(false);
   final typo = accepted.any((expected) => _editDistance(answer, expected) == 1);
   return AnswerEvaluation(typo, typoAccepted: typo);
 }
@@ -165,6 +181,18 @@ AnswerEvaluation evaluateTextAnswer(
   }
   return (prefixed, prefixedEval);
 }
+
+// Persist only the other names that could actually be mistaken for a typo.
+List<String> conflictingNames(Set<String> accepted, Iterable<String> names) =>
+    names
+        .map(normalizeAnswer)
+        .toSet()
+        .where(
+          (name) =>
+              !accepted.contains(name) &&
+              accepted.any((a) => _editDistance(name, a) == 1),
+        )
+        .toList();
 
 // Optimal string alignment: insertion, deletion, substitution or ONE adjacent swap.
 int _editDistance(String a, String b) {

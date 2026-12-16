@@ -36,9 +36,9 @@ def fetch(url):
 
 
 def check():
-    content = json.loads(CONTENT.read_text())
-    manifest = json.loads(MANIFEST.read_text())
-    countries = json.loads((ROOT / 'assets/content/countries.json').read_text())['countries']
+    content = json.loads(CONTENT.read_text(encoding='utf-8'))
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
+    countries = json.loads((ROOT / 'assets/content/countries.json').read_text(encoding='utf-8'))['countries']
     flags = content['flags']
     assert content['version'] == VERSION and content['source'] == BASE
     assert manifest['source'] == BASE and manifest['natural_earth_sha256'] == NE_SHA
@@ -64,7 +64,7 @@ def check():
         paths.add(source_path)
         paths.add(f['asset_path'])
     assert set(manifest['files']) == paths | {'assets/content/flags.json'}
-    assert {str(p.relative_to(ROOT)) for p in (ROOT / DIR).glob('*.png')} == {p for p in paths if p.endswith('.png')}
+    assert {p.relative_to(ROOT).as_posix() for p in (ROOT / DIR).glob('*.png')} == {p for p in paths if p.endswith('.png')}
     assert next(f for f in flags if f['country_id'] == 'KOS')['source_iso2'] == 'XK'
     print(f'Validated {len(flags)} flags, hashes and PNG dimensions offline')
 
@@ -75,7 +75,7 @@ def build():
     geo = json.loads(ne_data)
     names_data = fetch(f'{BASE}/countries.json')
     names = json.loads(names_data)
-    countries = json.loads((ROOT / 'assets/content/countries.json').read_text())['countries']
+    countries = json.loads((ROOT / 'assets/content/countries.json').read_text(encoding='utf-8'))['countries']
     mapping = {}
     for feature in geo['features']:
         p = feature['properties']
@@ -143,12 +143,12 @@ def build():
         flags.append({'country_id': c['id'], 'country_name': c['name'], 'aliases': [],
                       'asset_path': path, 'source_iso2': iso, 'source_sha256': digest(source), 'sha256': digest(data),
                       'status': 'verified', 'verified_at': '2026-11-13'})
-    CONTENT.write_text(json.dumps({'version': VERSION, 'source': BASE, 'flags': flags}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    CONTENT.write_text(json.dumps({'version': VERSION, 'source': BASE, 'flags': flags}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     files['assets/content/flags.json'] = digest(CONTENT.read_bytes())
     MANIFEST.write_text(json.dumps({'source': BASE, 'source_commit': COMMIT, 'countries_sha256': digest(names_data),
                                     'renderer': {'librsvg': '.'.join(str(ctypes.c_uint.in_dll(rsvg, key).value) for key in ['rsvg_major_version','rsvg_minor_version','rsvg_micro_version']), 'cairo': cairo.cairo_version_string().decode()},
                                     'natural_earth_source': NE, 'natural_earth_sha256': NE_SHA,
-                                    'files': files}, ensure_ascii=False, indent=2) + '\n')
+                                    'files': files}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     check()
 
 

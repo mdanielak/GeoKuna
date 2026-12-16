@@ -134,6 +134,11 @@ class AutoLevelStore {
             hitStreak: existing.hitStreak,
             dueNow: existing.dueNow,
           );
+    // A queued retry still has the old format after a demotion.
+    if (existing != null &&
+        current.level != Skill.of(topic, countryId, difficulty).level) {
+      return null;
+    }
     final transition = stepAutoLevel(current, correct: correct);
     await db
         .into(db.autoLevels)

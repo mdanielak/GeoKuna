@@ -37,7 +37,7 @@ def norm(text):
 
 
 def capitals(area):
-    return json.loads((ROOT / 'assets/content' / AREAS[area]).read_text())['capitals']
+    return json.loads((ROOT / 'assets/content' / AREAS[area]).read_text(encoding='utf-8'))['capitals']
 
 
 def build(src):
@@ -68,12 +68,12 @@ def build(src):
         'source': {'name': 'Natural Earth 1:10m populated places, NAME_EN', 'url': PLACES[1],
                    'sha256': PLACES[2]},
         'names': names,
-    }, ensure_ascii=False, indent=2) + '\n')
+    }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     check()
 
 
 def check():
-    data = json.loads(OUTPUT.read_text())
+    data = json.loads(OUTPUT.read_text(encoding='utf-8'))
     assert data['source']['sha256'] == PLACES[2]
     count = 0
     for area, by_id in data['names'].items():

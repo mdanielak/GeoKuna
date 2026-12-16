@@ -46,6 +46,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
 
   /// Choice in the A–D practice after „Nie wiem, pomóż” (never saved).
   String? _practicePick;
+  bool _showHelpSolution = false;
 
   @override
   void didUpdateWidget(TextQuizView oldWidget) {
@@ -55,6 +56,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
       _controller.clear();
       _selected = null;
       _practicePick = null;
+      _showHelpSolution = false;
     }
   }
 
@@ -91,7 +93,8 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
     // After „Nie wiem, pomóż” notes and facts wait for the A–D choice:
     // they could give the answer away.
     final revealed =
-        attempt != null && (!session.gaveUpCurrent || _practicePick != null);
+        attempt != null &&
+        (!session.gaveUpCurrent || _practicePick != null || _showHelpSolution);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 760),
@@ -184,6 +187,10 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                             ? widget.catalog.continent.areaSubject
                             : widget.catalog.continent.capitalSubject,
                       ),
+                    if (attempt != null &&
+                        session.isContrastAt(session.index) &&
+                        flag)
+                      _contrastFlags(session),
                     if (revealed)
                       InsightNote(catalog: widget.catalog, session: session),
                     if (revealed && widget.trivia != null)
@@ -206,12 +213,23 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     FilledButton(
-                      onPressed: widget.busy || !_canSubmit ? null : _submit,
+                      onPressed: widget.busy || !_canSubmit
+                          ? null
+                          : attempt != null &&
+                                session.gaveUpCurrent &&
+                                _practicePick == null &&
+                                !_showHelpSolution
+                          ? () => setState(() => _showHelpSolution = true)
+                          : _submit,
                       child: Text(
                         widget.busy
                             ? 'Zapisuję…'
                             : attempt == null
                             ? 'Sprawdź odpowiedź'
+                            : session.gaveUpCurrent &&
+                                  _practicePick == null &&
+                                  !_showHelpSolution
+                            ? 'Pokaż odpowiedź'
                             : session.index == session.countryIds.length - 1
                             ? 'Zobacz wynik'
                             : 'Następne pytanie',
@@ -266,73 +284,94 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Wybierz poprawną odpowiedź:'),
-        const SizedBox(height: 12),
-        ChoiceOptionList(
-          options: options,
-          selected: pick,
-          enabled: pick == null,
-          onChanged: (value) {
-            if (pick == null) setState(() => _practicePick = value);
-          },
-        ),
-        if (pick != null) ...[
-          Semantics(
-            liveRegion: true,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: right ? colors.correctContainer : colors.wrongContainer,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    right ? Icons.check_circle_outline : Icons.cancel_outlined,
-                    color: right
-                        ? colors.onCorrectContainer
-                        : colors.onWrongContainer,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
+        if (_showHelpSolution && pick == null)
+          AnswerFeedback(
+            correct: false,
+            typoAccepted: false,
+            answer: '',
+            solution: solution,
+            note: note,
+            subject: subject,
+          )
+        else ...[
+          const Text('Wybierz poprawną odpowiedź:'),
+          const SizedBox(height: 4),
+          Text(
+            'To ćwiczenie nie zmienia oceny ani wyniku wyprawy.',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 12),
+          ChoiceOptionList(
+            options: options,
+            selected: pick,
+            enabled: pick == null,
+            correctAnswer: pick == null ? null : solution,
+            onChanged: (value) {
+              if (pick == null) setState(() => _practicePick = value);
+            },
+          ),
+          if (pick != null) ...[
+            Semantics(
+              liveRegion: true,
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: right
+                      ? colors.correctContainer
+                      : colors.wrongContainer,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
                       right
-                          ? 'Dobrze! $subject: $solution.'
-                          : 'Poprawna odpowiedź: $solution.',
-                      style: TextStyle(
-                        color: right
-                            ? colors.onCorrectContainer
-                            : colors.onWrongContainer,
+                          ? Icons.check_circle_outline
+                          : Icons.cancel_outlined,
+                      color: right
+                          ? colors.onCorrectContainer
+                          : colors.onWrongContainer,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        right
+                            ? 'Dobrze! $subject: $solution.'
+                            : 'Poprawna odpowiedź: $solution.',
+                        style: TextStyle(
+                          color: right
+                              ? colors.onCorrectContainer
+                              : colors.onWrongContainer,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (note.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Card.filled(
-                margin: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.info_outline,
-                        size: 20,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(child: Text(note)),
-                    ],
-                  ),
+                  ],
                 ),
               ),
             ),
+            if (note.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Card.filled(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.info_outline,
+                          size: 20,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(child: Text(note)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ],
       ],
     );
@@ -420,6 +459,71 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
       ],
     );
   }
+
+  Widget _contrastFlags(LearningSession session) {
+    final catalog = ref.watch(flagsProvider).asData?.value;
+    final targetId = session.contrastTargetId;
+    if (catalog == null || targetId == null) return const SizedBox.shrink();
+    final target = catalog.facts.where((fact) => fact.countryId == targetId);
+    final partner = session.flagQuestionAt(session.index);
+    if (target.isEmpty) return const SizedBox.shrink();
+    final original = target.first;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Semantics(
+        container: true,
+        label:
+            'Porównanie flag: ${original.countryName} i ${partner.countryName}',
+        child: Card.filled(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Porównaj te flagi',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _FlagComparisonItem(
+                        name: original.countryName,
+                        assetPath: original.assetPath,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _FlagComparisonItem(
+                        name: partner.countryName,
+                        assetPath: partner.assetPath,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FlagComparisonItem extends StatelessWidget {
+  const _FlagComparisonItem({required this.name, required this.assetPath});
+  final String name;
+  final String assetPath;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      FlagFrame(assetPath: assetPath, semanticLabel: 'Flaga $name', height: 72),
+      const SizedBox(height: 6),
+      Text(name, textAlign: TextAlign.center),
+    ],
+  );
 }
 
 String _capitalized(String text) =>

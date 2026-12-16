@@ -481,10 +481,12 @@ class _StreakReward extends StatelessWidget {
             horizontal: 16,
             vertical: 8,
           ),
-          leading: Icon(
-            Icons.local_fire_department,
-            color: colors.streak,
-            size: 36,
+          leading: Image.asset(
+            'assets/v2/pose_record.webp',
+            width: 52,
+            height: 52,
+            cacheWidth: 156,
+            excludeFromSemantics: true,
           ),
           title: Text('Nagroda: $days dni z rzędu!'),
           subtitle: Text(

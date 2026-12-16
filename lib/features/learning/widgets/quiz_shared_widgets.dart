@@ -117,6 +117,7 @@ class ChoiceOptionList extends StatelessWidget {
     required this.enabled,
     required this.onChanged,
     this.boldSelected = false,
+    this.correctAnswer,
   });
 
   final List<String> options;
@@ -124,6 +125,7 @@ class ChoiceOptionList extends StatelessWidget {
   final bool enabled;
   final ValueChanged<String?> onChanged;
   final bool boldSelected;
+  final String? correctAnswer;
 
   @override
   Widget build(BuildContext context) {
@@ -131,40 +133,75 @@ class ChoiceOptionList extends StatelessWidget {
     return RadioGroup<String>(
       groupValue: selected,
       onChanged: onChanged,
-      child: Column(
-        children: [
-          for (var i = 0; i < options.length; i++)
-            Card.filled(
-              margin: const EdgeInsets.only(bottom: 10),
-              color: selected == options[i]
-                  ? scheme.primaryContainer.withValues(alpha: .45)
-                  : null,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-                side: BorderSide(
-                  color: selected == options[i]
-                      ? scheme.primary
-                      : GeoTheme.border,
-                  width: selected == options[i] ? 2 : 1,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = MediaQuery.textScalerOf(context).scale(1);
+          final twoColumns = constraints.maxWidth >= 600 && scale < 1.5;
+          final itemWidth = twoColumns
+              ? (constraints.maxWidth - 10) / 2
+              : constraints.maxWidth;
+          return Wrap(
+            spacing: 10,
+            runSpacing: 0,
+            children: [
+              for (var i = 0; i < options.length; i++)
+                SizedBox(
+                  width: itemWidth,
+                  child: Card.filled(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    color: correctAnswer != null && options[i] == correctAnswer
+                        ? GeoColors.of(context).correctContainer
+                        : selected == options[i] && correctAnswer != null
+                        ? GeoColors.of(context).wrongContainer
+                        : selected == options[i]
+                        ? scheme.primaryContainer.withValues(alpha: .45)
+                        : null,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      side: BorderSide(
+                        color:
+                            correctAnswer != null && options[i] == correctAnswer
+                            ? GeoColors.of(context).onCorrectContainer
+                            : selected == options[i] && correctAnswer != null
+                            ? GeoColors.of(context).onWrongContainer
+                            : selected == options[i]
+                            ? scheme.primary
+                            : GeoTheme.border,
+                        width:
+                            selected == options[i] ||
+                                (correctAnswer != null &&
+                                    options[i] == correctAnswer)
+                            ? 2
+                            : 1,
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: RadioListTile<String>(
+                      value: options[i],
+                      enabled: enabled,
+                      title: Text(
+                        '${String.fromCharCode(65 + i)}. ${options[i]}${correctAnswer != null && options[i] == correctAnswer
+                            ? ' ✓'
+                            : correctAnswer != null && selected == options[i] && selected != correctAnswer
+                            ? ' ✕'
+                            : ''}',
+                        style: boldSelected
+                            ? TextStyle(
+                                fontWeight:
+                                    selected == options[i] ||
+                                        (correctAnswer != null &&
+                                            options[i] == correctAnswer)
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: RadioListTile<String>(
-                value: options[i],
-                enabled: enabled,
-                title: Text(
-                  '${String.fromCharCode(65 + i)}. ${options[i]}',
-                  style: boldSelected
-                      ? TextStyle(
-                          fontWeight: selected == options[i]
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                        )
-                      : null,
-                ),
-              ),
-            ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

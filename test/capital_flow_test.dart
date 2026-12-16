@@ -119,6 +119,8 @@ void main() {
           await tester.tap(
             find.text('${String.fromCharCode(65 + index)}. Warszawa'),
           );
+          await tester.pump();
+          expect(find.textContaining('✕'), findsNothing);
         } else {
           expect(find.text('Warszawa'), findsNothing);
           if (difficulty == CapitalDifficulty.firstLetter) {
@@ -229,6 +231,8 @@ void main() {
     await tester.tap(find.textContaining('. $wrong'));
     await tester.pumpAndSettle();
     expect(find.text('Poprawna odpowiedź: Warszawa.'), findsOneWidget);
+    expect(find.textContaining('$wrong ✕'), findsOneWidget);
+    expect(find.textContaining('Warszawa ✓'), findsOneWidget);
     expect(find.text('Ciekawostka'), findsOneWidget);
     expect((await db.select(db.attempts).get()), hasLength(1));
     await tester.ensureVisible(find.text('Zobacz wynik'));

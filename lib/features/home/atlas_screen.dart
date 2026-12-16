@@ -330,8 +330,7 @@ class _SelectedAreaCardState extends ConsumerState<_SelectedAreaCard> {
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     style: TextButton.styleFrom(
-                      minimumSize: const Size(48, 40),
-                      visualDensity: VisualDensity.compact,
+                      minimumSize: const Size(48, 48),
                     ),
                     onPressed: () => setState(() => _triviaIndex++),
                     icon: const Icon(Icons.refresh, size: 18),

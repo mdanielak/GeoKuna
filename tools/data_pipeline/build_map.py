@@ -111,9 +111,9 @@ def encoded(value):
 
 
 def check():
-    content = json.loads((ROOT / 'assets/content/countries.json').read_text())
-    geo = json.loads((ROOT / 'assets/maps/europe.geojson').read_text())
-    manifest = json.loads((ROOT / 'assets/content/manifest.json').read_text())
+    content = json.loads((ROOT / 'assets/content/countries.json').read_text(encoding='utf-8'))
+    geo = json.loads((ROOT / 'assets/maps/europe.geojson').read_text(encoding='utf-8'))
+    manifest = json.loads((ROOT / 'assets/content/manifest.json').read_text(encoding='utf-8'))
     expected = {row[0] for row in COUNTRIES}
     for rows in (content['countries'], geo['features']):
         ids = [row['id'] for row in rows]

@@ -12,6 +12,8 @@ import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import 'app_preferences.dart';
 import 'progress_backup.dart';
+import 'offline_materials_stub.dart'
+    if (dart.library.js_interop) 'offline_materials_web.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -24,6 +26,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late Continent _resetContinent;
   bool _busy = false;
   String? _error;
+  String? _backupStatus;
 
   @override
   void initState() {
@@ -39,13 +42,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _backupStatus = null;
     });
     try {
       final message = await action();
-      if (message != null && mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(message)));
-      }
+      if (message != null && mounted) setState(() => _backupStatus = message);
     } on BackupException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e, st) {
@@ -267,6 +268,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           ),
                           childrenPadding: const EdgeInsets.only(bottom: 8),
                           children: [
+                            const Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Text(
+                                'To wspólny plan dla wszystkich obszarów. Dodatkowa wyprawa może wprowadzić do 3 nowych pytań ponad plan. W pierwszej wyprawie tylko błędy zużywają limit.',
+                              ),
+                            ),
                             RadioGroup<DailyPace>(
                               groupValue: value.pace,
                               onChanged: (pace) {
@@ -344,6 +351,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                 ],
+                if (_backupStatus != null) ...[
+                  const SizedBox(height: 12),
+                  Semantics(liveRegion: true, child: Text(_backupStatus!)),
+                ],
                 const SizedBox(height: 28),
                 Card.filled(
                   margin: EdgeInsets.zero,
@@ -358,6 +369,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: () => context.push('/how-it-works'),
                   ),
                 ),
+                ...offlineMaterials(),
                 const SizedBox(height: 16),
                 Card.filled(
                   margin: EdgeInsets.zero,

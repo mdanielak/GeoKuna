@@ -325,8 +325,17 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
   }
 
   String _questionLabel(LearningSession session) {
-    final label = 'Pytanie ${session.index + 1} z ${session.countryIds.length}';
-    if (session.isRetryAt(session.index)) return '$label, powtórka błędu';
+    final retries = [
+      for (var i = 0; i < session.countryIds.length; i++)
+        if (session.isRetryAt(i)) i,
+    ];
+    final baseCount = session.countryIds.length - retries.length;
+    final questionNumber = [
+      for (var i = 0; i <= session.index; i++)
+        if (!session.isRetryAt(i)) i,
+    ].length;
+    final label = 'Pytanie $questionNumber z $baseCount';
+    if (session.isRetryAt(session.index)) return '$label · powtórka błędu';
     if (session.isScaffoldAt(session.index)) return '$label, z podpowiedzią';
     if (session.isContrastAt(session.index)) {
       return '$label, para do porównania';

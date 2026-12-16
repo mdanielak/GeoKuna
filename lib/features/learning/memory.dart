@@ -41,7 +41,6 @@ class MemoryScheduler {
     required bool correct,
     required DateTime now,
     bool typo = false,
-    ReviewOrigin? origin,
   }) {
     final card = previousState == null
         ? fsrs.Card(cardId: fsrsCardId(skillId), due: now.toUtc())
@@ -50,13 +49,11 @@ class MemoryScheduler {
         card.lastReview != null && card.lastReview!.isAfter(now.toUtc())
         ? card.lastReview!
         : now.toUtc();
-    // Unaided recall right at first sight (or a hit in the placement check)
+    // Unaided recall right at first sight
     // means the fact is already known: skip the short learning steps.
     final difficulty = SkillDifficulty.fromDb(skillId.split(':').last);
     final knownAtFirstSight =
-        previousState == null &&
-        correct &&
-        (difficulty.isRecall || origin == ReviewOrigin.placement);
+        previousState == null && correct && difficulty.isRecall;
     // An accepted typo is correct but less certain: one grade lower.
     final rating = !correct
         ? fsrs.Rating.again
@@ -169,7 +166,6 @@ class MemoryStore {
         correct: attempt.correct,
         now: attempt.answeredAt,
         typo: attempt.typoAccepted,
-        origin: parsedOrigin,
       );
       await (db.update(db.memoryCards)..where((c) => c.id.equals(id))).write(
         MemoryCardsCompanion(

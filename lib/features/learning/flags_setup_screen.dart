@@ -17,7 +17,6 @@ class FlagsSetupScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final continent = ref.watch(selectedContinentProvider);
-    final symbolLower = continent.symbolLabel.toLowerCase();
     return Scaffold(
       appBar: regionAppBar(
         context,
@@ -78,7 +77,7 @@ class FlagsSetupScreen extends ConsumerWidget {
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
-                                      '${flags.facts.length} ${continent == Continent.poland ? 'herbów' : 'flag'} · lokalne grafiki · 10 pytań',
+                                      '${flags.facts.length} ${continent == Continent.poland ? 'herbów' : 'flag'} · 10 pytań w rundzie',
                                     ),
                                     const SizedBox(height: 16),
                                     Card.filled(
@@ -114,8 +113,10 @@ class FlagsSetupScreen extends ConsumerWidget {
                                       ),
                                       child: Text(
                                         pending
-                                            ? 'Wznów quiz: ${continent.symbolsLabel.toLowerCase()}'
-                                            : 'Rozpocznij quiz: ${continent.symbolsLabel.toLowerCase()}',
+                                            ? 'Wznów: ${continent == Continent.poland ? 'herby' : 'Rozpoznawaj flagi'}'
+                                            : continent == Continent.poland
+                                            ? 'Rozpoznawaj herby'
+                                            : 'Rozpoznawaj flagi',
                                       ),
                                     ),
                                     const SizedBox(height: 28),
@@ -139,8 +140,8 @@ class FlagsSetupScreen extends ConsumerWidget {
                                       icon: const Icon(Icons.public),
                                       label: Text(
                                         pendingMap
-                                            ? 'Wznów: $symbolLower na mapie'
-                                            : 'Rozpocznij: $symbolLower na mapie',
+                                            ? 'Wznów: Wskaż na mapie'
+                                            : 'Wskaż na mapie',
                                       ),
                                     ),
                                   ],

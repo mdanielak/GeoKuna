@@ -60,6 +60,11 @@ Prompty i ścieżki: `output/imagegen/kuna-emotions/PROMPTS.md`.
 Kolejne cztery warianty emocji wybrano na podstawie plansz 2 i 2B; pliki
 produkcyjne i pełne prompty: [katalog promptów](output/imagegen/kuna-production-2b/PROMPTS.md).
 
+64 sezonowe ilustracje regionów, 8 całorocznych i 9 póz kuny w `assets/v2/` wygenerowano
+w ImageGen na podstawie `banner_europa_2.webp`. [Prompty](output/imagegen/sezony/PROMPTS.txt)
+podają numer w galerii i nazwę zadania. W ramach pary sezonowej warianty
+1 i 2 w aplikacji odpowiadają kolejności w galerii.
+
 ### Ciekawostki o krajach
 
 Część faktów opracowano na podstawie historycznych profili CIA World Factbook,

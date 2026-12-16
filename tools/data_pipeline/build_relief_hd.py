@@ -145,7 +145,7 @@ def sample(image, bounds, z, x, y, resample):
 def water_features(water_dir):
     lines, polygons = [], []
     for name in WATER:
-        for f in json.loads((water_dir / f'{name}.geojson').read_text())['features']:
+        for f in json.loads((water_dir / f'{name}.geojson').read_text(encoding='utf-8'))['features']:
             g = f['geometry']
             if not g:
                 continue
@@ -236,7 +236,7 @@ def build(ne_zip, dem_dir, water_dir):
         'verified_at': VERIFIED,
         'tiles_sha256': tiles_digest(),
     }
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     check()
 
 
@@ -248,7 +248,7 @@ def tiles_digest():
 
 
 def check():
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     assert manifest['regions'] == {r: {'bounds_wsen': list(b), 'zooms': list(z)} for r, (b, z) in REGIONS.items()}
     assert manifest['sources']['natural_earth_raster']['sha256'] == base.SOURCE_SHA
     assert all(manifest['sources']['etopo_2022_15s']['sha256'][k] == v for k, v in DEM_SHA.items())

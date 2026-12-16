@@ -14,7 +14,7 @@ MANIFEST = ROOT / 'assets/content/capitals_manifest.json'
 
 
 def validate(data):
-    countries = json.loads((ROOT / 'assets/content/countries.json').read_text())['countries']
+    countries = json.loads((ROOT / 'assets/content/countries.json').read_text(encoding='utf-8'))['countries']
     facts = data['capitals']
     assert len(facts) == len({f['id'] for f in facts}) == len(countries)
     assert {f['country_id'] for f in facts} == {c['id'] for c in countries}
@@ -36,10 +36,10 @@ def validate(data):
 
 
 def check():
-    data = json.loads(OUTPUT.read_text())
+    data = json.loads(OUTPUT.read_text(encoding='utf-8'))
     validate(data)
-    assert data == json.loads(CURATED.read_text()), 'Curated and bundled facts differ'
-    manifest = json.loads(MANIFEST.read_text())
+    assert data == json.loads(CURATED.read_text(encoding='utf-8')), 'Curated and bundled facts differ'
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     assert manifest['source_sha256'] == data['source']['sha256']
     for path, digest in manifest['files'].items():
         assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
@@ -47,7 +47,7 @@ def check():
 
 
 def build(pdf):
-    data = json.loads(CURATED.read_text())
+    data = json.loads(CURATED.read_text(encoding='utf-8'))
     validate(data)
     assert hashlib.sha256(Path(pdf).read_bytes()).hexdigest() == data['source']['sha256']
     text = subprocess.check_output(['pdftotext', '-layout', str(pdf), '-']).decode()
@@ -57,11 +57,11 @@ def build(pdf):
         assert re.search(r'^stol\. ' + re.escape(fact['name']) + r'(?:,| ndm\.|;)', page, re.M), fact['id']
         for alias in fact['aliases']:
             assert alias in page, (fact['id'], alias)
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     files = [OUTPUT, CURATED]
     manifest = {'source_sha256': data['source']['sha256'], 'files': {
-        str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in files}}
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + '\n')
+        path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in files}}
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
     check()
 
 

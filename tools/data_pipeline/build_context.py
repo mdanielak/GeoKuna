@@ -51,7 +51,7 @@ def digest(path):
 
 
 def quiz_ids(content):
-    return {c['id'] for c in json.loads((ROOT / content).read_text())['countries']}
+    return {c['id'] for c in json.loads((ROOT / content).read_text(encoding='utf-8'))['countries']}
 
 
 def build(source):
@@ -78,20 +78,20 @@ def build(source):
                                  'geometry': {'type': 'MultiPolygon', 'coordinates': clipped}})
         path = DEST / f'{region}.geojson'
         path.write_bytes(build_map.encoded({'type': 'FeatureCollection', 'features': selected}))
-        files[str(path.relative_to(ROOT))] = digest(path)
+        files[path.relative_to(ROOT).as_posix()] = digest(path)
     manifest = {'source': SOURCE_URL, 'source_sha256': SOURCE_SHA, 'files': files}
     (DEST / 'manifest.json').write_bytes(build_map.encoded(manifest))
     check()
 
 
 def check():
-    manifest = json.loads((DEST / 'manifest.json').read_text())
+    manifest = json.loads((DEST / 'manifest.json').read_text(encoding='utf-8'))
     assert manifest['source_sha256'] == SOURCE_SHA
     total = 0
     for region, (window, content) in REGIONS.items():
         path = DEST / f'{region}.geojson'
-        assert manifest['files'][str(path.relative_to(ROOT))] == digest(path), region
-        features = json.loads(path.read_text())['features']
+        assert manifest['files'][path.relative_to(ROOT).as_posix()] == digest(path), region
+        features = json.loads(path.read_text(encoding='utf-8'))['features']
         ids = {f['id'] for f in features}
         assert not (ids & quiz_ids(content)) - ALWAYS, (region, 'quiz target in context')
         west, south, east, north = window

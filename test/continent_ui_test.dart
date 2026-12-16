@@ -46,8 +46,9 @@ void main() {
     expect(find.text('Europa'), findsOneWidget);
     expect(find.textContaining('Europa · '), findsOneWidget);
     expect(find.text('0 dni'), findsOneWidget);
-    // Reserved questions elsewhere are not announced on Today.
-    expect(find.textContaining('rozpoczętej wyprawie'), findsNothing);
+    // Explain why new cards are unavailable before suggesting tomorrow.
+    expect(find.textContaining('wyprawie w innym obszarze'), findsOneWidget);
+    expect(find.textContaining('pojawią się jutro'), findsNothing);
     expect(
       tester
           .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Europa'))

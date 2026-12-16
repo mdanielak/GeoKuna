@@ -101,7 +101,8 @@ class SessionRepository {
                       db.attempts.questionIndex.equalsExp(
                         db.mapGuesses.questionIndex,
                       ) &
-                      db.attempts.countryId.equals(session.targetId),
+                      db.attempts.countryId.equals(session.targetId) &
+                      db.attempts.topic.equals(session.topicAt(index)),
                 ),
               ])
               .get();
@@ -355,9 +356,10 @@ class SessionRepository {
       return (due ? 1 : 3, r);
     }
 
+    final ranks = {for (final id in order) id: rank(id)};
     order.sort((a, b) {
-      final (ta, ra) = rank(a);
-      final (tb, rb) = rank(b);
+      final (ta, ra) = ranks[a]!;
+      final (tb, rb) = ranks[b]!;
       if (ta != tb) return ta.compareTo(tb);
       if (ra != rb) return ra.compareTo(rb);
       return tieBreak[a]!.compareTo(tieBreak[b]!);
@@ -795,7 +797,11 @@ class SessionRepository {
           },
         )
         .toList();
-    addContrasts(questions, await _planner.confusions(catalog, flags), flags);
+    addContrasts(
+      questions,
+      await _planner.confusions(catalog, flags, selected: plan.cards),
+      flags,
+    );
     final id = const Uuid().v4();
     await db
         .into(db.sessions)

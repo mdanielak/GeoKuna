@@ -42,6 +42,9 @@ class LearningSession {
   bool get completed => row.completedAt != null;
   int get index => row.currentIndex;
   bool get isDaily => row.topic == QuizTopic.daily.name;
+  String? get contrastTargetId => isContrastAt(index)
+      ? _questions[index]['contrast_target'] as String?
+      : null;
 
   /// „Przećwicz dzisiejsze błędy” rather than a regular expedition.
   bool get isErrorsPractice =>

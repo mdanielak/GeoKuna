@@ -95,7 +95,7 @@ def build(region, src):
     global SRC
     SRC = src
     capitals_path, flags_path, png_dir, svg_dir, manifest_path = paths(region)
-    countries = json.loads((ROOT / f'assets/content/{region}/countries.json').read_text())['countries']
+    countries = json.loads((ROOT / f'assets/content/{region}/countries.json').read_text(encoding='utf-8'))['countries']
     if region == 'poland':
         act = src / stage1.SOURCES['act'][0]
         assert sha(act.read_bytes()) == stage1.SOURCES['act'][2]
@@ -111,7 +111,7 @@ def build(region, src):
         source = {'name': 'Natural Earth 1:10m populated places (Admin-1 capital); KSNG 2019 bez egzonimów',
                   'url': PLACES[1], 'sha256': PLACES[2]}
     stage1.write(capitals_path, {'version': f'{region}-capitals-0.1.0', 'source': source, 'capitals': capitals})
-    commons = json.loads((src / 'commons.json').read_text())
+    commons = json.loads((src / 'commons.json').read_text(encoding='utf-8'))
     render, versions = build_region.renderer()
     svg_dir.mkdir(parents=True, exist_ok=True)
     png_dir.mkdir(parents=True, exist_ok=True)
@@ -125,7 +125,7 @@ def build(region, src):
         png = png_dir / f"{c['id'].lower()}.png"
         render(data, png)
         flags.append({'country_id': c['id'], 'country_name': c['name'], 'aliases': [],
-                      'asset_path': str(png.relative_to(ROOT)), 'source_url': COMMONS + meta['title'].replace(' ', '_'),
+                      'asset_path': png.relative_to(ROOT).as_posix(), 'source_url': COMMONS + meta['title'].replace(' ', '_'),
                       'source_license': meta['license'], 'source_timestamp': meta['timestamp'],
                       'source_sha256': sha(data), 'sha256': sha(png.read_bytes()),
                       'status': 'verified', 'verified_at': VERIFIED})
@@ -133,18 +133,18 @@ def build(region, src):
     stage1.write(flags_path, {'version': f'{region}-{kind}-0.1.0', 'source': COMMONS, 'flags': flags})
     files = [capitals_path, flags_path, *sorted(svg_dir.glob('*.svg')), *sorted(png_dir.glob('*.png'))]
     stage1.write(manifest_path, {'renderer': versions, 'verified_at': VERIFIED,
-                                 'files': {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in files}})
+                                 'files': {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in files}})
     check(region)
 
 
 def check(region):
     capitals_path, flags_path, png_dir, svg_dir, manifest_path = paths(region)
-    ids = {c['id'] for c in json.loads((ROOT / f'assets/content/{region}/countries.json').read_text())['countries']}
-    manifest = json.loads(manifest_path.read_text())
+    ids = {c['id'] for c in json.loads((ROOT / f'assets/content/{region}/countries.json').read_text(encoding='utf-8'))['countries']}
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     for path, digest in manifest['files'].items():
         assert sha((ROOT / path).read_bytes()) == digest, path
-    capitals = json.loads(capitals_path.read_text())['capitals']
-    flags = json.loads(flags_path.read_text())['flags']
+    capitals = json.loads(capitals_path.read_text(encoding='utf-8'))['capitals']
+    flags = json.loads(flags_path.read_text(encoding='utf-8'))['flags']
     assert {c['country_id'] for c in capitals} == ids == {f['country_id'] for f in flags}
     assert len({c['name'].casefold() for c in capitals}) == len(capitals)
     for fact in capitals:
@@ -160,7 +160,7 @@ def check(region):
         assert png.parent == png_dir and sha(png.read_bytes()) == f['sha256']
         with Image.open(io.BytesIO(png.read_bytes())) as im:
             assert im.format == 'PNG' and im.width == 500 and 0 < im.height <= 1000, f['country_id']
-    expected = {str(p.relative_to(ROOT)) for p in [capitals_path, flags_path, *svg_dir.glob('*.svg'), *png_dir.glob('*.png')]}
+    expected = {p.relative_to(ROOT).as_posix() for p in [capitals_path, flags_path, *svg_dir.glob('*.svg'), *png_dir.glob('*.png')]}
     assert set(manifest['files']) == expected
     print(f'OK {region}: {len(capitals)} capitals, {len(flags)} symbols, licences, checksums')
 

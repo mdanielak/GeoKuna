@@ -154,7 +154,7 @@ def build(archive):
         'regions': {r: {'tile_set': tile_set(r), 'bounds_wsen': list(b)} for r, b in REGIONS.items()},
         'tiles_sha256': tiles_digest(),
     }
-    (DEST / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    (DEST / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     check()
 
 
@@ -166,7 +166,7 @@ def tiles_digest():
 
 
 def check():
-    manifest = json.loads((DEST / 'manifest.json').read_text())
+    manifest = json.loads((DEST / 'manifest.json').read_text(encoding='utf-8'))
     assert manifest['source']['url'] == SOURCE_URL
     assert manifest['source']['sha256'] == SOURCE_SHA
     assert manifest['source']['license'] == 'public-domain'

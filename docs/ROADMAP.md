@@ -1,6 +1,13 @@
 # Stan i plan
 
-## Stan — 2026-12-14 (wersja 0.9.0)
+## Stan — 2026-12-16 (wersja 0.10.0, kompilacja 11)
+
+- Dziś ma po 11 ilustracji na obszar. W cyklu pięciu dni pojawiają się
+  trzy sceny całoroczne i dwie sezonowe, bez powtórzeń dzień po dniu.
+- Dziewięć nowych póz kuny, skróty treningów przed wyborem poziomu
+  i powrót do omówienia ostatniej odpowiedzi po przerwaniu sesji.
+- Czytelniejsze postępy, obsługa mapy klawiaturą i poprawki układu
+  na małych ekranach. Szczegóły w [audycie UI](AUDYT-UI-0.9.0.md).
 
 Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
 

@@ -61,7 +61,9 @@ class AnswerFeedback extends StatelessWidget {
               colors.wrongContainer,
               colors.onWrongContainer,
               Icons.cancel_outlined,
-              'Błędna odpowiedź.\nTwoja odpowiedź: $answer',
+              answer.isEmpty
+                  ? 'Błędna odpowiedź.\nNie podano odpowiedzi.'
+                  : 'Błędna odpowiedź.\nTwoja odpowiedź: $answer',
             ),
             const SizedBox(height: 8),
           ],

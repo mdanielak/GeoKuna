@@ -51,7 +51,7 @@ def fetch(url):
 
 def write_json(path, value, compact=False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':') if compact else None, indent=None if compact else 2) + '\n')
+    path.write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':') if compact else None, indent=None if compact else 2) + '\n', encoding='utf-8', newline='\n')
 
 
 def polygon_contains(feature, point):
@@ -166,7 +166,7 @@ def renderer():
 
 
 def build(pdf, source, places):
-    curated = json.loads(CURATED.read_text())
+    curated = json.loads(CURATED.read_text(encoding='utf-8'))
     verify_pdf(pdf, curated)
     ne_bytes = source.read_bytes() if source else fetch(NE_URL)
     assert sha(ne_bytes) == NE_SHA, 'Natural Earth checksum mismatch'
@@ -216,12 +216,12 @@ def build(pdf, source, places):
         image_path = FLAGDIR / (iso.lower() + '.png')
         render(data, image_path)
         flags.append({'country_id':c['id'], 'country_name':c['name'], 'aliases':c['aliases'],
-                      'asset_path':str(image_path.relative_to(ROOT)), 'source_iso2':iso,
+                      'asset_path':image_path.relative_to(ROOT).as_posix(), 'source_iso2':iso,
                       'source_sha256':sha(data), 'sha256':sha(image_path.read_bytes()),
                       'status':'verified', 'verified_at':'2026-11-13'})
     write_json(CONTENT / 'flags.json', {'version':'africa-flags-0.1.0','source':FLAG_BASE,'flags':flags}, compact=True)
     paths = [CURATED, GEOMETRY, CONTENT / 'countries.json', CONTENT / 'capitals.json', CONTENT / 'flags.json', *sorted(SOURCES.glob('*.svg')), *sorted(FLAGDIR.glob('*.png'))]
-    files = {str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in paths}
+    files = {p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in paths}
     write_json(MANIFEST, {'natural_earth_source':NE_URL,'natural_earth_sha256':NE_SHA,'populated_places_source':PLACES_URL, 'populated_places_sha256':PLACES_SHA,
                           'ksng_source':PDF_URL,'ksng_sha256':PDF_SHA,
                           'flags_source':FLAG_BASE,'flags_commit':FLAG_COMMIT,
@@ -230,12 +230,12 @@ def build(pdf, source, places):
 
 
 def check():
-    curated = json.loads(CURATED.read_text())
-    countries = json.loads((CONTENT / 'countries.json').read_text())['countries']
-    capitals = json.loads((CONTENT / 'capitals.json').read_text())['capitals']
-    flags = json.loads((CONTENT / 'flags.json').read_text())['flags']
-    shapes = json.loads(GEOMETRY.read_text())['features']
-    manifest = json.loads(MANIFEST.read_text())
+    curated = json.loads(CURATED.read_text(encoding='utf-8'))
+    countries = json.loads((CONTENT / 'countries.json').read_text(encoding='utf-8'))['countries']
+    capitals = json.loads((CONTENT / 'capitals.json').read_text(encoding='utf-8'))['capitals']
+    flags = json.loads((CONTENT / 'flags.json').read_text(encoding='utf-8'))['flags']
+    shapes = json.loads(GEOMETRY.read_text(encoding='utf-8'))['features']
+    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     assert len(EXPECTED_IDS) == 54
     for rows, key in [(curated['countries'], 'id'), (countries, 'id'), (capitals, 'country_id'), (flags, 'country_id'), (shapes, 'id')]:
         ids = [row[key] for row in rows]
@@ -286,11 +286,11 @@ def check():
             assert im.height == round(500 * source_height / source_width), f['country_id']
             assert im.format == 'PNG' and im.width == 500 and 0 < im.height <= 500
             im.verify()
-        all_assets.update([str(path.relative_to(ROOT)), str(source_path.relative_to(ROOT))])
-    expected_paths = all_assets | {str(p.relative_to(ROOT)) for p in [CURATED, GEOMETRY, CONTENT / 'countries.json', CONTENT / 'capitals.json', CONTENT / 'flags.json']}
+        all_assets.update([path.relative_to(ROOT).as_posix(), source_path.relative_to(ROOT).as_posix()])
+    expected_paths = all_assets | {p.relative_to(ROOT).as_posix() for p in [CURATED, GEOMETRY, CONTENT / 'countries.json', CONTENT / 'capitals.json', CONTENT / 'flags.json']}
     assert set(manifest['files']) == expected_paths
-    assert {str(p.relative_to(ROOT)) for p in SOURCES.glob('*.svg')} == {p for p in all_assets if p.endswith('.svg')}
-    assert {str(p.relative_to(ROOT)) for p in FLAGDIR.glob('*.png')} == {p for p in all_assets if p.endswith('.png')}
+    assert {p.relative_to(ROOT).as_posix() for p in SOURCES.glob('*.svg')} == {p for p in all_assets if p.endswith('.svg')}
+    assert {p.relative_to(ROOT).as_posix() for p in FLAGDIR.glob('*.png')} == {p for p in all_assets if p.endswith('.png')}
     for path, digest in manifest['files'].items():
         assert sha((ROOT / path).read_bytes()) == digest, path
     print('OK: 54 African countries, capital facts, offline flags, geometry and checksums')

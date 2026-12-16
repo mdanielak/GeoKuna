@@ -12,6 +12,7 @@ import '../features/learning/achievements.dart';
 import '../features/learning/streaks.dart';
 import '../features/learning/country_trivia.dart';
 import '../features/learning/learning_reset.dart';
+import '../features/learning/retention.dart';
 import '../features/settings/app_preferences.dart';
 import '../features/settings/progress_backup.dart';
 
@@ -170,6 +171,13 @@ final learningProgressProvider =
       return repository.learningProgress(catalog, flags: flags);
     });
 
+final retentionProvider = FutureProvider.autoDispose
+    .family<Retention, Continent>((ref, area) async {
+      final db = ref.watch(databaseProvider);
+      final catalog = await CatalogMeta.load(continent: area);
+      return Retention.load(db, catalog.countries.map((c) => c.id));
+    });
+
 final continentProgressProvider = FutureProvider.autoDispose
     .family<List<LearningProgressEntry>, Continent>((ref, continent) async {
       final db = ref.watch(databaseProvider);
@@ -191,6 +199,7 @@ void invalidateProgressProviders(
   invalidate(dailyOverviewProvider);
   invalidate(learningProgressProvider);
   invalidate(continentProgressProvider);
+  invalidate(retentionProvider);
   invalidate(streakProvider);
   invalidate(continentStreakProvider);
   invalidate(achievementsProvider);

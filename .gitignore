@@ -52,4 +52,6 @@ app.*.map.json
 /GeoKuna_*.zip
 /assets_mockups/
 /output/**/*.png
+/output/imagegen/sezony/*.jpg
+/output/imagegen/sezony/index.html
 codex-session-*.md

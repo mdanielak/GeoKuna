@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -224,7 +225,7 @@ class _CountryMapState extends State<CountryMap> {
           (camera.latLngToScreenOffset(other.center) - position).distance < 48,
     );
     if (overlaps && camera.zoom < 10) {
-      _controller.move(country.center, (camera.zoom + 2).clamp(_minZoom, 10));
+      _zoomArea(country);
       return;
     }
     _select(country.id);
@@ -271,6 +272,29 @@ class _CountryMapState extends State<CountryMap> {
     _controller.camera.center,
     (_controller.camera.zoom + amount).clamp(_minZoom, 10),
   );
+
+  void _zoomArea(Country country) => _controller.move(
+    country.center,
+    (_controller.camera.zoom + 2).clamp(_minZoom, 10),
+  );
+
+  String _areaLabel(Country country) {
+    if (!widget.quizMode) return country.name;
+    final bounds = _bounds;
+    final x =
+        100 *
+        (country.center.longitude - bounds.west) /
+        (bounds.east - bounds.west);
+    final y =
+        100 *
+        (bounds.north - country.center.latitude) /
+        (bounds.north - bounds.south);
+    final kind = country.small
+        ? widget.catalog.continent.smallAreaMarkerLabel
+        : '${widget.catalog.continent.areaSubject} na mapie';
+    return '$kind. Położenie: ${x.round()}% od zachodu, '
+        '${y.round()}% od północy.';
+  }
 
   void _resetView() => _controller.fitCamera(
     CameraFit.bounds(bounds: _frameBounds, padding: _initialPadding),
@@ -326,7 +350,21 @@ class _CountryMapState extends State<CountryMap> {
             container: true,
             explicitChildNodes: true,
             focusable: true,
-            label: 'Mapa. Klawisze strzałek przesuwają mapę, plus i minus zmieniają powiększenie, zero przywraca widok.',
+            label: 'Mapa',
+            hint:
+                'Strzałki przesuwają mapę, plus i minus zmieniają '
+                'powiększenie, zero przywraca widok. Tab przenosi fokus '
+                'między obszarami, Z przybliża obszar, a Enter zatwierdza.',
+            customSemanticsActions: {
+              const CustomSemanticsAction(label: 'Przesuń na północ'): () =>
+                  _pan(1, 0),
+              const CustomSemanticsAction(label: 'Przesuń na południe'): () =>
+                  _pan(-1, 0),
+              const CustomSemanticsAction(label: 'Przesuń na zachód'): () =>
+                  _pan(0, -1),
+              const CustomSemanticsAction(label: 'Przesuń na wschód'): () =>
+                  _pan(0, 1),
+            },
             child: Stack(
               children: [
                 Positioned.fill(
@@ -464,6 +502,7 @@ class _CountryMapState extends State<CountryMap> {
             if (_insetAreaIds.contains(shape.countryId)) shape.rings,
         ]),
       GestureDetector(
+        excludeFromSemantics: true,
         onTap: () {
           final hits = _hits.value?.hitValues;
           if (hits != null && hits.isNotEmpty) {
@@ -510,31 +549,39 @@ class _CountryMapState extends State<CountryMap> {
               point: country.center,
               width: 48,
               height: 48,
-              child: Semantics(
+              child: GestureDetector(
                 key: ValueKey('country-marker-${country.id}'),
-                label: widget.quizMode
-                    ? widget.catalog.continent.smallAreaMarkerLabel
-                    : '${country.name} — małe ${widget.catalog.continent.areaAccusative}',
-                button: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _selectMarker(country),
-                  child: Container(
-                    // A small dot inside a 48 dp touch target, so microstates
-                    // do not hide their larger neighbours.
-                    margin: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: _color(country.id) == Colors.transparent
-                          ? _palette.markerFill
-                          : _color(country.id),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: _palette.markerBorder,
-                        width: 2,
-                      ),
-                    ),
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTap: () => _selectMarker(country),
+                child: Container(
+                  // A small dot inside a 48 dp touch target, so microstates
+                  // do not hide their larger neighbours.
+                  margin: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: _color(country.id) == Colors.transparent
+                        ? _palette.markerFill
+                        : _color(country.id),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: _palette.markerBorder, width: 2),
                   ),
                 ),
+              ),
+            ),
+        ],
+      ),
+      MarkerLayer(
+        markers: [
+          for (final country in widget.catalog.countries)
+            Marker(
+              key: ValueKey('map-area-${country.id}'),
+              point: country.center,
+              width: 48,
+              height: 48,
+              child: _MapAreaTarget(
+                label: _areaLabel(country),
+                onZoom: () => _zoomArea(country),
+                onConfirm: widget.locked ? null : () => _select(country.id),
               ),
             ),
         ],
@@ -800,4 +847,83 @@ class _CountryMapState extends State<CountryMap> {
           icon: Icon(icon),
         ),
       );
+}
+
+/// A spatial focus target sharing the original map location. Pointer taps
+/// pass through to the polygon or the small-area marker below it.
+class _MapAreaTarget extends StatefulWidget {
+  const _MapAreaTarget({
+    required this.label,
+    required this.onZoom,
+    required this.onConfirm,
+  });
+
+  final String label;
+  final VoidCallback onZoom;
+  final VoidCallback? onConfirm;
+
+  @override
+  State<_MapAreaTarget> createState() => _MapAreaTargetState();
+}
+
+class _MapAreaTargetState extends State<_MapAreaTarget> {
+  bool _keyboardFocus = false;
+  bool _accessibilityFocus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final confirm = widget.onConfirm;
+    final focused = _keyboardFocus || _accessibilityFocus;
+    return Semantics(
+      container: true,
+      label: widget.label,
+      focusable: true,
+      focused: _keyboardFocus,
+      button: confirm != null,
+      onTap: confirm,
+      onTapHint: confirm != null ? 'zatwierdzić wskazanie' : null,
+      onDidGainAccessibilityFocus: () =>
+          setState(() => _accessibilityFocus = true),
+      onDidLoseAccessibilityFocus: () =>
+          setState(() => _accessibilityFocus = false),
+      customSemanticsActions: {
+        const CustomSemanticsAction(label: 'Przybliż ten obszar'):
+            widget.onZoom,
+      },
+      child: IgnorePointer(
+        child: CallbackShortcuts(
+          bindings: {
+            if (confirm != null) ...{
+              const SingleActivator(
+                LogicalKeyboardKey.enter,
+                includeRepeats: false,
+              ): confirm,
+              const SingleActivator(
+                LogicalKeyboardKey.space,
+                includeRepeats: false,
+              ): confirm,
+            },
+            const SingleActivator(LogicalKeyboardKey.keyZ): widget.onZoom,
+          },
+          child: Focus(
+            includeSemantics: false,
+            onFocusChange: (focused) =>
+                setState(() => _keyboardFocus = focused),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: focused
+                    ? Border.all(
+                        color: Theme.of(context).colorScheme.primary,
+                        width: 3,
+                      )
+                    : null,
+              ),
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

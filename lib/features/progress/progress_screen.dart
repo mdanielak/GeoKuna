@@ -148,6 +148,13 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                                     }),
                                   ),
                                 FilterChip(
+                                  avatar: hardCount > 0
+                                      ? Image.asset(
+                                          'assets/v2/pose_compass.webp',
+                                          cacheWidth: 96,
+                                          excludeFromSemantics: true,
+                                        )
+                                      : null,
                                   label: Text('Trudne: $hardCount'),
                                   selected: _hardOnly,
                                   showCheckmark: false,

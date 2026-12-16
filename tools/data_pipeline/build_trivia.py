@@ -22,7 +22,7 @@ def validate(prefix, path, require_complete=True):
     expected = set()
     folders = ['africa', 'asia', 'northAmerica', 'southAmerica', 'oceania', 'poland', 'usa']
     for path in ['countries.json'] + [f'{f}/countries.json' for f in folders]:
-        expected.update(c['id'] for c in json.loads((CONTENT / path).read_text())['countries'])
+        expected.update(c['id'] for c in json.loads((CONTENT / path).read_text(encoding='utf-8'))['countries'])
     countries = data['countries']
     missing = expected - countries.keys()
     unexpected = countries.keys() - expected

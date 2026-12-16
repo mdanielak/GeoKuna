@@ -14,12 +14,14 @@ class FlagQuestion {
     required this.countryId,
     required this.countryName,
     required this.aliases,
+    this.conflicts = const [],
     required this.assetPath,
     required this.options,
     required this.sha256,
   });
   factory FlagQuestion.fromJson(Map<String, dynamic> json) => FlagQuestion(
     countryId: json['country_id'] as String,
+    conflicts: (json['conflicts'] as List? ?? const []).cast<String>(),
     countryName: json['country_name'] as String,
     aliases: (json['aliases'] as List).cast<String>(),
     assetPath: json['asset_path'] as String,
@@ -27,12 +29,13 @@ class FlagQuestion {
     options: (json['options'] as List? ?? const []).cast<String>(),
   );
   final String countryId, countryName, assetPath, sha256;
-  final List<String> aliases, options;
+  final List<String> aliases, options, conflicts;
   String get firstLetter => countryName.substring(0, 1);
   Map<String, dynamic> toJson() => {
     'country_id': countryId,
     'country_name': countryName,
     'aliases': aliases,
+    if (conflicts.isNotEmpty) 'conflicts': conflicts,
     'asset_path': assetPath,
     'sha256': sha256,
     'options': options,
@@ -76,6 +79,10 @@ class FlagCatalog {
       countryId: id,
       countryName: fact.countryName,
       aliases: fact.aliases,
+      conflicts: conflictingNames(
+        accepted,
+        facts.expand((f) => [f.countryName, ...f.aliases]),
+      ),
       assetPath: fact.assetPath,
       sha256: fact.sha256,
       options: options,
@@ -105,4 +112,7 @@ class FlagCatalog {
 }
 
 AnswerEvaluation evaluateFlagAnswer(String input, FlagQuestion question) =>
-    evaluateTextAnswer(input, [question.countryName, ...question.aliases]);
+    evaluateTextAnswer(input, [
+      question.countryName,
+      ...question.aliases,
+    ], conflicts: question.conflicts);

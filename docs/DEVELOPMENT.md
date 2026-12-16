@@ -2,7 +2,7 @@
 
 ## Uruchomienie (Chrome)
 
-Flutter 3.50.0 / Dart 3.14. SDK na tym komputerze: `~/.local/share/geokuna/flutter`.
+Flutter 3.50.1 / Dart 3.14. SDK na tym komputerze: `~/.local/share/geokuna/flutter`.
 
 ```bash
 export PATH="$HOME/.local/share/geokuna/flutter/bin:$PATH"
@@ -138,3 +138,10 @@ Role i delegowanie: `AGENTS.md`, `.codex/agents/*.toml`, `.codex/config.toml`
   Nie przyjmujemy generowanych design systemów (landing page, zdalne fonty).
 - Brak w środowisku: Android SDK, adb, JDK, toolchain Linux desktop (nie instalujemy).
 - Commity i push tylko na polecenie użytkownika.
+
+Pliki JSON, GeoJSON i SVG kontrolowane sumami SHA są zapisane z końcem wiersza
+LF, zgodnie z .gitattributes. Na Windows dotychczasowy checkout może zachować
+CRLF mimo nowych atrybutów. Jeśli walidator zgłosi różnicę sum, zachowaj
+lokalne zmiany i wykonaj świeży checkout w osobnym katalogu. Nie modyfikuj
+manifestów, aby dopasować sumy do CRLF. Generatory wymagają Pythona 3 oraz
+Pillow dla walidatora flag.

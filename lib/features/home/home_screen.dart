@@ -13,6 +13,7 @@ import '../atlas/continent_chips.dart';
 import '../learning/session_repository.dart';
 import '../learning/streaks.dart';
 import '../learning/token_icon.dart';
+import 'seasonal_art.dart';
 import '../settings/app_preferences.dart';
 import '../settings/difficulty_sheet.dart';
 
@@ -25,6 +26,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final continent = ref.watch(selectedContinentProvider);
+    final localDay = ref.watch(localDayProvider);
     final daily = ref.watch(dailyOverviewProvider);
     final overview = daily.asData?.value;
     final streakRescue = ref.watch(streakProvider).asData?.value.rescue != null;
@@ -54,12 +56,14 @@ class HomeScreen extends ConsumerWidget {
             final maxContentWidth = math.min(constraints.maxWidth, 720.0);
             final innerWidth = (maxContentWidth - 2 * side).clamp(180.0, 680.0);
             final textScale = MediaQuery.textScalerOf(context).scale(1.0);
-            final landscape = constraints.maxHeight < 520;
+            final landscape =
+                constraints.maxWidth > constraints.maxHeight &&
+                constraints.maxHeight < 520;
             final maxTile = landscape ? 72.0 : 146.0;
             final compact =
                 constraints.maxHeight < 560 || textScale > 1.25 || streakRescue;
             final compactBannerHeight = landscape
-                ? 185.0
+                ? 104.0
                 : (innerWidth * 0.85).clamp(210.0, 320.0);
 
             Widget buildExpedition({required bool expandBanner}) {
@@ -74,7 +78,9 @@ class HomeScreen extends ConsumerWidget {
                 data: (data) => _Expedition(
                   continent: continent,
                   overview: data,
+                  localDay: localDay,
                   expandBanner: expandBanner,
+                  landscape: landscape,
                   bannerHeight: compactBannerHeight,
                   bannerWidth: innerWidth,
                 ),
@@ -96,12 +102,12 @@ class HomeScreen extends ConsumerWidget {
                 _StreakRescueCard(continent: continent),
                 buildExpedition(expandBanner: !compact),
                 const SizedBox(height: 4),
+                _TrainingRow(maxTile: maxTile),
+                const SizedBox(height: 2),
                 _LevelRow(
                   continent: continent,
                   activeSession: overview?.activeSession != null,
                 ),
-                const SizedBox(height: 2),
-                _TrainingRow(maxTile: maxTile),
               ],
             );
 
@@ -264,13 +270,17 @@ class _Expedition extends ConsumerWidget {
   const _Expedition({
     required this.continent,
     required this.overview,
+    required this.localDay,
     required this.expandBanner,
+    required this.landscape,
     required this.bannerHeight,
     required this.bannerWidth,
   });
   final Continent continent;
   final MemoryOverview overview;
+  final DateTime localDay;
   final bool expandBanner;
+  final bool landscape;
   final double bannerHeight;
   final double bannerWidth;
 
@@ -278,11 +288,18 @@ class _Expedition extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final active = overview.activeSession;
+    final streak = ref.watch(streakProvider).asData?.value;
     final canStart = overview.plannedCount > 0 || active != null;
     final planDone = active == null && overview.plannedCount == 0;
     final errors = planDone ? overview.errorsPending : 0;
     final extra = planDone && errors == 0 && overview.canStartExtra;
-    final headline = active != null
+    final lastAnswerPending =
+        active != null &&
+        active.currentAttempt != null &&
+        active.index == active.countryIds.length - 1;
+    final headline = lastAnswerPending
+        ? 'Odpowiedzi zapisane'
+        : active != null
         ? 'Wracasz na szlak?'
         : canStart
         ? 'Gotowy na wyprawę?'
@@ -291,21 +308,42 @@ class _Expedition extends ConsumerWidget {
     final placement =
         overview.firstVisit && active == null && overview.newAvailable > 0;
     final subtitle = placement
-        ? '${continent.label} · krótka wyprawa na start'
+        ? '${continent.label} · sprawdzimy, co już wiesz'
         : '${continent.label} · '
               '${_planText(context, overview).replaceFirst('Na dziś wszystko. ', '').replaceFirst(RegExp(r'\.$'), '')}';
+    final pose = active != null
+        ? (streak != null && streak.best > 0 && streak.current == 0
+              ? 'assets/v2/pose_wave.webp'
+              : 'assets/v2/pose_sign.webp')
+        : overview.plannedCount > 0
+        ? (streak?.best ?? 0) > 0 && (streak?.current ?? 0) == 0
+              ? 'assets/v2/pose_wave.webp'
+              : 'assets/v2/pose_pack.webp'
+        : errors > 0
+        ? 'assets/v2/pose_sign.webp'
+        : overview.nextDue != null
+        ? 'assets/v2/pose_tea.webp'
+        : 'assets/v2/pose_hammock.webp';
     final banner = _Banner(
       continent: continent,
+      localDay: localDay,
       headline: headline,
       subtitle: subtitle,
+      pose: pose,
+      landscape: landscape,
       expandImage: expandBanner,
       height: bannerHeight,
       width: bannerWidth,
       onSwipe: (area) =>
           ref.read(selectedContinentProvider.notifier).select(area),
-      action: placement
+      action: lastAnswerPending
           ? _StartButton(
-              label: 'Pierwsza wyprawa',
+              label: 'Wróć do odpowiedzi',
+              onPressed: () => _openAndRefresh(context, ref, '/daily'),
+            )
+          : placement
+          ? _StartButton(
+              label: 'Sprawdź, co już wiesz',
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=placement'),
             )
@@ -342,12 +380,13 @@ class _Expedition extends ConsumerWidget {
                 visualDensity: VisualDensity.compact,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
-                  vertical: 4,
+                  vertical: 8,
                 ),
+                minimumSize: const Size.fromHeight(48),
               ),
               onPressed: () => _openAndRefresh(context, ref, '/daily'),
               child: const Text(
-                'Zacznij zwykłą wyprawę',
+                'Pomiń sprawdzian i zacznij naukę',
                 textAlign: TextAlign.center,
               ),
             ),
@@ -366,14 +405,16 @@ class _Expedition extends ConsumerWidget {
   }
 }
 
-/// Region banner (look v2): the headline and plan above the tall portrait
-/// region picture (1080×1350). On the picture: the streak (top right), map
-/// progress and the main button (bottom over a subtle dark scrim).
+/// The daily portrait carries the action in portrait mode. In landscape,
+/// a thumbnail leaves the action free to wrap alongside it.
 class _Banner extends StatelessWidget {
   const _Banner({
     required this.continent,
+    required this.localDay,
     required this.headline,
     required this.subtitle,
+    required this.pose,
+    required this.landscape,
     required this.expandImage,
     required this.height,
     required this.width,
@@ -381,16 +422,14 @@ class _Banner extends StatelessWidget {
     this.action,
   });
   final Continent continent;
+  final DateTime localDay;
   final String headline, subtitle;
+  final String pose;
+  final bool landscape;
   final bool expandImage;
   final double height, width;
   final ValueChanged<Continent> onSwipe;
   final Widget? action;
-
-  static String art(Continent area) {
-    final day = DateTime.now().difference(DateTime(2026)).inDays;
-    return 'assets/v2/banner_${area.artId}_${day % 2 + 1}.webp';
-  }
 
   /// [step]: +1 for a swipe to the left (next area), -1 to the right.
   void _swiped(int step) {
@@ -402,11 +441,12 @@ class _Banner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final decodeWidth = (width * MediaQuery.devicePixelRatioOf(context))
+    final artWidth = landscape ? height : width;
+    final decodeWidth = (artWidth * MediaQuery.devicePixelRatioOf(context))
         .round()
         .clamp(1, 1080);
     ImageProvider provider(Continent area) =>
-        ResizeImage(AssetImage(art(area)), width: decodeWidth);
+        ResizeImage(AssetImage(bannerArt(area, localDay)), width: decodeWidth);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!context.mounted) return;
       for (final step in const [-1, 1]) {
@@ -418,8 +458,7 @@ class _Banner extends StatelessWidget {
     });
     // Tall portrait frames show the full illustration from sky to meadow;
     // compact frames keep the kuna's face clear of the bottom CTA.
-    final alignment = Alignment(0, width / height > 1.05 ? -.32 : -.14);
-
+    final alignment = Alignment(0, landscape ? -.32 : -.14);
     final imageCard = ClipRRect(
       borderRadius: BorderRadius.circular(26),
       child: Stack(
@@ -433,24 +472,26 @@ class _Banner extends StatelessWidget {
               gaplessPlayback: true,
             ),
           ),
-          const IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [.58, 1],
-                  colors: [Colors.transparent, GeoTheme.bannerScrim],
+          if (!landscape)
+            const IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [.58, 1],
+                    colors: [Colors.transparent, GeoTheme.bannerScrim],
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: 12,
-            right: 12,
-            child: _StreakBadge(continent: continent),
-          ),
-          if (action != null)
+          if (!landscape)
+            Positioned(
+              top: 12,
+              right: 12,
+              child: _StreakBadge(continent: continent),
+            ),
+          if (action != null && !landscape)
             Positioned(left: 14, right: 14, bottom: 14, child: action!),
         ],
       ),
@@ -461,26 +502,66 @@ class _Banner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text(
-              headline,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.3,
-                color: GeoTheme.ink,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        headline,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.3,
+                          color: GeoTheme.ink,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
-          Text(
-            subtitle,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
+              const SizedBox(width: 8),
+              ExcludeSemantics(
+                child: Image.asset(
+                  pose,
+                  width: 52,
+                  height: 56,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
-          if (expandImage)
+          if (landscape)
+            Row(
+              children: [
+                SizedBox.square(dimension: height, child: imageCard),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(child: _StreakBadge(continent: continent)),
+                      if (action != null) ...[
+                        const SizedBox(height: 4),
+                        action!,
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            )
+          else if (expandImage)
             Expanded(child: imageCard)
           else
             SizedBox(height: height, child: imageCard),
@@ -506,7 +587,7 @@ class _Pill extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: child,
       ),
     ),
@@ -536,6 +617,8 @@ class _StreakBadge extends ConsumerWidget {
         ? 'Dzisiaj zaliczone.'
         : 'Odpowiedz dziś, aby jej nie stracić.';
     return Semantics(
+      button: true,
+      onTap: () => context.push('/learning/${continent.name}'),
       label:
           'Passa nauki: ${daysLabel(current)}. $state '
           'Rekord: ${daysLabel(streak?.best ?? 0)}.'
@@ -613,6 +696,7 @@ class _MapBadge extends ConsumerWidget {
       padding: const EdgeInsets.only(top: 8),
       child: Semantics(
         button: true,
+        onTap: () => context.push('/learning/${continent.name}'),
         label:
             'Medale mapy: $label.'
             '${map.learningCount > 0 ? ' W nauce: ${map.learningCount}.' : ''}'
@@ -816,6 +900,7 @@ class _TrainingRow extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 3),
                 child: Semantics(
                   button: true,
+                  onTap: () => _openAndRefresh(context, ref, path),
                   label: 'Trening: $name',
                   excludeSemantics: true,
                   child: Material(
@@ -905,10 +990,19 @@ String _planText(BuildContext context, MemoryOverview overview) {
         active.index -
         (active.currentAttempt == null ? 0 : 1);
     final verb = pluralPl(left, 'Zostało', 'Zostały', 'Zostało');
+    final reservation = overview.reservedNewElsewhere > 0
+        ? ' Część dziennego limitu nowych pytań czeka w innej wyprawie.'
+        : '';
+    if (left == 0 && active.currentAttempt != null) {
+      return 'Ostatnia odpowiedź czeka na podsumowanie.';
+    }
     return '$verb $left ${pluralPl(left, 'pytanie', 'pytania', 'pytań')} '
-        'w rozpoczętej wyprawie.';
+        'w rozpoczętej wyprawie.$reservation';
   }
   if (overview.plannedCount == 0) {
+    if (overview.reservedNewElsewhere > 0) {
+      return 'Nowe pytania czekają w rozpoczętej wyprawie w innym obszarze.';
+    }
     return _calmMessage(context, overview.nextDue);
   }
   final parts = [

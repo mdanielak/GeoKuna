@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/catalog.dart';
+import 'package:geokuna/features/atlas/continent.dart';
 import 'package:geokuna/features/learning/auto_level.dart';
 import 'package:geokuna/features/learning/capitals.dart';
 import 'package:geokuna/features/learning/daily_planner.dart';
@@ -85,6 +86,66 @@ void main() {
       s = await repo.advance(s.row.id, s.index);
     }
   }
+
+  test('old retry cannot cancel a pending easier card', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    var now = DateTime(2026, 12, 16, 10);
+    final repo = SessionRepository(
+      db,
+      clock: () => now,
+      level: LearningDifficulty.auto,
+    );
+    final first = (await repo.startDaily(catalog, capitals, flags: flags))!;
+    final id = first.targetId;
+    await finishSeries(repo, first, correct: (s) => s.targetId != id);
+    now = now.add(const Duration(minutes: 10));
+    final next = (await repo.startDaily(
+      catalog,
+      capitals,
+      flags: flags,
+      mode: DailyMode.extra,
+    ))!;
+    await finishSeries(repo, next, correct: (s) => s.targetId != id);
+    final plan = await repo.memoryOverview(catalog, capitals, flags: flags);
+    expect(plan.newRemainingToday, 0);
+    expect(plan.dueCount, 1);
+    final easier = (await repo.startDaily(catalog, capitals, flags: flags))!;
+    expect(easier.targetId, id);
+    expect(easier.originAt(0), 'autoDemoted');
+  });
+
+  test('other verified names are not typos, even after resume', () async {
+    for (final (area, x, y) in [
+      (Continent.europe, 'Irlandia', 'Islandia'),
+      (Continent.europe, 'Litwa', 'Łotwa'),
+      (Continent.africa, 'Gambia', 'Zambia'),
+      (Continent.asia, 'Iran', 'Irak'),
+    ]) {
+      final pack = await FlagCatalog.load(continent: area);
+      for (final (name, wrong) in [(x, y), (y, x)]) {
+        final id = pack.facts
+            .singleWhere((f) => f.countryName == name)
+            .countryId;
+        final q = FlagQuestion.fromJson(
+          pack.questions([id], Random(1)).single.toJson(),
+        );
+        expect(evaluateFlagAnswer(wrong, q).correct, isFalse, reason: wrong);
+        expect(evaluateFlagAnswer('${name}x', q).typoAccepted, isTrue);
+      }
+    }
+    final pack = await CapitalCatalog.load(continent: Continent.northAmerica);
+    for (final (name, wrong) in [
+      ('Kingston', 'Kingstown'),
+      ('Kingstown', 'Kingston'),
+    ]) {
+      final id = pack.facts.singleWhere((f) => f.name == name).countryId;
+      final q = CapitalQuestion.fromJson(
+        pack.questions([id], Random(1)).single.toJson(),
+      );
+      expect(evaluateCapitalAnswer(wrong, q.fact).correct, isFalse);
+    }
+  });
 
   test('expert: known skills return only after the capped gap', () async {
     final db = AppDatabase(NativeDatabase.memory());
@@ -435,7 +496,7 @@ void main() {
     }
   });
 
-  test('placement on easy grants Rating.easy and schedules >= 7 days while misses consume budget', () async {
+  test('placement with help grants Good while misses consume budget', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final now = DateTime(2026, 11, 1, 9);
@@ -458,18 +519,15 @@ void main() {
     final reviews = await db.select(db.memoryReviews).get();
     final graded = reviews.where((r) => r.applied).toList();
     expect(
-      graded.where((r) => r.rating == 4),
+      graded.where((r) => r.rating == 3),
       hasLength(DailyPace.medium.questions - 1),
     );
     expect(graded.where((r) => r.rating == 1), hasLength(1));
     final cards = {
       for (final c in await db.select(db.memoryCards).get()) c.id: c,
     };
-    for (final r in graded.where((r) => r.rating == 4)) {
-      expect(
-        cards[r.skillId]!.due!.difference(now).inDays,
-        greaterThanOrEqualTo(7),
-      );
+    for (final r in graded.where((r) => r.rating == 3)) {
+      expect(cards[r.skillId]!.due!.difference(now).inDays, lessThan(1));
     }
     final after = await repo.memoryOverview(catalog, capitals, flags: flags);
     expect(after.newRemainingToday, DailyPace.medium.newCards - 1);
@@ -525,7 +583,7 @@ void main() {
     );
     expect(
       await planner.confusions(catalog, flags),
-      containsPair('SVN', 'SVK'),
+      containsPair('map:SVN', 'SVK'),
     );
     for (var k = 0; k < 3; k++) {
       now = now.add(const Duration(days: 30));
@@ -533,7 +591,10 @@ void main() {
       await repo.guessMap(s.row.id, 0, 'SVN', all, expectedGuessIndex: 0);
       await repo.finish(s.row.id);
     }
-    expect(await planner.confusions(catalog, flags), isNot(contains('SVN')));
+    expect(
+      await planner.confusions(catalog, flags),
+      isNot(contains('map:SVN')),
+    );
 
     // Check symmetric options on flag A–D contrast.
     final polQuestion = flags.questions(['POL'], Random(1)).single;
@@ -546,8 +607,11 @@ void main() {
         'country_id': 'POL',
       },
     ];
-    addContrasts(mcoQuestions, {'POL': 'MCO'}, flags);
+    addContrasts(mcoQuestions, {'map:POL': 'MCO', 'flagMap:POL': 'MCO'}, flags);
+    expect(mcoQuestions, hasLength(1));
+    addContrasts(mcoQuestions, {'flags:POL': 'MCO'}, flags);
     expect(mcoQuestions, hasLength(2));
+    expect(mcoQuestions[1]['contrast_target'], 'POL');
     expect(mcoQuestions[0]['options'], contains('Monako'));
     expect(mcoQuestions[1]['options'], contains('Polska'));
   });

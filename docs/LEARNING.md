@@ -62,8 +62,10 @@ nie gwarantuje 90% pamięci.
   prób na mapie) obniżają trudność o jeden poziom (`normalny → łatwy → bardzo
   łatwy`) i od razu ustawiają łatwiejszą kartę do powtórki bez zużywania limitu
   nowości. **2 trafienia z rzędu** podnoszą trudność z powrotem o jeden poziom
-  (najwyżej do normalnego). Każde pytanie ocenia swoją kartę FSRS, a na
-  ułatwionym pytaniu pojawia się etykieta „Łatwiej” (bez nazwy kraju przy fladze).
+  (najwyżej do normalnego). Każde oceniane pytanie aktualizuje własną kartę FSRS.
+  Powtórka z poprzedniego poziomu zachowuje bieżący poziom i oczekującą
+  łatwiejszą kartę. Na ułatwionym pytaniu pojawia się etykieta „Łatwiej”
+  (bez nazwy kraju przy fladze).
   Zastąpił dawny łatwiejszy krok drabinki (`origin=scaffold`).
 - **Mylona para:** gdy ten sam kraj został **2 razy** podany zamiast
   celu (błędny kraj na mapie albo nazwa we fladze), zaraz po ocenianym pytaniu
@@ -71,6 +73,8 @@ nie gwarantuje 90% pamięci.
   porównania” (`origin=contrast`). W A–D flag drugi kraj pary jest zawsze wśród
   odpowiedzi. Stolic nie łączymy w pary: wpisana stolica nie wskazuje kraju.
   Najwyżej 2 pary na serię; para nie trafia do serii, w której już jest.
+  Pomyłki i powrót do formy rozpatrujemy oddzielnie dla mapy, rozpoznawania
+  nazwy z flagi i wskazywania na mapie na podstawie flagi.
 - **„Nie wiem, pomóż”** (stolica i flaga → nazwa, poziomy pisane): błąd z pustą
   odpowiedzią — Again jak każdy błąd, z powtórką w serii. Potem na tym samym
   pytaniu 4 opcje A–D jako ćwiczenie: wybór nie jest zapisywany ani oceniany.
@@ -102,6 +106,10 @@ i ponowne kliknięcie tego samego kraju nie zużywają szansy.
 
 - Jedna operacja edycyjna jest literówką: zamiana, wstawienie, usunięcie
   lub przestawienie sąsiednich liter (Warszaqa → Warszawa). Dwie to błąd.
+  Wyjątkiem jest dokładna nazwa lub alias innej odpowiedzi z tej samej
+  paczki, np. Irak zamiast Iranu. Własne aliasy mają pierwszeństwo.
+  Listę kolizji zapisujemy w nowych migawkach. Wcześniejsze sesje zachowują
+  dotychczasowe zasady, a dawne oceny nie są przeliczane.
 - Wielkość liter, diakrytyka (także znaki złożone Unicode) i spacje nie wpływają
   na ocenę. Jawne endonimy z paczki (Bern, Andorra la Vella) i nazwy angielskie
   (Vienna, Warsaw; [CONTENT.md](CONTENT.md#stolice)) są poprawne — wszędzie,
@@ -148,8 +156,10 @@ wskazano na mapie (np. „Wpisano: Makozia”).
   kontrola pewniaków i sposób na utrzymanie passy, gdy wszystko jest opanowane.
 - **Pierwsza wyprawa** (wstępna): główny przycisk Dziś przy pierwszej wizycie obszaru (żadna
   seria jeszcze nie ruszyła). Działa na aktywnym poziomie obszaru (domyślnie
-  normalnym przy starcie w trybie Automatycznym): seria do N niewidzianych kart (tempo). Trafienia od razu dostają Easy
-  i **nie zużywają limitu nowości**; zużywają go tylko błędy. Znawca może więc
+  normalnym przy starcie w trybie Automatycznym): seria do N niewidzianych kart (tempo).
+  Trafienia otrzymują Easy przy pełnym pisaniu i normalnej mapie, Good przy
+  podpowiedzi, a literówka obniża ocenę o stopień. Trafienia
+  **nie zużywają limitu nowości**; zużywają go tylko błędy. Znawca może więc
   odkryć znany kontynent w jeden wieczór.
 - Kraj pojawia się w serii najwyżej raz, aby pytania nie podpowiadały odpowiedzi.
 - Zaliczony normalny poziom nie wprowadza zbędnej nowej karty łatwiejszego poziomu.
@@ -227,6 +237,20 @@ Osobna dla każdego kontynentu, widoczna na Dziś dla wybranego kontynentu
   Gdy żetonów brakuje na wszystkie dni przerwy, passa przepada. Stan żetonów
   liczy się z dni nauki i decyzji (`streak_saves`), więc przejście po historii
   zawsze daje ten sam wynik.
+
+## Pamięć po przerwie
+
+W szczegółach Mojej nauki liczymy lokalnie odsetek trafień i liczebności.
+Próby pełnego pisania i normalnej mapy po co najmniej 7 lub 30 dobach
+muszą mieć zastosowaną ocenę. Każdy zapisany kontakt z hasłem, także
+na innym poziomie i w ćwiczeniu, rozpoczyna pomiar przerwy od nowa.
+Okna są zagnieżdżone. To wyniki faktycznych prób, bez prognozy dla kart,
+których jeszcze nie sprawdzono. Wspólne karty krajów liczą się w obu obszarach.
+
+Podajemy też skuteczność wszystkich samodzielnych prób, udział pustych
+odpowiedzi po prośbie o pomoc w pytaniach pisanych, trafienia z zastosowaną
+oceną po wcześniejszym błędzie tej samej karty oraz liczbę kart z przynajmniej
+dwoma kolejnymi błędami. Ćwiczenia bez oceny nie wchodzą do tych wyników.
 
 ## Kuna po quizie
 

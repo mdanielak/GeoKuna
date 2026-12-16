@@ -2,7 +2,7 @@ name: geokuna
 description: "GeoKuna — offline nauka geografii przez mapę i quizy."
 publish_to: 'none'
 
-version: 0.9.0+10
+version: 0.10.0+11
 
 environment:
   sdk: ^3.14.0

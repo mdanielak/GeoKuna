@@ -256,7 +256,7 @@ def build(region, src):
                                        'inset_frames': frames})
     write(geometry, {'type': 'FeatureCollection', 'features': shapes})
     write(context_path, {'type': 'FeatureCollection', 'features': context})
-    files = {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in (content / 'countries.json', geometry, context_path)}
+    files = {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in (content / 'countries.json', geometry, context_path)}
     write(content / 'manifest.json', {
         'sources': {k: {'url': url, 'sha256': digest} for k, (_, url, digest) in SOURCES.items()
                     if region == 'usa' or k != 'ksng'},
@@ -268,13 +268,13 @@ def build(region, src):
 
 def check(region):
     r, content, geometry, context_path = setup(region)
-    manifest = json.loads((content / 'manifest.json').read_text())
+    manifest = json.loads((content / 'manifest.json').read_text(encoding='utf-8'))
     for path, digest in manifest['files'].items():
         assert sha((ROOT / path).read_bytes()) == digest, path
-    catalog = json.loads((content / 'countries.json').read_text())
+    catalog = json.loads((content / 'countries.json').read_text(encoding='utf-8'))
     countries = catalog['countries']
-    shapes = {f['id']: f for f in json.loads(geometry.read_text())['features']}
-    context = json.loads(context_path.read_text())['features']
+    shapes = {f['id']: f for f in json.loads(geometry.read_text(encoding='utf-8'))['features']}
+    context = json.loads(context_path.read_text(encoding='utf-8'))['features']
     ids = [c['id'] for c in countries]
     assert len(ids) == len(set(ids)) == r['count'] == len(shapes) and set(ids) == set(shapes)
     pattern = r'PL-(0[2468]|[12][02468]|3[02])' if region == 'poland' else r'US-[A-Z]{2}'
