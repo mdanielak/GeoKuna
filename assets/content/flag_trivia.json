@@ -5,10 +5,10 @@
     "AFG": [
       {
         "id": "flag-afg-zmiany",
-        "text": "Od niepodległości w 1919 r. Afganistan zmieniał flagę aż 28 razy — w XX wieku żaden kraj nie robił tego częściej. Ostatnio w 2021 r., po przejęciu władzy przez talibów.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80794856",
-        "source_title": "Wikipedia (pl): Flaga Afganistanu, wersja 80794856",
-        "checked": "2026-11-15"
+        "text": "W ciągu ostatnich 100 lat Afganistan zmieniał flagę co najmniej 18 razy. Ostatnio stało się to w 2021 r., po przejęciu władzy przez talibów.",
+        "source_url": "https://www.aljazeera.com/news/2021/8/19/infographic-what-afghanistans-new-flag-looks-like-interactive",
+        "source_title": "Al Jazeera: Afghanistan’s flags over the years",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-afg-szahada",
@@ -127,10 +127,10 @@
       },
       {
         "id": "flag-arm-1918",
-        "text": "Te same barwy miała pierwsza flaga Armenii z 22 kwietnia 1918 r. Po latach radzieckich parlament przywrócił je ustawą z 24 sierpnia 1990 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=75345586",
-        "source_title": "Wikipedia (pl): Flaga Armenii, wersja 75345586",
-        "checked": "2026-11-15"
+        "text": "Te same barwy miała flaga pierwszej Republiki Armenii z 1918 r. Po latach radzieckich przywrócono je 24 sierpnia 1990 r.",
+        "source_url": "https://worldcountryflags.com/flag-of-armenia/",
+        "source_title": "World Country Flags: Flag of Armenia",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-arm-ustawa",
@@ -962,10 +962,10 @@
       },
       {
         "id": "flag-fra-odcienie",
-        "text": "Konstytucja z 1958 r. nie podaje odcieni barw. W 1974 r. prezydent Valéry Giscard d’Estaing wprowadził jaśniejszy błękit i czerwień.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383828742",
-        "source_title": "Wikipedia (en): Flag of France, wersja 1383828742",
-        "checked": "2026-11-15"
+        "text": "W 1976 r. prezydent Valéry Giscard d’Estaing rozjaśnił błękit flagi, by pasował do flagi europejskiej. W 2020 r. Emmanuel Macron przywrócił granat.",
+        "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/elysee-pourquoi-emmanuelmacrona-change-le-bleu-dudrapeau_4844887.html",
+        "source_title": "franceinfo: pourquoi Emmanuel Macron a changé le bleu du drapeau",
+        "checked": "2026-12-23"
       }
     ],
     "GAB": [
@@ -1960,7 +1960,7 @@
     "MKD": [
       {
         "id": "flag-mkd-vergina",
-        "text": "Pierwsza flaga z 1992 r. miała Słońce z Werginy — symbol znaleziony w Ajgaj, dawnej stolicy królów Macedonii. Grecja wprowadziła roczne embargo, by go usunąć.",
+        "text": "Pierwsza flaga z 1992 r. miała Słońce z Werginy, symbol dawnych królów Macedonii. Grecja żądała jego usunięcia i w 1994 r. nałożyła embargo. Zniosła je w październiku 1995 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378847204",
         "source_title": "Wikipedia (en): Flag of North Macedonia, wersja 1378847204",
         "checked": "2026-11-15"
@@ -2305,10 +2305,10 @@
     "NOR": [
       {
         "id": "flag-nor-dania",
-        "text": "Aż do XIX wieku Norwegia nie miała własnej flagi — od XVI wieku używała duńskiej. W 1814 r., w unii ze Szwecją, dodano do niej norweskiego lwa z toporem.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042349",
-        "source_title": "Wikipedia (pl): Flaga Norwegii, wersja 79042349",
-        "checked": "2026-11-15"
+        "text": "Przez wieki Norwegia używała flagi duńskiej. 27 lutego 1814 r., gdy ogłaszała niezależność, dodano do niej norweskiego lwa z toporem.",
+        "source_url": "https://www.crwflags.com/fotw/flags/no-1814.html",
+        "source_title": "Flags of the World: Norwegian flag of 1814",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-nor-wolnosc",
@@ -2811,10 +2811,10 @@
     "STP": [
       {
         "id": "flag-stp-kakao",
-        "text": "Żółty pas to kakaowiec — eksport ziaren kakao daje ponad 90% dochodów z wywozu kraju. Dwie gwiazdy to dwie główne wyspy: Świętego Tomasza i Książęca.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041913",
-        "source_title": "Wikipedia (pl): Flaga Wysp Świętego Tomasza i Książęcej, wersja 79041913",
-        "checked": "2026-11-15"
+        "text": "Żółty pas oznacza słońce i kakao, które od dawna uprawia się na wyspach. Dwie czarne gwiazdy to dwie główne wyspy: Świętego Tomasza i Książęca.",
+        "source_url": "https://www.worldatlas.com/articles/what-do-the-colors-and-symbols-of-the-flag-of-sao-tome-and-principe-mean.html",
+        "source_title": "World Atlas: The Flag of Sao Tome and Principe",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-stp-pinto",

@@ -12,10 +12,10 @@
       },
       {
         "id": "country-afg-szafran",
-        "text": "Afganistan jest trzecim na świecie producentem zarówno szafranu, jak i kaszmiru.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384769901",
-        "source_title": "Wikipedia (en): Afghanistan, wersja 1384769901",
-        "checked": "2026-11-15"
+        "text": "Afganistan jest drugim na świecie producentem szafranu, po Iranie.",
+        "source_url": "https://www.arabnews.pk/node/2580482/world",
+        "source_title": "Arab News: Afghanistan bets on ‘red gold’",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-afg-lazuryt",
@@ -65,19 +65,19 @@
       },
       {
         "id": "country-alb-ropa",
-        "text": "Pole naftowe Patos-Marinza w Albanii to największe lądowe złoże ropy w Europie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385800372",
-        "source_title": "Wikipedia (en): Albania, wersja 1385800372",
-        "checked": "2026-11-15"
+        "text": "Patos-Marinza w Albanii uchodzi za największe czynne lądowe pole naftowe w Europie.",
+        "source_url": "https://www.geolsoc.org.uk/science-and-policy/plate-tectonic-stories/albania/",
+        "source_title": "The Geological Society: Alpine Deformation, Albania",
+        "checked": "2026-12-23"
       }
     ],
     "AND": [
       {
         "id": "country-and-parlament",
-        "text": "Rada Ziemi (Consell de la Terra), założona w 1419 r., to drugi najstarszy parlament w Europie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384796794",
-        "source_title": "Wikipedia (en): Andorra, wersja 1384796794",
-        "checked": "2026-11-15"
+        "text": "Rada Ziemi (Consell de la Terra), założona w 1419 r., dała początek dzisiejszemu parlamentowi Andory. Uchodzi on za jeden z najstarszych w Europie.",
+        "source_url": "https://the-epoch-institute.org/encyclopedia/consell-de-la-terra",
+        "source_title": "The Epoch Institute: Consell de la Terra",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-and-madriu",
@@ -97,10 +97,10 @@
     "ARE": [
       {
         "id": "country-are-mars",
-        "text": "ZEA jako pierwszy kraj arabski dotarły do Marsa — ich sonda weszła na orbitę za pierwszym podejściem, co wcześniej udało się tylko Indiom.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385271042",
-        "source_title": "Wikipedia (en): United Arab Emirates, wersja 1385271042",
-        "checked": "2026-11-15"
+        "text": "ZEA jako pierwszy kraj arabski dotarły do Marsa. Ich sonda Hope („Nadzieja”) weszła na orbitę w lutym 2021 r., za pierwszym podejściem.",
+        "source_url": "https://www.cnn.com/2021/02/09/world/uae-hope-probe-mars-mission-orbit-scn-trnd/index.html",
+        "source_title": "CNN: The UAE’s Hope Probe has successfully entered orbit around Mars",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-are-perly",
@@ -111,10 +111,10 @@
       },
       {
         "id": "country-are-parytet",
-        "text": "W 2019 r. ZEA jako jedyny kraj arabski i jeden z pięciu na świecie miały w parlamencie dokładnie połowę kobiet.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385271042",
-        "source_title": "Wikipedia (en): United Arab Emirates, wersja 1385271042",
-        "checked": "2026-11-15"
+        "text": "W 2025 r. ZEA były jedynym krajem arabskim, w którym kobiety zajmowały połowę miejsc w parlamencie. Na całym świecie co najmniej połowę miały w siedmiu krajach.",
+        "source_url": "https://geofactbook.com/fact/women-in-national-parliaments/2025",
+        "source_title": "Geo Factbook: Women in National Parliaments 2025 (dane IPU)",
+        "checked": "2026-12-23"
       }
     ],
     "ARM": [
@@ -212,10 +212,10 @@
     "BEL": [
       {
         "id": "country-bel-wielki-wybuch",
-        "text": "Belg Georges Lemaître z uniwersytetu w Lowanium zaproponował w 1927 r. teorię Wielkiego Wybuchu — początku Wszechświata.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384704604",
-        "source_title": "Wikipedia (en): Belgium, wersja 1384704604",
-        "checked": "2026-11-15"
+        "text": "Belgijski ksiądz i fizyk Georges Lemaître w 1931 r. ogłosił, że Wszechświat miał początek. Z tego pomysłu wyrosła teoria Wielkiego Wybuchu.",
+        "source_url": "https://www.aps.org/apsnews/2026/05/lemaitre-proposes-universe-beginning",
+        "source_title": "American Physical Society: Lemaître proposes that the universe has a beginning",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-bel-saksofon",
@@ -318,19 +318,19 @@
       },
       {
         "id": "country-bgr-symeon",
-        "text": "Symeon II to jedyny monarcha na świecie, który odzyskał władzę w republice drogą demokratyczną — w 2001 r. został premierem.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81038362",
-        "source_title": "Wikipedia (pl): Bułgaria, wersja 81038362",
-        "checked": "2026-11-15"
+        "text": "Symeon II stracił bułgarski tron w 1946 r., jako dziewięciolatek. W 2001 r. jego partia wygrała wybory, a były car został premierem.",
+        "source_url": "https://www.cbc.ca/news/world/king-simeon-ii-named-bulgarian-prime-minister-1.267108",
+        "source_title": "CBC News: King Simeon II named Bulgarian prime minister",
+        "checked": "2026-12-23"
       }
     ],
     "BHR": [
       {
         "id": "country-bhr-kormorany",
-        "text": "Na wyspach Hawar gniazduje do 100 tysięcy par kormoranów sokotrzańskich — to największa kolonia tego gatunku na świecie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385859397",
-        "source_title": "Wikipedia (en): Bahrain, wersja 1385859397",
-        "checked": "2026-11-15"
+        "text": "Na wyspach Hawar gniazduje około 25 tysięcy par kormoranów sokotrzańskich. To jedna z największych kolonii tego ptaka na świecie.",
+        "source_url": "https://www.biorxiv.org/content/10.64898/2026.04.01.712451v1.full",
+        "source_title": "bioRxiv: Socotra Cormorants in the Arabian Gulf",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-bhr-diugonie",
@@ -350,10 +350,10 @@
     "BIH": [
       {
         "id": "country-bih-stecki",
-        "text": "Dwadzieścia nekropolii ze stećkami — średniowiecznymi nagrobkami — wpisano w 2006 r. na listę światowego dziedzictwa UNESCO.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383014388",
-        "source_title": "Wikipedia (en): Bosnia and Herzegovina, wersja 1383014388",
-        "checked": "2026-11-15"
+        "text": "W 2016 r. na listę UNESCO wpisano cmentarze ze stećkami, czyli średniowiecznymi kamiennymi nagrobkami. Leżą w Bośni i Hercegowinie oraz trzech sąsiednich krajach.",
+        "source_url": "https://unescomontenegro.com/world-heritage/stecci-medieval-tombstones/",
+        "source_title": "UNESCO Montenegro: Stećci",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-bih-olimpiada",
@@ -419,10 +419,10 @@
     "BTN": [
       {
         "id": "country-btn-tyton",
-        "text": "Bhutan jako pierwszy kraj na świecie zakazał tytoniu — w 2005 r. wprowadził zakaz sprzedaży wyrobów tytoniowych.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385508035",
-        "source_title": "Wikipedia (en): Bhutan, wersja 1385508035",
-        "checked": "2026-11-15"
+        "text": "W 2004 r. Bhutan jako pierwszy kraj na świecie zakazał sprzedaży wyrobów tytoniowych. Kwitł jednak przemyt i w 2021 r. zakaz zniesiono.",
+        "source_url": "https://www.tobaccoasia.com/news/bhutan-backs-off-on-ban/",
+        "source_title": "Tobacco Asia: Bhutan Backs Off on Ban",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-btn-gangkhar",
@@ -587,10 +587,10 @@
       },
       {
         "id": "country-cod-burze",
-        "text": "Ze względu na położenie na równiku DR Konga ma najczęstsze burze z piorunami na świecie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384529201",
-        "source_title": "Wikipedia (en): Democratic Republic of the Congo, wersja 1384529201",
-        "checked": "2026-11-15"
+        "text": "Dwa z trzech miejsc na świecie, w których pioruny biją najczęściej, leżą w DR Konga: Kabare i Kampene. Więcej wyładowań jest tylko nad jeziorem Maracaibo w Wenezueli.",
+        "source_url": "https://www.cbsnews.com/news/the-places-on-earth-most-likely-to-be-struck-by-lightning/",
+        "source_title": "CBS News: The places on Earth most likely to be struck by lightning",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-cod-kobalt",
@@ -626,10 +626,10 @@
     "COM": [
       {
         "id": "country-com-ylang",
-        "text": "Komory eksportują wanilię (8. miejsce na świecie), goździki (5. miejsce) i olejek z drzewa ylang-ylang, z którego robi się perfumy.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80917953",
-        "source_title": "Wikipedia (pl): Komory, wersja 80917953",
-        "checked": "2026-11-15"
+        "text": "Komory dostarczają około 70% światowego olejku z kwiatów ylang-ylang, używanego w perfumach.",
+        "source_url": "https://futures.issafrica.org/blog/2025/Comorian-agriculture-key-driver-of-inclusive-growth-or-a-persistent-challenge",
+        "source_title": "ISS African Futures: Comorian agriculture",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-com-latimeria",
@@ -702,10 +702,10 @@
       },
       {
         "id": "country-cze-brama",
-        "text": "Prawczycka Brama w Czeskiej Szwajcarii to największy naturalny most skalny w Europie.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81153139",
-        "source_title": "Wikipedia (pl): Czechy, wersja 81153139",
-        "checked": "2026-11-15"
+        "text": "Prawczycka Brama w Czeskiej Szwajcarii to największy naturalny most skalny w kontynentalnej Europie. Jej łuk ma 26,5 m rozpiętości.",
+        "source_url": "https://pbrana.cz/en/",
+        "source_title": "Pravčice Gate (strona oficjalna)",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-cze-winyle",
@@ -1162,17 +1162,17 @@
       },
       {
         "id": "country-grc-flota",
-        "text": "Grecy mają największą na świecie flotę handlową pod względem wartości statków.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80917303",
-        "source_title": "Wikipedia (pl): Grecja, wersja 80917303",
-        "checked": "2026-11-15"
+        "text": "Greccy armatorzy mają największą na świecie flotę handlową pod względem ładowności: niemal 400 mln ton.",
+        "source_url": "https://blog.gettransport.com/trends-in-logistic/largest-merchant-fleets-2026/",
+        "source_title": "GetTransport: Largest Merchant Fleets 2026",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-grc-wybrzeze",
-        "text": "Grecja ma dziesiątą najdłuższą linię brzegową na świecie — 14 880 km, głównie dzięki tysiącom wysp.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80917303",
-        "source_title": "Wikipedia (pl): Grecja, wersja 80917303",
-        "checked": "2026-11-15"
+        "text": "Grecja ma 13 676 km wybrzeża. To więcej niż Wielka Brytania, Włochy czy Brazylia.",
+        "source_url": "https://geofactbook.com/fact/coastline/2024",
+        "source_title": "Geo Factbook: Coastline Length by Country",
+        "checked": "2026-12-23"
       }
     ],
     "HRV": [
@@ -1215,10 +1215,10 @@
       },
       {
         "id": "country-hun-metro",
-        "text": "Linia 1 metra w Budapeszcie, otwarta w 1896 r., należy do drugiego najstarszego metra na świecie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385113512",
-        "source_title": "Wikipedia (en): Hungary, wersja 1385113512",
-        "checked": "2026-11-15"
+        "text": "W 1896 r. w Budapeszcie ruszyło elektryczne metro. Starsze koleje podziemne miały tylko Londyn (1863) i Stambuł (1875).",
+        "source_url": "https://www.worldatlas.com/places/the-oldest-subway-systems-in-the-world.html",
+        "source_title": "World Atlas: The Oldest Subway Systems In The World",
+        "checked": "2026-12-23"
       }
     ],
     "IDN": [
@@ -1247,10 +1247,10 @@
     "IND": [
       {
         "id": "country-ind-tygrysy",
-        "text": "W Indiach żyje większość dzikich tygrysów świata — w 2022 r. około 3170.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385704487",
-        "source_title": "Wikipedia (en): India, wersja 1385704487",
-        "checked": "2026-11-15"
+        "text": "W Indiach żyje więcej dzikich tygrysów niż we wszystkich innych krajach razem: w 2022 r. było ich około 3680.",
+        "source_url": "https://welovetigers.org/tigers-in-india/",
+        "source_title": "We Love Tigers: Tigers in India",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-ind-szachy",
@@ -1270,10 +1270,10 @@
     "IRL": [
       {
         "id": "country-irl-glod",
-        "text": "W czasie Wielkiego Głodu w latach 1845–1849 liczba mieszkańców wyspy, przekraczająca 8 milionów, spadła o 30%.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384970034",
-        "source_title": "Wikipedia (en): Republic of Ireland, wersja 1384970034",
-        "checked": "2026-11-15"
+        "text": "W 1841 r. na wyspie mieszkało ponad 8 milionów ludzi. Dziesięć lat później, po Wielkim Głodzie, było ich 6,55 miliona.",
+        "source_url": "https://www.rte.ie/history/post-famine/2020/0915/1165372-greatest-ravages-the-1851-census-and-famine-mortality/",
+        "source_title": "RTÉ: The 1851 census and Famine mortality",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-irl-rzepa",
@@ -1346,10 +1346,10 @@
       },
       {
         "id": "country-isl-vigdis",
-        "text": "Vigdís Finnbogadóttir, prezydent od 1 sierpnia 1980 r., była pierwszą na świecie kobietą wybraną na głowę państwa.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385699274",
-        "source_title": "Wikipedia (en): Iceland, wersja 1385699274",
-        "checked": "2026-11-15"
+        "text": "Vigdís Finnbogadóttir w 1980 r. została prezydentem Islandii. Była pierwszą na świecie kobietą wybraną na ten urząd w demokratycznych wyborach.",
+        "source_url": "https://blogs.loc.gov/law/2020/07/vigds-finnbogadttir-the-worlds-first-female-elected-president/",
+        "source_title": "Library of Congress: The World’s First Female Elected President",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-isl-grzbiet",
@@ -1431,17 +1431,17 @@
     "JPN": [
       {
         "id": "country-jpn-seikan",
-        "text": "Tunel Seikan z 1988 r., długi na prawie 54 km, jest najdłuższym podmorskim tunelem kolejowym na świecie.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81038293",
-        "source_title": "Wikipedia (pl): Japonia, wersja 81038293",
-        "checked": "2026-11-15"
+        "text": "Tunel Seikan z 1988 r. ma prawie 54 km i jest dłuższy od tunelu pod kanałem La Manche. Krótszy jest za to jego odcinek pod dnem morza: 23 km.",
+        "source_url": "https://www.webuildvalue.com/en/facts/underwater-tunnel.html",
+        "source_title": "We Build Value: The world’s longest underwater tunnel",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-jpn-akashi",
-        "text": "Most Akashi Kaikyō, długi na 3,9 km, był od 1998 r. najdłuższym mostem wiszącym na świecie.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81038293",
-        "source_title": "Wikipedia (pl): Japonia, wersja 81038293",
-        "checked": "2026-11-15"
+        "text": "Most Akashi Kaikyō ma przęsło o długości 1991 m. Od 1998 r. było najdłuższe na świecie wśród mostów wiszących, aż w 2022 r. pobił je most w Turcji.",
+        "source_url": "https://geographyworlds.com/blog/akashi-kaikyo-bridge/",
+        "source_title": "Geography Worlds: Akashi Kaikyo Bridge",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-jpn-konstytucja",
@@ -1477,10 +1477,10 @@
     "KEN": [
       {
         "id": "country-ken-kwiaty",
-        "text": "Kenia jest trzecim największym eksporterem kwiatów ciętych na świecie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384631117",
-        "source_title": "Wikipedia (en): Kenya, wersja 1384631117",
-        "checked": "2026-11-15"
+        "text": "Kenia jest największym w Afryce i czwartym na świecie eksporterem kwiatów ciętych.",
+        "source_url": "https://cargo.flowers/en/blog/post/top-10-cut-flower-exporting-countries-global-market",
+        "source_title": "Cargo Flowers: Top 10 Cut Flower Exporting Countries",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-ken-kwakrzy",
@@ -1560,7 +1560,7 @@
       },
       {
         "id": "country-kor-gyeongju",
-        "text": "Stolica państwa Silla, Gyeongju, urosła do czwartego co do wielkości miasta na świecie.",
+        "text": "Gyeongju, stolica dawnego państwa Silla, było podobno w czasach świetności czwartym co do wielkości miastem świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385606581",
         "source_title": "Wikipedia (en): South Korea, wersja 1385606581",
         "checked": "2026-11-15"
@@ -1615,10 +1615,10 @@
     "LAO": [
       {
         "id": "country-lao-bomby",
-        "text": "W latach 1964–1973 USA zrzuciły na Laos ponad 2 mln ton bomb — prawie tyle, ile zrzucono w całej II wojnie światowej. Około 80 mln z nich nie wybuchło.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385624621",
-        "source_title": "Wikipedia (en): Laos, wersja 1385624621",
-        "checked": "2026-11-15"
+        "text": "W latach 1964–1973 USA zrzuciły na Laos ponad 270 mln małych bomb z amunicji kasetowej. Około 80 mln nie wybuchło i do dziś zagraża ludziom.",
+        "source_url": "https://laotiantimes.com/2026/09/14/op-ed-cluster-bombs-still-threaten-lao-farmers-decades-after-war",
+        "source_title": "Laotian Times: Cluster Bombs Still Threaten Lao Farmers",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-lao-kamienne-dzbany",
@@ -1638,10 +1638,10 @@
     "LBN": [
       {
         "id": "country-lbn-alfabet",
-        "text": "Fenicjanom przypisuje się wynalezienie najstarszego potwierdzonego alfabetu, z którego wywodzą się alfabet grecki i łaciński.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385562018",
-        "source_title": "Wikipedia (en): Lebanon, wersja 1385562018",
-        "checked": "2026-11-15"
+        "text": "Z alfabetu Fenicjan, mającego 22 litery, wywodzą się pisma greckie, łacińskie, hebrajskie i arabskie. Litera A pochodzi ostatecznie od egipskiego hieroglifu.",
+        "source_url": "https://the-epoch-institute.org/encyclopedia/phoenician-alphabet",
+        "source_title": "The Epoch Institute: Phoenician alphabet",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-lbn-byblos",
@@ -1707,10 +1707,10 @@
     "LIE": [
       {
         "id": "country-lie-telefon",
-        "text": "Liechtenstein był pierwszym krajem na świecie, który uruchomił w pełni automatyczną sieć telefoniczną.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80240348",
-        "source_title": "Wikipedia (pl): Liechtenstein, wersja 80240348",
-        "checked": "2026-11-15"
+        "text": "20 września 1951 r. Liechtenstein jako pierwszy kraj w Europie w pełni zautomatyzował telefony. Od tej pory nie trzeba było prosić telefonistki o połączenie.",
+        "source_url": "https://www.lie-zeit.li/2023/11/vor-125-jahren-wurde-das-telefonnetz-in-liechtenstein-in-betrieb-genommen/",
+        "source_title": "lie:zeit: 125 Jahre Telefonnetz in Liechtenstein",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-lie-dwie-granice",
@@ -1730,10 +1730,10 @@
     "LKA": [
       {
         "id": "country-lka-drzewo",
-        "text": "Drzewo Sri Maha Bodhi, posadzone w 245 r. p.n.e. z sadzonki drzewa, pod którym oświecenia doznał Budda, to najstarsze na świecie drzewo posadzone przez człowieka o udokumentowanej historii.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385657451",
-        "source_title": "Wikipedia (en): Sri Lanka, wersja 1385657451",
-        "checked": "2026-11-15"
+        "text": "Według kronik drzewo Sri Maha Bodhi posadzono w III wieku p.n.e. z gałązki drzewa Buddy. To najstarsze posadzone przez człowieka drzewo o znanej historii.",
+        "source_url": "https://www.atlasobscura.com/places/jaya-sri-maha-bodhi-tree",
+        "source_title": "Atlas Obscura: Jaya Sri Maha Bodhi",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-lka-pierwsza-premier",
@@ -2052,10 +2052,10 @@
     "MNE": [
       {
         "id": "country-mne-1878",
-        "text": "Na kongresie berlińskim w 1878 r. uznano Czarnogórę za 27. niepodległe państwo świata. 12 lipca to jej święto narodowe.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81075166",
-        "source_title": "Wikipedia (pl): Czarnogóra, wersja 81075166",
-        "checked": "2026-11-15"
+        "text": "13 lipca to święto państwowe Czarnogóry. Tego dnia w 1878 r. uznano jej niepodległość, a w 1941 r. wybuchło powstanie przeciw okupantom.",
+        "source_url": "https://www.cdm.me/english/montenegro-celebrates-july-13th-statehood-day/",
+        "source_title": "CdM: Montenegro celebrates July 13th",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-mne-biskupi",
@@ -2259,10 +2259,10 @@
     "NGA": [
       {
         "id": "country-nga-nok",
-        "text": "Kultura Nok tworzyła terakotowe figury naturalnej wielkości — jedne z najstarszych rzeźb Afryki — i samodzielnie wynalazła wytop żelaza około 550 r. p.n.e.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385840096",
-        "source_title": "Wikipedia (en): Nigeria, wersja 1385840096",
-        "checked": "2026-11-15"
+        "text": "Kultura Nok tworzyła głowy i postacie z terakoty już około 900 r. p.n.e. Wytapiała też żelazo; uczeni spierają się, czy wynaleziono to na miejscu.",
+        "source_url": "https://the-epoch-institute.org/culture/nok-culture",
+        "source_title": "The Epoch Institute: Nok culture",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-nga-motyle",
@@ -2296,10 +2296,10 @@
       },
       {
         "id": "country-nld-rotterdam",
-        "text": "Port w Rotterdamie jest największy w Europie i drugi na świecie pod względem ilości przeładowywanych towarów.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81050811",
-        "source_title": "Wikipedia (pl): Holandia, wersja 81050811",
-        "checked": "2026-11-15"
+        "text": "Port w Rotterdamie jest największy w Europie. Do 2004 r. był najbardziej ruchliwym portem świata.",
+        "source_url": "https://www.worldatlas.com/articles/the-busiest-cargo-ports-in-europe.html",
+        "source_title": "World Atlas: The Busiest Cargo Ports in Europe",
+        "checked": "2026-12-23"
       }
     ],
     "NOR": [
@@ -2443,10 +2443,10 @@
     "PRK": [
       {
         "id": "country-prk-stadion",
-        "text": "Stadion Pierwszego Maja w Pjongjangu mieści 150 tysięcy widzów — to jeden z największych stadionów na świecie.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81196121",
-        "source_title": "Wikipedia (pl): Korea Północna, wersja 81196121",
-        "checked": "2026-11-15"
+        "text": "Stadion Pierwszego Maja w Pjongjangu uchodzi za największy na świecie. Oficjalnie mieści 150 tysięcy widzów, ale po policzeniu krzesełek wyszło niecałe 114 tysięcy.",
+        "source_url": "https://stadiumdb.com/stadiums/pkr/rungrado_may_day_stadium",
+        "source_title": "StadiumDB: Rungrado May Day Stadium",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-prk-kalendarz",
@@ -2581,10 +2581,10 @@
     "RWA": [
       {
         "id": "country-rwa-goryle",
-        "text": "Park Narodowy Wulkanów to jedno z zaledwie trzech miejsc na świecie, gdzie można zobaczyć goryle górskie na wolności.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382721649",
-        "source_title": "Wikipedia (en): Rwanda, wersja 1382721649",
-        "checked": "2026-11-15"
+        "text": "Goryle górskie żyją na wolności tylko w Rwandzie, Ugandzie i DR Konga. Zostało ich około 1060, a część mieszka w rwandyjskim Parku Narodowym Wulkanów.",
+        "source_url": "https://safarihub.com/top-5-places-to-spot-mountain-gorillas-in-africa/",
+        "source_title": "SafariHub: Top 5 places to see mountain gorillas",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-rwa-gerezy",
@@ -2825,10 +2825,10 @@
       },
       {
         "id": "country-stp-rezerwat",
-        "text": "To pierwszy kraj na świecie, którego całe terytorium traktuje się jak rezerwat przyrody.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80143272",
-        "source_title": "Wikipedia (pl): Wyspy Świętego Tomasza i Książęca, wersja 80143272",
-        "checked": "2026-11-15"
+        "text": "W 2025 r. Wyspy Świętego Tomasza i Książęca zostały pierwszym państwem, którego całe terytorium jest rezerwatem biosfery UNESCO.",
+        "source_url": "https://www.unesco.org/en/articles/26-new-biosphere-reserves-unescos-continues-unprecedented-expansion-its-global-network",
+        "source_title": "UNESCO: 26 new Biosphere Reserves",
+        "checked": "2026-12-23"
       }
     ],
     "SVK": [
@@ -3133,10 +3133,10 @@
     "TUR": [
       {
         "id": "country-tur-zapasy",
-        "text": "Turniej zapasów w oliwie Kırkpınar w prowincji Edirne odbywa się co roku od 1361 r. — to najstarsze nieprzerwanie organizowane zawody sportowe na świecie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385629526",
-        "source_title": "Wikipedia (en): Turkey, wersja 1385629526",
-        "checked": "2026-11-15"
+        "text": "Turniej zapasów w oliwie Kırkpınar w Edirne wywodzi się według tradycji z XIV wieku. Uchodzi za najstarsze wciąż organizowane zawody sportowe na świecie.",
+        "source_url": "https://www.nationalgeographic.com/travel/article/inside-turkeys-ancient-oil-wrestling-championship-kirkpinar",
+        "source_title": "National Geographic: Inside Turkey’s ancient oil wrestling championship",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-tur-most",
@@ -3416,10 +3416,10 @@
       },
       {
         "id": "country-atg-klaas",
-        "text": "Niepodległość Antigui pierwszy zaproponował w 1728 r. zniewolony Prince Klaas, który chciał uczynić z wyspy niezależne królestwo.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385819639",
-        "source_title": "Wikipedia (en): Antigua and Barbuda, wersja 1385819639",
-        "checked": "2026-11-16"
+        "text": "W 1736 r. zniewolony Prince Klaas zaplanował na Antigui powstanie. Chciał obalić kolonialne władze i stworzyć niezależne królestwo rządzone przez Afrykanów.",
+        "source_url": "https://gis.gov.ag/?page_id=98",
+        "source_title": "Rząd Antigui i Barbudy: Prince Klaas",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-atg-straz",
@@ -3607,7 +3607,7 @@
       },
       {
         "id": "country-hti-szpital",
-        "text": "Po trzęsieniu ziemi z 2010 r. w Mirebalais na Haiti powstał szpital uniwersytecki — największy na świecie szpital zasilany energią słoneczną.",
+        "text": "Po trzęsieniu ziemi z 2010 r. w Mirebalais na Haiti zbudowano duży szpital zasilany energią słoneczną. W kwietniu 2025 r. zamknięto go z powodu ataków gangów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385519348",
         "source_title": "Wikipedia (en): Haiti, wersja 1385519348",
         "checked": "2026-11-16"
@@ -3754,10 +3754,10 @@
     "NIC": [
       {
         "id": "country-nic-rekiny",
-        "text": "Jezioro Nikaragua to największe jezioro słodkowodne Ameryki Środkowej; żyje w nim rzadki rekin — żarłacz nikaraguański.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384877986",
-        "source_title": "Wikipedia (en): Nicaragua, wersja 1384877986",
-        "checked": "2026-11-16"
+        "text": "W jeziorze Nikaragua, największym w Ameryce Środkowej, żyją rekiny. Uważano je za osobny gatunek, ale to żarłacze tępogłowe, które wpływają z morza rzeką San Juan.",
+        "source_url": "https://ranchosantana.com/blog/sharks-of-lake-nicaragua/",
+        "source_title": "Rancho Santana: Sharks of Lake Nicaragua",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-nic-nazwa",
@@ -3823,10 +3823,10 @@
     "LCA": [
       {
         "id": "country-lca-wulkan",
-        "text": "Na Saint Lucia znajduje się Sulphur Springs — jedyny na świecie wulkan, do którego można wjechać samochodem.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385938827",
-        "source_title": "Wikipedia (en): Saint Lucia, wersja 1385938827",
-        "checked": "2026-11-16"
+        "text": "Sulphur Springs na Saint Lucia nazywa się jedynym na Karaibach wulkanem, do którego można wjechać samochodem.",
+        "source_url": "https://stlucia.org/en/places-to-visit/sulphur-springs/",
+        "source_title": "Saint Lucia Tourism Authority: Sulphur Springs",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-lca-nobel",
@@ -3915,10 +3915,10 @@
     "ARG": [
       {
         "id": "country-arg-radio",
-        "text": "27 sierpnia 1920 r. w Buenos Aires nadano „Parsifala” Wagnera — od tej audycji studentów medycyny Argentyna zaczęła pierwsze na świecie regularne nadawanie radiowe.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385959088",
-        "source_title": "Wikipedia (en): Argentina, wersja 1385959088",
-        "checked": "2026-11-16"
+        "text": "27 sierpnia 1920 r. z teatru w Buenos Aires nadano na żywo „Parsifala” Wagnera. Tak zaczęła działać jedna z pierwszych na świecie stacji radiowych ze stałym programem.",
+        "source_url": "https://www.marambio.aq/loslocosdelaazotea.html",
+        "source_title": "Fundación Marambio: Los locos de la azotea",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-arg-animacja",
@@ -3945,10 +3945,10 @@
       },
       {
         "id": "country-bol-titicaca",
-        "text": "Jezioro Titicaca na granicy Boliwii to najwyżej położone jezioro żeglowne świata i największe jezioro Ameryki Południowej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385267508",
-        "source_title": "Wikipedia (en): Bolivia, wersja 1385267508",
-        "checked": "2026-11-16"
+        "text": "Jezioro Titicaca na granicy Boliwii i Peru to najwyżej położone żeglowne jezioro świata: 3812 m n.p.m.",
+        "source_url": "https://www.explorandes.com/blog/lake-titicaca",
+        "source_title": "Explorandes: Lake Titicaca",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-bol-droga-smierci",
@@ -4106,10 +4106,10 @@
       },
       {
         "id": "country-per-malinowski",
-        "text": "Kolej Lima–La Oroya, sięgającą 4749 m n.p.m. i przez lata najwyżej położoną na świecie, zbudował polski inżynier Ernest Malinowski.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80943099",
-        "source_title": "Wikipedia (pl): Peru, wersja 80943099",
-        "checked": "2026-11-16"
+        "text": "Kolej z Limy do La Oroya zaprojektował polski inżynier Ernest Malinowski. Wspina się na 4781 m n.p.m. i przez ponad 100 lat była najwyżej położona na świecie.",
+        "source_url": "https://whc.unesco.org/en/tentativelists/6416/",
+        "source_title": "UNESCO: Peruvian Central Railway",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-per-chanchan",
@@ -4221,10 +4221,10 @@
       },
       {
         "id": "country-aus-kosciuszko",
-        "text": "Najwyższy szczyt Australii, Górę Kościuszki (2228 m), odkrył, zdobył i nazwał polski podróżnik Paweł Edmund Strzelecki.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81051254",
-        "source_title": "Wikipedia (pl): Australia, wersja 81051254",
-        "checked": "2026-11-16"
+        "text": "Najwyższy szczyt Australii, Górę Kościuszki (2228 m), jako pierwszy Europejczyk zdobył w 1840 r. Paweł Edmund Strzelecki. To on nadał jej nazwę.",
+        "source_url": "https://www.australiangeographic.com.au/blogs/on-this-day/2015/03/on-this-day-mt-kosciuszko-first-climbed/",
+        "source_title": "Australian Geographic: Mt Kosciuszko put on the map",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-aus-flinders",
@@ -4313,7 +4313,7 @@
       },
       {
         "id": "country-nru-maly",
-        "text": "Nauru to trzecie najmniejsze państwo świata i najmniejszy członek Wspólnoty Narodów zarówno pod względem powierzchni, jak i ludności.",
+        "text": "Nauru to trzecie najmniejsze państwo świata. W całej Wspólnocie Narodów mniej mieszkańców ma tylko Tuvalu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385814755",
         "source_title": "Wikipedia (en): Nauru, wersja 1385814755",
         "checked": "2026-11-16"
@@ -4757,10 +4757,10 @@
       },
       {
         "id": "country-pl-20-krowy",
-        "text": "Podlaskie ma najwięcej bydła w Polsce, a razem z Mazowszem przoduje w kraju w produkcji mleka.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380238845",
-        "source_title": "Wikipedia (en): Podlaskie Voivodeship, wersja 1380238845",
-        "checked": "2026-11-16"
+        "text": "Podlaskie, Mazowieckie i Wielkopolskie mają razem ponad połowę bydła w Polsce.",
+        "source_url": "https://www.farmer.pl/produkcja-zwierzeca/bydlo-i-mleko/trzy-wojewodztwa-skupiaja-ponad-54-proc-poglowia-bydla-dane-za-grudzien-2025,172075.html",
+        "source_title": "farmer.pl: Trzy województwa skupiają ponad 54 proc. pogłowia bydła",
+        "checked": "2026-12-23"
       }
     ],
     "PL-22": [
@@ -4957,10 +4957,10 @@
       },
       {
         "id": "country-us-ar-walmart",
-        "text": "W Bentonville w Arkansas ma siedzibę Walmart — największa firma świata pod względem przychodów.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385410979",
-        "source_title": "Wikipedia (en): Arkansas, wersja 1385410979",
-        "checked": "2026-11-16"
+        "text": "W Bentonville w Arkansas ma siedzibę Walmart, przez lata największa firma świata pod względem przychodów. W rankingu z 2026 r. wyprzedził go Amazon.",
+        "source_url": "https://www.visualcapitalist.com/the-worlds-30-largest-companies-by-revenue-in-2026/",
+        "source_title": "Visual Capitalist: The World’s 30 Largest Companies by Revenue",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-ar-wymowa",
@@ -4996,10 +4996,10 @@
     "US-CA": [
       {
         "id": "country-us-ca-sosna",
-        "text": "W Górach Białych w Kalifornii rosną najstarsze drzewa świata — jedna z sosen długowiecznych ma ponad 5000 lat.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384325156",
-        "source_title": "Wikipedia (en): California, wersja 1384325156",
-        "checked": "2026-11-16"
+        "text": "W Górach Białych w Kalifornii rosną sosny długowieczne. Jedna z nich, nazwana Matuzalem, ma ponad 4850 lat, a jej dokładne miejsce jest tajemnicą.",
+        "source_url": "https://www.worldatlas.com/nature/where-is-the-oldest-tree-in-the-world-55835.html",
+        "source_title": "World Atlas: Where is the Oldest Tree in the World?",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-ca-golden",
@@ -5141,10 +5141,10 @@
       },
       {
         "id": "country-us-hi-deszcz",
-        "text": "Na górze Waiʻaleʻale na wyspie Kauaʻi spada rocznie 11,7 m deszczu — to drugie najwyższe opady na świecie.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80695396",
-        "source_title": "Wikipedia (pl): Hawaje, wersja 80695396",
-        "checked": "2026-11-16"
+        "text": "Góra Waiʻaleʻale na wyspie Kauaʻi należy do najbardziej deszczowych miejsc na świecie. Rocznie spada tam około 10 metrów deszczu.",
+        "source_url": "https://www.oldest.org/nature/places-where-rainfall-reaches-extreme/",
+        "source_title": "Oldest.org: Places Where Rainfall Reaches Extreme Levels",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-hi-mauna-kea",
@@ -5594,10 +5594,10 @@
     "US-NJ": [
       {
         "id": "country-us-nj-savannah",
-        "text": "W 1962 r. w Camden w New Jersey zwodowano NS Savannah — pierwszy na świecie statek handlowy z napędem jądrowym.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385908753",
-        "source_title": "Wikipedia (en): New Jersey, wersja 1385908753",
-        "checked": "2026-11-16"
+        "text": "W 1959 r. w Camden w New Jersey zwodowano NS Savannah — pierwszy na świecie statek handlowy z napędem jądrowym.",
+        "source_url": "https://www.ebsco.com/research-starters/history/savannah-ship",
+        "source_title": "EBSCO: Savannah (ship)",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-nj-boardwalk",
@@ -5640,10 +5640,10 @@
     "US-NV": [
       {
         "id": "country-us-nv-zloto",
-        "text": "Nevada jest czwartym producentem złota na świecie; największym pracodawcą stanu pozostaje jednak turystyka.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385091852",
-        "source_title": "Wikipedia (en): Nevada, wersja 1385091852",
-        "checked": "2026-11-16"
+        "text": "Gdyby Nevada była osobnym krajem, w 2024 r. byłaby dziewiątym producentem złota na świecie, przed Peru i Republiką Południowej Afryki.",
+        "source_url": "https://rileygoldcorp.com/investors/why-nevada/",
+        "source_title": "Riley Gold: Why Nevada",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-nv-kobiety",
@@ -5778,17 +5778,17 @@
     "US-RI": [
       {
         "id": "country-us-ri-niewolnictwo",
-        "text": "Rhode Island było pierwszym miejscem w Ameryce Północnej, gdzie zniesiono niewolnictwo — 18 maja 1652 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80790981",
-        "source_title": "Wikipedia (pl): Rhode Island, wersja 80790981",
-        "checked": "2026-11-16"
+        "text": "18 maja 1652 r. w Rhode Island uchwalono pierwsze w koloniach prawo przeciw niewolnictwu. Nic nie wskazuje jednak, by go przestrzegano.",
+        "source_url": "https://time.com/4782885/rhode-island-antislavery/",
+        "source_title": "Time: America’s First Anti-Slavery Statute",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-ri-touro",
-        "text": "Synagoga Touro w Newport na Rhode Island, poświęcona 2 grudnia 1763 r., uchodzi za pierwszą synagogę w USA i wciąż działa.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385953880",
-        "source_title": "Wikipedia (en): Rhode Island, wersja 1385953880",
-        "checked": "2026-11-16"
+        "text": "Synagoga Touro w Newport na Rhode Island, poświęcona w 1763 r., to najstarszy budynek synagogi w USA.",
+        "source_url": "https://www.nps.gov/places/touro-synagogue.htm",
+        "source_title": "National Park Service: Touro Synagogue",
+        "checked": "2026-12-23"
       },
       {
         "id": "country-us-ri-zmiana-nazwy",
