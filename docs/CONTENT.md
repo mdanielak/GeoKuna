@@ -223,12 +223,12 @@ Koszt pamięci na Androidzie wymaga sprawdzenia na telefonie.
 
 ## Ciekawostki
 
-`assets/content/country_trivia.json` (wersja 0.5.0, 2026-11-16): po 3 fakty
+`assets/content/country_trivia.json` (wersja 0.10.0, 2026-12-23): po 3 fakty
 o każdym ze 197 krajów oraz 16 województw i 50 stanów (789) — rekordy w skali świata lub kontynentu, wynalazki,
 „pierwsze” i „jedyne”, przyroda i zabytki UNESCO. Rekord: trwałe `id`, tekst,
 tytuł i URL źródła, data `checked`.
 
-Źródło każdego faktu: artykuł Wikipedii o kraju (pl lub en) w przypiętej wersji
+Źródło każdego faktu: artykuł Wikipedii o kraju lub o opisywanej rzeczy (pl lub en) w przypiętej wersji
 (`?oldid=`); tekst to parafraza tylko tego, co jest w tej wersji. Wersje 0.1–0.2
 opierały się na CIA World Factbook i dawały głównie położenie i najwyższe szczyty.
 Kandydatów wybierano skryptem, który punktuje zdania z rekordem i datą, a odrzuca
@@ -242,8 +242,8 @@ ta wymaga przeglądu człowieka. `--allow-incomplete` służy tylko roboczej kon
 
 ### Ciekawostki o flagach
 
-`assets/content/flag_trivia.json` (wersja 0.4.0): po 3 fakty o fladze każdego
-ze 197 krajów oraz o herbie województwa i fladze stanu (789), według zasad poniżej — geneza barw i symboli, pierwsze
+`assets/content/flag_trivia.json` (wersja 0.9.0): po 3 fakty o fladze każdego
+ze 197 krajów i 50 stanów oraz 2–3 o herbie województwa (775), według zasad poniżej — geneza barw i symboli, pierwsze
 użycie i rok przyjęcia, co przedstawia godło, nietypowości. Źródło każdego
 faktu: artykuł Wikipedii o fladze (polski lub angielski) w przypiętej wersji
 (`?oldid=`), pobrany 2026-11-15 (Ameryki i Oceania: 2026-11-16) przez API MediaWiki; tekst to polska parafraza
@@ -254,12 +254,15 @@ pomija fakt, który wspomina kraj pytany dalej w tej samej serii. Walidator:
 
 ### Ciekawostki o stolicach
 
-`assets/content/capital_trivia.json` (0.3.0, 2026-11-16): po 3 fakty o stolicy
+`assets/content/capital_trivia.json` (0.8.0, 2026-12-23): po 3 fakty o stolicy
 każdego ze 197 krajów oraz o mieście wojewódzkim i stolicy stanu (789) — założenie i dawne nazwy, „pierwsze” i rekordy,
 wydarzenia z datą. Źródła jak przy flagach: artykuł Wikipedii o mieście (pl lub
 en) w przypiętej wersji (`?oldid=`), tekst to parafraza tylko tego, co w niej
 jest. Klucz to kraj (jak w innych paczkach), więc kraj z dwoma stolicami ma
 fakty o tej z `capitals.json`. Pokazywane po pytaniach o stolicę.
+
+Wersje angielskie faktów z przeglądu wszystkich kontynentów, Polski i stanów USA (2026-12-23) czekają na tłumaczenie
+aplikacji w [CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md); źródła zebrano w [bibliografii](CIEKAWOSTKI-BIBLIOGRAFIA.md).
 
 ### Jaka ma być ciekawostka (zasady redakcyjne)
 
@@ -267,8 +270,7 @@ Ciekawostka ma dać „aha!”, a nie powtórzyć oczywistość. Obowiązuje obi
 nowe i poprawiane fakty przechodzą przez tę listę.
 
 - **Konkret, nie ogólnik.** Liczba, rok, nazwa, miejsce lub rekord. „Godło
-  symbolizuje robotników i chłopów” — za mało; „Czerwień oznacza wolność” — samo
-  w sobie banalne.
+  symbolizuje robotników i chłopów” — za mało. (Znaczenie barw flag: zasada niżej).
 - **Pełny kontekst.** Wynalazek lub „pierwszy raz” zawsze z rokiem i miejscem;
   przy rekordzie powiedz, w jakiej skali: „pierwsze na świecie miękkie soczewki
   kontaktowe (Otto Wichterle, Praga, 1961)”, a nie „w Czechach wynaleziono
@@ -281,6 +283,14 @@ nowe i poprawiane fakty przechodzą przez tę listę.
 - **Samodzielna i krótka.** 1–2 zdania (walidator: 20–250 znaków), zrozumiała
   bez pytania; bez „ten kraj”, gdy nazwa jest potrzebna.
 - **Trzy różne fakty na kraj** — różne tematy, nie trzy warianty tego samego.
+  Herb województwa może mieć dwa, jeśli trzeci byłby tylko nazwiskiem i datą.
+- **Do powtórzenia znajomemu.** Sama data pierwszej wzmianki, praw miejskich albo
+  uchwały nie wystarcza; potrzebne jest zaskoczenie lub „dlaczego”.
+- **Dwa źródła.** Rekord, liczbę, znaczenie barw i zaskakującą historię sprawdź też poza Wikipedią: w prawie danego
+  kraju, Guinnessie, UNESCO, Britannice, muzeum lub dużej redakcji (nie w kopiach Wikipedii). Gdy źródła się różnią,
+  popraw albo złagodź zdanie („podobno”, „jeden z największych”).
+- **Rekord sprawdzony u źródła.** „Pierwszy” i „największy” potwierdź w haśle o tej
+  rzeczy, nie tylko w haśle o kraju — te bywają nieaktualne.
 - **Bez zdradzania.** Nie podaje odpowiedzi przyszłych pytań (aplikacja i tak
   pomija fakt z krajem pytanym dalej w serii).
 - **Źródło do konkretu.** Każda liczba i data musi być w podanym źródle.
@@ -289,7 +299,11 @@ nowe i poprawiane fakty przechodzą przez tę listę.
   o fladze z **przypiętą wersją** (`?oldid=`), tak by tekst źródła się nie
   zmienił; Flags of the World (FOTW) pomocniczo. Spory — „według…”.
 
-**Flagi — tematy w kolejności ważności** (każdy kraj: zwykle geneza + dwa inne):
+**Flagi i herby — fakt dotyczy samej flagi lub herbu** (ustalenie właściciela projektu,
+2026-12-23). Jeśli się da, wybierz genezę powstania albo znaczenie barw i symboli.
+Nie: inne sztandary, przepisy wywieszania, historia kraju bez związku z symbolem.
+
+**Tematy w kolejności ważności** (każdy kraj: zwykle geneza + dwa inne):
 
 1. **Geneza barw i symboli** — skąd te kolory: herb, dynastia, ruch
    niepodległościowy, barwy panafrykańskie lub panarabskie, flaga wzorcowa.
@@ -303,8 +317,8 @@ nowe i poprawiane fakty przechodzą przez tę listę.
 4. **Nietypowość** — kształt lub proporcje (Nepal), najstarsza w użyciu,
    rekord liczby zmian, jak odróżnić od bliźniaczej (Czad / Rumunia).
 
-Unikaj samego „barwa X oznacza Y” bez genezy — dopuszczalne raz, gdy znaczenie
-jest urzędowe i zaskakujące.
+Znaczenie barw jest pożądanym tematem: jeden fakt na flagę, najlepiej wszystkie barwy
+naraz i z powodem, skąd się wzięły.
 
 ## Odtwarzanie paczek
 

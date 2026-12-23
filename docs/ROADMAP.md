@@ -85,7 +85,8 @@ nie dowodzi retencji w miesiącach.
    (klucze poza repo).
 5. **Ciekawostki według nowych zasad** (po 3 o kraju, stolicy i fladze):
    gotowe 2026-11-16: kraje (0.4.0), stolice (0.2.0) i flagi (0.3.0), po 591
-   faktów z przypiętych wersji Wikipedii (wszystkie 6 kontynentów). Dalej: przegląd człowieka i sprawdzenie
+   faktów z przypiętych wersji Wikipedii (wszystkie 6 kontynentów). Kontynenty, Polska i stany USA
+   przejrzane 2026-12-23 ([lista PL/EN](CIEKAWOSTKI-PL-EN.md)). Dalej: sprawdzenie
    na urządzeniu, jak czyta się karta ciekawostki — zasady w
    [CONTENT.md](CONTENT.md#jaka-ma-być-ciekawostka-zasady-redakcyjne).
 6. **Obserwacja powtórek w praktyce** przez kilka dni, zanim zmienimy budżet nowości

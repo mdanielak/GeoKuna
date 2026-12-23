@@ -1,5 +1,5 @@
 {
-  "version": "flag-trivia-0.4.0",
+  "version": "flag-trivia-0.9.0",
   "status": "verified",
   "countries": {
     "AFG": [
@@ -165,11 +165,11 @@
     ],
     "AZE": [
       {
-        "id": "flag-aze-dzien-flagi",
-        "text": "Trójkolorową flagę pierwszy raz przyjęła Demokratyczna Republika Azerbejdżanu 9 listopada 1918 r. — dlatego 9 listopada to Dzień Flagi.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373367673",
-        "source_title": "Wikipedia (en): Flag of Azerbaijan, wersja 1373367673",
-        "checked": "2026-11-15"
+        "id": "flag-aze-osmanska",
+        "text": "Pierwsza flaga Azerbejdżanu z czerwca 1918 r. była czerwona, z białym półksiężycem i gwiazdą — prawie jak osmańska. Po kilku miesiącach zaczęto szukać wzoru, który wyrażałby więcej niż samą tureckość.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392213050",
+        "source_title": "Wikipedia (en): Flag of Azerbaijan, wersja 1392213050",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-aze-1917",
@@ -202,11 +202,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-bdi-1962",
-        "text": "Pierwszą flagę przyjęto 1 lipca 1962 r., po niepodległości od Belgii. Od 27 września 1982 r. ma proporcje 3:5 zamiast 2:3.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1357757983",
-        "source_title": "Wikipedia (en): Flag of Burundi, wersja 1357757983",
-        "checked": "2026-11-15"
+        "id": "flag-bdi-znaczenie-barw",
+        "text": "Biały ukośny krzyż na fladze oznacza pokój, zieleń — nadzieję na rozwój, a czerwień cierpienie narodu w walce o wolność.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708249",
+        "source_title": "Wikipedia (en): Flag of Burundi, wersja 1386708249",
+        "checked": "2026-12-23"
       }
     ],
     "BEL": [
@@ -234,11 +234,11 @@
     ],
     "BEN": [
       {
-        "id": "flag-ben-dahomej",
-        "text": "Flagę wybrano 16 listopada 1959 r., gdy kraj nazywał się jeszcze Dahomej. Nie zmieniła się przy niepodległości 1 sierpnia 1960 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1335685961",
-        "source_title": "Wikipedia (en): Flag of Benin, wersja 1335685961",
-        "checked": "2026-11-15"
+        "id": "flag-ben-barwy-w-hymnie",
+        "text": "Znaczenie barw flagi wyjaśnia sam hymn Beninu: zieleń to nadzieja na wiosnę, czerwień — odwaga przodków, a żółć zapowiada bogactwa.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1339807346",
+        "source_title": "Wikipedia (en): L'Aube nouvelle, wersja 1339807346",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-ben-gwiazda",
@@ -318,7 +318,7 @@
       },
       {
         "id": "flag-bgr-barwy",
-        "text": "Biel oznacza pokój, zieleń wolność, a czerwień ofiary walk o wyzwolenie spod panowania tureckiego.",
+        "text": "Biel na fladze Bułgarii oznacza pokój, a czerwień krew walczących o niepodległość. Zieleń tłumaczy się jako wolność albo żyzną ziemię i lasy.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042546",
         "source_title": "Wikipedia (pl): Flaga Bułgarii, wersja 79042546",
         "checked": "2026-11-15"
@@ -455,11 +455,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-bwa-autor",
-        "text": "Flagę zaprojektował George Winstanley, brytyjski urzędnik kolonialny. W 1966 r., po niepodległości, zastąpiła Union Jack.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373269019",
-        "source_title": "Wikipedia (en): Flag of Botswana, wersja 1373269019",
-        "checked": "2026-11-15"
+        "id": "flag-bwa-beznadziejne-projekty",
+        "text": "Na flagę Botswany ogłoszono konkurs, ale urzędnik George Winstanley uznał wszystkie prace za „beznadziejne” i zaprojektował ją sam.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390688338",
+        "source_title": "Wikipedia (en): Flag of Botswana, wersja 1390688338",
+        "checked": "2026-12-23"
       }
     ],
     "CAF": [
@@ -478,11 +478,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-caf-bez-zmian",
-        "text": "Od 1958 r. wzór się nie zmienił: cztery poziome pasy, jeden pionowy i żółta gwiazda niepodległości w lewym górnym rogu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1371825991",
-        "source_title": "Wikipedia (en): Flag of the Central African Republic, wersja 1371825991",
-        "checked": "2026-11-15"
+        "id": "flag-caf-stany-zjednoczone",
+        "text": "Flaga miała należeć do znacznie większego państwa: Boganda marzył o Stanach Zjednoczonych Afryki Łacińskiej. Powstał jednak tylko jeden kraj.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388807693",
+        "source_title": "Wikipedia (en): Flag of the Central African Republic, wersja 1388807693",
+        "checked": "2026-12-23"
       }
     ],
     "CHE": [
@@ -524,11 +524,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-chn-nazwa",
-        "text": "W Chinach mówi się na nią „Pięciogwiaździsta Czerwona Flaga”. Wcześniej, od 1912 r., Republika Chińska używała „Flagi Pięciu Kolorów”.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376931584",
-        "source_title": "Wikipedia (en): Flag of China, wersja 1376931584",
-        "checked": "2026-11-15"
+        "id": "flag-chn-sierp-i-mlot",
+        "text": "W pierwotnym projekcie Zenga Liansonga na dużej gwieździe był sierp i młot. Usunięto je, bo flaga za bardzo przypominała radziecką.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390849557",
+        "source_title": "Wikipedia (en): Flag of China, wersja 1390849557",
+        "checked": "2026-12-23"
       }
     ],
     "CIV": [
@@ -570,11 +570,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-cmr-gwiazda",
-        "text": "Wielkość gwiazdy bywa bardzo różna, ale zawsze mieści się w środkowym pasie. Podobne flagi mają Senegal, Gwinea i Mali.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384669959",
-        "source_title": "Wikipedia (en): Flag of Cameroon, wersja 1384669959",
-        "checked": "2026-11-15"
+        "id": "flag-cmr-dwie-gwiazdy",
+        "text": "W latach 1961–1975 na fladze były dwie złote gwiazdy, a nie jedna. Kamerun był wtedy federacją dwóch części: dawnej francuskiej i brytyjskiej.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708265",
+        "source_title": "Wikipedia (en): Flag of Cameroon, wersja 1386708265",
+        "checked": "2026-12-23"
       }
     ],
     "COD": [
@@ -593,11 +593,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-cod-skos",
-        "text": "To jedna z nielicznych flag ze skośnym pasem — podobnie jak flagi Tanzanii czy Namibii. Obecny wzór przyjęto w lutym 2006 r. w nowej konstytucji.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1365826868",
-        "source_title": "Wikipedia (en): Flag of the Democratic Republic of the Congo, wersja 1365826868",
-        "checked": "2026-11-15"
+        "id": "flag-cod-znaczenie-barw",
+        "text": "Czerwony pas na fladze to krew męczenników kraju, żółć — jego bogactwo, a gwiazda przyszłość.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388811722",
+        "source_title": "Wikipedia (en): Flag of the Democratic Republic of the Congo, wersja 1388811722",
+        "checked": "2026-12-23"
       }
     ],
     "COG": [
@@ -632,11 +632,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-com-2001",
-        "text": "Obecną flagę zaprojektowano w 2001 r. i przyjęto 23 grudnia tego roku — to jedna z najmłodszych flag państwowych na świecie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378562009",
-        "source_title": "Wikipedia (en): Flag of the Comoros, wersja 1378562009",
-        "checked": "2026-11-15"
+        "id": "flag-com-czerwona-flaga",
+        "text": "W 1975 r. dwie trzecie zielonej flagi zmieniono na czerwone, na znak socjalizmu. Trzy lata później, po zmianie władzy, znów była cała zielona.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389209513",
+        "source_title": "Wikipedia (en): Flag of the Comoros, wersja 1389209513",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-com-polksiezyc",
@@ -793,11 +793,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-dza-choragwie",
-        "text": "W średniowieczu nie było flag narodowych: czarne chorągwie oznaczały zwierzchnictwo Abbasydów, a białe — władzę kalifów Umajjadów i Fatymidów.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381134778",
-        "source_title": "Wikipedia (en): Flag of Algeria, wersja 1381134778",
-        "checked": "2026-11-15"
+        "id": "flag-dza-zielen-barbarossy",
+        "text": "Zielono-białe barwy flagi wywodzi się z chorągwi emira Abdelkadera, który w XIX w. dowodził oporem przeciw Francuzom. Podobno zieleni używał już korsarz Barbarossa.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389732506",
+        "source_title": "Wikipedia (en): Flag of Algeria, wersja 1389732506",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-dza-barwy",
@@ -846,11 +846,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-eri-trojkaty",
-        "text": "Flaga przyjęta 5 grudnia 1995 r. składa się z trzech trójkątów: zielonego, niebieskiego i czerwonego, na którym leży złota gałązka oliwna w wieńcu.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041854",
-        "source_title": "Wikipedia (pl): Flaga Erytrei, wersja 79041854",
-        "checked": "2026-11-15"
+        "id": "flag-eri-trzydziesci-lisci",
+        "text": "Wieniec na fladze ma dokładnie 30 liści — po jednym na każdy rok walki o niepodległość.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708351",
+        "source_title": "Wikipedia (en): Flag of Eritrea, wersja 1386708351",
+        "checked": "2026-12-23"
       }
     ],
     "ESP": [
@@ -915,11 +915,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-eth-gwiazda",
-        "text": "Obecny wzór — z żółtą gwiazdą w błękitnym kole — przyjęto w 1996 r., zastępując flagę bez gwiazdy.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79531667",
-        "source_title": "Wikipedia (pl): Flaga Etiopii, wersja 79531667",
-        "checked": "2026-11-15"
+        "id": "flag-eth-promienie-rownosci",
+        "text": "Żółte promienie wokół gwiazdy na fladze są rozmieszczone w równych odstępach. Oznaczają równość wszystkich Etiopczyków.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391132130",
+        "source_title": "Wikipedia (en): Flag of Ethiopia, wersja 1391132130",
+        "checked": "2026-12-23"
       }
     ],
     "FIN": [
@@ -1039,11 +1039,11 @@
     ],
     "GHA": [
       {
-        "id": "flag-gha-okoh",
-        "text": "Flagę zaprojektowała w 1957 r. Theodosia Okoh, ghańska artystka i nauczycielka. Zastąpiła brytyjską banderę Złotego Wybrzeża w dniu niepodległości, 6 marca 1957 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381354646",
-        "source_title": "Wikipedia (en): Flag of Ghana, wersja 1381354646",
-        "checked": "2026-11-15"
+        "id": "flag-gha-czarna-gwiazda",
+        "text": "Czarną gwiazdę wzięto z flagi linii okrętowej Black Star Line, którą założył Marcus Garvey. Od niej piłkarze Ghany mają przydomek „Czarne Gwiazdy”.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388815297",
+        "source_title": "Wikipedia (en): Flag of Ghana, wersja 1388815297",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-gha-druga",
@@ -1092,18 +1092,18 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-gmb-1965",
-        "text": "Flagę przyjęto w 1965 r. w miejsce brytyjskiej bandery z herbem kolonii. Nie zmieniła się nawet przez siedem lat konfederacji z Senegalem.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375189505",
-        "source_title": "Wikipedia (en): Flag of the Gambia, wersja 1375189505",
-        "checked": "2026-11-15"
+        "id": "flag-gmb-ksiegowy",
+        "text": "Flagę zaprojektował księgowy, Louis Thomasi. To jedna z niewielu flag w Afryce, które nie wzięły barw od żadnej partii.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388804036",
+        "source_title": "Wikipedia (en): Flag of the Gambia, wersja 1388804036",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-gmb-1661",
-        "text": "Brytyjczycy przybyli tu w 1661 r., zdobywając wyspę James. Od 1888 r. Gambia była osobną kolonią z własną flagą kolonialną.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375189505",
-        "source_title": "Wikipedia (en): Flag of the Gambia, wersja 1375189505",
-        "checked": "2026-11-15"
+        "id": "flag-gmb-biale-paski",
+        "text": "Dwa wąskie białe paski na fladze oznaczają jedność i pokój, a czerwień — oprócz słońca — także sawannę.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388804036",
+        "source_title": "Wikipedia (en): Flag of the Gambia, wersja 1388804036",
+        "checked": "2026-12-23"
       }
     ],
     "GNB": [
@@ -1115,11 +1115,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-gnb-1973",
-        "text": "Flagę przyjęto 24 września 1973 r., w dniu proklamowania niepodległości od Portugalii.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1368715154",
-        "source_title": "Wikipedia (en): Flag of Guinea-Bissau, wersja 1368715154",
-        "checked": "2026-11-15"
+        "id": "flag-gnb-zachodnie-wybrzeze",
+        "text": "Czerwony pas jest po lewej stronie flagi nieprzypadkowo: pokazuje, że kraj leży na zachodnim wybrzeżu Afryki.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388815993",
+        "source_title": "Wikipedia (en): Flag of Guinea-Bissau, wersja 1388815993",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-gnb-sawanna",
@@ -1138,18 +1138,18 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-gnq-1968",
-        "text": "Flagę bez herbu podniesiono w dniu niepodległości od Hiszpanii, 12 października 1968 r. Herb dodano później.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384959172",
-        "source_title": "Wikipedia (en): Flag of Equatorial Guinea, wersja 1384959172",
-        "checked": "2026-11-15"
+        "id": "flag-gnq-traktat-pod-drzewem",
+        "text": "Drzewo na fladze to puchowiec. Według legendy pod takim drzewem miejscowi podpisali pierwszy traktat z Hiszpanami.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388813940",
+        "source_title": "Wikipedia (en): Flag of Equatorial Guinea, wersja 1388813940",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-gnq-macias",
-        "text": "Za prezydenta Francisca Macíasa Nguemy herb, a wraz z nim flagę, zmieniono. Dawny wzór przywrócono 21 sierpnia 1979 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384959172",
-        "source_title": "Wikipedia (en): Flag of Equatorial Guinea, wersja 1384959172",
-        "checked": "2026-11-15"
+        "id": "flag-gnq-trojkat-ocean",
+        "text": "Niebieski trójkąt na fladze to morze, które łączy kontynentalną część kraju z wyspami.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388813940",
+        "source_title": "Wikipedia (en): Flag of Equatorial Guinea, wersja 1388813940",
+        "checked": "2026-12-23"
       }
     ],
     "GRC": [
@@ -1223,11 +1223,11 @@
     ],
     "IDN": [
       {
-        "id": "flag-idn-1945",
-        "text": "Flagę pierwszy raz podniesiono publicznie podczas proklamacji niepodległości 17 sierpnia 1945 r. w Dżakarcie. Jej wzór od tamtej pory się nie zmienił.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376297135",
-        "source_title": "Wikipedia (en): Flag of Indonesia, wersja 1376297135",
-        "checked": "2026-11-15"
+        "id": "flag-idn-hotel-yamato",
+        "text": "W 1945 r. młodzi Indonezyjczycy zdjęli z hotelu Yamato w Surabai flagę Holandii i oderwali niebieski pas. Została czerwono-biała flaga Indonezji, którą wciągnęli z powrotem.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388531693",
+        "source_title": "Wikipedia (en): Flag of Indonesia, wersja 1388531693",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-idn-monako",
@@ -1306,11 +1306,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-irn-shahdad",
-        "text": "Najstarsza flaga znaleziona w Iranie to brązowy sztandar z Shahdad z ok. 2400 r. p.n.e. — jedna z najstarszych flag w historii ludzkości.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381398178",
-        "source_title": "Wikipedia (en): Flag of Iran, wersja 1381398178",
-        "checked": "2026-11-15"
+        "id": "flag-irn-tulipan",
+        "text": "Godło na fladze Iranu to napis „Allah” w kształcie tulipana. Według dawnego wierzenia na grobie młodego żołnierza, który zginął za ojczyznę, wyrasta czerwony tulipan.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391903134",
+        "source_title": "Wikipedia (en): Emblem of Iran, wersja 1391903134",
+        "checked": "2026-12-23"
       }
     ],
     "IRQ": [
@@ -1352,11 +1352,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-isl-1944",
-        "text": "Flagę opisuje ustawa nr 34/1944, przyjęta 17 czerwca 1944 r. — w dniu, w którym Islandia stała się republiką.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383895238",
-        "source_title": "Wikipedia (en): Flag of Iceland, wersja 1383895238",
-        "checked": "2026-11-15"
+        "id": "flag-isl-republika",
+        "text": "Dzisiejszą flagę Islandii ustanowiono ustawą 17 czerwca 1944 r. — tego samego dnia kraj stał się republiką.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392900942",
+        "source_title": "Wikipedia (en): Flag of Iceland, wersja 1392900942",
+        "checked": "2026-12-23"
       }
     ],
     "ISR": [
@@ -1536,11 +1536,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-khm-1993",
-        "text": "Obecny wzór obowiązywał od 1948 do 1970 r. Przywrócił go król Norodom Sihanouk we wrześniu 1993 r., po powrocie monarchii.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80930961",
-        "source_title": "Wikipedia (pl): Flaga Kambodży, wersja 80930961",
-        "checked": "2026-11-15"
+        "id": "flag-khm-trzy-symbole",
+        "text": "Flaga Kambodży łączy trzy filary kraju: błękit oznacza króla, czerwień naród, a świątynia Angkor Wat religię.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389616695",
+        "source_title": "Wikipedia (en): Flag of Cambodia, wersja 1389616695",
+        "checked": "2026-12-23"
       }
     ],
     "KOR": [
@@ -1644,11 +1644,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-lbn-1943",
-        "text": "Flagę wpisano do konstytucji 7 grudnia 1943 r., tuż przed niepodległością od Francji. Od 1979 r. 21 listopada to Dzień Flagi — rocznica pierwszego jej podniesienia.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385002524",
-        "source_title": "Wikipedia (en): Flag of Lebanon, wersja 1385002524",
-        "checked": "2026-11-15"
+        "id": "flag-lbn-snieg-i-krew",
+        "text": "Barwy flagi Libanu tłumaczy się różnie. Według jednej z wykładni biel to ośnieżone góry i pokój, czerwień — poświęcenie, a zielony cedr — nieśmiertelność i nadzieja.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390561797",
+        "source_title": "Wikipedia (en): Flag of Lebanon, wersja 1390561797",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-lbn-mandat",
@@ -1674,11 +1674,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-lbr-krawcowe",
-        "text": "Flagę na niepodległość ręcznie uszył komitet siedmiu kobiet; gubernator Joseph Jenkins Roberts poprosił Susannah Elizabeth Lewis, by mu przewodniczyła.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1370753851",
-        "source_title": "Wikipedia (en): Flag of Liberia, wersja 1370753851",
-        "checked": "2026-11-15"
+        "id": "flag-lbr-bialy-krzyz",
+        "text": "Pierwsza flaga Liberii z 1827 r. była kopią amerykańskiej — tylko zamiast gwiazd miała biały krzyż.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386707864",
+        "source_title": "Wikipedia (en): Flag of Liberia, wersja 1386707864",
+        "checked": "2026-12-23"
       }
     ],
     "LBY": [
@@ -1690,11 +1690,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-lby-shennib",
-        "text": "Flagę z 1951 r. zaprojektował Omar Faiek Shennib, a zatwierdził król Idris I, gdy w ONZ rozmawiano o zjednoczeniu trzech krain.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383047114",
-        "source_title": "Wikipedia (en): Flag of Libya, wersja 1383047114",
-        "checked": "2026-11-15"
+        "id": "flag-lby-choragiew-senussich",
+        "text": "Czarny pas z białym półksiężycem i gwiazdą to dawna chorągiew Senussich z Cyrenajki — rodu, z którego pochodził król Idris.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392884028",
+        "source_title": "Wikipedia (en): Flag of Libya, wersja 1392884028",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-lby-kaddafi",
@@ -1782,11 +1782,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-ltu-barwy",
-        "text": "Żółć to słońce, zieleń roślinność i nadzieja, a czerwień krew przelana za ojczyznę.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80416495",
-        "source_title": "Wikipedia (pl): Flaga Litwy, wersja 80416495",
-        "checked": "2026-11-15"
+        "id": "flag-ltu-swit",
+        "text": "Barwy flagi Litwy tworzą obraz świtu: żółć to wschodzące słońce, czerwień — chmury w jego blasku, a zieleń — pola i lasy. Żółty pas dodał Tadas Daugirdas.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392887608",
+        "source_title": "Wikipedia (en): Flag of Lithuania, wersja 1392887608",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-ltu-proporcje",
@@ -1858,11 +1858,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-mar-gwiazda",
-        "text": "Konstytucja i ustawy precyzują, że gwiazda ma być na środku i zajmować jedną trzecią szerokości flagi.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81151254",
-        "source_title": "Wikipedia (pl): Flaga Maroka, wersja 81151254",
-        "checked": "2026-11-15"
+        "id": "flag-mar-zakaz-na-morzu",
+        "text": "Gdy Marokiem rządziły Francja i Hiszpania, tej flagi wolno było używać tylko na lądzie. Na morzu była zakazana.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390954988",
+        "source_title": "Wikipedia (en): Flag of Morocco, wersja 1390954988",
+        "checked": "2026-12-23"
       }
     ],
     "MCO": [
@@ -1920,11 +1920,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-mdg-ranaivosoa",
-        "text": "Flagę zaprojektował Andrianome Ranaivosoa z malgaskiego Instytutu Geograficznego. Przyjęto ją 21 października 1958 r., dwa lata przed niepodległością.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380944133",
-        "source_title": "Wikipedia (en): Flag of Madagascar, wersja 1380944133",
-        "checked": "2026-11-15"
+        "id": "flag-mdg-cegly",
+        "text": "Czerwień na fladze kojarzy się z dawnymi królestwami, ale i z gliną: z czerwonych cegieł zbudowana jest większość malgaskich domów.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390531924",
+        "source_title": "Wikipedia (en): Flag of Madagascar, wersja 1390531924",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-mdg-znaczenie",
@@ -1989,11 +1989,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-mli-federacja",
-        "text": "Flaga z 4 kwietnia 1959 r. należała do Federacji Mali, łączącej Mali z Senegalem. Obecny wzór przyjęto 1 marca 1961 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1365386975",
-        "source_title": "Wikipedia (en): Flag of Mali, wersja 1365386975",
-        "checked": "2026-11-15"
+        "id": "flag-mli-odwrocona-gwinea",
+        "text": "Flaga Mali to odwrócona flaga Gwinei: barwy są te same, ale w przeciwnej kolejności.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708387",
+        "source_title": "Wikipedia (en): Flag of Guinea, wersja 1386708387",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-mli-barwy",
@@ -2111,11 +2111,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-moz-1983",
-        "text": "Obecną flagę przyjęto 1 maja 1983 r., gdy partia FRELIMO ustanowiła system jednopartyjny. Wojna domowa z ruchem RENAMO zakończyła się w 1992 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79039020",
-        "source_title": "Wikipedia (pl): Flaga Mozambiku, wersja 79039020",
-        "checked": "2026-11-15"
+        "id": "flag-moz-spor-o-karabin",
+        "text": "Nieraz domagano się usunięcia karabinu z flagi. W 2005 r. ogłoszono konkurs na nową; nadeszło 169 projektów, ale parlament wszystkie odrzucił.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390395332",
+        "source_title": "Wikipedia (en): Flag of Mozambique, wersja 1390395332",
+        "checked": "2026-12-23"
       }
     ],
     "MRT": [
@@ -2127,11 +2127,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-mrt-1959",
-        "text": "Pierwszą flagę — zieloną z półksiężycem i gwiazdą — wprowadzono 1 kwietnia 1959 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79434067",
-        "source_title": "Wikipedia (pl): Flaga Mauretanii, wersja 79434067",
-        "checked": "2026-11-15"
+        "id": "flag-mrt-wzor-dopiero-2020",
+        "text": "Obecną flagę przyjęto w 2017 r., ale jej dokładny wzór rząd opisał dopiero w maju 2020 r.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390395245",
+        "source_title": "Wikipedia (en): Flag of Mauritania, wersja 1390395245",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-mrt-sahara",
@@ -2150,11 +2150,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-mus-cztery-pasy",
-        "text": "Mauritiańczycy nazywają ją „Czterema Pasami”. Przyjęto ją w dniu niepodległości, 12 marca 1968 r., a wcześniej wpisano do rejestru heraldycznego w Londynie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375371688",
-        "source_title": "Wikipedia (en): Flag of Mauritius, wersja 1375371688",
-        "checked": "2026-11-15"
+        "id": "flag-mus-barwy-partii",
+        "text": "Barwy flagi miały pogodzić kraj po zamieszkach z lat 60. Każda z czterech należała też do innej partii politycznej.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708494",
+        "source_title": "Wikipedia (en): Flag of Mauritius, wersja 1386708494",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-mus-barwy",
@@ -2226,11 +2226,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-nam-slonce",
-        "text": "Żółte słońce ma 12 promieni. Flagę przyjęto 21 marca 1990 r., w dniu niepodległości od RPA.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382393943",
-        "source_title": "Wikipedia (en): Flag of Namibia, wersja 1382393943",
-        "checked": "2026-11-15"
+        "id": "flag-nam-dwanascie-promieni",
+        "text": "Słońce na fladze ma dwanaście promieni — tyle, ile głównych grup etnicznych Namibii.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389909301",
+        "source_title": "Wikipedia (en): Flag of Namibia, wersja 1389909301",
+        "checked": "2026-12-23"
       }
     ],
     "NER": [
@@ -2242,11 +2242,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-ner-1959",
-        "text": "Flaga obowiązuje od 1959 r., rok przed niepodległością od Francuskiej Afryki Zachodniej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373976469",
-        "source_title": "Wikipedia (en): Flag of Niger, wersja 1373976469",
-        "checked": "2026-11-15"
+        "id": "flag-ner-proporcje",
+        "text": "Flaga Nigru bywa prawie kwadratowa, w proporcjach 6:7. Nikt nie wie dlaczego.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392882862",
+        "source_title": "Wikipedia (en): Flag of Niger, wersja 1392882862",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-ner-kolo",
@@ -2265,11 +2265,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-nga-konkurs",
-        "text": "Projekt Akinkunmiego wygrał ogólnokrajowy konkurs, na który wpłynęło ponad trzy tysiące zgłoszeń. Flagę oficjalnie przyjęto o północy 1 października 1960 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377866381",
-        "source_title": "Wikipedia (en): Flag of Nigeria, wersja 1377866381",
-        "checked": "2026-11-15"
+        "id": "flag-nga-slonce-usuniete",
+        "text": "W zwycięskim projekcie flagi na białym pasie było jeszcze czerwone słońce z 16 promieniami. Komisja je usunęła.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708533",
+        "source_title": "Wikipedia (en): Flag of Nigeria, wersja 1386708533",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-nga-barwy",
@@ -2311,11 +2311,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-nor-kruk",
-        "text": "Wikingowie, m.in. Harald Hardrada, walczyli pod chorągwią z krukiem. Olaf Haraldsson w bitwie pod Nesjar użył znaku węża.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380644818",
-        "source_title": "Wikipedia (en): Flag of Norway, wersja 1380644818",
-        "checked": "2026-11-15"
+        "id": "flag-nor-wolnosc",
+        "text": "Norweską flagę zaprojektował w 1821 r. Fredrik Meltzer. Wybrał czerwień, biel i błękit jako barwy wolności — jak na flagach Francji, Holandii, USA i Wielkiej Brytanii.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391614171",
+        "source_title": "Wikipedia (en): Flag of Norway, wersja 1391614171",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-nor-sledziowa",
@@ -2387,11 +2387,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-pak-1947",
-        "text": "Flagę przyjęło Zgromadzenie Konstytucyjne 11 sierpnia 1947 r., a trzy dni później, 14 sierpnia, w dniu niepodległości, stała się flagą Pakistanu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384976220",
-        "source_title": "Wikipedia (en): Flag of Pakistan, wersja 1384976220",
-        "checked": "2026-11-15"
+        "id": "flag-pak-postep-i-wiedza",
+        "text": "Półksiężyc na fladze Pakistanu oznacza postęp, a pięcioramienna gwiazda — światło i wiedzę.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708030",
+        "source_title": "Wikipedia (en): Flag of Pakistan, wersja 1386708030",
+        "checked": "2026-12-23"
       }
     ],
     "PHL": [
@@ -2410,11 +2410,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-phl-1898",
-        "text": "Flagę uchwalono 19 maja 1898 r., w czasie walki o niepodległość. W 1997 r. zmieniono tylko odcienie barw.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80311093",
-        "source_title": "Wikipedia (pl): Flaga Filipin, wersja 80311093",
-        "checked": "2026-11-15"
+        "id": "flag-phl-hongkong",
+        "text": "Pierwszą flagę Filipin uszyły w Hongkongu trzy kobiety: Marcela Agoncillo, jej mała córka Lorenza i Delfina Herbosa de Natividad, siostrzenica bohatera narodowego José Rizala.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392919669",
+        "source_title": "Wikipedia (en): Flag of the Philippines, wersja 1392919669",
+        "checked": "2026-12-23"
       }
     ],
     "POL": [
@@ -2580,11 +2580,11 @@
     ],
     "RWA": [
       {
-        "id": "flag-rwa-2001",
-        "text": "Obecną flagę z błękitem i złotym słońcem przyjęto 31 grudnia 2001 r. Zastąpiła trójkolor z literą R z lat 60.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373762845",
-        "source_title": "Wikipedia (en): Flag of Rwanda, wersja 1373762845",
-        "checked": "2026-11-15"
+        "id": "flag-rwa-nowy-poczatek",
+        "text": "Flagę zmieniono, bo stara kojarzyła się z ludobójstwem z 1994 r. Na nowej błękit oznacza szczęście i pokój, a zieleń nadzieję na dobrobyt.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390395422",
+        "source_title": "Wikipedia (en): Flag of Rwanda, wersja 1390395422",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-rwa-litera-r",
@@ -2594,11 +2594,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-rwa-slonce",
-        "text": "Na fladze są dwa odcienie żółci: zwykły w środkowym pasie i „słoneczny” w słońcu w rogu.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80829069",
-        "source_title": "Wikipedia (pl): Flaga Rwandy, wersja 80829069",
-        "checked": "2026-11-15"
+        "id": "flag-rwa-swiatlo",
+        "text": "Słońce na fladze oznacza jedność i światło, które stopniowo oświeca naród. Żółty pas to rozwój gospodarczy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390395422",
+        "source_title": "Wikipedia (en): Flag of Rwanda, wersja 1390395422",
+        "checked": "2026-12-23"
       }
     ],
     "SAU": [
@@ -2617,11 +2617,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-sau-11-marca",
-        "text": "Od 2023 r. 11 marca obchodzi się Dzień Flagi — w rocznicę zatwierdzenia pierwszej flagi przez króla Ibn Sauda w 1937 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79533752",
-        "source_title": "Wikipedia (pl): Flaga Arabii Saudyjskiej, wersja 79533752",
-        "checked": "2026-11-15"
+        "id": "flag-sau-zaloba",
+        "text": "Flagi Arabii Saudyjskiej nigdy nie opuszcza się do połowy masztu, nawet na znak żałoby. Widnieje na niej wyznanie wiary, więc uznano by to za bluźnierstwo.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708016",
+        "source_title": "Wikipedia (en): Flag of Saudi Arabia, wersja 1386708016",
+        "checked": "2026-12-23"
       }
     ],
     "SDN": [
@@ -2695,11 +2695,11 @@
     ],
     "SGP": [
       {
-        "id": "flag-sgp-toh",
-        "text": "Flagę zaprojektował zespół rządowy pod kierunkiem wicepremiera Toh Chin Chye. Przyjęto ją w 1959 r., gdy Singapur uzyskał samorząd w Imperium Brytyjskim.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376625655",
-        "source_title": "Wikipedia (en): Flag of Singapore, wersja 1376625655",
-        "checked": "2026-11-15"
+        "id": "flag-sgp-gwiazdy-i-polksiezyc",
+        "text": "Flaga Singapuru to kompromis: według Lee Kuan Yewa Chińczycy chcieli gwiazd jak na fladze Chin, a Malajowie półksiężyca, symbolu islamu. Połączono jedno i drugie.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390963786",
+        "source_title": "Wikipedia (en): Flag of Singapore, wersja 1390963786",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-sgp-ksiezyc",
@@ -2709,11 +2709,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-sgp-statki",
-        "text": "Statki na morzu nie pływają pod flagą państwową — mają osobną czerwoną banderę z półksiężycem i gwiazdami.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376625655",
-        "source_title": "Wikipedia (en): Flag of Singapore, wersja 1376625655",
-        "checked": "2026-11-15"
+        "id": "flag-sgp-cala-czerwona",
+        "text": "Wicepremier Toh Chin Chye chciał, by tło flagi Singapuru było całe czerwone. Rząd odmówił, bo czerwień kojarzyła się z komunizmem — i dodano biały pas.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390963786",
+        "source_title": "Wikipedia (en): Flag of Singapore, wersja 1390963786",
+        "checked": "2026-12-23"
       }
     ],
     "SLE": [
@@ -2725,18 +2725,18 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-sle-1961",
-        "text": "Flagę przyjęto 27 kwietnia 1961 r., w dniu niepodległości. Zastąpiła brytyjską banderę z herbem kolonii.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384638661",
-        "source_title": "Wikipedia (en): Flag of Sierra Leone, wersja 1384638661",
-        "checked": "2026-11-15"
+        "id": "flag-sle-slon",
+        "text": "Na dawnej, kolonialnej fladze Sierra Leone był okrągły znak ze słoniem, palmą i górami.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391555068",
+        "source_title": "Wikipedia (en): Flag of Sierra Leone, wersja 1391555068",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-sle-1787",
-        "text": "Freetown założono w 1787 r. jako osadę dla wyzwolonych niewolników. Od 1808 r. Sierra Leone była brytyjską kolonią pod brytyjską flagą.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384638661",
-        "source_title": "Wikipedia (en): Flag of Sierra Leone, wersja 1384638661",
-        "checked": "2026-11-15"
+        "id": "flag-sle-najpierw-herb",
+        "text": "Najpierw zaprojektowano herb, a dopiero z jego głównych barw — zieleni, bieli i błękitu — powstała flaga.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391555068",
+        "source_title": "Wikipedia (en): Flag of Sierra Leone, wersja 1391555068",
+        "checked": "2026-12-23"
       }
     ],
     "SMR": [
@@ -2756,7 +2756,7 @@
       },
       {
         "id": "flag-smr-barwy",
-        "text": "Biel oznacza pokój, a błękit wolność. Ustawę o fladze i herbie przyjęto 22 lipca 2011 r.",
+        "text": "Biel na fladze San Marino oznacza pokój, a błękit wolność.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377676973",
         "source_title": "Wikipedia (en): Flag of San Marino, wersja 1377676973",
         "checked": "2026-11-15"
@@ -2778,11 +2778,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-som-liban",
-        "text": "Flagę zaprojektował Mohammed Awale Liban. Jest flagą całego ludu Somalijczyków, nie tylko jednego państwa.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376691747",
-        "source_title": "Wikipedia (en): Flag of Somalia, wersja 1376691747",
-        "checked": "2026-11-15"
+        "id": "flag-som-zakaz-w-somalilandzie",
+        "text": "W Somalilandzie, który ogłosił niepodległość od Somalii w 1991 r., publiczne wywieszanie tej flagi jest surowo zakazane.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392922207",
+        "source_title": "Wikipedia (en): Flag of Somalia, wersja 1392922207",
+        "checked": "2026-12-23"
       }
     ],
     "SRB": [
@@ -2794,11 +2794,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-srb-sredniowiecze",
-        "text": "Średniowieczna Serbia nie miała flagi państwowej — chorągwie należały do rodów panujących, zakonów rycerskich i dowódców.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382515499",
-        "source_title": "Wikipedia (en): Flag of Serbia, wersja 1382515499",
-        "checked": "2026-11-15"
+        "id": "flag-srb-krzesiwa",
+        "text": "Cztery znaki wokół krzyża w herbie Serbii to krzesiwa. Popularnie czyta się je jako cyrylickie litery „S” — skrót hasła „Tylko jedność ocali Serbów”.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1387785863",
+        "source_title": "Wikipedia (en): Serbian cross, wersja 1387785863",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-srb-panslawizm",
@@ -2824,11 +2824,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-stp-1975",
-        "text": "Flagę przyjęto w dniu niepodległości od Portugalii, 12 lipca 1975 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1367627505",
-        "source_title": "Wikipedia (en): Flag of São Tomé and Príncipe, wersja 1367627505",
-        "checked": "2026-11-15"
+        "id": "flag-stp-trojkat",
+        "text": "Czerwony trójkąt na fladze oznacza równość i ruch niepodległościowy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390395632",
+        "source_title": "Wikipedia (en): Flag of São Tomé and Príncipe, wersja 1390395632",
+        "checked": "2026-12-23"
       }
     ],
     "SVK": [
@@ -2847,11 +2847,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-svk-1992",
-        "text": "Obecny wzór przyjęto w konstytucji obowiązującej od 3 września 1992 r. Herb i flagę opracowali malarz Ladislav Čisárik i heraldyk Ladislav Vrtel.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378073162",
-        "source_title": "Wikipedia (en): Flag of Slovakia, wersja 1378073162",
-        "checked": "2026-11-15"
+        "id": "flag-svk-gory",
+        "text": "Trzy wzgórza w herbie na fladze Słowacji to Tatry, Fatra i Matra. Ta ostatnia leży dziś na Węgrzech.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362099344",
+        "source_title": "Wikipedia (en): Coat of arms of Slovakia, wersja 1362099344",
+        "checked": "2026-12-23"
       }
     ],
     "SVN": [
@@ -2916,11 +2916,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-swz-1968",
-        "text": "Flagę podniesiono pierwszy raz 25 kwietnia 1967 r., a oficjalnie przyjęto 6 października 1968 r., miesiąc po niepodległości od Wielkiej Brytanii.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385655385",
-        "source_title": "Wikipedia (en): Flag of Eswatini, wersja 1385655385",
-        "checked": "2026-11-15"
+        "id": "flag-swz-znaczenie-barw",
+        "text": "Czerwień na fladze przypomina dawne bitwy, błękit oznacza pokój, a żółć bogactwa kraju.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391980313",
+        "source_title": "Wikipedia (en): Flag of Eswatini, wersja 1391980313",
+        "checked": "2026-12-23"
       }
     ],
     "SYC": [
@@ -2932,11 +2932,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-syc-trzecia",
-        "text": "To trzecia flaga od niepodległości w 1976 r. Obecną przyjęto w 1996 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380942890",
-        "source_title": "Wikipedia (en): Flag of Seychelles, wersja 1380942890",
-        "checked": "2026-11-15"
+        "id": "flag-syc-ukosne-pasy",
+        "text": "Ukośne pasy rozchodzące się z jednego rogu oznaczają młody, dynamiczny kraj idący w przyszłość.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708604",
+        "source_title": "Wikipedia (en): Flag of Seychelles, wersja 1386708604",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-syc-kolonia",
@@ -3001,11 +3001,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-tgo-ahyi",
-        "text": "Flagę zaprojektował togijski artysta Paul Ahyi. Przyjęto ją 27 kwietnia 1960 r., w dniu proklamacji niepodległości.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376842675",
-        "source_title": "Wikipedia (en): Flag of Togo, wersja 1376842675",
-        "checked": "2026-11-15"
+        "id": "flag-tgo-piec-regionow",
+        "text": "Pięć pasów na fladze to pięć regionów kraju.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390395655",
+        "source_title": "Wikipedia (en): Flag of Togo, wersja 1390395655",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-tgo-autonomia",
@@ -3054,11 +3054,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-tjk-24-listopada",
-        "text": "Flagę przyjęto 24 listopada 1992 r. Od 2009 r. w tę rocznicę obchodzi się w Tadżykistanie Święto Flagi.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79106437",
-        "source_title": "Wikipedia (pl): Flaga Tadżykistanu, wersja 79106437",
-        "checked": "2026-11-15"
+        "id": "flag-tjk-siedem-gor",
+        "text": "Siedem gwiazd na fladze Tadżykistanu kojarzy się z dawnym wierzeniem: w niebie jest siedem gór i siedem ogrodów, a nad każdą górą świeci gwiazda.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392884801",
+        "source_title": "Wikipedia (en): Flag of Tajikistan, wersja 1392884801",
+        "checked": "2026-12-23"
       }
     ],
     "TKM": [
@@ -3077,20 +3077,20 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-tkm-2001",
-        "text": "Flaga zastąpiła radziecką w 1992 r. W 1997 r. dodano gałązki oliwne, a w 2001 r. zmieniono proporcje na 2:3.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376570981",
-        "source_title": "Wikipedia (en): Flag of Turkmenistan, wersja 1376570981",
-        "checked": "2026-11-15"
+        "id": "flag-tkm-neutralnosc",
+        "text": "Gałązki oliwne na fladze Turkmenistanu to znak neutralności. Dodano je po tym, jak w 1995 r. ONZ uznała kraj za trwale neutralny.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392893083",
+        "source_title": "Wikipedia (en): Flag of Turkmenistan, wersja 1392893083",
+        "checked": "2026-12-23"
       }
     ],
     "TLS": [
       {
-        "id": "flag-tls-lulik",
-        "text": "Portugalczycy dawali sojuszniczym władcom Timoru — liurai — portugalskie flagi. Te wraz z masztami stawały się przedmiotami świętymi (lulik), potwierdzającymi prawo do władzy.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1362223984",
-        "source_title": "Wikipedia (en): Flag of Timor-Leste, wersja 1362223984",
-        "checked": "2026-11-15"
+        "id": "flag-tls-barwy",
+        "text": "Według konstytucji żółć na fladze Timoru Wschodniego to ślady kolonializmu, czerń — ciemnota, którą trzeba pokonać, czerwień — walka o wyzwolenie, a biel — pokój.",
+        "source_url": "https://constitution.org/1-Constitution/cons/east_timor/constitution-eng.htm",
+        "source_title": "Constitution of East Timor (English), Section 15",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-tls-1975",
@@ -3123,11 +3123,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-tun-1959",
-        "text": "Wzór przetrwał protektorat francuski i 1 czerwca 1959 r. został flagą Republiki Tunezji. Proporcje doprecyzowano ustawą z 30 czerwca 1999 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380004523",
-        "source_title": "Wikipedia (en): Flag of Tunisia, wersja 1380004523",
-        "checked": "2026-11-15"
+        "id": "flag-tun-miecz-alego",
+        "text": "Na dawnej fladze Tunezji był Zulfikar — legendarny miecz Alego, zięcia Mahometa.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391154002",
+        "source_title": "Wikipedia (en): Flag of Tunisia, wersja 1391154002",
+        "checked": "2026-12-23"
       }
     ],
     "TUR": [
@@ -3185,11 +3185,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-tza-skos",
-        "text": "To jedna z nielicznych flag ze skośnym pasem — podobnie jak flagi DR Konga, Konga, Namibii czy Brunei.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1367642736",
-        "source_title": "Wikipedia (en): Flag of Tanzania, wersja 1367642736",
-        "checked": "2026-11-15"
+        "id": "flag-tza-skos-dla-odroznienia",
+        "text": "Flagi Tanganiki i Zanzibaru miały pasy poziome. Na wspólnej ułożono je na skos — podobno by żaden z krajów nie był ważniejszy i by flaga się wyróżniała.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708634",
+        "source_title": "Wikipedia (en): Flag of Tanzania, wersja 1386708634",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-tza-barwy",
@@ -3254,11 +3254,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-uzb-12-gwiazd",
-        "text": "W rogu jest biały półksiężyc i dwanaście gwiazd. Flagę przyjęto 18 listopada 1991 r., w roku niepodległości.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382038918",
-        "source_title": "Wikipedia (en): Flag of Uzbekistan, wersja 1382038918",
-        "checked": "2026-11-15"
+        "id": "flag-uzb-gwiazdy-kalendarz",
+        "text": "Dwanaście gwiazd na fladze Uzbekistanu nawiązuje do dawnych tradycji i kalendarza, a półksiężyc oznacza też narodziny nowego państwa.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389156341",
+        "source_title": "Wikipedia (en): Flag of Uzbekistan, wersja 1389156341",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-uzb-podroz",
@@ -3339,11 +3339,11 @@
     ],
     "ZAF": [
       {
-        "id": "flag-zaf-1994",
-        "text": "Flagę zaprojektowano w marcu 1994 r. i przyjęto 27 kwietnia 1994 r., w dniu pierwszych wyborów po apartheidzie.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384922085",
-        "source_title": "Wikipedia (en): Flag of South Africa, wersja 1384922085",
-        "checked": "2026-11-15"
+        "id": "flag-zaf-szesc-barw",
+        "text": "W 1994 r. była to jedyna flaga państwowa świata z sześcioma barwami bez godła. Oficjalnie barwy nie mają żadnego ustalonego znaczenia.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392950175",
+        "source_title": "Wikipedia (en): Flag of South Africa, wersja 1392950175",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-zaf-oranje",
@@ -3353,11 +3353,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-zaf-igrek",
-        "text": "Zielony pas rozwidla się jak pozioma litera Y, a jego ramiona biegną wzdłuż przekątnych flagi aż do rogów przy drzewcu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384922085",
-        "source_title": "Wikipedia (en): Flag of South Africa, wersja 1384922085",
-        "checked": "2026-11-15"
+        "id": "flag-zaf-ornat",
+        "text": "Autor flagi Frederick Brownell przyznał, że zielony kształt litery Y podpowiedziały mu ornaty anglikańskich księży. Można go czytać jako łączenie się różnych dróg w jedną.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392950175",
+        "source_title": "Wikipedia (en): Flag of South Africa, wersja 1392950175",
+        "checked": "2026-12-23"
       }
     ],
     "ZMB": [
@@ -3369,11 +3369,11 @@
         "checked": "2026-11-15"
       },
       {
-        "id": "flag-zmb-kaunda",
-        "text": "Flagę przyjął pierwszy prezydent Kenneth Kaunda w dniu niepodległości, 24 października 1964 r. Wcześniej Rodezja Północna używała brytyjskiej bandery.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381333212",
-        "source_title": "Wikipedia (en): Flag of Zambia, wersja 1381333212",
-        "checked": "2026-11-15"
+        "id": "flag-zmb-orzel-z-herbu",
+        "text": "W 1996 r. flagę lekko zmieniono: zieleń rozjaśniono, a orła upodobniono do tego z herbu.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708691",
+        "source_title": "Wikipedia (en): Flag of Zambia, wersja 1386708691",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-zmb-barwy",
@@ -3438,11 +3438,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-bhs-1973",
-        "text": "Flaga Bahamów weszła w życie w 1973 r., z niepodległością; powstała z połączenia kilku propozycji nadesłanych na konkurs.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041432",
-        "source_title": "Wikipedia (pl): Flaga Bahamów, wersja 79041432",
-        "checked": "2026-11-16"
+        "id": "flag-bhs-barwy",
+        "text": "Akwamarynowe pasy na fladze Bahamów to otaczająca wyspy woda, a złoty pas między nimi to słońce i ląd.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708213",
+        "source_title": "Wikipedia (en): Flag of the Bahamas, wersja 1386708213",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-bhs-trojkat",
@@ -3461,11 +3461,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-brb-prescod",
-        "text": "Na konkurs na flagę Barbadosu nadesłano 1029 prac; wygrał projekt Grantleya Prescoda, a flagę wciągnięto o północy 30 listopada 1966 r., w dniu niepodległości.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041433",
-        "source_title": "Wikipedia (pl): Flaga Barbadosu, wersja 79041433",
-        "checked": "2026-11-16"
+        "id": "flag-brb-trzy-zeby",
+        "text": "Trzy zęby trójzębu na fladze Barbadosu to trzy zasady demokracji: rządy ludu, przez lud i dla ludu.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390363677",
+        "source_title": "Wikipedia (en): Flag of Barbados, wersja 1390363677",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-brb-barwy",
@@ -3514,11 +3514,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-dma-zmiany",
-        "text": "Flagę Dominiki przyjęto 3 listopada 1978 r., a potem drobno poprawiano ją w latach 1981, 1988 i 1990.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384728702",
-        "source_title": "Wikipedia (en): Flag of Dominica, wersja 1384728702",
-        "checked": "2026-11-16"
+        "id": "flag-dma-fiolet",
+        "text": "Flaga Dominiki jako jedna z nielicznych na świecie ma kolor fioletowy. To pióra papugi sisserou.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388812397",
+        "source_title": "Wikipedia (en): Flag of Dominica, wersja 1388812397",
+        "checked": "2026-12-23"
       }
     ],
     "DOM": [
@@ -3560,11 +3560,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-grd-1974",
-        "text": "Flagę Grenady przyjęto 7 lutego 1974 r., w dniu niepodległości; zaprojektował ją grenadzki artysta Anthony C. George.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041444",
-        "source_title": "Wikipedia (pl): Flaga Grenady, wersja 79041444",
-        "checked": "2026-11-16"
+        "id": "flag-grd-barwy",
+        "text": "Zieleń na fladze Grenady to roślinność wysp, a żółć oznacza słońce oraz ciepło i mądrość mieszkańców.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388815641",
+        "source_title": "Wikipedia (en): Flag of Grenada, wersja 1388815641",
+        "checked": "2026-12-23"
       }
     ],
     "GTM": [
@@ -3583,11 +3583,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-gtm-ludy",
-        "text": "Od 2008 r. obok flagi Gwatemali wywiesza się flagę ludów rdzennych: czerwień, żółć, biel i czerń oznaczają ludy Xinca, Garifuna, Majów i Ladinos.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382437952",
-        "source_title": "Wikipedia (en): Flag of Guatemala, wersja 1382437952",
-        "checked": "2026-11-16"
+        "id": "flag-gtm-karabiny",
+        "text": "Na fladze Gwatemali są karabiny. Broń palną mają na flagach tylko cztery państwa ONZ, także Mozambik, Haiti i Boliwia.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390736651",
+        "source_title": "Wikipedia (en): Flag of Guatemala, wersja 1390736651",
+        "checked": "2026-12-23"
       }
     ],
     "HTI": [
@@ -3622,11 +3622,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-hnd-1866",
-        "text": "Gwiazdy dodano do flagi Hondurasu 7 marca 1866 r.; wcześniej, od 1823 r., kraj używał niebiesko-białej flagi federacji Ameryki Środkowej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385263591",
-        "source_title": "Wikipedia (en): Flag of Honduras, wersja 1385263591",
-        "checked": "2026-11-16"
+        "id": "flag-hnd-odcien",
+        "text": "Honduras dwa razy w cztery lata zmienił odcień flagi. W 2022 r. granat zastąpił turkus, a w 2026 r. granat wrócił.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392299542",
+        "source_title": "Wikipedia (en): Flag of Honduras, wersja 1392299542",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-hnd-oceany",
@@ -3661,11 +3661,11 @@
     ],
     "CAN": [
       {
-        "id": "flag-can-1965",
-        "text": "Flaga Kanady z liściem klonu obowiązuje od 15 lutego 1965 r. — ten dzień obchodzi się jako Dzień Flagi Narodowej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384273265",
-        "source_title": "Wikipedia (en): Flag of Canada, wersja 1384273265",
-        "checked": "2026-11-16"
+        "id": "flag-can-wiatr",
+        "text": "Jedenaście czubków liścia na fladze Kanady nic nie oznacza. Ten kształt wybrano po próbach w tunelu aerodynamicznym, bo na wietrze był najwyraźniejszy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392199894",
+        "source_title": "Wikipedia (en): Flag of Canada, wersja 1392199894",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-can-stanley",
@@ -3691,11 +3691,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-cri-czerwien",
-        "text": "Czerwony pas na fladze Kostaryki jest dwa razy szerszy od każdego z czterech pozostałych pasów.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384271882",
-        "source_title": "Wikipedia (en): Flag of Costa Rica, wersja 1384271882",
-        "checked": "2026-11-16"
+        "id": "flag-cri-barwy",
+        "text": "Czerwień na fladze Kostaryki to ciepło ludzi i krew przelana za wolność, biel to pokój, a błękit to niebo.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392886884",
+        "source_title": "Wikipedia (en): Flag of Costa Rica, wersja 1392886884",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-cri-gwiazdy",
@@ -3806,11 +3806,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-kna-polnoc",
-        "text": "Flagę Saint Kitts i Nevis wciągnięto po raz pierwszy minutę po północy 19 września 1983 r., w dniu niepodległości.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1367585633",
-        "source_title": "Wikipedia (en): Flag of Saint Kitts and Nevis, wersja 1367585633",
-        "checked": "2026-11-16"
+        "id": "flag-kna-barwy",
+        "text": "Czerwień na fladze Saint Kitts i Nevis przypomina walkę z niewolnictwem, czerń — afrykańskie korzenie mieszkańców, a zieleń — żyzną ziemię.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388826172",
+        "source_title": "Wikipedia (en): Flag of Saint Kitts and Nevis, wersja 1388826172",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-kna-anguilla",
@@ -3829,18 +3829,18 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-lca-omer",
-        "text": "Flagę Saint Lucia zaprojektował miejscowy malarz Dunstan St Omer; przyjęto ją 1 marca 1967 r., gdy wyspa stała się państwem stowarzyszonym.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1359160455",
-        "source_title": "Wikipedia (en): Flag of Saint Lucia, wersja 1359160455",
-        "checked": "2026-11-16"
+        "id": "flag-lca-blekit",
+        "text": "Błękit na fladze Saint Lucia to niebo oraz woda wokół wyspy: Morze Karaibskie i Atlantyk.",
+        "source_url": "https://www.worldatlas.com/flags/saint-lucia",
+        "source_title": "World Atlas: Flag of Saint Lucia",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-lca-herb",
-        "text": "Herb kolonii Saint Lucia z 1939 r. miał bambusowy krzyż, róże Tudorów symbolizujące Anglię i lilie symbolizujące Francję — obie walczyły o wyspę.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1359160455",
-        "source_title": "Wikipedia (en): Flag of Saint Lucia, wersja 1359160455",
-        "checked": "2026-11-16"
+        "id": "flag-lca-harmonia",
+        "text": "Czerń i biel na fladze Saint Lucia oznaczają ludzi pochodzenia afrykańskiego i europejskiego, którzy żyją i pracują razem.",
+        "source_url": "https://www.worldatlas.com/flags/saint-lucia",
+        "source_title": "World Atlas: Flag of Saint Lucia",
+        "checked": "2026-12-23"
       }
     ],
     "VCT": [
@@ -3859,11 +3859,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-vct-liverpool",
-        "text": "Pierwszą flagę niepodległego Saint Vincent z 1979 r. zaprojektowała Elaine Liverpool: pięć pionowych pasów — niebieski, żółty i zielony, przedzielone białymi.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041474",
-        "source_title": "Wikipedia (pl): Flaga Saint Vincent i Grenadyn, wersja 79041474",
-        "checked": "2026-11-16"
+        "id": "flag-vct-barwy",
+        "text": "Błękit na fladze Saint Vincent i Grenadyn to niebo i morze, a zieleń — bujna roślinność. Złoto tłumaczy się jako piasek i słońce albo ciepło mieszkańców.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708585",
+        "source_title": "Wikipedia (en): Flag of Saint Vincent and the Grenadines, wersja 1386708585",
+        "checked": "2026-12-23"
       }
     ],
     "SLV": [
@@ -3921,18 +3921,18 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-arg-slonce",
-        "text": "Żółte Słońce Majowe dodano pośrodku flagi Argentyny w 1818 r., początkowo na fladze wojennej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384624835",
-        "source_title": "Wikipedia (en): Flag of Argentina, wersja 1384624835",
-        "checked": "2026-11-16"
+        "id": "flag-arg-promienie",
+        "text": "Słońce na fladze Argentyny ma ludzką twarz i 32 promienie, na przemian proste i faliste. Często łączy się je z inkaskim bogiem Inti.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391140416",
+        "source_title": "Wikipedia (en): Sun of May, wersja 1391140416",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-arg-tucuman",
-        "text": "Pierwszy Triumwirat nie zgodził się na flagę Belgrana; za flagę narodową uznał ją dopiero Kongres w Tucumán w 1816 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384624835",
-        "source_title": "Wikipedia (en): Flag of Argentina, wersja 1384624835",
-        "checked": "2026-11-16"
+        "id": "flag-arg-barwy",
+        "text": "Nie wiadomo na pewno, skąd błękit i biel flagi Argentyny. Takie były kokardy patriotów, a popularna legenda mówi o niebie i chmurach.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375290301",
+        "source_title": "Wikipedia (en): Cockade of Argentina, wersja 1375290301",
+        "checked": "2026-12-23"
       }
     ],
     "BOL": [
@@ -3951,11 +3951,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-bol-1851",
-        "text": "Obecną flagę Boliwii przyjęto oficjalnie 31 października 1851 r., za prezydenta Manuela Isidora Belzu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379991796",
-        "source_title": "Wikipedia (en): Flag of Bolivia, wersja 1379991796",
-        "checked": "2026-11-16"
+        "id": "flag-bol-barwy",
+        "text": "Czerwień na fladze Boliwii to krew bohaterów, żółć — bogactwa kraju, a zieleń — przyroda i nadzieja.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392885592",
+        "source_title": "Wikipedia (en): Flag of Bolivia, wersja 1392885592",
+        "checked": "2026-12-23"
       }
     ],
     "BRA": [
@@ -3983,11 +3983,11 @@
     ],
     "CHL": [
       {
-        "id": "flag-chl-1817",
-        "text": "Flaga Chile w obecnej postaci obowiązuje od 18 października 1817 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80396401",
-        "source_title": "Wikipedia (pl): Flaga Chile, wersja 80396401",
-        "checked": "2026-11-16"
+        "id": "flag-chl-wenus",
+        "text": "Gwiazda na fladze Chile według jednej z wersji to Wenus, ważna dla rdzennego ludu Mapuczów.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390644440",
+        "source_title": "Wikipedia (en): Flag of Chile, wersja 1390644440",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-chl-gwiazda",
@@ -3997,11 +3997,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-chl-concepcion",
-        "text": "Dzień Flagi w Chile obchodzi się 9 lipca, na pamiątkę 77 żołnierzy poległych w bitwie pod La Concepción w 1882 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383299473",
-        "source_title": "Wikipedia (en): Flag of Chile, wersja 1383299473",
-        "checked": "2026-11-16"
+        "id": "flag-chl-teksas",
+        "text": "Flagę Chile łatwo pomylić z flagą Teksasu, a obie nazywa się „samotną gwiazdą”. Chilijska jest starsza: pochodzi z 1817 r.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392643173",
+        "source_title": "Wikipedia (en): Flag of Texas, wersja 1392643173",
+        "checked": "2026-12-23"
       }
     ],
     "ECU": [
@@ -4020,11 +4020,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-ecu-1900",
-        "text": "Flagę Ekwadoru przyjęto ustawą w 1835 r. i ponownie 26 września 1860 r.; herb pośrodku dodano dopiero w 1900 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384903519",
-        "source_title": "Wikipedia (en): Flag of Ecuador, wersja 1384903519",
-        "checked": "2026-11-16"
+        "id": "flag-ecu-parowiec",
+        "text": "Statek w herbie na fladze Ekwadoru to „Guayas”, pierwszy morski parowiec zbudowany w Ameryce Południowej.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390192528",
+        "source_title": "Wikipedia (en): Coat of arms of Ecuador, wersja 1390192528",
+        "checked": "2026-12-23"
       }
     ],
     "GUY": [
@@ -4059,18 +4059,18 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-col-proporcje",
-        "text": "Pasy żółty, niebieski i czerwony na fladze Kolumbii mają proporcje 2:1:1 — żółty zajmuje połowę flagi.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382929173",
-        "source_title": "Wikipedia (en): Flag of Colombia, wersja 1382929173",
-        "checked": "2026-11-16"
+        "id": "flag-col-hamburg",
+        "text": "Barwy flagi Kolumbii mogą pochodzić z Niemiec. Miranda, twórca wzoru, zapisał w dzienniku żółto-niebiesko-czerwony sztandar straży miejskiej Hamburga.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390575725",
+        "source_title": "Wikipedia (en): Flag of Colombia, wersja 1390575725",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-col-1861",
-        "text": "Obecny układ barw flagi Kolumbii przyjęto oficjalnie 26 listopada 1861 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382929173",
-        "source_title": "Wikipedia (en): Flag of Colombia, wersja 1382929173",
-        "checked": "2026-11-16"
+        "id": "flag-col-barwy",
+        "text": "Żółć na fladze Kolumbii to bogactwa kraju i słońce, błękit — niebo, morza i rzeki, a czerwień — krew przelana za niepodległość.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390575725",
+        "source_title": "Wikipedia (en): Flag of Colombia, wersja 1390575725",
+        "checked": "2026-12-23"
       }
     ],
     "PRY": [
@@ -4105,11 +4105,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-per-1825",
-        "text": "Obecną flagę Peru przyjął Kongres 25 lutego 1825 r.; w 1950 r. z flagi cywilnej usunięto herb, który został na fladze państwowej i wojennej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382522901",
-        "source_title": "Wikipedia (en): Flag of Peru, wersja 1382522901",
-        "checked": "2026-11-16"
+        "id": "flag-per-herb",
+        "text": "W herbie na fladze państwowej Peru są trzy bogactwa natury: wikunia, drzewo chinowe i róg obfitości pełen monet.",
+        "source_url": "https://projectperu.org.uk/about-peru/symbols-of-peru/",
+        "source_title": "Project Peru: Symbols of Peru",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-per-czerwien",
@@ -4121,11 +4121,11 @@
     ],
     "SUR": [
       {
-        "id": "flag-sur-pinas",
-        "text": "Flagę Surinamu przyjęto 25 listopada 1975 r., w dniu niepodległości; konkurs na jej projekt wygrał nauczyciel plastyki Jack Pinas.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1364643569",
-        "source_title": "Wikipedia (en): Flag of Suriname, wersja 1364643569",
-        "checked": "2026-11-16"
+        "id": "flag-sur-biel",
+        "text": "Białe pasy na fladze Surinamu oznaczają wolność i sprawiedliwość.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388827855",
+        "source_title": "Wikipedia (en): Flag of Suriname, wersja 1388827855",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-sur-gwiazdy",
@@ -4144,11 +4144,11 @@
     ],
     "TTO": [
       {
-        "id": "flag-tto-chang",
-        "text": "Flagę Trynidadu i Tobago zaprojektował artysta Carlisle Chang; przyjęto ją 31 sierpnia 1962 r., w dniu niepodległości.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381673225",
-        "source_title": "Wikipedia (en): Flag of Trinidad and Tobago, wersja 1381673225",
-        "checked": "2026-11-16"
+        "id": "flag-tto-statek",
+        "text": "Dawna, kolonialna flaga Trynidadu i Tobago przedstawiała statek przypływający pod górę. Obecną przyjęto z niepodległością w 1962 r.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390315938",
+        "source_title": "Wikipedia (en): Flag of Trinidad and Tobago, wersja 1390315938",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-tto-zywioly",
@@ -4158,11 +4158,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-tto-skos",
-        "text": "Flaga Trynidadu i Tobago należy do nielicznych flag państwowych z ukośnym pasem — podobnie jak flagi DR Konga, Tanzanii, Namibii i Brunei.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381673225",
-        "source_title": "Wikipedia (en): Flag of Trinidad and Tobago, wersja 1381673225",
-        "checked": "2026-11-16"
+        "id": "flag-tto-morze",
+        "text": "Biel na fladze Trynidadu i Tobago to morze wokół wysp, a czerń — bogactwo ziemi i ciężka praca ludzi.",
+        "source_url": "https://www.worldatlas.com/flags/trinidad-and-tobago",
+        "source_title": "World Atlas: Flag of Trinidad and Tobago",
+        "checked": "2026-12-23"
       }
     ],
     "URY": [
@@ -4289,11 +4289,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-fsm-onz",
-        "text": "Terytorium powiernicze Wysp Pacyfiku przyjęło flagę 24 października 1962 r.: sześć białych gwiazd na błękicie wzorowanym na fladze ONZ.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384014809",
-        "source_title": "Wikipedia (en): Flag of the Federated States of Micronesia, wersja 1384014809",
-        "checked": "2026-11-16"
+        "id": "flag-fsm-blekit",
+        "text": "Błękit pierwszej flagi Mikronezji wzięto z flagi ONZ, bo wyspy były jej terytorium powierniczym. Później zmieniono go na ciemniejszy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392892219",
+        "source_title": "Wikipedia (en): Flag of the Federated States of Micronesia, wersja 1392892219",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-fsm-1950",
@@ -4319,11 +4319,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-nru-znaczek",
-        "text": "Flagę Nauru wybrano w konkursie przed niepodległością z 31 stycznia 1968 r.; 9 lutego 1969 r. wydano znaczek pocztowy z jej wizerunkiem.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384475124",
-        "source_title": "Wikipedia (en): Flag of Nauru, wersja 1384475124",
-        "checked": "2026-11-16"
+        "id": "flag-nru-fosforyty",
+        "text": "Biel gwiazdy na fladze Nauru często tłumaczy się jako fosforyty, z których wydobycia żyła wyspa.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391124088",
+        "source_title": "Wikipedia (en): Flag of Nauru, wersja 1391124088",
+        "checked": "2026-12-23"
       }
     ],
     "NZL": [
@@ -4434,11 +4434,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-ton-ksiaze",
-        "text": "Według weksylologa Whitneya Smitha głównym projektantem flagi Tonga był książę Uelingatoni Ngu Tupoumalohi.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379398668",
-        "source_title": "Wikipedia (en): Flag of Tonga, wersja 1379398668",
-        "checked": "2026-11-16"
+        "id": "flag-ton-na-zawsze",
+        "text": "Flagi Tonga nie wolno zmienić. Tak postanowiono w konstytucji królestwa.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388406655",
+        "source_title": "Wikipedia (en): Flag of Tonga, wersja 1388406655",
+        "checked": "2026-12-23"
       }
     ],
     "TUV": [
@@ -4457,11 +4457,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-tuv-1978",
-        "text": "Flagę Tuvalu przyjęto 1 października 1978 r., w dniu niepodległości; wcześniej, w latach 1937–1975, wyspy używały bandery kolonii Wysp Gilberta i Ellice.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385630598",
-        "source_title": "Wikipedia (en): Flag of Tuvalu, wersja 1385630598",
-        "checked": "2026-11-16"
+        "id": "flag-tuv-odwrocone",
+        "text": "Część gwiazd na fladze Tuvalu jest odwrócona do góry nogami. Oficjalnie nikt nie wyjaśnił dlaczego.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389265067",
+        "source_title": "Wikipedia (en): Flag of Tuvalu, wersja 1389265067",
+        "checked": "2026-12-23"
       }
     ],
     "VUT": [
@@ -4489,11 +4489,11 @@
     ],
     "MHL": [
       {
-        "id": "flag-mhl-kabua",
-        "text": "Flagę Wysp Marshalla zaprojektowała Emlain Kabua, pierwsza Pierwsza Dama republiki; obowiązuje od 1 maja 1979 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384421307",
-        "source_title": "Wikipedia (en): Flag of the Marshall Islands, wersja 1384421307",
-        "checked": "2026-11-16"
+        "id": "flag-mhl-barwy",
+        "text": "Pomarańczowy pas na fladze Wysp Marshalla oznacza odwagę, a biały — pokój.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388820576",
+        "source_title": "Wikipedia (en): Flag of the Marshall Islands, wersja 1388820576",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-mhl-lancuchy",
@@ -4512,11 +4512,11 @@
     ],
     "SLB": [
       {
-        "id": "flag-slb-zolw",
-        "text": "W 1947 r. godłem protektoratu Wysp Salomona był czarno-biały żółw morski; zmieniono go po dziewięciu latach, bo kojarzył się tylko z jedną prowincją.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385794153",
-        "source_title": "Wikipedia (en): Flag of Solomon Islands, wersja 1385794153",
-        "checked": "2026-11-16"
+        "id": "flag-slb-barwy",
+        "text": "Błękit na fladze Wysp Salomona to ocean, rzeki i deszcz, zieleń — ląd, a żółty pas — słońce.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388827297",
+        "source_title": "Wikipedia (en): Flag of Solomon Islands, wersja 1388827297",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-slb-gwiazdy",
@@ -4526,11 +4526,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-slb-1977",
-        "text": "Flaga Wysp Salomona obowiązuje od 18 listopada 1977 r. — osiem miesięcy przed niepodległością.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385794153",
-        "source_title": "Wikipedia (en): Flag of Solomon Islands, wersja 1385794153",
-        "checked": "2026-11-16"
+        "id": "flag-slb-fregata",
+        "text": "Zwycięski projekt flagi Wysp Salomona miał fregatę, ale go odrzucono: ptak kojarzył się tylko z jedną prowincją.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388827297",
+        "source_title": "Wikipedia (en): Flag of Solomon Islands, wersja 1388827297",
+        "checked": "2026-12-23"
       }
     ],
     "PL-02": [
@@ -4546,13 +4546,6 @@
         "text": "Wzór herbu Dolnego Śląska pojawił się po raz pierwszy na pieczęci Henryka II Pobożnego, używanej w latach 1224–1240.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337635008",
         "source_title": "Wikipedia (en): Coat of arms of the Lower Silesian Voivodeship, wersja 1337635008",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-02-2009",
-        "text": "Herb województwa dolnośląskiego ustanowiono w 2000 r., a w 2009 r. — po uwagach Komisji Heraldycznej — sejmik przyjął nowy kształt orła.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77737848",
-        "source_title": "Wikipedia (pl): Herb województwa dolnośląskiego, wersja 77737848",
         "checked": "2026-11-16"
       }
     ],
@@ -4593,13 +4586,6 @@
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1334370633",
         "source_title": "Wikipedia (en): Coat of arms of the Lublin Voivodeship, wersja 1334370633",
         "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-06-heidrich",
-        "text": "Obecny herb województwa lubelskiego zaprojektował Andrzej Heidrich; przyjęto go w 2002 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1334370633",
-        "source_title": "Wikipedia (en): Coat of arms of the Lublin Voivodeship, wersja 1334370633",
-        "checked": "2026-11-16"
       }
     ],
     "PL-08": [
@@ -4613,13 +4599,6 @@
       {
         "id": "flag-pl-08-zielen",
         "text": "Zieleń w herbie lubuskiego symbolizuje lasy, które pokrywają połowę województwa, a orzeł — związki regionu z Polską.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77976176",
-        "source_title": "Wikipedia (pl): Herb województwa lubuskiego, wersja 77976176",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-08-strzyzewski",
-        "text": "Herb województwa lubuskiego zaprojektował prof. Wojciech Strzyżewski z Uniwersytetu Zielonogórskiego; sejmik zatwierdził go 26 czerwca 2000 r.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77976176",
         "source_title": "Wikipedia (pl): Herb województwa lubuskiego, wersja 77976176",
         "checked": "2026-11-16"
@@ -4639,13 +4618,6 @@
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77582554",
         "source_title": "Wikipedia (pl): Herb województwa łódzkiego, wersja 77582554",
         "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-10-adamczewski",
-        "text": "Herb łódzkiego zaprojektował dr Marek Adamczewski z Uniwersytetu Łódzkiego; ma nietypowy układ — barwne pasy zamiast podziału tarczy.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77582554",
-        "source_title": "Wikipedia (pl): Herb województwa łódzkiego, wersja 77582554",
-        "checked": "2026-11-16"
       }
     ],
     "PL-12": [
@@ -4657,18 +4629,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-pl-12-uj",
-        "text": "Herb Małopolski ustanowiony 24 maja 1999 r. opracowali historycy Uniwersytetu Jagiellońskiego Wojciech Drelicharz i Zenon Piech.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81228615",
-        "source_title": "Wikipedia (pl): Herb województwa małopolskiego, wersja 81228615",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-12-renesans",
-        "text": "Orzeł w herbie Małopolski ma formę renesansową — z czasów, gdy zaczęto odróżniać herb województwa od herbu państwa.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81228615",
-        "source_title": "Wikipedia (pl): Herb województwa małopolskiego, wersja 81228615",
-        "checked": "2026-11-16"
+        "id": "flag-pl-12-krol",
+        "text": "Herb Małopolski przypomina godło Polski nieprzypadkowo: według dawnego opisu białego orła w koronie mogli używać tylko król i ziemia krakowska.",
+        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=70685533",
+        "source_title": "Wikipedia (pl): Herb województwa krakowskiego, wersja 70685533",
+        "checked": "2026-12-23"
       }
     ],
     "PL-14": [
@@ -4680,18 +4645,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-pl-14-komisja",
-        "text": "W 2006 r. komisja heraldyczna przy MSWiA uznała, że orzeł z pierwszego herbu mazowieckiego (z 2002 r.) nie ma nic wspólnego z tradycją Mazowsza.",
+        "id": "flag-pl-14-oborniki",
+        "text": "Orzeł z poprzedniego herbu Mazowsza okazał się łudząco podobny do orła z herbu Obornik, miasta w Wielkopolsce. W 2006 r. podważyła go komisja heraldyczna.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=72117486",
         "source_title": "Wikipedia (pl): Herb województwa mazowieckiego, wersja 72117486",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-14-heidrich",
-        "text": "Obecną wersję herbu województwa mazowieckiego zaprojektował Andrzej Heidrich; przyjęto ją w 2006 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1349371244",
-        "source_title": "Wikipedia (en): Coat of arms of the Masovian Voivodeship, wersja 1349371244",
-        "checked": "2026-11-16"
+        "checked": "2026-12-23"
       }
     ],
     "PL-16": [
@@ -4707,13 +4665,6 @@
         "text": "Najstarszy znany herb z orłem na Górnym Śląsku należał do księcia Kazimierza I opolskiego — widnieje na jego pieczęci z 1222 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337635030",
         "source_title": "Wikipedia (en): Coat of arms of the Opole Voivodeship, wersja 1337635030",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-16-2001",
-        "text": "Herb województwa opolskiego ustanowiono w kwietniu 2001 r.; widnieje też na urzędowej fladze województwa.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79879186",
-        "source_title": "Wikipedia (pl): Herb województwa opolskiego, wersja 79879186",
         "checked": "2026-11-16"
       }
     ],
@@ -4731,13 +4682,6 @@
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77587238",
         "source_title": "Wikipedia (pl): Herb województwa podkarpackiego, wersja 77587238",
         "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-18-2000",
-        "text": "Herb województwa podkarpackiego ustanowił sejmik 28 sierpnia 2000 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77587238",
-        "source_title": "Wikipedia (pl): Herb województwa podkarpackiego, wersja 77587238",
-        "checked": "2026-11-16"
       }
     ],
     "PL-20": [
@@ -4751,13 +4695,6 @@
       {
         "id": "flag-pl-20-1513",
         "text": "W latach 1513–1795 herbem województwa podlaskiego były połączone herby Polski i Litwy: orzeł bez korony i Pogoń.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77587214",
-        "source_title": "Wikipedia (pl): Herb województwa podlaskiego, wersja 77587214",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-20-gajl",
-        "text": "Herb województwa podlaskiego zaprojektował Tadeusz Gajl; sejmik ustanowił go 19 lutego 2001 r.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77587214",
         "source_title": "Wikipedia (pl): Herb województwa podlaskiego, wersja 77587214",
         "checked": "2026-11-16"
@@ -4795,18 +4732,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-pl-24-grazynski",
-        "text": "W 1928 r. wojewoda śląski Michał Grażyński zabiegał o herb województwa ze złotym orłem księcia Bolesława I Opolskiego.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77737854",
-        "source_title": "Wikipedia (pl): Herb województwa śląskiego, wersja 77737854",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-24-2001",
-        "text": "Herb województwa śląskiego — złoty orzeł bez korony na błękitnym polu — ustanowiono 11 czerwca 2001 r.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77737854",
-        "source_title": "Wikipedia (pl): Herb województwa śląskiego, wersja 77737854",
-        "checked": "2026-11-16"
+        "id": "flag-pl-24-dwa-orly",
+        "text": "Złotego orła na błękicie mają w herbie dwa województwa: śląskie i opolskie. To znak Piastów górnośląskich; dolnośląscy używali czarnego orła na złotym tle.",
+        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81547601",
+        "source_title": "Wikipedia (pl): Herb Śląska, wersja 81547601",
+        "checked": "2026-12-23"
       }
     ],
     "PL-26": [
@@ -4818,18 +4748,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-pl-26-2013",
-        "text": "Obecny herb świętokrzyskiego obowiązuje od 2013 r.; wcześniej, od 1999 r., województwo miało inny herb.",
+        "id": "flag-pl-26-relikwiarz",
+        "text": "Podwójny krzyż w herbie świętokrzyskiego nawiązuje do relikwiarza z Łysej Góry. Według tradycji podarował go tamtejszemu klasztorowi Władysław Łokietek.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77568773",
         "source_title": "Wikipedia (pl): Herb województwa świętokrzyskiego, wersja 77568773",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-26-kieleckie",
-        "text": "Pierwowzór herbu świętokrzyskiego zaprojektowano dla województwa kieleckiego, które używało go w latach 1997–1998.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337635058",
-        "source_title": "Wikipedia (en): Coat of arms of Świętokrzyskie Voivodeship, wersja 1337635058",
-        "checked": "2026-11-16"
+        "checked": "2026-12-23"
       }
     ],
     "PL-28": [
@@ -4846,26 +4769,12 @@
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80921236",
         "source_title": "Wikipedia (pl): Herb województwa warmińsko-mazurskiego, wersja 80921236",
         "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-28-dudzinski",
-        "text": "Herb województwa warmińsko-mazurskiego zaprojektował Paweł Dudziński; przyjęto go w 2002 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337635047",
-        "source_title": "Wikipedia (en): Coat of arms of the Warmian–Masurian Voivodeship, wersja 1337635047",
-        "checked": "2026-11-16"
       }
     ],
     "PL-30": [
       {
         "id": "flag-pl-30-przemysl",
         "text": "Orzeł w herbie wielkopolskiego, bez korony, wzorowany jest na herbie z pieczęci majestatycznej księcia Przemysła II.",
-        "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77582588",
-        "source_title": "Wikipedia (pl): Herb województwa wielkopolskiego, wersja 77582588",
-        "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-30-gotycka",
-        "text": "Herb wielkopolskiego umieszczono na trójkątnej, gotyckiej tarczy; sejmik ustanowił go 31 stycznia 2000 r.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77582588",
         "source_title": "Wikipedia (pl): Herb województwa wielkopolskiego, wersja 77582588",
         "checked": "2026-11-16"
@@ -4892,13 +4801,6 @@
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77582581",
         "source_title": "Wikipedia (pl): Herb województwa zachodniopomorskiego, wersja 77582581",
         "checked": "2026-11-16"
-      },
-      {
-        "id": "flag-pl-32-bak",
-        "text": "Herb województwa zachodniopomorskiego zaprojektował Jerzy Bąk; przyjęto go w 2000 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1348411294",
-        "source_title": "Wikipedia (en): Coat of arms of the West Pomeranian Voivodeship, wersja 1348411294",
-        "checked": "2026-11-16"
       }
     ],
     "US-AK": [
@@ -4917,20 +4819,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ak-nava",
-        "text": "W ankiecie Północnoamerykańskiego Towarzystwa Weksylologicznego z 2001 r. flaga Alaski zajęła 5. miejsce na 72 flagi stanów i prowincji USA i Kanady.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382099746",
-        "source_title": "Wikipedia (en): Flag of Alaska, wersja 1382099746",
-        "checked": "2026-11-16"
+        "id": "flag-us-ak-niezapominajka",
+        "text": "Błękit flagi Alaski to niebo i niezapominajka, kwiat Alaski. Tak wyjaśnił go autor projektu, uczeń Benny Benson.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391869192",
+        "source_title": "Wikipedia (en): Flag of Alaska, wersja 1391869192",
+        "checked": "2026-12-23"
       }
     ],
     "US-AL": [
       {
-        "id": "flag-us-al-1895",
-        "text": "Flagę Alabamy z karmazynowym krzyżem św. Andrzeja na białym polu przyjęto ustawą z 16 lutego 1895 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382829328",
-        "source_title": "Wikipedia (en): Flag of Alabama, wersja 1382829328",
-        "checked": "2026-11-16"
+        "id": "flag-us-al-kwadrat",
+        "text": "Ustawa z 1895 r. nie mówi, czy flaga Alabamy ma być kwadratem, czy prostokątem. Dlatego do dziś spotyka się obie wersje.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389755479",
+        "source_title": "Wikipedia (en): Flag of Alabama, wersja 1389755479",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-al-burgundia",
@@ -4940,11 +4842,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-al-prawo",
-        "text": "Prawo Alabamy wymaga minimalnej szerokości ramion krzyża, więc małe wizerunki flagi formalnie nie spełniają jej definicji.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382829328",
-        "source_title": "Wikipedia (en): Flag of Alabama, wersja 1382829328",
-        "checked": "2026-11-16"
+        "id": "flag-us-al-grzechotnik",
+        "text": "Na odwrocie flagi Alabamy z 1861 r. pod krzewem bawełny leżał zwinięty grzechotnik. Napis po łacinie ostrzegał: „Nie dotykaj mnie”.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389755479",
+        "source_title": "Wikipedia (en): Flag of Alabama, wersja 1389755479",
+        "checked": "2026-12-23"
       }
     ],
     "US-AR": [
@@ -5018,11 +4920,11 @@
     ],
     "US-CO": [
       {
-        "id": "flag-us-co-carson",
-        "text": "Flagę Kolorado zaprojektował Andrew Carlisle Carson; przyjęto ją 5 czerwca 1911 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384348094",
-        "source_title": "Wikipedia (en): Flag of Colorado, wersja 1384348094",
-        "checked": "2026-11-16"
+        "id": "flag-us-co-litera-c",
+        "text": "Litera C na fladze Kolorado ma trzy znaczenia: nazwa stanu, stulecie USA („centennial”) i orlik („columbine”), kwiat stanowy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708757",
+        "source_title": "Wikipedia (en): Flag of Colorado, wersja 1386708757",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-co-symbole",
@@ -5041,11 +4943,11 @@
     ],
     "US-CT": [
       {
-        "id": "flag-us-ct-winorosl",
-        "text": "Na fladze Connecticut widnieje biała barokowa tarcza z trzema krzewami winorośli, każdy z trzema kiściami winogron.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379949434",
-        "source_title": "Wikipedia (en): Flag of Connecticut, wersja 1379949434",
-        "checked": "2026-11-16"
+        "id": "flag-us-ct-trzy-winorosle",
+        "text": "Trzy krzewy winorośli na fladze Connecticut oznaczają prawdopodobnie trzy pierwsze kolonie, z których powstał stan.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373205848",
+        "source_title": "Wikipedia (en): Coat of arms of Connecticut, wersja 1373205848",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-ct-motto",
@@ -5055,11 +4957,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ct-1838",
-        "text": "Pierwsza wzmianka o fladze Connecticut pochodzi z 1838 r. — niósł ją szeryf podczas parady stulecia New Haven.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379949434",
-        "source_title": "Wikipedia (en): Flag of Connecticut, wersja 1379949434",
-        "checked": "2026-11-16"
+        "id": "flag-us-ct-pietnascie-winorosli",
+        "text": "Winorośle na fladze Connecticut pochodzą z pieczęci kolonii Saybrook z 1639 r. Było ich tam 15, dziś zostały trzy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708763",
+        "source_title": "Wikipedia (en): Flag of Connecticut, wersja 1386708763",
+        "checked": "2026-12-23"
       }
     ],
     "US-DE": [
@@ -5078,20 +4980,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-de-1861",
-        "text": "W grudniu 1861 r. izba stanowa Delaware uchwaliła zakup flagi stanowej do sali senatu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378684241",
-        "source_title": "Wikipedia (en): Flag of Delaware, wersja 1378684241",
-        "checked": "2026-11-16"
+        "id": "flag-us-de-hrabstwa",
+        "text": "Snop pszenicy i kolba kukurydzy na fladze Delaware pochodzą z pieczęci dwóch hrabstw stanu, Sussex i Kent.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1351313800",
+        "source_title": "Wikipedia (en): Seal of Delaware, wersja 1351313800",
+        "checked": "2026-12-23"
       }
     ],
     "US-FL": [
       {
-        "id": "flag-us-fl-1900",
-        "text": "Obecną flagę Florydy z czerwonym krzyżem św. Andrzeja przyjęto 6 listopada 1900 r.; zmieniono ją tylko raz — w 1985 r. ujednolicono pieczęć.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381431999",
-        "source_title": "Wikipedia (en): Flag of Florida, wersja 1381431999",
-        "checked": "2026-11-16"
+        "id": "flag-us-fl-biala-flaga",
+        "text": "Czerwony krzyż dodano do flagi Florydy w 1900 r. Były gubernator uważał podobno, że bez niego przypomina białą flagę kapitulacji.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389818043",
+        "source_title": "Wikipedia (en): Flag of Florida, wersja 1389818043",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-fl-locastro",
@@ -5101,20 +5003,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-fl-ponce",
-        "text": "Historia flag Florydy zaczyna się od sztandarów hiszpańskich — w 1513 r. Juan Ponce de León ogłosił Florydę ziemią Hiszpanii.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381431999",
-        "source_title": "Wikipedia (en): Flag of Florida, wersja 1381431999",
-        "checked": "2026-11-16"
+        "id": "flag-us-fl-dajcie-spokoj",
+        "text": "Pierwszemu gubernatorowi Florydy wręczono w 1845 r. flagę z napisem „Dajcie nam spokój”. Hasło wywołało spór i flagi nigdy nie przyjęto.",
+        "source_url": "https://www.crwflags.com/fotw/flags/us-fl2.html",
+        "source_title": "Flags of the World: Florida Flags (1845-1900)",
+        "checked": "2026-12-23"
       }
     ],
     "US-GA": [
       {
-        "id": "flag-us-ga-2003",
-        "text": "Obecną wersję flagi Georgii przyjęto 19 lutego 2003 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375427756",
-        "source_title": "Wikipedia (en): Flag of Georgia (U.S. state), wersja 1375427756",
-        "checked": "2026-11-16"
+        "id": "flag-us-ga-najbrzydsza",
+        "text": "W ankiecie znawców flag z 2001 r. ówczesna flaga Georgii zajęła ostatnie miejsce w USA i Kanadzie. Zmieszczono na niej kilka małych dawnych flag.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391118715",
+        "source_title": "Wikipedia (en): Flag of Georgia (U.S. state), wersja 1391118715",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-ga-starsandbars",
@@ -5156,11 +5058,11 @@
     ],
     "US-IA": [
       {
-        "id": "flag-us-ia-gebhardt",
-        "text": "Flagę Iowa zaprojektowała w 1917 r. Dixie Cornell Gebhardt; legislatura przyjęła ją oficjalnie w 1921 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382407681",
-        "source_title": "Wikipedia (en): Flag of Iowa, wersja 1382407681",
-        "checked": "2026-11-16"
+        "id": "flag-us-ia-litery-krwi",
+        "text": "Czerwone litery nazwy na fladze Iowa miejscowa gazeta tłumaczyła tak: żołnierze stanu zapisali je krwią na białej karcie historii.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391459953",
+        "source_title": "Wikipedia (en): Flag of Iowa, wersja 1391459953",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-ia-francja",
@@ -5193,20 +5095,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-id-fredzle",
-        "text": "Według oficjalnego opisu flaga Idaho powinna mieć złote frędzle wokół krawędzi.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383711982",
-        "source_title": "Wikipedia (en): Flag and seal of Idaho, wersja 1383711982",
-        "checked": "2026-11-16"
+        "id": "flag-us-id-gwiazda",
+        "text": "Gwiazda na pieczęci z flagi Idaho oznacza nowe światło w galaktyce stanów.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386709374",
+        "source_title": "Wikipedia (en): Flag and seal of Idaho, wersja 1386709374",
+        "checked": "2026-12-23"
       }
     ],
     "US-IL": [
       {
-        "id": "flag-us-il-1970",
-        "text": "Flagę Illinois z elementami pieczęci na białym tle przyjęto w 1915 r., a słowo ILLINOIS dodano do niej dopiero w 1970 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380792203",
-        "source_title": "Wikipedia (en): Flag and seal of Illinois, wersja 1380792203",
-        "checked": "2026-11-16"
+        "id": "flag-us-il-wietnam",
+        "text": "Napis ILLINOIS na fladze zawdzięczamy marynarzowi. Służył w Wietnamie i zauważył, że nikt nie rozpoznaje flagi jego stanu.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386709372",
+        "source_title": "Wikipedia (en): Flag and seal of Illinois, wersja 1386709372",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-il-motto",
@@ -5225,11 +5127,11 @@
     ],
     "US-IN": [
       {
-        "id": "flag-us-in-hadley",
-        "text": "Flagę Indiany zaprojektował Paul Hadley; przyjęto ją 31 maja 1917 r. i od tamtej pory się nie zmieniła.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379911821",
-        "source_title": "Wikipedia (en): Flag of Indiana, wersja 1379911821",
-        "checked": "2026-11-16"
+        "id": "flag-us-in-dziewietnascie-gwiazd",
+        "text": "Na fladze Indiany jest 19 gwiazd, bo był to 19. stan USA. Największa, nad pochodnią, to sama Indiana.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392485009",
+        "source_title": "Wikipedia (en): Flag of Indiana, wersja 1392485009",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-in-pochodnia",
@@ -5239,20 +5141,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-in-sztandar",
-        "text": "Do 1955 r. flagę Indiany oficjalnie nazywano „sztandarem stanowym”.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379911821",
-        "source_title": "Wikipedia (en): Flag of Indiana, wersja 1379911821",
-        "checked": "2026-11-16"
+        "id": "flag-us-in-krag-gwiazd",
+        "text": "Gwiazdy na fladze Indiany układają się w historię USA: 13 w zewnętrznym kręgu to pierwsze kolonie, a pięć wewnątrz to kolejne stany.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392485009",
+        "source_title": "Wikipedia (en): Flag of Indiana, wersja 1392485009",
+        "checked": "2026-12-23"
       }
     ],
     "US-KS": [
       {
-        "id": "flag-us-ks-avery",
-        "text": "Flagę Kansas zaprojektowała w 1925 r. Hazel Avery; przyjęto ją w 1927 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382460514",
-        "source_title": "Wikipedia (en): Flag of Kansas, wersja 1382460514",
-        "checked": "2026-11-16"
+        "id": "flag-us-ks-zakup-luizjany",
+        "text": "Skręcony złoto-niebieski wałek pod słonecznikiem na fladze Kansas przypomina, że te ziemie USA kupiły od Francji razem z Luizjaną.",
+        "source_url": "https://www.kansashistory.gov/kansapedia/kansas-state-flag/14498",
+        "source_title": "Kansapedia: Kansas State Flag",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-ks-slonecznik",
@@ -5262,11 +5164,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ks-1961",
-        "text": "W 1961 r. do flagi Kansas dodano u dołu nazwę stanu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382460514",
-        "source_title": "Wikipedia (en): Flag of Kansas, wersja 1382460514",
-        "checked": "2026-11-16"
+        "id": "flag-us-ks-sztandar",
+        "text": "Kansas miało najpierw sztandar wieszany na poziomym drążku, żeby nie konkurował z flagą USA. Był tak niewygodny, że zastąpiono go flagą.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391101419",
+        "source_title": "Wikipedia (en): Flag of Kansas, wersja 1391101419",
+        "checked": "2026-12-23"
       }
     ],
     "US-KY": [
@@ -5278,27 +5180,27 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ky-burgess",
-        "text": "Flagę Kentucky zaprojektował Jesse Cox Burgess, nauczyciel rysunku z Frankfort; przyjęto ją 26 marca 1918 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383122357",
-        "source_title": "Wikipedia (en): Flag of Kentucky, wersja 1383122357",
-        "checked": "2026-11-16"
+        "id": "flag-us-ky-nawloc",
+        "text": "Pieczęć na fladze Kentucky otaczają od dołu gałązki nawłoci. To kwiat stanowy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708788",
+        "source_title": "Wikipedia (en): Flag of Kentucky, wersja 1386708788",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-ky-1962",
-        "text": "W czerwcu 1962 r. ujednolicono flagę Kentucky — jej rozmiar i wygląd pieczęci.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383122357",
-        "source_title": "Wikipedia (en): Flag of Kentucky, wersja 1383122357",
-        "checked": "2026-11-16"
+        "id": "flag-us-ky-fraki",
+        "text": "Mężczyźni na fladze Kentucky mieli być w strojach myśliwskich i podawać sobie ręce. Złotnik ubrał ich we fraki i kazał się objąć.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1353373505",
+        "source_title": "Wikipedia (en): Seal of Kentucky, wersja 1353373505",
+        "checked": "2026-12-23"
       }
     ],
     "US-LA": [
       {
-        "id": "flag-us-la-pelikan",
-        "text": "Flagę Luizjany przyjęto oficjalnie 1 lipca 1912 r.; często nazywa się ją „flagą z pelikanem”.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382905932",
-        "source_title": "Wikipedia (en): Flag of Louisiana, wersja 1382905932",
-        "checked": "2026-11-16"
+        "id": "flag-us-la-krew-pelikana",
+        "text": "Pelikan na fladze Luizjany rani się w pierś, by nakarmić młode krwią. To dawny symbol poświęcenia. Muszą być widoczne trzy krople.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392474329",
+        "source_title": "Wikipedia (en): Flag of Louisiana, wersja 1392474329",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-la-1861",
@@ -5317,11 +5219,11 @@
     ],
     "US-MA": [
       {
-        "id": "flag-us-ma-1908",
-        "text": "Flagę Massachusetts przyjęto 18 marca 1908 r.; zmieniono ją tylko raz — w 1971 r. usunięto inną stronę odwrotną.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383884416",
-        "source_title": "Wikipedia (en): Flag of Massachusetts, wersja 1383884416",
-        "checked": "2026-11-16"
+        "id": "flag-us-ma-strzala-w-dol",
+        "text": "Strzała w ręce rdzennego Amerykanina na fladze Massachusetts jest skierowana w dół. To znak pokoju.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389110445",
+        "source_title": "Wikipedia (en): Flag of Massachusetts, wersja 1389110445",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-ma-littleshell",
@@ -5354,11 +5256,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-md-1904",
-        "text": "Flagę Marylandu przyjęto oficjalnie w 1904 r.; jedyną dozwoloną ozdobą jej drzewca jest złoty krzyż.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383640367",
-        "source_title": "Wikipedia (en): Flag of Maryland, wersja 1383640367",
-        "checked": "2026-11-16"
+        "id": "flag-us-md-palisada",
+        "text": "Żółto-czarne pionowe pasy na fladze Marylandu to palisada. Przodek założycieli kolonii dostał taki herb za zdobycie umocnień.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389435105",
+        "source_title": "Wikipedia (en): Flag of Maryland, wersja 1389435105",
+        "checked": "2026-12-23"
       }
     ],
     "US-ME": [
@@ -5400,11 +5302,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-mi-1911",
-        "text": "Michigan miało już trzy flagi stanowe; obecną przyjęto 1 sierpnia 1911 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384093053",
-        "source_title": "Wikipedia (en): Flag of Michigan, wersja 1384093053",
-        "checked": "2026-11-16"
+        "id": "flag-us-mi-los-i-wapiti",
+        "text": "Tarczę na fladze Michigan podtrzymują wapiti i łoś. Mężczyzna na tarczy jedną rękę unosi na znak pokoju, a w drugiej trzyma broń.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391728379",
+        "source_title": "Wikipedia (en): Flag of Michigan, wersja 1391728379",
+        "checked": "2026-12-23"
       }
     ],
     "US-MN": [
@@ -5423,20 +5325,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-mn-komisja",
-        "text": "Nową flagę Minnesoty wybrała w 2024 r. komisja powołana rok wcześniej; pierwszą oficjalną flagę stan przyjął w 1893 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385539503",
-        "source_title": "Wikipedia (en): Flag of Minnesota, wersja 1385539503",
-        "checked": "2026-11-16"
+        "id": "flag-us-mn-jasny-blekit",
+        "text": "Jasnoniebieska część flagi Minnesoty to wody stanu. Na konkurs, który ją wyłonił, przysłano też nura strzelającego laserami z oczu.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391874548",
+        "source_title": "Wikipedia (en): Flag of Minnesota, wersja 1391874548",
+        "checked": "2026-12-23"
       }
     ],
     "US-MO": [
       {
-        "id": "flag-us-mo-oliver",
-        "text": "Flagę Missouri zaprojektowała Mary Elizabeth Oliver z Cape Girardeau; przyjęto ją 22 marca 1913 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379911750",
-        "source_title": "Wikipedia (en): Flag of Missouri, wersja 1379911750",
-        "checked": "2026-11-16"
+        "id": "flag-us-mo-polksiezyc",
+        "text": "Półksiężyc na fladze Missouri to w heraldyce znak drugiego syna. Missouri było drugim stanem utworzonym na ziemiach kupionych od Francji.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337628983",
+        "source_title": "Wikipedia (en): Seal of Missouri, wersja 1337628983",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-mo-barwy",
@@ -5446,11 +5348,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-mo-herb",
-        "text": "Flaga Missouri to trzy równe poziome pasy — czerwony, biały i niebieski — z herbem stanu pośrodku.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379911750",
-        "source_title": "Wikipedia (en): Flag of Missouri, wersja 1379911750",
-        "checked": "2026-11-16"
+        "id": "flag-us-mo-niedzwiedzie",
+        "text": "Dwa niedźwiedzie grizzly podtrzymujące tarczę na fladze Missouri oznaczają siłę stanu i odwagę mieszkańców.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337628983",
+        "source_title": "Wikipedia (en): Seal of Missouri, wersja 1337628983",
+        "checked": "2026-12-23"
       }
     ],
     "US-MS": [
@@ -5469,11 +5371,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ms-2021",
-        "text": "Obecną flagę Missisipi przyjęto 11 stycznia 2021 r., gdy w 2020 r. wycofano poprzednią; zaprojektował ją Rocky Vaughan z zespołem.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384439104",
-        "source_title": "Wikipedia (en): Flag of Mississippi, wersja 1384439104",
-        "checked": "2026-11-16"
+        "id": "flag-us-ms-komar",
+        "text": "W konkursie na nową flagę Missisipi w 2020 r. do drugiego etapu trafił przez pomyłkę projekt z wielkim komarem. Autor zrobił go dla żartu.",
+        "source_url": "https://www.cbsnews.com/news/misssissippi-flag-mosquito-themed-joke-thomas-rosete/",
+        "source_title": "CBS News: Mosquito-themed state flag was a joke",
+        "checked": "2026-12-23"
       }
     ],
     "US-MT": [
@@ -5501,11 +5403,11 @@
     ],
     "US-NC": [
       {
-        "id": "flag-us-nc-1861",
-        "text": "Karolina Północna nie miała oficjalnej flagi aż do konwencji z 1861 r.; pierwszą flagę ratyfikowano 22 czerwca 1861 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380682113",
-        "source_title": "Wikipedia (en): Flag of North Carolina, wersja 1380682113",
-        "checked": "2026-11-16"
+        "id": "flag-us-nc-dwie-daty",
+        "text": "Dwie daty na fladze Karoliny Północnej, z 1775 i 1776 r., mają pokazać, że stan jako jeden z pierwszych chciał niepodległości.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386707945",
+        "source_title": "Wikipedia (en): Flag of North Carolina, wersja 1386707945",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-nc-mecklenburg",
@@ -5515,11 +5417,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-nc-1885",
-        "text": "Obecną flagę Karoliny Północnej przyjęło zgromadzenie stanowe w 1885 r.; wcześniej używano wielu nieoficjalnych flag z herbem stanu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380682113",
-        "source_title": "Wikipedia (en): Flag of North Carolina, wersja 1380682113",
-        "checked": "2026-11-16"
+        "id": "flag-us-nc-gwiazda-zostala",
+        "text": "W 1893 r. próbowano usunąć gwiazdę z flagi Karoliny Północnej, bo nie kojarzyła się ze stanem. Pomysł przepadł.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386707945",
+        "source_title": "Wikipedia (en): Flag of North Carolina, wersja 1386707945",
+        "checked": "2026-12-23"
       }
     ],
     "US-ND": [
@@ -5547,25 +5449,25 @@
     ],
     "US-NE": [
       {
-        "id": "flag-us-ne-1963",
-        "text": "Nebraska przyjęła oficjalną flagę dopiero w 1963 r. — jako jeden z ostatnich stanów; od 1925 r. był to „sztandar stanowy”.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384881242",
-        "source_title": "Wikipedia (en): Flag of Nebraska, wersja 1384881242",
-        "checked": "2026-11-16"
+        "id": "flag-us-ne-do-gory-nogami",
+        "text": "W 2017 r. flaga Nebraski wisiała na kapitolu 10 dni do góry nogami i nikt tego nie zauważył. Senator uznał, że czas na nową.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391371943",
+        "source_title": "Wikipedia (en): Flag of Nebraska, wersja 1391371943",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-ne-mcmaster",
-        "text": "Flagę Nebraski wprowadzono z inicjatywy posła J. Lloyda McMastera.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384881242",
-        "source_title": "Wikipedia (en): Flag of Nebraska, wersja 1384881242",
-        "checked": "2026-11-16"
+        "id": "flag-us-ne-gory",
+        "text": "Na fladze Nebraski widać Góry Skaliste, choć nie ma ich w tym stanie. Gazeta wytknęła to już w 1921 r.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391206497",
+        "source_title": "Wikipedia (en): Seal of Nebraska, wersja 1391206497",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-ne-pieczec",
-        "text": "Na fladze Nebraski widnieje wielka pieczęć stanu w złocie i srebrze na niebieskim polu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384881242",
-        "source_title": "Wikipedia (en): Flag of Nebraska, wersja 1384881242",
-        "checked": "2026-11-16"
+        "id": "flag-us-ne-kowal",
+        "text": "Kowal, chata osadnika, parowiec i pociąg na fladze Nebraski pokazują, z czego żył stan w XIX w.: rzemiosło, rolnictwo i transport.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391371943",
+        "source_title": "Wikipedia (en): Flag of Nebraska, wersja 1391371943",
+        "checked": "2026-12-23"
       }
     ],
     "US-NH": [
@@ -5584,11 +5486,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-nh-1909",
-        "text": "Flagę New Hampshire — pieczęć stanu na niebieskim polu — przyjęto w 1909 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385401249",
-        "source_title": "Wikipedia (en): Flag and seal of New Hampshire, wersja 1385401249",
-        "checked": "2026-11-16"
+        "id": "flag-us-nh-fregata-raleigh",
+        "text": "Okręt na fladze New Hampshire to fregata Raleigh z 1776 r. Był to jeden z pierwszych okrętów wojennych zbuntowanych kolonii.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386709185",
+        "source_title": "Wikipedia (en): Flag and seal of New Hampshire, wersja 1386709185",
+        "checked": "2026-12-23"
       }
     ],
     "US-NJ": [
@@ -5607,11 +5509,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-nj-1896",
-        "text": "Flagę New Jersey przyjęto 11 maja 1896 r.; herb na niej pochodzi z 1777 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1365085057",
-        "source_title": "Wikipedia (en): Coat of arms and flag of New Jersey, wersja 1365085057",
-        "checked": "2026-11-16"
+        "id": "flag-us-nj-czapka-wolnosci",
+        "text": "Bogini Wolności na fladze New Jersey trzyma na kiju czapkę frygijską, znak buntu kolonistów. Obok stoi Ceres, bogini plonów.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392497202",
+        "source_title": "Wikipedia (en): Coat of arms and flag of New Jersey, wersja 1392497202",
+        "checked": "2026-12-23"
       }
     ],
     "US-NM": [
@@ -5630,11 +5532,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-nm-mera",
-        "text": "Flagę Nowego Meksyku zaprojektował Harry Mera z Santa Fe, a uszyła jego żona Reba; obowiązuje bez zmian od 1925 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384380945",
-        "source_title": "Wikipedia (en): Flag of New Mexico, wersja 1384380945",
-        "checked": "2026-11-16"
+        "id": "flag-us-nm-barwy-hiszpanii",
+        "text": "Czerwień i złoto na fladze Nowego Meksyku to barwy Hiszpanii, która dawniej rządziła tymi ziemiami.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708835",
+        "source_title": "Wikipedia (en): Flag of New Mexico, wersja 1386708835",
+        "checked": "2026-12-23"
       }
     ],
     "US-NV": [
@@ -5653,11 +5555,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-nv-1929",
-        "text": "Flagę Nevady przyjęto w 1929 r., gdy gubernator Fred B. Balzar podpisał ustawę.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1374104168",
-        "source_title": "Wikipedia (en): Flag of Nevada, wersja 1374104168",
-        "checked": "2026-11-16"
+        "id": "flag-us-nv-zrodzona-w-bitwie",
+        "text": "Napis „Battle Born” na fladze Nevady znaczy „zrodzona w bitwie”. Nevada została stanem podczas wojny secesyjnej.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391110107",
+        "source_title": "Wikipedia (en): Flag of Nevada, wersja 1391110107",
+        "checked": "2026-12-23"
       }
     ],
     "US-NY": [
@@ -5722,11 +5624,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ok-fluke",
-        "text": "Obecną flagę Oklahomy zaprojektowała Louise Fluke z Shawnee; jej projekt wygrał konkurs i przyjęto go 2 kwietnia 1925 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379911881",
-        "source_title": "Wikipedia (en): Flag of Oklahoma, wersja 1379911881",
-        "checked": "2026-11-16"
+        "id": "flag-us-ok-napis-dla-analfabetow",
+        "text": "Napis OKLAHOMA dodano do flagi w 1941 r., by pomóc w walce z analfabetyzmem. Nic nie wskazuje, że pomógł.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392114436",
+        "source_title": "Wikipedia (en): Flag of Oklahoma, wersja 1392114436",
+        "checked": "2026-12-23"
       }
     ],
     "US-OR": [
@@ -5745,34 +5647,34 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-or-1859",
-        "text": "Pod tarczą na fladze Oregonu widnieje data 1859 — rok, w którym Oregon został stanem.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380462579",
-        "source_title": "Wikipedia (en): Flag of Oregon, wersja 1380462579",
-        "checked": "2026-11-16"
+        "id": "flag-us-or-dwa-statki",
+        "text": "Na fladze Oregonu odpływa brytyjski okręt, a przypływa amerykański statek. To znak końca brytyjskich wpływów w Oregonie.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388962522",
+        "source_title": "Wikipedia (en): Seal of Oregon, wersja 1388962522",
+        "checked": "2026-12-23"
       }
     ],
     "US-PA": [
       {
-        "id": "flag-us-pa-1907",
-        "text": "Oficjalną flagę Pensylwanii ustanowiono ustawą z 13 czerwca 1907 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382934005",
-        "source_title": "Wikipedia (en): Flag of Pennsylvania, wersja 1382934005",
-        "checked": "2026-11-16"
+        "id": "flag-us-pa-statek-i-plug",
+        "text": "Na fladze Pensylwanii statek oznacza handel z całym światem, pług bogactwa naturalne, a trzy snopy żyzne pola.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337628968",
+        "source_title": "Wikipedia (en): Coat of arms of Pennsylvania, wersja 1337628968",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-pa-1799",
-        "text": "9 kwietnia 1799 r. zgromadzenie Pensylwanii zezwoliło na umieszczanie herbu stanu na flagach milicji.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382934005",
-        "source_title": "Wikipedia (en): Flag of Pennsylvania, wersja 1382934005",
-        "checked": "2026-11-16"
+        "id": "flag-us-pa-galazki",
+        "text": "Pod tarczą na fladze Pensylwanii krzyżują się gałązka oliwna i łodyga kukurydzy. Oznaczają pokój i dobrobyt.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1337628968",
+        "source_title": "Wikipedia (en): Coat of arms of Pennsylvania, wersja 1337628968",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-pa-konie",
-        "text": "Barwy tarczy herbowej na fladze Pensylwanii zmieniono w 1809 r., a kolor koni ujednolicono dopiero w 1875 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382934005",
-        "source_title": "Wikipedia (en): Flag of Pennsylvania, wersja 1382934005",
-        "checked": "2026-11-16"
+        "id": "flag-us-pa-herb-na-przescieradle",
+        "text": "Znawcy flag wytykają Pensylwanii „herb na prześcieradle”. Tak złośliwie nazywają wzór, który ma ponad połowa stanów.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708845",
+        "source_title": "Wikipedia (en): Flag of Pennsylvania, wersja 1386708845",
+        "checked": "2026-12-23"
       }
     ],
     "US-RI": [
@@ -5784,27 +5686,27 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-ri-1840",
-        "text": "4 lipca 1840 r. nad siedzibą władz Rhode Island po raz pierwszy zawisła flaga stanowa; jej wzór nie jest znany.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380085832",
-        "source_title": "Wikipedia (en): Flag of Rhode Island, wersja 1380085832",
-        "checked": "2026-11-16"
+        "id": "flag-us-ri-kotwica-z-biblii",
+        "text": "Kotwica i słowo „Hope” na fladze Rhode Island pochodzą prawdopodobnie z Biblii. List do Hebrajczyków nazywa nadzieję kotwicą duszy.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391310775",
+        "source_title": "Wikipedia (en): Flag of Rhode Island, wersja 1391310775",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-ri-delaware",
-        "text": "W 1835 r. pracownicy gazety Journal w Wilmington flagę stanową wywiesili na dachu swojej redakcji.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380085832",
-        "source_title": "Wikipedia (en): Flag of Rhode Island, wersja 1380085832",
-        "checked": "2026-11-16"
+        "id": "flag-us-ri-prawie-kwadrat",
+        "text": "Flaga Rhode Island jest prawie kwadratowa: ma proporcje 29:33. Drukarnie często robią ją jednak w zwykłym, dłuższym formacie.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391310775",
+        "source_title": "Wikipedia (en): Flag of Rhode Island, wersja 1391310775",
+        "checked": "2026-12-23"
       }
     ],
     "US-SC": [
       {
-        "id": "flag-us-sc-palma",
-        "text": "Na fladze Karoliny Południowej widnieje biała palma sabałowa (palmetto) i biały półksiężyc na niebieskim tle.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382897344",
-        "source_title": "Wikipedia (en): Flag of South Carolina, wersja 1382897344",
-        "checked": "2026-11-16"
+        "id": "flag-us-sc-palma-i-kule",
+        "text": "Palma na fladze Karoliny Południowej upamiętnia fort z pni palmowych. W 1776 r. wytrzymał ostrzał brytyjskich armat.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708853",
+        "source_title": "Wikipedia (en): Flag of South Carolina, wersja 1386708853",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-sc-moultrie",
@@ -5837,11 +5739,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-sd-1963",
-        "text": "W 1963 r. pieczęć stanu umieszczono w motywie słońca z pierwszej flagi Dakoty Południowej.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1359175425",
-        "source_title": "Wikipedia (en): Flag of South Dakota, wersja 1359175425",
-        "checked": "2026-11-16"
+        "id": "flag-us-sd-dwustronna",
+        "text": "Pierwsza flaga Dakoty Południowej miała różne strony: słońce z przodu i pieczęć stanu z tyłu. W 1963 r. połączono je w jeden wzór.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708856",
+        "source_title": "Wikipedia (en): Flag of South Dakota, wersja 1386708856",
+        "checked": "2026-12-23"
       }
     ],
     "US-TN": [
@@ -5853,11 +5755,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-tn-logo",
-        "text": "Środkowy motyw flagi Tennessee stał się nieoficjalnym logo stanu; używają go m.in. drużyna Tennessee Titans i bank First Horizon.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383862718",
-        "source_title": "Wikipedia (en): Flag of Tennessee, wersja 1383862718",
-        "checked": "2026-11-16"
+        "id": "flag-us-tn-znaczek",
+        "text": "Flagę Tennessee tak często wiesza się do góry nogami, że w 1976 r. pomyliła się nawet poczta. Taką wydrukowała na znaczku.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708860",
+        "source_title": "Wikipedia (en): Flag of Tennessee, wersja 1386708860",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-tn-pas",
@@ -5869,11 +5771,11 @@
     ],
     "US-TX": [
       {
-        "id": "flag-us-tx-1839",
-        "text": "Flagę Teksasu przyjęto 25 stycznia 1839 r. jako flagę narodową Republiki Teksasu; jej autor nie jest pewny.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378012551",
-        "source_title": "Wikipedia (en): Flag of Texas, wersja 1378012551",
-        "checked": "2026-11-16"
+        "id": "flag-us-tx-barwy",
+        "text": "Prawo Teksasu określa, co znaczą barwy jego flagi: niebieski to lojalność, biel czystość, a czerwień odwaga.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392643173",
+        "source_title": "Wikipedia (en): Flag of Texas, wersja 1392643173",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-tx-gwiazda",
@@ -5883,20 +5785,20 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-tx-nava",
-        "text": "W ankiecie Północnoamerykańskiego Towarzystwa Weksylologicznego z 2001 r. flaga Teksasu zajęła 2. miejsce wśród 72 flag — po fladze Nowego Meksyku.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378012551",
-        "source_title": "Wikipedia (en): Flag of Texas, wersja 1378012551",
-        "checked": "2026-11-16"
+        "id": "flag-us-tx-mit-o-wysokosci",
+        "text": "Wielu Amerykanów wierzy, że tylko flaga Teksasu może wisieć równie wysoko jak flaga USA. To mit: wolno to każdemu stanowi.",
+        "source_url": "https://www.snopes.com/2003/01/27/flag-legends/",
+        "source_title": "Snopes: U.S. Flag Legends",
+        "checked": "2026-12-23"
       }
     ],
     "US-UT": [
       {
-        "id": "flag-us-ut-2024",
-        "text": "Obecną flagę Utah przyjęto 9 marca 2024 r.; poprzednia, z lat 1913–2024, pozostaje współoficjalną „Historyczną flagą stanu”.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385697259",
-        "source_title": "Wikipedia (en): Flag of Utah, wersja 1385697259",
-        "checked": "2026-11-16"
+        "id": "flag-us-ut-niebo-i-kaniony",
+        "text": "Niebieski pas flagi Utah oznacza niebo i jeziora, a czerwony kaniony na południu stanu.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391208115",
+        "source_title": "Wikipedia (en): Flag of Utah, wersja 1391208115",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-ut-ul",
@@ -5922,11 +5824,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-va-1861",
-        "text": "Flagę Wirginii przyjęto po raz pierwszy w kwietniu 1861 r., na początku wojny secesyjnej; ponownie w 1912 r., a ujednolicono w 1950 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380481906",
-        "source_title": "Wikipedia (en): Flag and seal of Virginia, wersja 1380481906",
-        "checked": "2026-11-16"
+        "id": "flag-us-va-naga-piers",
+        "text": "Flaga Wirginii jako jedyna flaga stanowa pokazuje nagość: Cnota ma odsłoniętą pierś jak Amazonki. Okręg szkolny w Teksasie usunął przez to lekcję.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389779532",
+        "source_title": "Wikipedia (en): Flag and seal of Virginia, wersja 1389779532",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-va-kobieta",
@@ -5938,11 +5840,11 @@
     ],
     "US-VT": [
       {
-        "id": "flag-us-vt-1923",
-        "text": "Flagę Vermontu przyjęło zgromadzenie stanowe 1 czerwca 1923 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382457823",
-        "source_title": "Wikipedia (en): Flag of Vermont, wersja 1382457823",
-        "checked": "2026-11-16"
+        "id": "flag-us-vt-mylona-z-usa",
+        "text": "Dawna flaga Vermontu miała pasy i niebieski kanton, więc mylono ją z flagą USA. Dlatego zastąpił ją herb na niebieskim tle.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708867",
+        "source_title": "Wikipedia (en): Flag of Vermont, wersja 1386708867",
+        "checked": "2026-12-23"
       },
       {
         "id": "flag-us-vt-krowa",
@@ -5952,11 +5854,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-vt-greenmountain",
-        "text": "Proponowano przywrócenie Vermontowi flagi Green Mountain Boys, ale żadna z tych prób się nie udała.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382457823",
-        "source_title": "Wikipedia (en): Flag of Vermont, wersja 1382457823",
-        "checked": "2026-11-16"
+        "id": "flag-us-vt-galazki-sosny",
+        "text": "Gałązki sosny pod tarczą na fladze Vermontu przypominają te, które żołnierze nosili w bitwie pod Plattsburghiem w 1814 r.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708867",
+        "source_title": "Wikipedia (en): Flag of Vermont, wersja 1386708867",
+        "checked": "2026-12-23"
       }
     ],
     "US-WA": [
@@ -5968,18 +5870,18 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-wa-dar",
-        "text": "Zieloną flagę z pieczęcią stanu zaprojektowały w 1915 r. Córy Rewolucji Amerykańskiej z Waszyngtonu; przyjęto ją 5 marca 1923 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380927114",
-        "source_title": "Wikipedia (en): Flag of Washington, wersja 1380927114",
-        "checked": "2026-11-16"
+        "id": "flag-us-wa-kalamarz",
+        "text": "Pieczęć z flagi stanu Waszyngton narysował jubiler. Koła odrysował od kałamarza i srebrnej dolarówki, a w środek wkleił znaczek z Washingtonem.",
+        "source_url": "https://www.sos.wa.gov/about-office/washington-state-seal/history-state-seal",
+        "source_title": "Washington Secretary of State: History of the State Seal",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-wa-1889",
-        "text": "Stan Waszyngton przyjął pieczęć 21 sierpnia 1889 r., na konwencji konstytucyjnej, kilka miesięcy przed przyjęciem do Unii.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380927114",
-        "source_title": "Wikipedia (en): Flag of Washington, wersja 1380927114",
-        "checked": "2026-11-16"
+        "id": "flag-us-wa-zamiast-gory",
+        "text": "Na fladze stanu Waszyngton mogła być góra Rainier. Autor pieczęci uznał, że lepszy będzie portret George'a Washingtona.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388898579",
+        "source_title": "Wikipedia (en): Seal of Washington, wersja 1388898579",
+        "checked": "2026-12-23"
       }
     ],
     "US-WI": [
@@ -5998,34 +5900,34 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-wi-nava",
-        "text": "W ankiecie Północnoamerykańskiego Towarzystwa Weksylologicznego z 2001 r. flaga Wisconsin znalazła się wśród najgorzej zaprojektowanych.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373434918",
-        "source_title": "Wikipedia (en): Flag of Wisconsin, wersja 1373434918",
-        "checked": "2026-11-16"
+        "id": "flag-us-wi-dodana-nazwa",
+        "text": "Nazwę stanu i rok 1848 dodano do flagi Wisconsin ustawą z 1979 r. Wcześniej trudno było ją odróżnić od innych niebieskich flag stanowych.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389901090",
+        "source_title": "Wikipedia (en): Flag of Wisconsin, wersja 1389901090",
+        "checked": "2026-12-23"
       }
     ],
     "US-WV": [
       {
-        "id": "flag-us-wv-1929",
-        "text": "Obecną flagę Wirginii Zachodniej przyjęła legislatura 7 marca 1929 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384321637",
-        "source_title": "Wikipedia (en): Flag of West Virginia, wersja 1384321637",
-        "checked": "2026-11-16"
+        "id": "flag-us-wv-biel-i-blekit",
+        "text": "Biel flagi Wirginii Zachodniej to czystość, a niebieska ramka oznacza Unię. Stan powstał, bo nie chciał z niej wystąpić razem z Wirginią.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708876",
+        "source_title": "Wikipedia (en): Flag of West Virginia, wersja 1386708876",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-wv-rododendron",
-        "text": "Flaga Wirginii Zachodniej z 1907 r. miała z tyłu gałązkę rododendronu, a z przodu herb stanu.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384321637",
-        "source_title": "Wikipedia (en): Flag of West Virginia, wersja 1384321637",
-        "checked": "2026-11-16"
+        "id": "flag-us-wv-karabiny",
+        "text": "Flaga Wirginii Zachodniej jako jedyna flaga stanowa ma skrzyżowane karabiny. Przypominają walkę o wolność w czasie wojny secesyjnej.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708876",
+        "source_title": "Wikipedia (en): Flag of West Virginia, wersja 1386708876",
+        "checked": "2026-12-23"
       },
       {
-        "id": "flag-us-wv-1904",
-        "text": "Pierwszą oficjalną flagę Wirginii Zachodniej z 1905 r. oparto na fladze komisji stanowej z Wystawy Zakupu Luizjany w 1904 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384321637",
-        "source_title": "Wikipedia (en): Flag of West Virginia, wersja 1384321637",
-        "checked": "2026-11-16"
+        "id": "flag-us-wv-gornik-i-farmer",
+        "text": "Farmer i górnik przy głazie na fladze Wirginii Zachodniej pokazują, z czego żył stan: z rolnictwa i przemysłu.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708876",
+        "source_title": "Wikipedia (en): Flag of West Virginia, wersja 1386708876",
+        "checked": "2026-12-23"
       }
     ],
     "US-WY": [
@@ -6044,11 +5946,11 @@
         "checked": "2026-11-16"
       },
       {
-        "id": "flag-us-wy-1917",
-        "text": "Flagę Wyoming przyjęto 31 stycznia 1917 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384456218",
-        "source_title": "Wikipedia (en): Flag of Wyoming, wersja 1384456218",
-        "checked": "2026-11-16"
+        "id": "flag-us-wy-wypalony-znak",
+        "text": "Pieczęć na boku bizona na fladze Wyoming nawiązuje do zwyczaju znakowania bydła rozżarzonym żelazem.",
+        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708881",
+        "source_title": "Wikipedia (en): Flag of Wyoming, wersja 1386708881",
+        "checked": "2026-12-23"
       }
     ]
   }

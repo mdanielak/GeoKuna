@@ -45,7 +45,11 @@ void main() {
           final id = (raw as Map<String, dynamic>)['id'] as String;
           expect(catalog.factsFor(id), hasLength(3), reason: id);
           expect(capitals.factsFor(id), hasLength(3), reason: 'capital $id');
-          expect(flags.factsFor(id), hasLength(3), reason: 'symbol $id');
+          expect(
+            flags.factsFor(id).length,
+            id.startsWith('PL-') ? inInclusiveRange(2, 3) : 3,
+            reason: 'symbol $id',
+          );
         }
       }
       for (final id in ids) {
