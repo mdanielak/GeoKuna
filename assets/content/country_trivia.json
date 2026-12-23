@@ -1553,9 +1553,9 @@
       },
       {
         "id": "country-kor-polprzewodniki",
-        "text": "Koreański Samsung jest największym na świecie producentem układów pamięci, takich jak te w telefonach i komputerach.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391806327",
-        "source_title": "Wikipedia (en): Samsung Electronics, wersja 1391806327",
+        "text": "Dwaj najwięksi na świecie producenci pamięci DRAM, używanej w telefonach i komputerach, pochodzą z Korei Południowej. To Samsung i SK hynix.",
+        "source_url": "https://en.sedaily.com/business/2026/12/18/samsung-seen-reclaiming-no-1-in-dram-with-38-percent-share",
+        "source_title": "Seoul Economic Daily: Samsung seen reclaiming No. 1 in DRAM",
         "checked": "2026-12-23"
       },
       {
@@ -3156,7 +3156,7 @@
     "TWN": [
       {
         "id": "country-twn-tsmc",
-        "text": "Tajwańska firma TSMC wytwarza układy scalone na zlecenie innych, m.in. Apple i Nvidii. Ma około 70% światowego rynku takiej produkcji.",
+        "text": "Tajwańska firma TSMC wytwarza układy scalone na zlecenie innych, m.in. Apple i Nvidii. Ma ponad 70% światowego rynku takiej produkcji.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392437447",
         "source_title": "Wikipedia (en): TSMC, wersja 1392437447",
         "checked": "2026-12-23"
@@ -3455,7 +3455,7 @@
     "BRB": [
       {
         "id": "country-brb-izba",
-        "text": "Parlament Barbadosu działa od 1639 r. i jest trzeci najstarszy w obu Amerykach — po parlamentach Wirginii i Bermudów.",
+        "text": "Parlament Barbadosu działa od 1639 r. i jest jednym z najstarszych w obu Amerykach.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388745714",
         "source_title": "Wikipedia (en): Parliament of Barbados, wersja 1388745714",
         "checked": "2026-12-23"
@@ -3869,7 +3869,7 @@
     "SLV": [
       {
         "id": "country-slv-izalco",
-        "text": "Wulkan Izalco w Salwadorze wybuchał niemal bez przerwy od 1770 do 1958 r. Nazywano go „Latarnią morską Pacyfiku”.",
+        "text": "Wulkan Izalco w Salwadorze wybuchał tak często, że jego nocne błyski widać było z morza. Nazwano go „Latarnią morską Pacyfiku”. Ostatni raz wybuchł w 1966 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380779716",
         "source_title": "Wikipedia (en): Izalco (volcano), wersja 1380779716",
         "checked": "2026-12-23"
@@ -4159,9 +4159,9 @@
       },
       {
         "id": "country-tto-mundial",
-        "text": "W 2006 r. Trynidad i Tobago był najmniejszym krajem, jaki kiedykolwiek awansował na piłkarski mundial. Rekord odebrała mu Islandia w 2018 r.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392803169",
-        "source_title": "Wikipedia (en): Trinidad and Tobago national football team, wersja 1392803169",
+        "text": "W 2006 r. Trynidad i Tobago był najmniejszym krajem, jaki awansował na piłkarski mundial. Rekord odebrała mu Islandia w 2018 r., a jej — Curaçao w 2026 r.",
+        "source_url": "https://blog.wego.com/the-smallest-countries-at-the-world-cup/",
+        "source_title": "Wego: The smallest countries at the 2026 World Cup",
         "checked": "2026-12-23"
       }
     ],
@@ -5401,9 +5401,9 @@
       },
       {
         "id": "country-us-mi-porcupine",
-        "text": "Góry Porcupine w Michigan to pozostałość wulkanu sprzed 2 miliardów lat. Należą do jednego z najstarszych łańcuchów górskich świata.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391938973",
-        "source_title": "Wikipedia (en): Porcupine Mountains, wersja 1391938973",
+        "text": "Góry Porcupine w Michigan zbudowane są m.in. ze skał wulkanicznych sprzed około 1,1 miliarda lat. Powstały, gdy kontynent zaczął pękać, ale nie rozpadł się na dwoje.",
+        "source_url": "https://www.nps.gov/articles/parkscience32_1_19-29_stein_et_al_3817.htm",
+        "source_title": "National Park Service: Using Lake Superior parks to explain the Midcontinent Rift",
         "checked": "2026-12-23"
       }
     ],
