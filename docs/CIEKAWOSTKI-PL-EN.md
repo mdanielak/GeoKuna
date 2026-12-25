@@ -2,10 +2,11 @@
 
 Stan: 2026-12-23. Teksty po polsku są w paczkach `assets/content/*_trivia.json`; angielskie czekają tu na
 tłumaczenie aplikacji (aplikacja ich jeszcze nie używa). Kluczem jest `id`. Zmieniasz tekst w paczce — zmień go i tutaj.
+Pozostałe 1387 faktów, których przegląd nie zmienił, ma tłumaczenia w [osobnym pliku](CIEKAWOSTKI-PL-EN-STARSZE.md).
 
 103 nowe, 3 przywrócone (znaczenie barw), 20 poprawionych, 14 usuniętych. Zasady: [CONTENT.md](CONTENT.md#jaka-ma-być-ciekawostka-zasady-redakcyjne). Wszystkie źródła w jednym miejscu: [bibliografia](CIEKAWOSTKI-BIBLIOGRAFIA.md).
 
-Dalej w pliku: [Afryka](#afryka-nowe) (216 nowych), [Azja](#azja-nowe) (143 nowe), [Ameryka Północna](#ameryka-północna-nowe) (73 nowe), [Ameryka Południowa](#ameryka-południowa-nowe) (47 nowych), [Oceania](#oceania-nowe) (44 nowe), [stany USA](#stany-usa-nowe) (222 nowe), [błędy poprawione w innych krajach](#błędy-poprawione-poza-europą) (23) i [poprawione starsze fakty](#starsze-fakty-poprawione) (70). Liczby wyżej dotyczą Europy i Polski.
+Dalej w pliku: [Afryka](#afryka-nowe) (216 nowych), [Azja](#azja-nowe) (143 nowe), [Ameryka Północna](#ameryka-północna-nowe) (73 nowe), [Ameryka Południowa](#ameryka-południowa-nowe) (47 nowych), [Oceania](#oceania-nowe) (44 nowe), [stany USA](#stany-usa-nowe) (222 nowe), [błędy poprawione w innych krajach](#błędy-poprawione-poza-europą) (23) i [poprawione starsze fakty](#starsze-fakty-poprawione) (72). Liczby wyżej dotyczą Europy i Polski.
 
 ## Nowe
 
@@ -1847,9 +1848,11 @@ a 127 ma drugie źródło poniżej (niektóre oba). Pozostałe 82 opiera się ty
 
 ## Starsze fakty: poprawione
 
-70 z 1459 starszych faktów, przeczytanych po kolei 2026-12-23. Były błędne, nieaktualne albo zbyt stanowcze.
+72 z 1459 starszych faktów, przeczytanych po kolei 2026-12-23. Były błędne, nieaktualne albo zbyt stanowcze.
 
 | Obszar | PL | EN | id | Źródło |
+| Kambodża | To jedna z nielicznych flag państwowych z budowlą. Na kambodżańskiej jest świątynia Angkor Wat. | This is one of the few national flags with a building on it. The Cambodian flag shows the temple of Angkor Wat. | `flag-khm-angkor` | [World Atlas: Which National Flags Feature A Building?](https://www.worldatlas.com/articles/which-national-flags-feature-a-building.html) |
+| Papua-Nowa Gwinea | Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do I wojny światowej władało częścią Nowej Gwinei. Flagę przyjęto w 1971 r., cztery lata przed niepodległością. | Black, white and red were the colours of the German Empire, which ruled part of New Guinea until the First World War. The flag was adopted in 1971, four years before independence. | `flag-png-niemcy` | [World Atlas: Flags of Papua New Guinea](https://www.worldatlas.com/flags/papua-new-guinea) |
 |---|---|---|---|---|
 | Afganistan | Afganistan jest drugim na świecie producentem szafranu, po Iranie. | Afghanistan is the world's second-largest producer of saffron, after Iran. | `country-afg-szafran` | [Arab News: Afghanistan bets on ‘red gold’](https://www.arabnews.pk/node/2580482/world) |
 | Afganistan | W ciągu ostatnich 100 lat Afganistan zmieniał flagę co najmniej 18 razy. Ostatnio stało się to w 2021 r., po przejęciu władzy przez talibów. | Afghanistan has changed its flag at least 18 times in the past 100 years. The latest change came in 2021, after the Taliban took power. | `flag-afg-zmiany` | [Al Jazeera: Afghanistan’s flags over the years](https://www.aljazeera.com/news/2021/8/19/infographic-what-afghanistans-new-flag-looks-like-interactive) |

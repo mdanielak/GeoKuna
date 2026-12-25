@@ -1523,10 +1523,10 @@
     "KHM": [
       {
         "id": "flag-khm-angkor",
-        "text": "To jedna z zaledwie czterech flag państwowych z budowlą — obok flag Portugalii, San Marino i Hiszpanii. Na kambodżańskiej jest świątynia Angkor Wat.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384712465",
-        "source_title": "Wikipedia (en): Flag of Cambodia, wersja 1384712465",
-        "checked": "2026-11-15"
+        "text": "To jedna z nielicznych flag państwowych z budowlą. Na kambodżańskiej jest świątynia Angkor Wat.",
+        "source_url": "https://www.worldatlas.com/articles/which-national-flags-feature-a-building.html",
+        "source_title": "World Atlas: Which National Flags Feature A Building?",
+        "checked": "2026-12-25"
       },
       {
         "id": "flag-khm-1875",
@@ -3531,7 +3531,7 @@
       },
       {
         "id": "flag-dom-biblia",
-        "text": "W herbie na fladze Dominikany jest otwarta Biblia z wersetami J 8,31–32 nad krzyżem i dewiza „Dios, Patria, Libertad” (Bóg, Ojczyzna, Wolność).",
+        "text": "W herbie na fladze Dominikany jest Biblia otwarta na wersetach J 8,31–32, nad nią krzyż i dewiza „Dios, Patria, Libertad” (Bóg, Ojczyzna, Wolność).",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377731741",
         "source_title": "Wikipedia (en): Flag of the Dominican Republic, wersja 1377731741",
         "checked": "2026-11-16"
@@ -4389,10 +4389,10 @@
       },
       {
         "id": "flag-png-niemcy",
-        "text": "Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do 1918 r. władało Nową Gwineą; flagę przyjęto w 1971 r., cztery lata przed niepodległością.",
-        "source_url": "https://en.wikipedia.org/w/index.php?oldid=1372259223",
-        "source_title": "Wikipedia (en): Flag of Papua New Guinea, wersja 1372259223",
-        "checked": "2026-11-16"
+        "text": "Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do I wojny światowej władało częścią Nowej Gwinei. Flagę przyjęto w 1971 r., cztery lata przed niepodległością.",
+        "source_url": "https://www.worldatlas.com/flags/papua-new-guinea",
+        "source_title": "World Atlas: Flags of Papua New Guinea",
+        "checked": "2026-12-25"
       }
     ],
     "WSM": [

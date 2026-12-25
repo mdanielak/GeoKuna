@@ -1,6 +1,6 @@
 # Bibliografia ciekawostek
 
-Stan: 2026-12-23. Skąd pochodzą 964 fakty nowe i poprawione podczas przeglądu. Pełne teksty po polsku i angielsku
+Stan: 2026-12-25. Skąd pochodzi 966 faktów nowych i poprawionych podczas przeglądu. Pełne teksty po polsku i angielsku
 są w [CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md), zasady w [CONTENT.md](CONTENT.md#jaka-ma-być-ciekawostka-zasady-redakcyjne).
 Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/*_trivia.json`; przeczytano je po kolei, ale nie szukano dla nich drugiego.
 
@@ -16,8 +16,8 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 | Oceania | 44 | 40 | 4 |
 | Stany USA | 222 | 140 | 82 |
 | Błędy poprawione poza Europą | 23 | 23 | 0 |
-| Starsze fakty | 70 | 68 | 2 |
-| **Razem** | **964** | **864** | **100** |
+| Starsze fakty | 72 | 70 | 2 |
+| **Razem** | **966** | **866** | **100** |
 
 ## Jak czytać i czego to nie gwarantuje
 
@@ -30,7 +30,7 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 
 ## Poprawione zdania
 
-183 zdań zmieniono po porównaniu z innymi źródłami. Przy większości poprawiono też wersję angielską. Kolumna „Było” pokazuje pierwszą wersję z przeglądu.
+185 zdań zmieniono po porównaniu z innymi źródłami. Przy większości poprawiono też wersję angielską. Kolumna „Było” pokazuje pierwszą wersję z przeglądu.
 
 | Obszar | Było | Jest | Dlaczego | Źródło |
 |---|---|---|---|---|
@@ -109,6 +109,7 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 | Jordania | Osadnictwo w Ammanie sięga co najmniej VIII tysiąclecia p.n.e. W stanowisku Ain Ghazal znaleziono najstarsze na świecie posągi ludzi. | W Ain Ghazal na terenie Ammanu znaleziono posągi ludzi sprzed ponad 8500 lat. Należą do najstarszych dużych figur człowieka na świecie. | Starszy jest m.in. posąg z Urfy w Turcji. | [universes.art](https://universes.art/en/art-destinations/jordan/amman/museums/jordan-museum/ain-ghazal-statues) |
 | Kalifornia | W Górach Białych w Kalifornii rosną najstarsze drzewa świata — jedna z sosen długowiecznych ma ponad 5000 lat. | W Górach Białych w Kalifornii rosną sosny długowieczne. Jedna z nich, nazwana Matuzalem, ma ponad 4850 lat, a jej dokładne miejsce jest tajemnicą. | Wiek ponad 5000 lat jest sporny. | [World Atlas](https://www.worldatlas.com/nature/where-is-the-oldest-tree-in-the-world-55835.html) |
 | Kambodża | Szczur Magawa wywęszył w Kambodży 71 min lądowych. W 2020 r. dostał za to złoty medal. | Szczur Magawa wywęszył w Kambodży w czasie swojej służby 71 min lądowych. W 2020 r., jako pierwszy szczur, dostał złoty medal za odwagę. | Liczba 71 dotyczy całej służby; PDSA podawała 39 (stan z 2020 r.). | [pdsa.org.uk](https://www.pdsa.org.uk/press-office/latest-news/landmine-detection-rat-receives-animals-george-cross) |
+| Kambodża | To jedna z zaledwie czterech flag państwowych z budowlą — obok flag Portugalii, San Marino i Hiszpanii. Na kambodżańskiej jest świątynia Angkor Wat. | To jedna z nielicznych flag państwowych z budowlą. Na kambodżańskiej jest świątynia Angkor Wat. | Źródła podają różną liczbę takich flag. | [World Atlas](https://www.worldatlas.com/articles/which-national-flags-feature-a-building.html) |
 | Kenia | Kenia jest trzecim największym eksporterem kwiatów ciętych na świecie. | Kenia jest największym w Afryce i czwartym na świecie eksporterem kwiatów ciętych. | Trzecie miejsce ma Ekwador. | [cargo.flowers](https://cargo.flowers/en/blog/post/top-10-cut-flower-exporting-countries-global-market) |
 | Kirgistan | Kirgiski epos o Manasie to najdłuższy epos świata. Jedna z wersji ma około 500 tysięcy wersów — 20 razy więcej niż „Iliada” i „Odyseja” razem. | Kirgiski epos o Manasie należy do najdłuższych na świecie. Jedna z wersji ma około 500 tysięcy wersów — kilkanaście razy więcej niż „Iliada” i „Odyseja” razem. | Rachunek daje kilkanaście razy, nie 20. | [silkroadfoundation.org](http://www.silkroadfoundation.org/folklore/manas/manasintro.html) |
 | Kiribati | Obok Bairiki leży wysepka Betio. W listopadzie 1943 r. w bitwie o nią zginęło w kilka dni prawie 6400 osób. | Obok Bairiki leży wysepka Betio. W listopadzie 1943 r. w bitwie o nią zginęło w 76 godzin około 6 tysięcy osób. | Liczba ofiar różni się między źródłami. | [National Park Service](https://www.nps.gov/parkhistory/online_books/wapa/extcontent/usmc/pcn-190-003120-00/sec8.htm) |
@@ -166,6 +167,7 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 | Pakistan | W pakistańskim mieście Sialkot powstaje ponad połowa piłek futbolowych świata. Od 2014 r. szyje się tu także oficjalne piłki mundialu. | Pakistańskie miasto Sialkot szyje ogromną część piłek futbolowych świata — według niektórych szacunków ponad połowę. Od 2014 r. powstają tu też oficjalne piłki mundialu. | Udział w rynku to szacunek. | [theworld.org](https://theworld.org/stories/2014/04/24/one-mans-dream-come-true-making-official-ball-2014-fifa-world-cup) |
 | Palestyna | Jerycho to jedno z najstarszych miast świata. UNESCO nazywa je najstarszym miastem obronnym — już w epoce kamienia miało mur i wieżę wysoką na 8,5 m. | Jerycho to jedno z najstarszych miast świata. Już w epoce kamienia miało mur i kamienną wieżę wysoką na około 8 m, ze schodami w środku. | Wysokość wieży podano w przybliżeniu. | [UNESCO](https://whc.unesco.org/en/list/1687/) |
 | Palestyna | Z Nablusu pochodzi najpopularniejsza odmiana knafe — deseru z chrupiących nitek ciasta, sera i syropu. W 2009 r. upieczono tam największe knafe świata. | Z Nablusu pochodzi najpopularniejsza odmiana knafe — deseru z chrupiących nitek ciasta, sera i syropu. W 2009 r. upieczono tam knafe na rekord Guinnessa. | „Największe” zamieniono na „na rekord Guinnessa”. | [arabnews.com](https://www.arabnews.com/archive/326315) |
+| Papua-Nowa Gwinea | Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do 1918 r. władało Nową Gwineą; flagę przyjęto w 1971 r., cztery lata przed niepodległością. | Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do I wojny światowej władało częścią Nowej Gwinei. Flagę przyjęto w 1971 r., cztery lata przed niepodległością. | Niemcy władały tylko częścią wyspy; już w czasie I wojny światowej zajęła ją Australia. | [World Atlas](https://www.worldatlas.com/flags/papua-new-guinea) |
 | Peru | Kolej Lima–La Oroya, sięgającą 4749 m n.p.m. i przez lata najwyżej położoną na świecie, zbudował polski inżynier Ernest Malinowski. | Kolej z Limy do La Oroya zaprojektował polski inżynier Ernest Malinowski. Wspina się na 4781 m n.p.m. i przez ponad 100 lat była najwyżej położona na świecie. | Tunel Galera leży na 4781 m, a nie 4749 m. | [UNESCO](https://whc.unesco.org/en/tentativelists/6416/) |
 | podlaskie | Podlaskie ma najwięcej bydła w Polsce, a razem z Mazowszem przoduje w kraju w produkcji mleka. | Podlaskie, Mazowieckie i Wielkopolskie mają razem ponad połowę bydła w Polsce. | Najwięcej bydła ma Wielkopolskie, a Podlaskie jest trzecie. | [farmer.pl](https://www.farmer.pl/produkcja-zwierzeca/bydlo-i-mleko/trzy-wojewodztwa-skupiaja-ponad-54-proc-poglowia-bydla-dane-za-grudzien-2025,172075.html) |
 | podlaskie | Ostatniego dzikiego żubra w Puszczy Białowieskiej zabito w 1921 r. Gatunek przetrwał w ogrodach zoologicznych, a do puszczy wrócił dzięki hodowli. | Ostatniego dzikiego żubra w Puszczy Białowieskiej zabito wkrótce po I wojnie światowej, w 1919 lub 1921 r. Gatunek przetrwał w ogrodach zoologicznych, a do puszczy wrócił dzięki hodowli. | Białowieski Park Narodowy podaje 1919 r. | [Białowieski Park Narodowy](https://bpn.gov.pl/rezerwat-pokazowy-zubrow-2) |
@@ -1166,7 +1168,7 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 | Zimbabwe | Jezioro Kariba na Zambezi to największy sztuczny zbiornik świata pod względem objętości…<br>`country-zwe-kariba` | [en: Lake Kariba](https://en.wikipedia.org/w/index.php?oldid=1375435195) | [webuildvalue.com](https://www.webuildvalue.com/en/infrastructure/the-water-behind-the-walls.html) |
 | Zjednoczone Emiraty Arabskie | Farma słoneczna Noor Abu Dhabi ma 3,2 mln paneli. Gdy ruszyła w 2019 r., była największą…<br>`capital-are-noor` | [en: Noor Abu Dhabi](https://en.wikipedia.org/w/index.php?oldid=1366973205) | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/66165-largest-solar-power-facility) |
 
-## Starsze fakty: źródła (70)
+## Starsze fakty: źródła (72)
 
 | Obszar | Fakt | Źródło główne | Drugie źródło |
 |---|---|---|---|
@@ -1208,6 +1210,7 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 | Japonia | Tunel Seikan z 1988 r. ma prawie 54 km i jest dłuższy od tunelu pod kanałem La Manche.…<br>`country-jpn-seikan` | [We Build Value: The world’s longest underwater tunnel](https://www.webuildvalue.com/en/facts/underwater-tunnel.html) | — |
 | Jordania | W Ain Ghazal na terenie Ammanu znaleziono posągi ludzi sprzed ponad 8500 lat. Należą do…<br>`capital-jor-posagi` | [Universes in Universe: Ain Ghazal statues](https://universes.art/en/art-destinations/jordan/amman/museums/jordan-museum/ain-ghazal-statues) | — |
 | Kalifornia | W Górach Białych w Kalifornii rosną sosny długowieczne. Jedna z nich, nazwana Matuzalem…<br>`country-us-ca-sosna` | [World Atlas: Where is the Oldest Tree in the World?](https://www.worldatlas.com/nature/where-is-the-oldest-tree-in-the-world-55835.html) | — |
+| Kambodża | To jedna z nielicznych flag państwowych z budowlą. Na kambodżańskiej jest świątynia…<br>`flag-khm-angkor` | [World Atlas: Which National Flags Feature A Building?](https://www.worldatlas.com/articles/which-national-flags-feature-a-building.html) | — |
 | Kenia | Kenia jest największym w Afryce i czwartym na świecie eksporterem kwiatów ciętych.<br>`country-ken-kwiaty` | [Cargo Flowers: Top 10 Cut Flower Exporting Countries](https://cargo.flowers/en/blog/post/top-10-cut-flower-exporting-countries-global-market) | — |
 | Komory | Komory dostarczają około 70% światowego olejku z kwiatów ylang-ylang, używanego w…<br>`country-com-ylang` | [ISS African Futures: Comorian agriculture](https://futures.issafrica.org/blog/2025/Comorian-agriculture-key-driver-of-inclusive-growth-or-a-persistent-challenge) | — |
 | Korea Północna | Stadion Pierwszego Maja w Pjongjangu uchodzi za największy na świecie. Oficjalnie mieści…<br>`country-prk-stadion` | [StadiumDB: Rungrado May Day Stadium](https://stadiumdb.com/stadiums/pkr/rungrado_may_day_stadium) | — |
@@ -1224,6 +1227,7 @@ Pozostałe fakty z paczek mają źródło w polu `source_url` w `assets/content/
 | Nigeria | Kultura Nok tworzyła głowy i postacie z terakoty już około 900 r. p.n.e. Wytapiała też…<br>`country-nga-nok` | [The Epoch Institute: Nok culture](https://the-epoch-institute.org/culture/nok-culture) | — |
 | Nikaragua | W jeziorze Nikaragua, największym w Ameryce Środkowej, żyją rekiny. Uważano je za osobny…<br>`country-nic-rekiny` | [Rancho Santana: Sharks of Lake Nicaragua](https://ranchosantana.com/blog/sharks-of-lake-nicaragua/) | — |
 | Norwegia | Przez wieki Norwegia używała flagi duńskiej. 27 lutego 1814 r., gdy ogłaszała…<br>`flag-nor-dania` | [Flags of the World: Norwegian flag of 1814](https://www.crwflags.com/fotw/flags/no-1814.html) | — |
+| Papua-Nowa Gwinea | Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do I wojny światowej…<br>`flag-png-niemcy` | [World Atlas: Flags of Papua New Guinea](https://www.worldatlas.com/flags/papua-new-guinea) | — |
 | Peru | Kolej z Limy do La Oroya zaprojektował polski inżynier Ernest Malinowski. Wspina się na…<br>`country-per-malinowski` | [UNESCO: Peruvian Central Railway](https://whc.unesco.org/en/tentativelists/6416/) | — |
 | podlaskie | Podlaskie, Mazowieckie i Wielkopolskie mają razem ponad połowę bydła w Polsce.<br>`country-pl-20-krowy` | [farmer.pl: Trzy województwa skupiają ponad 54 proc. pogłowia bydła](https://www.farmer.pl/produkcja-zwierzeca/bydlo-i-mleko/trzy-wojewodztwa-skupiaja-ponad-54-proc-poglowia-bydla-dane-za-grudzien-2025,172075.html) | — |
 | Rhode Island | 18 maja 1652 r. w Rhode Island uchwalono pierwsze w koloniach prawo przeciw niewolnictwu.…<br>`country-us-ri-niewolnictwo` | [Time: America’s First Anti-Slavery Statute](https://time.com/4782885/rhode-island-antislavery/) | — |

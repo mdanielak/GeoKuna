@@ -261,8 +261,8 @@ en) w przypiętej wersji (`?oldid=`), tekst to parafraza tylko tego, co w niej
 jest. Klucz to kraj (jak w innych paczkach), więc kraj z dwoma stolicami ma
 fakty o tej z `capitals.json`. Pokazywane po pytaniach o stolicę.
 
-Wersje angielskie faktów z przeglądu wszystkich kontynentów, Polski i stanów USA (2026-12-23) czekają na tłumaczenie
-aplikacji w [CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md); źródła zebrano w [bibliografii](CIEKAWOSTKI-BIBLIOGRAFIA.md).
+Angielskie wersje wszystkich 2353 faktów czekają na wybór języka w aplikacji: nowe i poprawione (966) w
+[CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md), pozostałe (1387) w [CIEKAWOSTKI-PL-EN-STARSZE.md](CIEKAWOSTKI-PL-EN-STARSZE.md); źródła zebrano w [bibliografii](CIEKAWOSTKI-BIBLIOGRAFIA.md).
 
 ### Jaka ma być ciekawostka (zasady redakcyjne)
 
