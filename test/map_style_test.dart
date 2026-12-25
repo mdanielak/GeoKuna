@@ -39,7 +39,7 @@ void main() {
         expect(
           polygons
               .where((p) => p.hitValue == 'POL')
-              .every((p) => p.color == const Color(0xFF458461)),
+              .every((p) => p.color == const Color(0xFF146B3A)),
           isTrue,
         );
         if (style == MapAppearance.relief) {

@@ -26,7 +26,7 @@ void main() {
         .insert(
           SessionsCompanion.insert(
             id: 'retries-ui',
-            countryIds: '["POL"]',
+            countryIds: '["POL","ESP","FRA"]',
             createdAt: DateTime.now(),
           ),
         );
@@ -56,9 +56,13 @@ void main() {
         expect(await db.select(db.attempts).get(), isEmpty);
       }
     }
-    expect(find.textContaining('Poprawna odpowiedź: Polska'), findsOneWidget);
+    expect(find.textContaining('Odnaleziono'), findsNothing);
+    expect(find.text('Twoje wybory'), findsOneWidget);
+    expect(find.text('Niemcy, Czechy, Włochy'), findsOneWidget);
+    expect(find.text('Poprawna odpowiedź'), findsOneWidget);
+    expect(find.widgetWithText(Card, 'Polska'), findsOneWidget);
     // A fact also follows a miss, on its own card with the kuna and loupe.
-    expect(find.text('Ciekawostka'), findsOneWidget);
+    expect(find.text('Czy wiesz, że…'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (w) =>
@@ -70,5 +74,32 @@ void main() {
       findsOneWidget,
     );
     expect((await db.select(db.memoryReviews).get()).single.rating, 1);
+
+    // Found on a later try: the wrong picks, the answer and the try number,
+    // with the same countries framed and labelled on the map.
+    for (final (target, name, wrong, label, names) in [
+      ('ESP', 'Hiszpania', ['DEU'], 'Twój wybór', 'Niemcy'),
+      ('FRA', 'Francja', ['DEU', 'CZE'], 'Twoje wybory', 'Niemcy, Czechy'),
+    ]) {
+      await tester.tap(find.text('Następne pytanie'));
+      await tester.pumpAndSettle();
+      for (final id in [...wrong, target]) {
+        tester.widget<CountryMap>(find.byType(CountryMap)).onSelected(id);
+        await tester.pumpAndSettle();
+      }
+      expect(
+        tester.widget<CountryMap>(find.byType(CountryMap)).revealId,
+        target,
+      );
+      for (final text in [
+        'Odnaleziono za ${wrong.length + 1}. próbą',
+        label,
+        names,
+        'Poprawna odpowiedź',
+        name,
+      ]) {
+        expect(find.widgetWithText(Card, text), findsOneWidget, reason: text);
+      }
+    }
   });
 }

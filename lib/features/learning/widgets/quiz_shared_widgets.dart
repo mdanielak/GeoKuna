@@ -11,10 +11,16 @@ class TriviaCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = GeoColors.of(context);
-    final imageSize = compact ? 40.0 : 52.0;
+    // Large text needs the width more than the picture does.
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final imageSize = compact
+        ? 40.0
+        : largeText
+        ? 52.0
+        : 88.0;
     return Semantics(
       container: true,
-      label: 'Ciekawostka: $text',
+      label: 'Czy wiesz, że… $text',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -25,15 +31,17 @@ class TriviaCard extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(compact ? 10 : 12),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: compact || largeText
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.center,
             children: [
               Image.asset(
                 'assets/v2/kuna_lupa.webp',
                 width: imageSize,
                 height: imageSize,
-                cacheWidth: compact ? 120 : 156,
+                cacheWidth: compact ? 120 : 192,
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: compact ? 10 : 14),
               Expanded(
                 child: compact
                     ? Text(
@@ -45,9 +53,11 @@ class TriviaCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Ciekawostka',
-                            style: Theme.of(context).textTheme.labelLarge
+                            'Czy wiesz, że…',
+                            style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
+                                  fontSize: 18,
+                                  height: 1.2,
                                   fontWeight: FontWeight.w700,
                                   color: colors.triviaTitle,
                                 ),
@@ -55,7 +65,11 @@ class TriviaCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             text,
-                            style: TextStyle(color: colors.onTriviaContainer),
+                            style: TextStyle(
+                              color: colors.onTriviaContainer,
+                              letterSpacing: 0,
+                              height: 1.35,
+                            ),
                           ),
                         ],
                       ),

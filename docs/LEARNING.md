@@ -91,8 +91,11 @@ i ponowne kliknięcie tego samego kraju nie zużywają szansy.
 
 - Po 1. i 2. błędzie: czerwony kraj z etykietą zawierającą **tylko jego nazwę**
   i licznik szans. Cel nie jest ujawniany ani kadrowany.
-- Po trafieniu lub 3. błędzie: rozwiązanie na zielono. Po 3. błędzie mapa
-  jednorazowo przybliża poprawny kraj; ręczny zoom i przesuwanie działają dalej.
+- Po trafieniu lub 3. błędzie: rozwiązanie na zielono. Po 3. błędzie albo trafieniu za 2. lub 3. razem mapa
+  jednorazowo kadruje nad panelem poprawny kraj razem ze wskazanymi, a ich
+  etykiety (✓ / ✕), o ile się mieszczą, zostają do następnego pytania; ręczny zoom i przesuwanie działają dalej.
+  Panel wymienia błędne wskazania i poprawną odpowiedź, a po trafieniu
+  za 2. lub 3. razem także numer próby.
 - Po 3. błędzie przybliżenie rozwiązania wynosi najwyżej +1,5 poziomu zoomu
   względem widoku kontynentu — kraj widać w jego regionie, nie z bliska.
 - Kadr normalny jest niezależny od celu: na szerokim ekranie niemal cały
@@ -278,7 +281,7 @@ dostępu do powtórek, nie opóźnia kolejnego kroku.
 
 Po trafieniu **lub po trzecim błędzie** (razem z ujawnionym krajem) pokazujemy
 jedną z trzech lokalnych, źródłowych ciekawostek na kremowo-bursztynowej karcie
-z kuną z lupą i podpisem „Ciekawostka” (sam kolor nie jest sygnałem — żółty oznacza
+z kuną z lupą i nagłówkiem „Czy wiesz, że…” (sam kolor nie jest sygnałem — żółty oznacza
 literówkę).
 Po pytaniach o stolicę ciekawostka dotyczy stolicy, po pytaniach o flagę — flagi (geneza barw, pierwsze
 użycie, godło), po pozostałych — kraju. Fakt wspominający kraj pytany dalej w serii jest pomijany. Wybór jest deterministyczny dla sesji i pytania, nie

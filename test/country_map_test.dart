@@ -184,7 +184,7 @@ void main() {
           .widget<PolygonLayer<String>>(find.byType(PolygonLayer<String>))
           .polygons
           .where((p) => p.hitValue == 'DEU')
-          .every((p) => p.color == const Color(0xFFB85A48)),
+          .every((p) => p.color == const Color(0xFFA12626)),
       isTrue,
     );
     expect(tester.takeException(), isNull);
@@ -266,6 +266,82 @@ void main() {
     await tester.pumpWidget(map('ISL'));
     await tester.pumpAndSettle();
     expect(MapCamera.of(tester.element(layer)).zoom, manuallyMoved.zoom);
+  });
+
+  testWidgets('reveal frames and keeps labelling the answer and the guesses', (
+    tester,
+  ) async {
+    final catalog = (await tester.runAsync(Catalog.load))!;
+    const inset = 240.0;
+    Widget map(String? reveal, {double inset = 240}) => MaterialApp(
+      home: Scaffold(
+        body: SizedBox(
+          width: 390,
+          height: 600,
+          child: CountryMap(
+            catalog: catalog,
+            onSelected: (_) {},
+            quizMode: true,
+            targetId: 'LVA',
+            wrongCountryIds: const {'SRB', 'KOS'},
+            revealId: reveal,
+            revealBottomInset: reveal == null ? 0 : inset,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(map(null));
+    await tester.pumpAndSettle();
+    expect(find.text('Kosowo'), findsOneWidget);
+    expect(find.text('Łotwa'), findsNothing);
+
+    await tester.pumpWidget(map('LVA'));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    final camera = MapCamera.of(
+      tester.element(find.byType(PolygonLayer<String>)),
+    );
+    final labels = <Rect>[];
+    for (final id in ['LVA', 'SRB', 'KOS']) {
+      final country = catalog.country(id);
+      final point = camera.latLngToScreenOffset(country.center);
+      expect(point.dx, inInclusiveRange(0, 390), reason: id);
+      expect(point.dy, inInclusiveRange(0, 600 - inset), reason: id);
+      final label = tester.getRect(
+        find
+            .ancestor(
+              of: find.text(country.name),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(label.contains(point), isFalse, reason: id);
+      expect(label.bottom, lessThanOrEqualTo(600 - inset), reason: id);
+      expect(labels.any(label.overlaps), isFalse, reason: id);
+      labels.add(label);
+    }
+
+    // The panel grows when its fact loads late: the frame follows.
+    await tester.pumpWidget(map('LVA', inset: 340));
+    await tester.pumpAndSettle();
+    MapCamera now() =>
+        MapCamera.of(tester.element(find.byType(PolygonLayer<String>)));
+    for (final id in ['LVA', 'SRB', 'KOS']) {
+      expect(
+        now().latLngToScreenOffset(catalog.country(id).center).dy,
+        inInclusiveRange(0, 600 - 340),
+        reason: id,
+      );
+    }
+
+    // A country panned out of view takes its label with it.
+    await tester.dragFrom(const Offset(120, 130), const Offset(0, -250));
+    await tester.pumpAndSettle();
+    expect(
+      now().latLngToScreenOffset(catalog.country('LVA').center).dy,
+      lessThan(0),
+    );
+    expect(find.text('Łotwa'), findsNothing);
   });
 
   testWidgets('polygon selection remains accurate after zoom and reset', (

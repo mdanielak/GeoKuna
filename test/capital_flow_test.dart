@@ -166,7 +166,7 @@ void main() {
           );
         }
         // After a capital question the fact is about the capital (Warsaw).
-        expect(find.text('Ciekawostka'), findsOneWidget);
+        expect(find.text('Czy wiesz, że…'), findsOneWidget);
         expect(
           capitalTrivia
               .factsFor('POL')
@@ -221,7 +221,7 @@ void main() {
     expect(find.text('Nie wiem, pomóż'), findsNothing);
     expect(find.byType(RadioListTile<String>), findsNWidgets(4));
     // The fact could name the capital: it waits for the A–D choice.
-    expect(find.text('Ciekawostka'), findsNothing);
+    expect(find.text('Czy wiesz, że…'), findsNothing);
     final attempt = (await db.select(db.attempts).get()).single;
     expect((attempt.correct, attempt.answer), (false, ''));
     // Leaving and resuming the series shows the practice again.
@@ -233,7 +233,7 @@ void main() {
     expect(find.text('Poprawna odpowiedź: Warszawa.'), findsOneWidget);
     expect(find.textContaining('$wrong ✕'), findsOneWidget);
     expect(find.textContaining('Warszawa ✓'), findsOneWidget);
-    expect(find.text('Ciekawostka'), findsOneWidget);
+    expect(find.text('Czy wiesz, że…'), findsOneWidget);
     expect((await db.select(db.attempts).get()), hasLength(1));
     await tester.ensureVisible(find.text('Zobacz wynik'));
     await tester.tap(find.text('Zobacz wynik'));

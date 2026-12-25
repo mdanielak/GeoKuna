@@ -12,7 +12,7 @@ import '../learning_session.dart';
 import '../memory.dart';
 import 'quiz_shared_widgets.dart';
 
-class MapQuizView extends ConsumerWidget {
+class MapQuizView extends ConsumerStatefulWidget {
   const MapQuizView({
     super.key,
     required this.catalog,
@@ -37,7 +37,39 @@ class MapQuizView extends ConsumerWidget {
   final VoidCallback onNext;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MapQuizView> createState() => _MapQuizViewState();
+}
+
+class _MapQuizViewState extends ConsumerState<MapQuizView> {
+  final _panelKey = GlobalKey();
+
+  /// Map height covered by the answer panel; null until it is laid out, so
+  /// the map frames the answer in the part that stays visible.
+  double? _panelInset;
+
+  void _measurePanel() {
+    if (!mounted) return;
+    final height = widget.attempt == null
+        ? null
+        : _panelKey.currentContext?.size?.height;
+    final inset = height == null ? null : height + 12;
+    if (inset != _panelInset) setState(() => _panelInset = inset);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _measurePanel());
+    final MapQuizView(
+      :catalog,
+      :session,
+      :selected,
+      :attempt,
+      :busy,
+      :questionLabel,
+      :trivia,
+      :onSelected,
+      :onNext,
+    ) = widget;
     final difficulty = session.difficultyNameAt(session.index);
     final supportLevel = switch (difficulty) {
       'mapVeryEasy' => 'veryEasy',
@@ -51,23 +83,8 @@ class MapQuizView extends ConsumerWidget {
         (session.index + (attempt != null ? 1 : 0)) / session.countryIds.length;
     final foundLater =
         attempt != null &&
-        attempt!.correct &&
+        attempt.correct &&
         !session.isFirstTryCorrectAt(session.index);
-    final feedbackBg = foundLater
-        ? colors.typoContainer
-        : (attempt?.correct ?? false)
-        ? colors.correctContainer
-        : colors.wrongContainer;
-    final feedbackFg = foundLater
-        ? colors.onTypoContainer
-        : (attempt?.correct ?? false)
-        ? colors.onCorrectContainer
-        : colors.onWrongContainer;
-    final feedbackIcon = foundLater
-        ? Icons.info_outline
-        : (attempt?.correct ?? false)
-        ? Icons.check_circle_outline
-        : Icons.cancel_outlined;
 
     // The question sits above the map so it never covers countries or labels.
     final header = Padding(
@@ -155,11 +172,14 @@ class MapQuizView extends ConsumerWidget {
                   targetId: session.targetId,
                   supportLevel: supportLevel,
                   questionSeed: quizSeed,
-                  revealId: attempt != null && !attempt!.correct
+                  revealId:
+                      attempt != null &&
+                          (!attempt.correct || foundLater) &&
+                          _panelInset != null
                       ? session.targetId
                       : null,
                   locked: attempt != null || busy,
-                  revealBottomInset: MediaQuery.sizeOf(context).height * .32,
+                  revealBottomInset: _panelInset ?? 0,
                   onSelected: onSelected,
                 ),
               ),
@@ -179,59 +199,158 @@ class MapQuizView extends ConsumerWidget {
                           maxHeight: MediaQuery.sizeOf(context).height * .44,
                         ),
                         child: Card.filled(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(12),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (attempt != null) ...[
-                                  Semantics(
-                                    liveRegion: true,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: 12,
-                                      ),
-                                      child: Container(
-                                        padding: const EdgeInsets.all(12),
-                                        decoration: BoxDecoration(
-                                          color: feedbackBg,
-                                          borderRadius: BorderRadius.circular(
-                                            14,
+                          key: _panelKey,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Flexible(
+                                child: SingleChildScrollView(
+                                  padding: EdgeInsets.fromLTRB(
+                                    12,
+                                    12,
+                                    12,
+                                    attempt == null ? 12 : 0,
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      if (attempt != null) ...[
+                                        Semantics(
+                                          liveRegion: true,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 12,
+                                            ),
+                                            child:
+                                                attempt.correct && !foundLater
+                                                ? Container(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                          12,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: colors
+                                                          .correctContainer,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            14,
+                                                          ),
+                                                    ),
+                                                    child: Row(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Icon(
+                                                          Icons
+                                                              .check_circle_outline,
+                                                          color: colors
+                                                              .onCorrectContainer,
+                                                        ),
+                                                        const SizedBox(
+                                                          width: 10,
+                                                        ),
+                                                        Expanded(
+                                                          child: Text(
+                                                            _feedback(
+                                                              catalog,
+                                                              session,
+                                                            ),
+                                                            style: TextStyle(
+                                                              color: colors
+                                                                  .onCorrectContainer,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  )
+                                                : _GuessSummary(
+                                                    catalog: catalog,
+                                                    session: session,
+                                                  ),
                                           ),
                                         ),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Icon(
-                                              feedbackIcon,
-                                              color: feedbackFg,
-                                            ),
-                                            const SizedBox(width: 10),
-                                            Expanded(
-                                              child: Text(
-                                                _feedback(catalog, session),
-                                                style: TextStyle(
-                                                  color: feedbackFg,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
+                                        InsightNote(
+                                          catalog: catalog,
+                                          session: session,
+                                        ),
+                                        if (trivia != null) ...[
+                                          TriviaCard(text: trivia.text),
+                                          const SizedBox(height: 12),
+                                        ],
+                                      ] else ...[
+                                        if (session
+                                            .currentMapGuesses
+                                            .isNotEmpty)
+                                          Semantics(
+                                            liveRegion: true,
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 10,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: colors.wrongContainer,
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.touch_app_outlined,
+                                                    size: 20,
+                                                    color:
+                                                        colors.onWrongContainer,
+                                                  ),
+                                                  const SizedBox(width: 10),
+                                                  Expanded(
+                                                    child: Text(
+                                                      'Wskazano: ${catalog.country(session.currentMapGuesses.last.selectedCountryId).name}. '
+                                                      'Pozostało prób: ${3 - session.currentMapGuesses.length}.',
+                                                      style: TextStyle(
+                                                        color: colors
+                                                            .onWrongContainer,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
+                                          ),
+                                        if (session.assistedIndices.contains(
+                                          session.index,
+                                        ))
+                                          const Padding(
+                                            padding: EdgeInsets.only(top: 6),
+                                            child: Text(
+                                              'Z pomocą — bez oceny pamięci mapy.',
+                                            ),
+                                          ),
+                                      ],
+                                    ],
                                   ),
-                                  InsightNote(
-                                    catalog: catalog,
-                                    session: session,
+                                ),
+                              ),
+                              // Outside the scroll view: always within reach.
+                              if (attempt != null)
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    0,
+                                    12,
+                                    12,
                                   ),
-                                  if (trivia != null) ...[
-                                    TriviaCard(text: trivia!.text),
-                                    const SizedBox(height: 12),
-                                  ],
-                                  FilledButton(
+                                  child: FilledButton(
                                     onPressed: busy ? null : onNext,
                                     child: Text(
                                       session.index ==
@@ -240,56 +359,8 @@ class MapQuizView extends ConsumerWidget {
                                           : 'Następne pytanie',
                                     ),
                                   ),
-                                ] else ...[
-                                  if (session.currentMapGuesses.isNotEmpty)
-                                    Semantics(
-                                      liveRegion: true,
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 10,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: colors.wrongContainer,
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.touch_app_outlined,
-                                              size: 20,
-                                              color: colors.onWrongContainer,
-                                            ),
-                                            const SizedBox(width: 10),
-                                            Expanded(
-                                              child: Text(
-                                                'Wskazano: ${catalog.country(session.currentMapGuesses.last.selectedCountryId).name}. '
-                                                'Pozostało prób: ${3 - session.currentMapGuesses.length}.',
-                                                style: TextStyle(
-                                                  color:
-                                                      colors.onWrongContainer,
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  if (session.assistedIndices.contains(
-                                    session.index,
-                                  ))
-                                    const Padding(
-                                      padding: EdgeInsets.only(top: 6),
-                                      child: Text(
-                                        'Z pomocą — bez oceny pamięci mapy.',
-                                      ),
-                                    ),
-                                ],
-                              ],
-                            ),
+                                ),
+                            ],
                           ),
                         ),
                       ),
@@ -304,16 +375,81 @@ class MapQuizView extends ConsumerWidget {
   }
 
   String _feedback(Catalog catalog, LearningSession session) {
-    final attempt = session.currentAttempt!;
-    final guesses = session.currentMapGuesses;
-    final result = attempt.correct
-        ? guesses.length > 1
-              ? 'Odnaleziono za ${guesses.length}. próbą. To ${catalog.country(session.targetId).name}.\nPóźniejsze próby są ćwiczeniem.'
-              : 'Dobrze! To ${catalog.country(session.targetId).name}.'
-        : 'Wskazane ${catalog.continent.areaAccusative}: ${catalog.country(attempt.answer).name}. Poprawna odpowiedź: ${catalog.country(session.targetId).name} — zaznaczona na zielono.';
+    final result = 'Dobrze! To ${catalog.country(session.targetId).name}.';
     return session.assistedIndices.contains(session.index)
         ? 'Z pomocą — bez oceny pamięci mapy.\n$result'
         : result;
+  }
+}
+
+/// After any wrong guess: the countries wrongly pointed at, then the answer.
+class _GuessSummary extends StatelessWidget {
+  const _GuessSummary({required this.catalog, required this.session});
+  final Catalog catalog;
+  final LearningSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = GeoColors.of(context);
+    final wrong = {
+      for (final guess in session.currentMapGuesses)
+        if (!guess.correct) guess.selectedCountryId,
+    };
+    if (wrong.isEmpty) wrong.add(session.currentAttempt!.answer);
+    final textTheme = Theme.of(context).textTheme;
+    Widget line(IconData icon, Color color, String label, String names) => Row(
+      children: [
+        Icon(icon, color: color, size: 28),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: textTheme.bodyMedium?.copyWith(height: 1.2)),
+              Text(
+                names,
+                style: textTheme.titleMedium?.copyWith(
+                  color: color,
+                  fontSize: 18,
+                  height: 1.2,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (session.assistedIndices.contains(session.index))
+          const Text('Z pomocą — bez oceny pamięci mapy.'),
+        if (session.currentAttempt!.correct)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              'Odnaleziono za ${session.currentMapGuesses.length}. próbą',
+              style: textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        line(
+          Icons.cancel_outlined,
+          colors.onWrongContainer,
+          wrong.length > 1 ? 'Twoje wybory' : 'Twój wybór',
+          wrong.map((id) => catalog.country(id).name).join(', '),
+        ),
+        const SizedBox(height: 6),
+        line(
+          Icons.check_circle_outline,
+          colors.onCorrectContainer,
+          'Poprawna odpowiedź',
+          catalog.country(session.targetId).name,
+        ),
+      ],
+    );
   }
 }
 
@@ -337,11 +473,10 @@ class InsightNote extends StatelessWidget {
               ? 'Utrwalone: $done z $recoveryTarget trafień z rzędu.'
               : 'Do utrwalenia: $done z $recoveryTarget trafień z rzędu.',
         if (insight.confusedWithId case final other?)
-          'Ta para już się myliła: ${catalog.country(session.targetId).name} '
-              'i ${catalog.country(other).name}. Porównaj ich położenie.',
+          'Powtórzona pomyłka: ${catalog.country(other).name}. '
+              'Porównaj położenie na mapie.',
         if (insight.confusedWithName case final otherName?)
-          'Ta para już się myliła: ${catalog.country(session.targetId).name} '
-              'i $otherName.',
+          'Powtórzona pomyłka: $otherName.',
       ],
     ];
     if (lines.isEmpty) return const SizedBox.shrink();

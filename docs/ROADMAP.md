@@ -1,6 +1,13 @@
 # Stan i plan
 
-## Stan — 2026-12-16 (wersja 0.10.0, kompilacja 11)
+## Stan — 2026-12-25 (wersja 0.10.1, kompilacja 12)
+
+- Po błędnym wskazaniu na mapie panel wymienia wybory i poprawną odpowiedź
+  (także po trafieniu za 2. lub 3. razem), a mapa kadruje i podpisuje te obszary.
+- Większa karta „Czy wiesz, że…”; przycisk dalej zawsze widoczny.
+- Przejrzane ciekawostki; komplet angielskich wersji czeka w `docs/` na wybór języka.
+
+## Wersja 0.10.0 — 2026-12-16
 
 - Dziś ma po 11 ilustracji na obszar. W cyklu pięciu dni pojawiają się
   trzy sceny całoroczne i dwie sezonowe, bez powtórzeń dzień po dniu.
@@ -23,7 +30,7 @@ Wdrożone (szczegóły: [LEARNING.md](LEARNING.md), [CONTENT.md](CONTENT.md)):
   w feedbacku; zastąpił dawny krok `origin=scaffold`.
 - Dziś: zaległe najpierw (świeżo ułatwione, potem trudne), globalny limit nowości zależny od tempa (domyślnie 5),
   poziom per kontynent; mylone pary do porównania jedno po drugim.
-- Quiz mapy: trzy próby, etykieta błędnego kraju, przybliżenie rozwiązania po 3. błędzie,
+- Quiz mapy: trzy próby, etykieta błędnego kraju, przybliżenie rozwiązania po 3. błędzie lub późniejszym trafieniu,
   lekki kadr podpowiedzi na łatwych poziomach, ukrycie nazw stanów we wstawkach
   Alaski i Hawajów podczas quizu.
 - Medale 50/80/100% z dziedziczeniem poziomów, passa per kontynent na Dziś

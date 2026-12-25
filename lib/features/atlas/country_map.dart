@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -75,6 +76,11 @@ class _CountryMapState extends State<CountryMap> {
   final _labelTimers = <String, Timer>{};
   late Set<String> _insetAreaIds;
   static const _labelVisible = Duration(milliseconds: 1500);
+  static const _labelStyle = TextStyle(
+    color: Colors.white,
+    fontWeight: FontWeight.w700,
+    fontSize: 14,
+  );
   static const _labelFade = Duration(milliseconds: 400);
 
   void _showLabels(Iterable<String> ids) {
@@ -142,7 +148,12 @@ class _CountryMapState extends State<CountryMap> {
         (camera.zoom + _focusZoomGain).clamp(_minZoom, 10),
       );
     }
-    if (widget.revealId != oldWidget.revealId && widget.revealId != null) {
+    // Again when the panel changes height, e.g. its fact loaded late.
+    final panelResized =
+        widget.revealBottomInset != oldWidget.revealBottomInset;
+    if (panelResized) _handledRevealId = null;
+    if (widget.revealId != null &&
+        (widget.revealId != oldWidget.revealId || panelResized)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _revealCountry(widget.revealId!);
       });
@@ -194,20 +205,30 @@ class _CountryMapState extends State<CountryMap> {
     }).toList();
     // Show the answer within its region, not a close-up: at most
     // [_revealZoomGain] above the continent overview.
+    final height = _controller.camera.size.height;
     final overviewZoom = CameraFit.bounds(
       bounds: _frameBounds,
       padding: _initialPadding,
     ).fit(_controller.camera).zoom;
-    final bottom =
-        48.0 +
-        widget.revealBottomInset.clamp(
-          0.0,
-          _controller.camera.size.height * .45,
-        );
     _controller.fitCamera(
       CameraFit.coordinates(
-        coordinates: nearbyPoints.length >= 3 ? nearbyPoints : allCountryPoints,
-        padding: EdgeInsets.fromLTRB(48, 48, 48, bottom),
+        coordinates: [
+          ...nearbyPoints.length >= 3 ? nearbyPoints : allCountryPoints,
+          // The guesses too, so the learner sees where they lie.
+          for (final wrong in widget.wrongCountryIds)
+            widget.catalog.country(wrong).center,
+        ],
+        // Room for the labels above; at least 40 dp of map stays usable.
+        padding: EdgeInsets.fromLTRB(
+          72,
+          56,
+          64,
+          24 +
+              widget.revealBottomInset.clamp(
+                0.0,
+                height > 120 ? height - 120 : 0.0,
+              ),
+        ),
         maxZoom: overviewZoom + _revealZoomGain,
         minZoom: _minZoom,
       ),
@@ -389,17 +410,21 @@ class _CountryMapState extends State<CountryMap> {
                       : widget.correctId != null
                       ? widget.revealBottomInset
                       : 0,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _control(Icons.add, 'Przybliż mapę', () => _zoom(1)),
-                      _control(Icons.remove, 'Oddal mapę', () => _zoom(-1)),
-                      _control(
-                        Icons.fit_screen,
-                        'Pokaż cały obszar',
-                        _resetView,
-                      ),
-                    ],
+                  // Shrinks when large text leaves little map above the panel.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _control(Icons.add, 'Przybliż mapę', () => _zoom(1)),
+                        _control(Icons.remove, 'Oddal mapę', () => _zoom(-1)),
+                        _control(
+                          Icons.fit_screen,
+                          'Pokaż cały obszar',
+                          _resetView,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 if (!widget.quizMode)
@@ -588,57 +613,101 @@ class _CountryMapState extends State<CountryMap> {
       ),
       Builder(
         builder: (context) {
-          final wrong = widget.catalog.countries
-              .where((country) => _labels.containsKey(country.id))
-              .toList();
-          final points = _labelPoints(MapCamera.of(context), wrong);
+          // Once the answer is shown, it and the guesses stay labelled.
+          final revealed = widget.revealId != null;
+          final labelled = revealed
+              ? [
+                  for (final id in {
+                    widget.revealId!,
+                    ...widget.wrongCountryIds,
+                  })
+                    widget.catalog.country(id),
+                ]
+              : widget.catalog.countries
+                    .where((country) => _labels.containsKey(country.id))
+                    .toList();
+          final points = revealed
+              ? _revealLabelPoints(
+                  MapCamera.of(context),
+                  labelled,
+                  DefaultTextStyle.of(context).style.merge(_labelStyle),
+                  MediaQuery.textScalerOf(context),
+                )
+              : _labelPoints(MapCamera.of(context), labelled);
           return MarkerLayer(
             markers: [
-              for (final country in wrong)
-                Marker(
-                  point: points[country.id]!,
-                  width: 150,
-                  height: 48,
-                  child: IgnorePointer(
-                    child: AnimatedOpacity(
-                      opacity: _labels[country.id] == true ? 1 : 0,
-                      duration: MediaQuery.disableAnimationsOf(context)
-                          ? Duration.zero
-                          : _labelFade,
-                      child: Semantics(
-                        container: true,
-                        liveRegion: true,
-                        excludeSemantics: true,
-                        label: 'Błędna odpowiedź: ${country.name}',
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: _palette.wrongLabel,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Colors.white, width: 2),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: _palette.labelShadow,
-                                  blurRadius: 4,
-                                  offset: Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 6,
-                              ),
-                              child: Text(
-                                country.name,
-                                maxLines: 2,
-                                textAlign: TextAlign.center,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+              for (final country in labelled)
+                if (points[country.id] case final point?)
+                  Marker(
+                    point: point,
+                    width: revealed ? 190 : 150,
+                    height: revealed ? 96 : 48,
+                    child: IgnorePointer(
+                      child: AnimatedOpacity(
+                        opacity: revealed || _labels[country.id] == true
+                            ? 1
+                            : 0,
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : _labelFade,
+                        child: Semantics(
+                          container: true,
+                          // After the reveal the answer panel announces it.
+                          liveRegion: !revealed,
+                          excludeSemantics: true,
+                          label: country.id == widget.revealId
+                              ? 'Poprawna odpowiedź: ${country.name}'
+                              : 'Błędna odpowiedź: ${country.name}',
+                          child: Align(
+                            alignment: revealed
+                                ? Alignment.center
+                                : Alignment.topCenter,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: country.id == widget.revealId
+                                    ? _palette.correctLabel
+                                    : _palette.wrongLabel,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 14,
+                                  width: 2,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: _palette.labelShadow,
+                                    blurRadius: 4,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (revealed) ...[
+                                      Icon(
+                                        country.id == widget.revealId
+                                            ? Icons.check
+                                            : Icons.close,
+                                        size: 16,
+                                        color: Colors.white,
+                                      ),
+                                      const SizedBox(width: 4),
+                                    ],
+                                    Flexible(
+                                      child: Text(
+                                        country.name,
+                                        maxLines: 2,
+                                        textAlign: TextAlign.center,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: _labelStyle,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -647,7 +716,6 @@ class _CountryMapState extends State<CountryMap> {
                       ),
                     ),
                   ),
-                ),
             ],
           );
         },
@@ -685,6 +753,89 @@ class _CountryMapState extends State<CountryMap> {
       result[country.id] = offset == raw
           ? country.center
           : camera.screenOffsetToLatLng(offset);
+    }
+    return result;
+  }
+
+  /// Labels after the reveal, the answer first: beside their country, clear of
+  /// each other, of the labelled countries, the controls and the answer panel.
+  /// A guess without a free spot gets no label: it is red and in the panel.
+  Map<String, LatLng> _revealLabelPoints(
+    MapCamera camera,
+    List<Country> countries,
+    TextStyle style,
+    TextScaler scaler,
+  ) {
+    const margin = 8.0, controls = 56.0;
+    final centers = {
+      for (final c in countries) c: camera.latLngToScreenOffset(c.center),
+    };
+    // East to west, so neighbours get labels on their outer sides.
+    final guesses = countries.skip(1).toList()
+      ..sort((a, b) => centers[b]!.dx.compareTo(centers[a]!.dx));
+    final visible =
+        Offset.zero &
+        Size(
+          camera.size.width,
+          math.max(0, camera.size.height - widget.revealBottomInset),
+        );
+    final placed = <Rect>[];
+    final result = <String, LatLng>{};
+    for (final country in [countries.first, ...guesses]) {
+      // Panned away: a label held at the edge would name the wrong country.
+      if (!visible.contains(centers[country]!)) continue;
+      final text = TextPainter(
+        text: TextSpan(text: country.name, style: style),
+        textDirection: TextDirection.ltr,
+        textScaler: scaler,
+        maxLines: 2,
+      )..layout(maxWidth: 144);
+      // Icon, padding and border around the name; at most the marker's 190.
+      final width = text.width + 46;
+      final height = text.height + 16;
+      text.dispose();
+      final area = Rect.fromLTRB(
+        margin + width / 2,
+        margin + height / 2,
+        camera.size.width - margin - controls - width / 2,
+        camera.size.height - widget.revealBottomInset - margin - height / 2,
+      );
+      if (area.width <= 0 || area.height <= 0) {
+        continue;
+      }
+      final side = width / 2 + 14;
+      Rect at(Offset shift) {
+        final p = centers[country]! + shift;
+        return Rect.fromCenter(
+          center: Offset(
+            p.dx.clamp(area.left, area.right),
+            p.dy.clamp(area.top, area.bottom),
+          ),
+          width: width,
+          height: height,
+        );
+      }
+
+      final candidates = [
+        for (final far in const [0.0, 40.0]) ...[
+          at(Offset(0, -32 - far)),
+          at(Offset(0, 32 + far)),
+          at(Offset(side + far, 0)),
+          at(Offset(-side - far, 0)),
+          at(Offset(side, -20 - far)),
+          at(Offset(-side, -20 - far)),
+          at(Offset(side, 20 + far)),
+          at(Offset(-side, 20 + far)),
+        ],
+      ];
+      final box = candidates
+          .where(
+            (b) => !placed.any(b.overlaps) && !centers.values.any(b.contains),
+          )
+          .firstOrNull;
+      if (box == null) continue;
+      placed.add(box);
+      result[country.id] = camera.screenOffsetToLatLng(box.center);
     }
     return result;
   }
