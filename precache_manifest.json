@@ -2,14 +2,14 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.ac5da0a1.bin",
-      "hash": "ac5da0a1",
+      "url": "assets/AssetManifest.3c0c8a86.bin",
+      "hash": "3c0c8a86",
       "size": 569110,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.f253765b.json",
-      "hash": "f253765b",
+      "url": "assets/AssetManifest.bin.d4a8e21b.json",
+      "hash": "d4a8e21b",
       "size": 758818,
       "urlHashed": true
     },
@@ -74,9 +74,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/capital_trivia.ef4f564a.json",
-      "hash": "ef4f564a",
-      "size": 300468,
+      "url": "assets/assets/content/capital_trivia.6cb69b16.json",
+      "hash": "6cb69b16",
+      "size": 311154,
       "urlHashed": true
     },
     {
@@ -104,15 +104,15 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/country_trivia.e8e52f20.json",
-      "hash": "e8e52f20",
-      "size": 301415,
+      "url": "assets/assets/content/country_trivia.edcfecda.json",
+      "hash": "edcfecda",
+      "size": 312690,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/flag_trivia.ab24409f.json",
-      "hash": "ab24409f",
-      "size": 317071,
+      "url": "assets/assets/content/flag_trivia.fdb558d4.json",
+      "hash": "fdb558d4",
+      "size": 313742,
       "urlHashed": true
     },
     {
@@ -28443,8 +28443,8 @@
     },
     {
       "url": "drift_worker.dart.js",
-      "hash": "9853c989",
-      "size": 376994,
+      "hash": "48c950cd",
+      "size": 363283,
       "urlHashed": false
     },
     {
@@ -28461,8 +28461,8 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "fa27111c",
-      "size": 14685,
+      "hash": "d6c39ded",
+      "size": 14688,
       "urlHashed": false
     },
     {
@@ -28491,14 +28491,14 @@
     },
     {
       "url": "index.html",
-      "hash": "40962c86",
-      "size": 3800,
+      "hash": "a781f426",
+      "size": 3700,
       "urlHashed": false
     },
     {
-      "url": "main.dart.716e72b0.js",
-      "hash": "716e72b0",
-      "size": 4191115,
+      "url": "main.dart.0c5371e4.js",
+      "hash": "0c5371e4",
+      "size": 4195914,
       "urlHashed": true
     },
     {
@@ -28515,13 +28515,13 @@
     },
     {
       "url": "sw.js",
-      "hash": "966a4651",
-      "size": 7849,
+      "hash": "2ea953c7",
+      "size": 7619,
       "urlHashed": false
     },
     {
       "url": "version.json",
-      "hash": "7fb81912",
+      "hash": "e95553ee",
       "size": 86,
       "urlHashed": false
     }
