@@ -12,12 +12,17 @@
 
 ## Role i delegowanie
 
-| Agent | Model | Zakres |
-|---|---|---|
-| Sol | `gpt-6.1-sol` | Architektura, plan, delegowanie, integracja i końcowa weryfikacja. |
-| Luna | `gpt-6-luna` | Flutter, ekrany, interakcje i wykonanie ustaleń UI/UX. |
-| Terra | `gpt-6.1-terra` | Prostsze zamknięte zadania, testy, dane, walidatory i dokumentacja. |
-| Astra | `gpt-6-astra` | Doradca na żądanie przy trudnych decyzjach; domyślnie bez edycji. |
+| Agent | Model | Rozumowanie | Zakres |
+|---|---|---|---|
+| Sol | `gpt-6.2-sol` | high | Plan, algorytmy, integracja i końcowa weryfikacja. |
+| Luna | `gpt-6-luna` | high | Flutter, ekrany, interakcje, dostępność i Chrome. |
+| Terra | `gpt-6.1-terra` | medium | Testy, dane, walidatory i dokumentacja. |
+| Astra | `gpt-6.3-astra` | medium | Konsultacja trudnej decyzji bez edycji. |
+
+Oszczędzaj kontekst. Przekazuj wycinek zadania i dowody potrzebne do decyzji.
+Wykonawcy uruchamiają testy celowane, Sol pełną weryfikację raz po integracji.
+Włącz Astrę tylko przy konkretnej nierozstrzygniętej kwestii dotyczącej np.
+retencji, migracji lub wydajności. Przydziel jej jedno pytanie z kryteriami oceny.
 
 Sol deleguje zamknięte zadania Lunie/Terrze, gdy daje to realną korzyść.
 Drobne pojedyncze poprawki może wykonać sam. Zwykle najwyżej dwóch wykonawców
@@ -66,6 +71,11 @@ dziecięcym motywem ani zdalnymi fontami. Rekomendacje API dla starszego Flutter
 sprawdzaj z aktualnym SDK/dokumentacją; nie uruchamiaj `--persist` bez potrzeby.
 
 ## Planowanie i przyrosty
+
+Przy kontynuacji audytu 0.9.0 przeczytaj [raport i stan prac](docs/AUDYT-0.9.0.md)
+oraz [plan](docs/superpowers/plans/2026-12-16-audyt.md). Porównaj stan z
+`git status`, bieżącym kodem i wynikami testów. Aktualizuj raport po etapie.
+Nowa rozmowa może nie zawierać historii poprzedniego wątku.
 
 Przed większą funkcją zrób krótki brainstorming: problem nauki/użytkownika,
 2–3 podejścia, rekomendacja i kryteria akceptacji. Uwzględnij wcześniejsze
