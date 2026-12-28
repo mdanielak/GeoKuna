@@ -2,15 +2,15 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.3c0c8a86.bin",
-      "hash": "3c0c8a86",
-      "size": 569110,
+      "url": "assets/AssetManifest.9ed4aa48.bin",
+      "hash": "9ed4aa48",
+      "size": 569392,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.d4a8e21b.json",
-      "hash": "d4a8e21b",
-      "size": 758818,
+      "url": "assets/AssetManifest.bin.05cb37e3.json",
+      "hash": "05cb37e3",
+      "size": 759194,
       "urlHashed": true
     },
     {
@@ -20,9 +20,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/NOTICES.1f8770f0",
-      "hash": "1f8770f0",
-      "size": 1469111,
+      "url": "assets/NOTICES.a744c988",
+      "hash": "a744c988",
+      "size": 1469086,
       "urlHashed": true
     },
     {
@@ -74,21 +74,21 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/capital_trivia.6cb69b16.json",
-      "hash": "6cb69b16",
-      "size": 311154,
+      "url": "assets/assets/content/capital_trivia.2c175362.json",
+      "hash": "2c175362",
+      "size": 308046,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/content/capital_trivia_en.e038d778.json",
+      "hash": "e038d778",
+      "size": 122724,
       "urlHashed": true
     },
     {
       "url": "assets/assets/content/capitals.4eaffb91.json",
       "hash": "4eaffb91",
       "size": 10944,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/content/capitals_en.fae921bb.json",
-      "hash": "fae921bb",
-      "size": 1175,
       "urlHashed": true
     },
     {
@@ -104,15 +104,27 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/country_trivia.edcfecda.json",
-      "hash": "edcfecda",
-      "size": 312690,
+      "url": "assets/assets/content/country_trivia.dbf65239.json",
+      "hash": "dbf65239",
+      "size": 309417,
       "urlHashed": true
     },
     {
-      "url": "assets/assets/content/flag_trivia.fdb558d4.json",
-      "hash": "fdb558d4",
-      "size": 313742,
+      "url": "assets/assets/content/country_trivia_en.65e516ba.json",
+      "hash": "65e516ba",
+      "size": 122186,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/content/flag_trivia.9b08bdf5.json",
+      "hash": "9b08bdf5",
+      "size": 308421,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/content/flag_trivia_en.54a4e09b.json",
+      "hash": "54a4e09b",
+      "size": 127112,
       "urlHashed": true
     },
     {
@@ -131,6 +143,12 @@
       "url": "assets/assets/content/manifest.d0193c89.json",
       "hash": "d0193c89",
       "size": 412,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/content/names_en.1e6ee817.json",
+      "hash": "1e6ee817",
+      "size": 31669,
       "urlHashed": true
     },
     {
@@ -28461,7 +28479,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "d6c39ded",
+      "hash": "d0377377",
       "size": 14688,
       "urlHashed": false
     },
@@ -28491,20 +28509,20 @@
     },
     {
       "url": "index.html",
-      "hash": "a781f426",
-      "size": 3700,
+      "hash": "3341e879",
+      "size": 3759,
       "urlHashed": false
     },
     {
-      "url": "main.dart.0c5371e4.js",
-      "hash": "0c5371e4",
-      "size": 4195914,
+      "url": "main.dart.0b64b6c4.js",
+      "hash": "0b64b6c4",
+      "size": 4248753,
       "urlHashed": true
     },
     {
       "url": "manifest.json",
-      "hash": "40c0ed15",
-      "size": 803,
+      "hash": "6440af7e",
+      "size": 825,
       "urlHashed": false
     },
     {
@@ -28515,13 +28533,13 @@
     },
     {
       "url": "sw.js",
-      "hash": "2ea953c7",
-      "size": 7619,
+      "hash": "d73679c2",
+      "size": 7529,
       "urlHashed": false
     },
     {
       "url": "version.json",
-      "hash": "e95553ee",
+      "hash": "67f88fc8",
       "size": 86,
       "urlHashed": false
     }
