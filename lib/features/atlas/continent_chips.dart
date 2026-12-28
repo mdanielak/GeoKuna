@@ -26,7 +26,17 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
   void initState() {
     super.initState();
     _scrollController.addListener(_updateFade);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _updateFade());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _updateFade();
+      // A tab opened later shows the area chosen elsewhere.
+      _showSelected(Duration.zero);
+    });
+  }
+
+  void _showSelected(Duration duration) {
+    final chip = _chips[widget.continent]!.currentContext;
+    if (chip == null || !chip.mounted) return;
+    Scrollable.ensureVisible(chip, alignment: .5, duration: duration);
   }
 
   @override
@@ -35,17 +45,12 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _updateFade());
     if (oldWidget.continent == widget.continent) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final chip = _chips[widget.continent]!.currentContext;
-      if (chip != null && chip.mounted) {
-        final disableAnimations = MediaQuery.disableAnimationsOf(context);
-        Scrollable.ensureVisible(
-          chip,
-          alignment: .5,
-          duration: disableAnimations
-              ? Duration.zero
-              : const Duration(milliseconds: 250),
-        );
-      }
+      if (!mounted) return;
+      _showSelected(
+        MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 250),
+      );
     });
   }
 
@@ -103,31 +108,30 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
     return Semantics(
       label: context.l10n.chooseRegion,
       container: true,
-      child: !_canScrollLeft && !_canScrollRight
-          ? list
-          : ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (bounds) {
-                final fade = bounds.width <= 0
-                    ? 0.0
-                    : (24.0 / bounds.width).clamp(0.0, 0.15);
-                return LinearGradient(
-                  colors: [
-                    _canScrollLeft ? Colors.transparent : Colors.white,
-                    Colors.white,
-                    Colors.white,
-                    _canScrollRight ? Colors.transparent : Colors.white,
-                  ],
-                  stops: [
-                    0.0,
-                    _canScrollLeft ? fade : 0.0,
-                    _canScrollRight ? 1.0 - fade : 1.0,
-                    1.0,
-                  ],
-                ).createShader(bounds);
-              },
-              child: list,
-            ),
+      // Always there: adding it later would rebuild the row and its scroll.
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (bounds) {
+          final fade = bounds.width <= 0
+              ? 0.0
+              : (24.0 / bounds.width).clamp(0.0, 0.15);
+          return LinearGradient(
+            colors: [
+              _canScrollLeft ? Colors.transparent : Colors.white,
+              Colors.white,
+              Colors.white,
+              _canScrollRight ? Colors.transparent : Colors.white,
+            ],
+            stops: [
+              0.0,
+              _canScrollLeft ? fade : 0.0,
+              _canScrollRight ? 1.0 - fade : 1.0,
+              1.0,
+            ],
+          ).createShader(bounds);
+        },
+        child: list,
+      ),
     );
   }
 }

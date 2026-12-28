@@ -1,11 +1,13 @@
 # Stan i plan
 
-## Stan — 2026-12-28 (wersja 0.11.0, kompilacja 13)
+## Stan — 2026-12-28 (wersja 0.11.1, kompilacja 14)
 
 - **Język angielski**: wybór w Ustawieniach, nazwy i ciekawostki w wybranym języku,
   wpisane odpowiedzi liczą się po polsku i po angielsku. Dotychczasowi użytkownicy zostają przy polskim.
 - 293 krótsze ciekawostki (do 150 znaków); Majuro, Tarawa i Funafuti są zaliczane.
 - Wydanie na GitHub Pages z GitHub Actions („Release web”).
+- 0.11.1: nagłówek bez szarej smugi, miękka krawędź mapy (`map_edge_fade.dart`),
+  pasek obszarów otwiera się na wybranym, pola i paski postępu z kontrastem 3:1.
 
 ## Wersja 0.10.1 — 2026-12-25
 

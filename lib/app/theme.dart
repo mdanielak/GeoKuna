@@ -26,6 +26,12 @@ abstract final class GeoTheme {
   static const ink = Color(0xFF0F3D27);
   static const mutedInk = Color(0xFF3A5745);
   static const border = Color(0xFFCFE4B2);
+
+  /// Edge of a control and filled part of a progress bar: at least 3:1
+  /// against the background, unlike the decorative [border] of cards.
+  static const fieldBorder = Color(0xFF789666);
+  static const progress = Color(0xFF3F8F3A);
+  static const progressTrack = Color(0xFFE5DEC8);
   static const bannerScrim = Color(0x59082616);
 
   static ThemeData light() {
@@ -103,11 +109,11 @@ abstract final class GeoTheme {
         fillColor: ivory,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: border),
+          borderSide: const BorderSide(color: fieldBorder),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: border),
+          borderSide: const BorderSide(color: fieldBorder),
         ),
       ),
       chipTheme: ChipThemeData(
@@ -140,8 +146,8 @@ abstract final class GeoTheme {
         ),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: Color(0xFF6DB33F),
-        linearTrackColor: Color(0xFFE5DEC8),
+        color: progress,
+        linearTrackColor: progressTrack,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -205,7 +211,8 @@ AppBar regionAppBar(
               stops: const [0, .42],
               colors: [
                 GeoTheme.paper.withValues(alpha: .7),
-                Colors.transparent,
+                // Not Colors.transparent: that is black and greys the fade.
+                GeoTheme.paper.withValues(alpha: 0),
               ],
             ),
           ),
