@@ -22,7 +22,7 @@ jobs:
       - run: flutter test --no-pub
       - name: Validate bundled data
         run: |
-          for dataset in map capitals capitals_en names_en flags africa asia relief trivia context; do
+          for dataset in map capitals names_en flags africa asia relief trivia context; do
             python tools/data_pipeline/build_$dataset.py --check
           done
       - run: flutter build web --release --no-pub --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/

@@ -20,11 +20,13 @@ def validate_english(path, data):
     """Every fact has an English text made for this very version of the pack."""
     english = json.loads(path.with_name(f'{path.stem}_en.json').read_text(encoding='utf-8'))
     assert english['translation_of'] == data['version'], 'Review the English texts after changing the Polish pack'
-    ids = [fact['id'] for facts in data['countries'].values() for fact in facts]
-    assert list(english['texts']) == ids, sorted(set(ids) ^ set(english['texts'])) or 'Different order'
-    for fact_id, text in english['texts'].items():
-        assert text == text.strip() and 20 <= len(text) <= 170, (fact_id, len(text))
-    assert len(set(english['texts'].values())) == len(ids), 'Duplicate English text'
+    ids = {country: [fact['id'] for fact in facts] for country, facts in data['countries'].items()}
+    found = {country: list(texts) for country, texts in english['countries'].items()}
+    assert found == ids, sorted(c for c in ids.keys() | found.keys() if ids.get(c) != found.get(c))
+    texts = [text for by_id in english['countries'].values() for text in by_id.values()]
+    for text in texts:
+        assert text == text.strip() and 20 <= len(text) <= 170, (len(text), text)
+    assert len(set(texts)) == len(texts), 'Duplicate English text'
 
 
 def validate(prefix, path, require_complete=True):

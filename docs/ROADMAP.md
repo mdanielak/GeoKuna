@@ -96,7 +96,7 @@ nie dowodzi retencji w miesiącach.
    przejrzane 2026-12-23 ([lista PL/EN](CIEKAWOSTKI-PL-EN.md)). Dalej: sprawdzenie
    na urządzeniu, jak czyta się karta ciekawostki — zasady w
    [CONTENT.md](CONTENT.md#jaka-ma-być-ciekawostka-zasady-redakcyjne).
-6. **Wybór języka PL/EN**: gotowe etapy 1 (teksty w `lib/l10n/`) i 2 (dane po angielsku); plan:
+6. **Wybór języka PL/EN**: gotowy; przed wydaniem lektura native speakera i próba na telefonie; plan:
    [2026-12-28-jezyk-angielski.md](superpowers/plans/2026-12-28-jezyk-angielski.md).
 7. **Obserwacja powtórek w praktyce** przez kilka dni, zanim zmienimy budżet nowości
    lub parametry FSRS.

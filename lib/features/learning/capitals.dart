@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import '../../l10n/app_language.dart';
 import '../atlas/continent.dart';
+import '../atlas/english_names.dart';
 
 import 'dart:math';
 
@@ -15,9 +17,13 @@ class CapitalFact {
       conflicts = (json['conflicts'] as List? ?? const []).cast<String>(),
       name = json['name'] as String,
       aliases = (json['aliases'] as List).cast<String>(),
-      prompt = json['prompt'] as String? ?? 'Jaka jest stolica tego państwa?',
+      prompt = json['prompt'] as String? ?? defaultPrompt,
       note = json['note'] as String? ?? '',
       sourcePage = json['source_page'] as int;
+
+  /// Marks an ordinary capital, also in saved series: the screen shows its own
+  /// question in the language of the app instead.
+  static const defaultPrompt = 'Jaka jest stolica tego państwa?';
 
   final String countryId;
   final String name;
@@ -89,6 +95,7 @@ class CapitalCatalog {
 
   static Future<CapitalCatalog> load({
     Continent continent = Continent.europe,
+    AppLanguage language = AppLanguage.pl,
   }) async {
     final json = jsonDecode(
       await rootBundle.loadString(continent.contentPath('capitals.json')),
@@ -97,27 +104,36 @@ class CapitalCatalog {
     if (records.any((r) => r['status'] != 'verified')) {
       throw const FormatException('Niezweryfikowany fakt');
     }
-    // English names (Natural Earth, see build_capitals_en.py) are accepted
-    // answers too; the bundled facts keep their verified Polish names.
-    final english =
-        ((jsonDecode(
-                  await rootBundle.loadString(
-                    'assets/content/capitals_en.json',
-                  ),
-                ) as Map<String, dynamic>)['names']
-                as Map<String, dynamic>)[continent.name]
-            as Map<String, dynamic>? ??
-        const {};
+    final english = await EnglishArea.load(continent);
     return CapitalCatalog(json['version'] as String, [
       for (final record in records)
-        CapitalFact.fromJson({
-          ...record,
-          'aliases': [
-            ...(record['aliases'] as List),
-            ...(english[record['country_id']] as List? ?? const []),
-          ],
-        }),
+        CapitalFact.fromJson(
+          _inLanguage(record, english[record['country_id']]!, language),
+        ),
     ]);
+  }
+
+  /// Shows the capital in [language]; the names in both stay accepted.
+  static Map<String, dynamic> _inLanguage(
+    Map<String, dynamic> record,
+    EnglishArea area,
+    AppLanguage language,
+  ) {
+    final polish = record['name'] as String;
+    final answers = [
+      polish,
+      ...(record['aliases'] as List).cast<String>(),
+      ...area.capitals,
+    ];
+    return language == AppLanguage.pl
+        ? {...record, 'aliases': otherAnswers(polish, answers)}
+        : {
+            ...record,
+            'name': area.capital,
+            'aliases': otherAnswers(area.capital, answers),
+            'prompt': area.capitalPrompt,
+            'note': area.capitalNote,
+          };
   }
 }
 
@@ -158,7 +174,8 @@ AnswerEvaluation evaluateTextAnswer(
 }
 
 /// Evaluates `firstLetter` mode, tolerating when the learner re-types the
-/// pre-filled initial letter (e.g. typing "Warszawa" instead of "arszawa").
+/// pre-filled initial letter (e.g. typing "Warszawa" instead of "arszawa") or
+/// gives the whole name in the other language ("Niemcy" after a "G").
 (String answer, AnswerEvaluation evaluation) resolveFirstLetterAnswer(
   String firstLetter,
   String input,
@@ -170,14 +187,13 @@ AnswerEvaluation evaluateTextAnswer(
   if (prefixedEval.correct && !prefixedEval.typoAccepted) {
     return (prefixed, prefixedEval);
   }
-  if (normalizeAnswer(trimmed).startsWith(normalizeAnswer(firstLetter))) {
-    final directEval = evaluate(trimmed);
-    if ((directEval.correct && !prefixedEval.correct) ||
-        (directEval.correct &&
-            !directEval.typoAccepted &&
-            prefixedEval.typoAccepted)) {
-      return (trimmed, directEval);
-    }
+  final directEval = evaluate(trimmed);
+  if (directEval.correct &&
+      (!directEval.typoAccepted ||
+          !prefixedEval.correct &&
+              normalizeAnswer(trimmed)
+                  .startsWith(normalizeAnswer(firstLetter)))) {
+    return (trimmed, directEval);
   }
   return (prefixed, prefixedEval);
 }

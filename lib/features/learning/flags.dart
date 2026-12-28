@@ -4,7 +4,9 @@ import 'dart:math';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 
+import '../../l10n/app_language.dart';
 import '../atlas/continent.dart';
+import '../atlas/english_names.dart';
 import 'capitals.dart';
 
 enum FlagDifficulty { choice, firstLetter, write, map }
@@ -88,15 +90,20 @@ class FlagCatalog {
       options: options,
     );
   }).toList();
-  static final _cache = <Continent, Future<FlagCatalog>>{};
+  static final _cache = <(Continent, AppLanguage), Future<FlagCatalog>>{};
 
   @visibleForTesting
   static void clearCache() => _cache.clear();
 
-  static Future<FlagCatalog> load({Continent continent = Continent.europe}) =>
-      _cache[continent] ??= _loadUncached(continent);
+  static Future<FlagCatalog> load({
+    Continent continent = Continent.europe,
+    AppLanguage language = AppLanguage.pl,
+  }) => _cache[(continent, language)] ??= _loadUncached(continent, language);
 
-  static Future<FlagCatalog> _loadUncached(Continent continent) async {
+  static Future<FlagCatalog> _loadUncached(
+    Continent continent,
+    AppLanguage language,
+  ) async {
     final json = jsonDecode(
       await rootBundle.loadString(continent.contentPath('flags.json')),
     ) as Map<String, dynamic>;
@@ -104,10 +111,32 @@ class FlagCatalog {
     if (facts.any((f) => f['status'] != 'verified')) {
       throw const FormatException('Niezweryfikowana flaga');
     }
-    return FlagCatalog(
-      json['version'] as String,
-      facts.map(FlagQuestion.fromJson).toList(),
-    );
+    final english = await EnglishArea.load(continent);
+    return FlagCatalog(json['version'] as String, [
+      for (final fact in facts)
+        FlagQuestion.fromJson(
+          _inLanguage(fact, english[fact['country_id']]!, language),
+        ),
+    ]);
+  }
+
+  /// Shows the name in [language]; the names in both stay accepted.
+  static Map<String, dynamic> _inLanguage(
+    Map<String, dynamic> fact,
+    EnglishArea area,
+    AppLanguage language,
+  ) {
+    final polish = fact['country_name'] as String;
+    final shown = language == AppLanguage.pl ? polish : area.name;
+    return {
+      ...fact,
+      'country_name': shown,
+      'aliases': otherAnswers(shown, [
+        polish,
+        ...(fact['aliases'] as List).cast<String>(),
+        ...area.names,
+      ]),
+    };
   }
 }
 

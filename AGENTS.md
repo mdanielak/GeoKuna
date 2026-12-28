@@ -2,7 +2,7 @@
 
 ## Produkt i architektura
 
-- Android, Flutter/Dart, język polski, offline-first, bez konta i backendu.
+- Android, Flutter/Dart, język polski i angielski, offline-first, bez konta i backendu.
 - „Kuna wie, gdzie!”; maskotka: `assets/mascot/kuna-globe.png` (wybrany wariant 1).
 - Nauka ma rozwijać przypominanie i trwałość wiedzy. Animacje, punkty i serie
   nie mogą blokować powtórek, zasłaniać feedbacku ani zastępować nauki.

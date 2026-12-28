@@ -18,5 +18,7 @@ mapy tekstów: ma gotowe liczebniki i formy oraz sprawdza brakujące klucze.
 - [x] **2. Dane:** angielskie nazwy państw, województw, stanów i stolic (Natural Earth), noty
   i pytania stolic, podpisy wstawek mapy (nazwa obszaru + `otherScale`); ciekawostki EN w `*_trivia_en.json`
   z kontrolą, że każde `id` ma obie wersje.
-- [ ] **3. Angielski:** `app_en.arb`, przełącznik, wczytywanie danych w wybranym języku, komunikaty `web/sw.js`, `web/index.html`
-  i manifest, testy obu języków, zrzuty `/shots` (320×640, tekst 200%) i lektura native speakera.
+- [x] **3. Angielski:** `app_en.arb`, przełącznik, nazwy i ciekawostki w wybranym języku, odpowiedzi
+  w obu, komunikaty offline (`web/sw.js` wysyła liczby, zdanie układa aplikacja), testy obu języków,
+  zrzuty (390×844 oraz 320×640 z tekstem 200%).
+- [ ] **4. Przed wydaniem:** lektura native speakera i próba na telefonie.

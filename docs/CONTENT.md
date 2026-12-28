@@ -134,20 +134,15 @@ Angielskie aliasy stolic spoza Europy pochodzą wyłącznie z przypiętego
 [Natural Earth populated places 1:50m](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_populated_places.geojson)
 (SHA-256 `da4662b7bbfeb897d02f228c5839131dce27acff5717630f91ccff4f67828ee7`),
 przy zgodnym państwie i polskiej nazwie.
-Dla wszystkich obszarów aplikacja dodaje do akceptowanych odpowiedzi nazwy
-angielskie z `assets/content/capitals_en.json` (`build_capitals_en.py`):
-`NAME_EN` jedynej stolicy państwa (Admin-0) w przypiętym
-[Natural Earth populated places 1:10m](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places.geojson)
-(SHA-256 `9b8e3de0…116b`) o polskiej, lokalnej lub angielskiej nazwie zgodnej
-z paczką; dla Polski — siedziba o tej polskiej nazwie. Zapisywane są tylko
-nazwy jeszcze nieakceptowane (18: m.in. Vienna, Prague, Warsaw, Rome). Astana
-pominięta (Natural Earth ma jeszcze „Nur-Sultan”). Zweryfikowane paczki stolic
-pozostają bez zmian.
+Aplikacja dokłada do akceptowanych odpowiedzi angielskie nazwy stolic i obszarów z `names_en.json`
+(niżej); zweryfikowane polskie paczki pozostają bez zmian.
 
-### Nazwy angielskie (dla wyboru języka)
+### Nazwy angielskie
 
 `assets/content/names_en.json` (`build_names_en.py`) ma angielskie nazwy wszystkich obszarów
-i stolic pod tymi samymi kodami co paczki; aplikacja jeszcze ich nie używa. Źródło: `NAME_EN`
+i stolic pod tymi samymi kodami co paczki. W obu językach liczą się odpowiedzi polskie i angielskie;
+walidator pilnuje, że żadna nie wskazuje dwóch obszarów. `mentions` to początki słów, które zdradzają
+obszar w angielskiej ciekawostce („French”, „Dutch”); quiz pomija takie fakty przed pytaniem o ten obszar. Źródło: `NAME_EN`
 i `name_en` z przypiętego Natural Earth 5.1.2 (domena publiczna). Każde odstępstwo jest
 w skrypcie obok zastępowanej wartości:
 
@@ -280,8 +275,8 @@ en) w przypiętej wersji (`?oldid=`), tekst to parafraza tylko tego, co w niej
 jest. Klucz to kraj (jak w innych paczkach), więc kraj z dwoma stolicami ma
 fakty o tej z `capitals.json`. Pokazywane po pytaniach o stolicę.
 
-Angielskie wersje wszystkich 2353 faktów są w `*_trivia_en.json` obok polskich paczek (`id` → tekst, do 170 znaków);
-aplikacja użyje ich po dodaniu wyboru języka. Źródła i daty zostają w polskiej paczce. `translation_of` to wersja polskiej
+Angielskie wersje wszystkich 2353 faktów są w `*_trivia_en.json` obok polskich paczek (kraj → `id` → tekst, do 170 znaków).
+Źródła i daty zostają w polskiej paczce. `translation_of` to wersja polskiej
 paczki: po jej podniesieniu `build_trivia.py --check` nie przejdzie, dopóki nie przejrzysz angielskiej. Pary obok siebie,
 wygodne do lektury: nowe i poprawione (966) w [CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md), pozostałe (1387)
 w [CIEKAWOSTKI-PL-EN-STARSZE.md](CIEKAWOSTKI-PL-EN-STARSZE.md). Źródła zebrano w [bibliografii](CIEKAWOSTKI-BIBLIOGRAFIA.md).

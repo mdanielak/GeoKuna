@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:js_interop';
 
 import 'package:material_ui/material_ui.dart';
@@ -36,7 +37,7 @@ class _OfflineCardState extends State<_OfflineCard> {
           if (mounted) setState(() => progress = value);
         }).toJS,
       ).toDart;
-      if (mounted) setState(() => status = result.toDart);
+      if (mounted) setState(() => status = _summary(result.toDart));
     } catch (_) {
       if (mounted) {
         setState(() => status = context.l10n.offlineError);
@@ -44,6 +45,23 @@ class _OfflineCardState extends State<_OfflineCard> {
     } finally {
       if (mounted) setState(() => busy = false);
     }
+  }
+
+  /// Numbers from `web/sw.js`. An older worker, active until the next start,
+  /// still sends a ready Polish sentence.
+  String _summary(String result) {
+    if (!result.startsWith('{')) return result;
+    final json = jsonDecode(result) as Map<String, dynamic>;
+    double mb(String key) => (json[key] as num) / 1e6;
+    final missing = (json['missing'] as num).toInt();
+    return missing == 0
+        ? context.l10n.offlineComplete(mb('size'))
+        : context.l10n.offlineMissing(
+            missing,
+            (json['total'] as num).toInt(),
+            mb('missingSize'),
+            mb('size'),
+          );
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
@@ -15,6 +16,7 @@ import '../features/learning/learning_reset.dart';
 import '../features/learning/retention.dart';
 import '../features/settings/app_preferences.dart';
 import '../features/settings/progress_backup.dart';
+import '../l10n/app_language.dart';
 
 class SelectedContinent extends Notifier<Continent> {
   @override
@@ -24,13 +26,38 @@ class SelectedContinent extends Notifier<Continent> {
 
 final selectedContinentProvider =
     NotifierProvider<SelectedContinent, Continent>(SelectedContinent.new);
-final catalogProvider = FutureProvider<Catalog>(
-  (ref) => Catalog.load(continent: ref.watch(selectedContinentProvider)),
+
+/// Language of the phone or browser; refreshed when it changes there.
+final deviceLanguageProvider = Provider<AppLanguage>(
+  (_) =>
+      AppLanguage.ofDevice(WidgetsBinding.instance.platformDispatcher.locales),
 );
+
+/// Language of the texts, names and facts. Other settings do not reload it.
+final languageProvider = FutureProvider<AppLanguage>((ref) async {
+  final device = ref.watch(deviceLanguageProvider);
+  try {
+    final choice = await ref.watch(
+      appPreferencesProvider.selectAsync((preferences) => preferences.language),
+    );
+    return choice.language ?? device;
+  } catch (_) {
+    // Unreadable settings are reported on their own screen; maps still open.
+    return device;
+  }
+});
+final catalogProvider = FutureProvider<Catalog>((ref) async {
+  final continent = ref.watch(selectedContinentProvider);
+  final language = await ref.watch(languageProvider.future);
+  return Catalog.load(continent: continent, language: language);
+});
 final capitalsProvider = FutureProvider<CapitalCatalog>((ref) async {
   final continent = ref.watch(selectedContinentProvider);
   final catalog = await ref.watch(catalogProvider.future);
-  final capitals = await CapitalCatalog.load(continent: continent);
+  final capitals = await CapitalCatalog.load(
+    continent: continent,
+    language: await ref.watch(languageProvider.future),
+  );
   if (capitals.facts
           .map((f) => f.countryId)
           .toSet()
@@ -44,7 +71,10 @@ final capitalsProvider = FutureProvider<CapitalCatalog>((ref) async {
 final flagsProvider = FutureProvider<FlagCatalog>((ref) async {
   final continent = ref.watch(selectedContinentProvider);
   final catalog = await ref.watch(catalogProvider.future);
-  final flags = await FlagCatalog.load(continent: continent);
+  final flags = await FlagCatalog.load(
+    continent: continent,
+    language: await ref.watch(languageProvider.future),
+  );
   final expected = {for (final c in catalog.countries) c.id: c.name};
   if (flags.facts.length != expected.length ||
       flags.facts.any((f) => expected[f.countryId] != f.countryName)) {
@@ -112,16 +142,15 @@ final continentStreakProvider = FutureProvider.autoDispose
           StreakStore(ref.watch(databaseProvider)).overview(continent),
     );
 
-final countryTriviaProvider = FutureProvider(
-  (ref) => CountryTriviaCatalog.load(),
-);
+final countryTriviaProvider = _trivia(CountryTriviaCatalog.countryAsset);
+final flagTriviaProvider = _trivia(CountryTriviaCatalog.flagAsset);
+final capitalTriviaProvider = _trivia(CountryTriviaCatalog.capitalAsset);
 
-final flagTriviaProvider = FutureProvider(
-  (ref) => CountryTriviaCatalog.load(asset: CountryTriviaCatalog.flagAsset),
-);
-
-final capitalTriviaProvider = FutureProvider(
-  (ref) => CountryTriviaCatalog.load(asset: CountryTriviaCatalog.capitalAsset),
+FutureProvider<CountryTriviaCatalog> _trivia(String asset) => FutureProvider(
+  (ref) async => CountryTriviaCatalog.load(
+    asset: asset,
+    language: await ref.watch(languageProvider.future),
+  ),
 );
 
 final continentAchievementsProvider = FutureProvider.autoDispose
@@ -181,8 +210,15 @@ final retentionProvider = FutureProvider.autoDispose
 final continentProgressProvider = FutureProvider.autoDispose
     .family<List<LearningProgressEntry>, Continent>((ref, continent) async {
       final db = ref.watch(databaseProvider);
-      final catalog = await CatalogMeta.load(continent: continent);
-      final flags = await FlagCatalog.load(continent: continent);
+      final language = await ref.watch(languageProvider.future);
+      final catalog = await CatalogMeta.load(
+        continent: continent,
+        language: language,
+      );
+      final flags = await FlagCatalog.load(
+        continent: continent,
+        language: language,
+      );
       return SessionRepository(
         db,
         continent: continent,

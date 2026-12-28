@@ -7,6 +7,7 @@ import '../../../core/database/database.dart';
 import '../../../l10n/l10n.dart';
 import '../../atlas/catalog.dart';
 import '../answer_feedback.dart';
+import '../capitals.dart' show CapitalFact;
 import '../country_trivia.dart';
 import '../learning_session.dart';
 import 'map_quiz_view.dart';
@@ -89,7 +90,6 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
     final attempt = widget.attempt;
     final flag = session.isFlagAt(session.index);
     final question = flag ? null : session.capitalQuestionAt(session.index);
-    const defaultPrompt = 'Jaka jest stolica tego państwa?';
     final progress =
         (session.index + (attempt != null ? 1 : 0)) / session.countryIds.length;
     // After „Nie wiem, pomóż” notes and facts wait for the A–D choice:
@@ -166,7 +166,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        question!.fact.prompt == defaultPrompt
+                        question!.fact.prompt == CapitalFact.defaultPrompt
                             ? widget.catalog.continent.capitalPrompt(l10n)
                             : question.fact.prompt,
                         style: Theme.of(context).textTheme.titleLarge

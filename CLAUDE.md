@@ -20,7 +20,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - `flutter test 2>&1 | grep -E "^\s+\S+_test\.dart: |All tests passed" | sort -u` — wszystkie porażki (`tail -1` pokazuje tylko ostatnią)
 - `dart format --output=none --set-exit-if-changed lib test && flutter analyze` — przed integracją
 - Wydanie na GitHub Pages: skill `.agents/skills/geokuna-release/SKILL.md` (`--web-content-hash` obowiązkowe)
-- `for s in map capitals capitals_en names_en flags africa asia relief trivia context; do python3 tools/data_pipeline/build_$s.py --check; done`
+- `for s in map capitals names_en flags africa asia relief trivia context; do python3 tools/data_pipeline/build_$s.py --check; done`
 - `for r in north_america south_america oceania; do python3 tools/data_pipeline/build_region.py $r --check; done; for r in poland usa; do python3 tools/data_pipeline/build_subdivisions.py $r --check; python3 tools/data_pipeline/build_subdivision_symbols.py $r --check; done; python3 tools/data_pipeline/build_relief_hd.py --check`
 - Na Windows skrypty `tools/data_pipeline` uruchamiaj z `PYTHONUTF8=1` (inaczej czytają JSON jako cp1250)
 - APK na Windows: `flutter build apk --release --android-project-arg=kotlin.incremental=false` (projekt na `I:`, pub cache na `C:` psuje przyrostowy Kotlin)
@@ -36,7 +36,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - `lib/features/learning/daily_planner.dart` — `plan` Dziś (regular/extra/placement/errors), poziom automatyczny, mylone pary, stałe serii
 - `lib/features/learning/quiz_controller.dart` — otwarcie/odpowiedź/koniec serii; drogie widoki (plan, medale) odświeża dopiero na końcu serii
 - `lib/features/learning/achievements.dart` — zaliczenia i medale; `streaks.dart` — passa
-- `lib/l10n/app_pl.arb` — teksty aplikacji (nie wpisuj ich w kodzie); `context.l10n`, liczebniki przez `plural`, formy obszarów przez `select`
+- `lib/l10n/app_pl.arb` i `app_en.arb` — teksty aplikacji (każdy klucz w obu) (nie wpisuj ich w kodzie); `context.l10n`, liczebniki przez `plural`, formy obszarów przez `select`
 - `lib/app/theme.dart` — tokeny: role Material + `GeoColors` (nie wpisuj `Color(0x…)` w UI; mapy: `map_style.dart`)
 - `lib/features/atlas/country_map.dart` + `quiz_map_frame.dart` — mapa quizu, kadr łatwych poziomów
 - `test/adaptive_learning_test.dart` — symulacja ucznia; pierwszy test do uruchomienia po zmianie reguł

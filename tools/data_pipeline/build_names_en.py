@@ -3,7 +3,7 @@
 
 Usage: build_names_en.py (--check | --build --src DIR)
 DIR holds three pinned Natural Earth 5.1.2 files, the same ones as in
-build_map.py, build_subdivisions.py and build_capitals_en.py. Names come from
+build_map.py and build_subdivisions.py. Names come from
 NAME_EN / name_en. Every departure from them is listed below with the source
 value it replaces, so a new source version cannot change it unnoticed. Keys
 are the area ids: the learner's progress does not depend on the language.
@@ -12,9 +12,9 @@ are the area ids: the learner's progress does not depend on the language.
 import argparse
 import hashlib
 import json
+import re
+import unicodedata
 from pathlib import Path
-
-from build_capitals_en import norm
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / 'assets/content'
@@ -125,6 +125,50 @@ NOTES = {
 SPLIT_SEAT = ('Two cities share the authorities of this region: the governor (voivode) sits in {}, '
               'the regional assembly in {}. Both answers are correct.')
 
+# English facts skip areas that are still to come in the series. Besides the
+# names, these beginnings of words give an area away: "French", "Dutch".
+MENTIONS = {
+    'FRA': ['French'], 'CHE': ['Swiss'], 'ESP': ['Spanish', 'Spaniard'], 'POL': ['Polish', 'Poles'],
+    'HRV': ['Croat'], 'GBR': ['Britain', 'British', 'England', 'English', 'Scot', 'Wales', 'Welsh'],
+    'NLD': ['Dutch'], 'DNK': ['Danish', 'Danes'], 'FIN': ['Finnish', 'Finns'], 'SWE': ['Swedish', 'Swedes'],
+    'IRL': ['Irish'], 'NOR': ['Norwegian'], 'ITA': ['Italian'], 'GRC': ['Greek'], 'PRT': ['Portuguese'],
+    'TUR': ['Turkish', 'Turks'], 'CZE': ['Czech'], 'SVK': ['Slovak'], 'SVN': ['Slovene'], 'SRB': ['Serb'],
+    'CYP': ['Cypriot'], 'MLT': ['Maltese'], 'BEL': ['Belgian'], 'MCO': ['Monégasque', 'Monegasque'],
+    'MNE': ['Montenegrin'], 'MAR': ['Moroccan'], 'CIV': ['Ivorian'], 'SWZ': ['Swazi'], 'MDG': ['Malagasy'],
+    'SOM': ['Somali'], 'MOZ': ['Mozambican'], 'LSO': ['Basotho'], 'MUS': ['Mauritian'],
+    'CHN': ['Chinese'], 'THA': ['Thai'], 'PHL': ['Philippine', 'Filipin'], 'KAZ': ['Kazakh'],
+    'KGZ': ['Kyrgyz'], 'TJK': ['Tajik'], 'TKM': ['Turkmen'], 'UZB': ['Uzbek'], 'AFG': ['Afghan'],
+    'ARE': ['Emirat'], 'MMR': ['Burmese'], 'LBN': ['Lebanese'], 'LAO': ['Laotian'], 'MDV': ['Maldiv'],
+    'MYS': ['Malay'], 'PSX': ['Palestin'], 'PER': ['Peruvian'], 'CAN': ['Canadian'], 'MEX': ['Mexican'],
+    'USA': ['American'], 'PL-02': ['Lower Silesia'], 'PL-04': ['Kuyavia', 'Pomerania'],
+    'PL-12': ['Małopolska', 'Lesser Poland'], 'PL-14': ['Masovia', 'Mazovia'], 'PL-20': ['Podlasie'],
+    'PL-22': ['Pomerania'], 'PL-24': ['Silesia'], 'PL-28': ['Warmia', 'Masuria'],
+    'PL-30': ['Wielkopolska', 'Greater Poland'], 'PL-32': ['Pomerania'],
+}
+# Words of longer names that say nothing on their own.
+GENERIC = {'United', 'States', 'Kingdom', 'Republic', 'Democratic', 'Central', 'North', 'South', 'West',
+           'East', 'Saint', 'Islands', 'Island', 'Equatorial', 'Arab', 'African', 'Africa', 'Coast', 'City',
+           'State', 'America', 'Federated', 'Great', 'Greater', 'Lesser', 'Lower', 'Poland', 'Holy'}
+
+
+def norm(text):
+    text = unicodedata.normalize('NFKD', (text or '').casefold())
+    return ' '.join(''.join(c for c in text if not unicodedata.combining(c))
+                    .replace('-', ' ').replace('’', "'").split())
+
+
+def mentions(area_id, entry):
+    """Beginnings of words (case matters) that reveal the area in a fact."""
+    found = []
+    for name in [entry['name'], *entry['aliases']]:
+        name = name.removesuffix(' Voivodeship')
+        words = re.split(r'[ -]', name)
+        found += [name] if len(words) == 1 else [name, *(w for w in words if len(w) > 3 and w not in GENERIC)]
+    # "Germany" also stands for "German", "Belgium" does not for "Belgian" (listed above).
+    found = [w[:-1] if len(w) > 5 and w[-1] in 'aey' else w for w in found] + MENTIONS.get(area_id, [])
+    # A longer beginning adds nothing to a shorter one.
+    return sorted(w for w in set(found) if not any(w != o and w.startswith(o) for o in found))
+
 
 def pack(area, name):
     return json.loads((CONTENT / AREAS[area] / f'{name}.json').read_text(encoding='utf-8'))[name]
@@ -204,11 +248,12 @@ def build(src):
                      'capital_prompt': PROMPTS.get(area_id), 'capital_note': NOTES.get(area_id)}
             if area == 'poland' and 'note' in capitals[area_id]:
                 entry['capital_note'] = SPLIT_SEAT.format(seat, seat_aliases[0])
+            entry['mentions'] = mentions(area_id, entry)
             areas[area][area_id] = {k: v for k, v in entry.items() if v}
     used = {i for by_id in areas.values() for i in by_id}
-    for table in (NAMES, ALIASES, ARTICLE, PLURAL, STATE_QUESTION, CAPITALS, PROMPTS, NOTES):
+    for table in (NAMES, ALIASES, ARTICLE, PLURAL, STATE_QUESTION, CAPITALS, PROMPTS, NOTES, MENTIONS):
         assert set(table) <= used, set(table) - used
-    lines = [f'  "version": "names-en-0.2.0",\n  "license": "Public domain",\n  "sources": '
+    lines = [f'  "version": "names-en-0.3.0",\n  "license": "Public domain",\n  "sources": '
              + json.dumps([{'url': BASE + n, 'sha256': d} for n, d in SOURCES.values()])]
     body = ',\n'.join(f'    {json.dumps(area)}: {{\n' + ',\n'.join(
         f'      {json.dumps(i)}: {json.dumps(e, ensure_ascii=False)}' for i, e in by_id.items()) + '\n    }'
@@ -243,17 +288,18 @@ def check():
                {i: [c['name'], *c['aliases']] for i, c in capitals.items()})
         for area_id, entry in by_id.items():
             assert entry['name'] in entry.get('question_name', entry['name']), (area, area_id)
+            assert entry['mentions'] == mentions(area_id, {'aliases': [], **entry}), area_id
             for key in ('prompt', 'note'):
                 assert (key in capitals[area_id]) == (f'capital_{key}' in entry), (area_id, key)
             assert not entry.get('capital_prompt') or entry['capital_prompt'].endswith('?'), area_id
             assert seen.setdefault(area_id, entry) == entry, area_id  # Cyprus, Turkey, Russia
     names = data['areas']
-    assert names['europe']['POL'] == {'name': 'Poland', 'capital': 'Warsaw'}
+    assert names['europe']['POL'] == {'name': 'Poland', 'capital': 'Warsaw', 'mentions': ['Poland', 'Poles', 'Polish']}
     for entry in names['poland'].values():  # every form counts, with and without „Voivodeship”
         answers = {entry['name'], *entry['aliases']}
         assert {f"{n.removesuffix(' Voivodeship')} Voivodeship" for n in answers} <= answers, entry
     assert {'Mazowieckie Voivodeship', 'Masovian', 'Masovian Voivodeship'} <= set(names['poland']['PL-14']['aliases'])
-    assert names['usa']['US-CA'] == {'name': 'California', 'capital': 'Sacramento'}
+    assert names['usa']['US-CA']['capital'] == 'Sacramento'
     print(f"OK: {sum(map(len, names.values()))} English area and capital names, provenance")
 
 

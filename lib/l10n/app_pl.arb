@@ -680,7 +680,7 @@
   "guideMistakesTitle": "Błędy, utrwalanie i podpowiedzi",
   "guideMistakes1": "Błędne pytanie w Dzisiejszej wyprawie wraca po 3–5 innych pytaniach jako nieoceniana „powtórka błędu”.",
   "guideMistakes2": "Umiejętność po błędzie jest „do utrwalenia”, dopóki nie padną 3 ocenione trafienia z rzędu rozłożone w czasie. Na poziomie Automatycznym 3 błędy z rzędu w jednym haśle schodzą o poziom niżej, a 2 trafienia z rzędu pozwalają wrócić wyżej. Przy często mylonych parach oba miejsca pojawiają się jedno po drugim do porównania.",
-  "guideMistakes3": "Na mapie masz do 3 prób. Oceniamy pierwsze wskazanie. W pisaniu możesz pominąć polskie znaki i zrobić jedną literówkę. Nazwa innego miejsca z tej samej paczki, np. Irak zamiast Iranu, to błąd.",
+  "guideMistakes3": "Na mapie masz do 3 prób. Oceniamy pierwsze wskazanie. W pisaniu możesz pominąć polskie znaki i zrobić jedną literówkę. Nazwy liczą się po polsku i po angielsku. Nazwa innego miejsca z tej samej paczki, np. Irak zamiast Iranu, to błąd.",
   "guideMistakes4": "„Nie wiem, pomóż” zapisuje błąd. Potem możesz wybrać odpowiedź A–D lub odsłonić rozwiązanie. Ćwiczenie nie zmienia wyniku.",
   "guideLevelsTitle": "Poziomy trudności i medale",
   "guideLevels1": "Każdy obszar ma osobny poziom: domyślny Automatyczny (start od Normalnego i zejście niżej tylko przy trudnych hasłach), Bardzo łatwy (wybór A–D i bliski kadr), Łatwy (pierwsza litera i lekkie przybliżenie) oraz Normalny (samodzielne pisanie i pełna mapa).",
@@ -1348,7 +1348,7 @@
   "flagsMapResume": "Wznów: Wskaż na mapie",
   "triviaTitle": "Czy wiesz, że…",
   "answerRulesTitle": "Jak sprawdzamy odpowiedzi?",
-  "answerRules": "Przy wpisywaniu akceptujemy jedną literówkę: zamianę, pominięcie, dodanie litery lub przestawienie dwóch sąsiednich liter. Wielkość liter i znaki diakrytyczne nie wpływają na wynik.",
+  "answerRules": "Przy wpisywaniu akceptujemy jedną literówkę: zamianę, pominięcie, dodanie litery lub przestawienie dwóch sąsiednich liter. Wielkość liter i znaki diakrytyczne nie wpływają na wynik. Nazwy liczą się po polsku i po angielsku.",
   "gotIt": "Rozumiem",
   "checkAnswer": "Sprawdź odpowiedź",
   "showAnswer": "Pokaż odpowiedź",
@@ -1706,5 +1706,53 @@
   "kunaPerfectLabel": "Kuna daje serduszko i gratuluje kompletu.",
   "kunaPerfect1": "Komplet odpowiedzi! Ogromne serduszko dla Ciebie!",
   "kunaPerfect2": "Sto procent! Kuna jest z Ciebie bardzo dumna!",
-  "kunaPerfect3": "Wszystko poprawnie! Wysyłam Ci geograficzne serduszko!"
+  "kunaPerfect3": "Wszystko poprawnie! Wysyłam Ci geograficzne serduszko!",
+  "languageLabel": "Język / Language",
+  "languageName": "{language, select, pl{Polski} en{English} other{Jak w systemie}}",
+  "@languageName": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languageHelp": "Postęp, medale i passa zostają te same. Wpisane nazwy liczą się w obu językach. Rozpoczęta seria zachowuje odpowiedzi w poprzednim języku.",
+  "languageSaveError": "Nie udało się zapisać języka.",
+  "offlineComplete": "Zapisano wszystkie materiały do nauki offline. Cała paczka zajmuje {size} MB.",
+  "@offlineComplete": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "offlineMissing": "Brakuje {count} z {total} plików ({missing} MB). Cała paczka zajmuje {size} MB.",
+  "@offlineMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  }
 }
