@@ -1,6 +1,7 @@
 import 'package:diacritic/diacritic.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import 'catalog.dart';
 
 /// Searchable, keyboard-friendly area list used in the Atlas.
@@ -56,7 +57,7 @@ class _CountryPickerState extends State<CountryPicker> {
           ),
         ),
         trailing: selected
-            ? const Icon(Icons.check_circle, semanticLabel: 'Wybrane')
+            ? Icon(Icons.check_circle, semanticLabel: context.l10n.selected)
             : const Icon(Icons.chevron_right, size: 18),
         onTap: () => widget.onSelected(country.id),
       ),
@@ -79,9 +80,7 @@ class _CountryPickerState extends State<CountryPicker> {
             ),
           ),
           const SizedBox(width: 12),
-          const Flexible(
-            child: Text('Nic nie znaleziono. Zmień wyszukiwaną nazwę.'),
-          ),
+          Flexible(child: Text(context.l10n.searchEmpty)),
         ],
       ),
     ),
@@ -99,12 +98,12 @@ class _CountryPickerState extends State<CountryPicker> {
           textInputAction: TextInputAction.search,
           onChanged: (value) => setState(() => _query = value),
           decoration: InputDecoration(
-            labelText: 'Szukaj na mapie',
+            labelText: context.l10n.searchMap,
             prefixIcon: const Icon(Icons.search),
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: 'Wyczyść wyszukiwanie',
+                    tooltip: context.l10n.clearSearch,
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _query = '');

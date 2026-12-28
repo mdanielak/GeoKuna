@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
+
 enum QuizMascotMood { neutral, happy, sad, thoughtful, encouraging, heart }
 
 class QuizMascotFeedback {
@@ -17,7 +19,8 @@ class QuizMascotFeedback {
 }
 
 /// Chooses supportive feedback from the exact ratio of scored first attempts.
-QuizMascotFeedback quizMascotFeedback({
+QuizMascotFeedback quizMascotFeedback(
+  AppLocalizations l10n, {
   required bool completedAllQuestions,
   required bool choiceOnly,
   required int scoredAttempts,
@@ -27,12 +30,8 @@ QuizMascotFeedback quizMascotFeedback({
   if (!completedAllQuestions) {
     return QuizMascotFeedback(
       mood: QuizMascotMood.neutral,
-      message: _message(seed, const [
-        'Każda wyprawa może poczekać. Kuna trzyma za Ciebie kciuki!',
-        'Zrób spokojnie przerwę. Wrócimy do nauki, kiedy zechcesz.',
-        'Odpocznij chwilę. Czeka nas jeszcze wiele ciekawych miejsc!',
-      ]),
-      accessibilityLabel: 'Kuna odpoczywa.',
+      message: _message(seed, [l10n.kunaRest1, l10n.kunaRest2, l10n.kunaRest3]),
+      accessibilityLabel: l10n.kunaRestLabel,
       assetPath: 'assets/v2/kuna_neutral.webp',
     );
   }
@@ -43,12 +42,12 @@ QuizMascotFeedback quizMascotFeedback({
       correctCount > scoredAttempts) {
     return QuizMascotFeedback(
       mood: QuizMascotMood.happy,
-      message: _message(seed, const [
-        'Dzięki za wspólny trening! Fajnie poznawać świat razem.',
-        'Dzięki za trening! Fajnie poznawać świat razem.',
-        'Świetnie, że ćwiczysz! Wiedza rośnie z każdą wyprawą.',
+      message: _message(seed, [
+        l10n.kunaPractice1,
+        l10n.kunaPractice2,
+        l10n.kunaPractice3,
       ]),
-      accessibilityLabel: 'Kuna jest wesoła.',
+      accessibilityLabel: l10n.kunaPracticeLabel,
       assetPath: 'assets/v2/kuna_happy.webp',
     );
   }
@@ -56,12 +55,8 @@ QuizMascotFeedback quizMascotFeedback({
   if (correctCount * 100 <= scoredAttempts * 30) {
     return QuizMascotFeedback(
       mood: QuizMascotMood.sad,
-      message: _message(seed, const [
-        'Spokojnie, od tego są powtórki. Dasz radę!',
-        'Pomyłki pokazują, co warto powtórzyć. Spróbujemy jeszcze raz!',
-        'Każda wyprawa czegoś uczy. Następnym razem pójdzie łatwiej!',
-      ]),
-      accessibilityLabel: 'Kuna jest lekko zasmucona i wspiera w nauce.',
+      message: _message(seed, [l10n.kunaLow1, l10n.kunaLow2, l10n.kunaLow3]),
+      accessibilityLabel: l10n.kunaLowLabel,
       assetPath: 'assets/v2/kuna_sad.webp',
     );
   }
@@ -69,12 +64,8 @@ QuizMascotFeedback quizMascotFeedback({
   if (correctCount * 100 <= scoredAttempts * 45) {
     return QuizMascotFeedback(
       mood: QuizMascotMood.thoughtful,
-      message: _message(seed, const [
-        'Już wiemy, co warto jeszcze poćwiczyć. Ruszajmy dalej!',
-        'Dobra wyprawa! Kilka powtórek i będzie coraz łatwiej.',
-        'Masz już pierwsze odpowiedzi. Kuna pomoże utrwalić kolejne!',
-      ]),
-      accessibilityLabel: 'Kuna jest zamyślona i zachęca do dalszej nauki.',
+      message: _message(seed, [l10n.kunaFair1, l10n.kunaFair2, l10n.kunaFair3]),
+      accessibilityLabel: l10n.kunaFairLabel,
       assetPath: 'assets/v2/kuna_thinking.webp',
     );
   }
@@ -82,12 +73,12 @@ QuizMascotFeedback quizMascotFeedback({
   if (correctCount * 100 <= scoredAttempts * 60) {
     return QuizMascotFeedback(
       mood: QuizMascotMood.encouraging,
-      message: _message(seed, const [
-        'Coraz lepiej! Utrwalmy to, co już umiesz.',
-        'Świetnie Ci idzie — jeszcze trochę i mapa nie będzie miała tajemnic!',
-        'Brawo! Każda poprawna odpowiedź dodaje Ci geograficznej mocy!',
+      message: _message(seed, [
+        l10n.kunaBetter1,
+        l10n.kunaBetter2,
+        l10n.kunaBetter3,
       ]),
-      accessibilityLabel: 'Kuna zachęcająco mruga i dopinguje.',
+      accessibilityLabel: l10n.kunaBetterLabel,
       assetPath: 'assets/v2/kuna_wink.webp',
     );
   }
@@ -95,24 +86,24 @@ QuizMascotFeedback quizMascotFeedback({
   if (correctCount < scoredAttempts) {
     return QuizMascotFeedback(
       mood: QuizMascotMood.happy,
-      message: _message(seed, const [
-        'Świetna wyprawa! Każda powtórka pomaga pamiętać.',
-        'Brawo! Naprawdę dobrze znasz już ten kawałek świata!',
-        'Ależ przygoda! Tak dobrze wskazujesz drogę na mapie!',
+      message: _message(seed, [
+        l10n.kunaGreat1,
+        l10n.kunaGreat2,
+        l10n.kunaGreat3,
       ]),
-      accessibilityLabel: 'Kuna jest wesoła, zaciska pięść i gratuluje.',
+      accessibilityLabel: l10n.kunaGreatLabel,
       assetPath: 'assets/v2/kuna_determined.webp',
     );
   }
 
   return QuizMascotFeedback(
     mood: QuizMascotMood.heart,
-    message: _message(seed, const [
-      'Komplet odpowiedzi! Ogromne serduszko dla Ciebie!',
-      'Sto procent! Kuna jest z Ciebie bardzo dumna!',
-      'Wszystko poprawnie! Wysyłam Ci geograficzne serduszko!',
+    message: _message(seed, [
+      l10n.kunaPerfect1,
+      l10n.kunaPerfect2,
+      l10n.kunaPerfect3,
     ]),
-    accessibilityLabel: 'Kuna daje serduszko i gratuluje kompletu.',
+    accessibilityLabel: l10n.kunaPerfectLabel,
     assetPath: 'assets/v2/kuna_love.webp',
   );
 }

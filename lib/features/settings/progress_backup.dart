@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../core/database/database.dart';
+import '../../l10n/l10n.dart';
 
 /// What an import restored, for the confirmation message.
 class BackupSummary {
@@ -10,12 +11,26 @@ class BackupSummary {
   final int answers, days;
 }
 
-/// Rejected file: [message] is shown to the user as is.
+enum BackupProblem {
+  notGeoKuna,
+  newerVersion,
+  incomplete,
+  damaged;
+
+  String message(AppLocalizations l10n) => switch (this) {
+    notGeoKuna => l10n.backupNotGeoKuna,
+    newerVersion => l10n.backupNewer,
+    incomplete => l10n.backupIncomplete,
+    damaged => l10n.backupDamaged,
+  };
+}
+
+/// Rejected file: the message of [problem] is shown to the user.
 class BackupException implements Exception {
-  const BackupException(this.message);
-  final String message;
+  const BackupException(this.problem);
+  final BackupProblem problem;
   @override
-  String toString() => message;
+  String toString() => 'BackupException: ${problem.name}';
 }
 
 /// Whole-device progress as one JSON file: sessions, answers, FSRS cards and
@@ -62,7 +77,7 @@ class ProgressBackup {
     try {
       data = jsonDecode(text);
     } on FormatException {
-      throw const BackupException('To nie jest plik kopii GeoKuny.');
+      throw const BackupException(BackupProblem.notGeoKuna);
     }
     if (data case {
       'format': format,
@@ -71,9 +86,7 @@ class ProgressBackup {
       'tables': final Map<String, dynamic> tables,
     }) {
       if (fileVersion > version || schema > db.schemaVersion) {
-        throw const BackupException(
-          'Kopia pochodzi z nowszej wersji aplikacji. Zaktualizuj GeoKunę.',
-        );
+        throw const BackupException(BackupProblem.newerVersion);
       }
       List<T> parse<T>(
         String key,
@@ -83,7 +96,7 @@ class ProgressBackup {
         // A table added in a later schema is simply absent from older copies.
         final list = tables[key] ?? (schema < since ? const <Object?>[] : null);
         if (list is! List) {
-          throw const BackupException('Kopia jest niepełna.');
+          throw const BackupException(BackupProblem.incomplete);
         }
         return [for (final row in list) from(row as Map<String, dynamic>)];
       }
@@ -136,12 +149,10 @@ class ProgressBackup {
       } on BackupException {
         rethrow;
       } catch (_) {
-        throw const BackupException(
-          'Kopia jest uszkodzona. Obecny postęp został bez zmian.',
-        );
+        throw const BackupException(BackupProblem.damaged);
       }
     }
-    throw const BackupException('To nie jest plik kopii GeoKuny.');
+    throw const BackupException(BackupProblem.notGeoKuna);
   }
 
   static String _two(int n) => n.toString().padLeft(2, '0');

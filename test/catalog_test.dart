@@ -3,8 +3,10 @@ import 'package:geokuna/features/atlas/catalog.dart';
 import 'package:drift/native.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/learning/session_repository.dart';
+import 'package:geokuna/l10n/l10n.dart';
 
 void main() {
+  final pl = lookupAppLocalizations(fallbackLocale);
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'expanding the catalog preserves an active session and saved answers',
@@ -53,12 +55,12 @@ void main() {
       expect(catalog.context, isNotEmpty);
       for (final id in ['DEU', 'CZE', 'HUN', 'ITA']) {
         expect(
-          catalog.country(id).locationQuestion,
+          catalog.country(id).locationQuestion(pl),
           'Gdzie leżą ${catalog.country(id).name}?',
         );
       }
       for (final country in catalog.countries.where((c) => !c.plural)) {
-        expect(country.locationQuestion, 'Gdzie leży ${country.name}?');
+        expect(country.locationQuestion(pl), 'Gdzie leży ${country.name}?');
       }
 
       for (final shape in catalog.shapes) {

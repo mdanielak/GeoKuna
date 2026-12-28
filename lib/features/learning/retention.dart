@@ -1,15 +1,16 @@
 import 'package:drift/drift.dart';
 
 import '../../core/database/database.dart';
+import '../../l10n/l10n.dart';
 import 'learning_types.dart';
 
 class Sample {
   const Sample(this.hits, this.total);
   final int hits, total;
 
-  String get label => total == 0
-      ? 'Brak prób'
-      : '${(100 * hits / total).round()}% ($hits z $total)';
+  String label(AppLocalizations l10n) => total == 0
+      ? l10n.retentionNone
+      : l10n.retentionResult((100 * hits / total).round(), hits, total);
 }
 
 class Retention {

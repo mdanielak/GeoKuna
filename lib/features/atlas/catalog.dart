@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../l10n/l10n.dart';
 import 'continent.dart';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
@@ -25,8 +26,8 @@ class Country {
   final bool small;
   final bool plural;
 
-  String get locationQuestion =>
-      'Gdzie ${plural ? 'leżą' : 'leży'} $questionName?';
+  String locationQuestion(AppLocalizations l10n) =>
+      plural ? l10n.whereAre(questionName) : l10n.whereIs(questionName);
 }
 
 class CountryShape {

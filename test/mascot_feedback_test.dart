@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geokuna/features/learning/mascot_feedback.dart';
+import 'package:geokuna/l10n/l10n.dart';
 
 void main() {
+  final pl = lookupAppLocalizations(fallbackLocale);
   QuizMascotFeedback scored(int correct, int total, {String seed = ''}) =>
       quizMascotFeedback(
+        pl,
         completedAllQuestions: true,
         choiceOnly: false,
         scoredAttempts: total,
@@ -66,6 +69,7 @@ void main() {
 
   test('interrupted and A–D-only sessions get no score-based mood', () {
     final partial = quizMascotFeedback(
+      pl,
       completedAllQuestions: false,
       choiceOnly: false,
       scoredAttempts: 1,
@@ -74,6 +78,7 @@ void main() {
     expect(partial.mood, QuizMascotMood.neutral);
     expect(partial.assetPath, 'assets/v2/kuna_neutral.webp');
     final choice = quizMascotFeedback(
+      pl,
       completedAllQuestions: true,
       choiceOnly: true,
       scoredAttempts: 1,

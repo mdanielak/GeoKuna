@@ -2,31 +2,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/database/database.dart';
+import '../../l10n/l10n.dart';
 import '../atlas/continent.dart';
 
 enum MapAppearance {
-  atlas('Nowoczesny atlas'),
-  paper('Papierowy atlas'),
-  relief('Rzeźba terenu');
+  atlas,
+  paper,
+  relief;
 
-  const MapAppearance(this.label);
-  final String label;
+  String label(AppLocalizations l10n) => l10n.mapAppearanceName(name);
+  String description(AppLocalizations l10n) =>
+      l10n.mapAppearanceDescription(name);
 }
 
 enum LearningDifficulty {
-  veryEasy('Bardzo łatwy', 'Bliski kadr mapy · wybór A–D', 'choice'),
-  easy('Łatwy', 'Lekkie przybliżenie mapy · pierwsza litera', 'firstLetter'),
-  normal('Normalny', 'Pełna mapa · samodzielne pisanie', 'write'),
-  auto(
-    'Automatyczny',
-    'Start na normalnym · trudne hasła schodzą niżej',
-    'write',
-  );
+  veryEasy('choice'),
+  easy('firstLetter'),
+  normal('write'),
+  auto('write');
 
-  const LearningDifficulty(this.label, this.description, this.mode);
-  final String label;
-  final String description;
+  const LearningDifficulty(this.mode);
   final String mode;
+
+  String label(AppLocalizations l10n) => l10n.levelName(name);
+  String description(AppLocalizations l10n) => l10n.levelDescription(name);
 
   /// Concrete skill tiers stored on cards and medals (excludes [auto]).
   static const fixed = [veryEasy, easy, normal];
@@ -45,14 +44,15 @@ enum LearningDifficulty {
 /// How much Today asks per round: series length and daily new-card budget
 /// (shared by all continents and levels).
 enum DailyPace {
-  few('Mało', 10, 3),
-  medium('Średnio', 12, 5),
-  many('Dużo', 15, 7);
+  few(10, 3),
+  medium(12, 5),
+  many(15, 7);
 
-  const DailyPace(this.label, this.questions, this.newCards);
-  final String label;
+  const DailyPace(this.questions, this.newCards);
   final int questions;
   final int newCards;
+
+  String label(AppLocalizations l10n) => l10n.paceName(name);
 }
 
 class AppPreferences {

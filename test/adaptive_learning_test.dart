@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/catalog.dart';
 import 'package:geokuna/features/atlas/continent.dart';
+import 'package:geokuna/features/learning/answer_consequences.dart';
 import 'package:geokuna/features/learning/auto_level.dart';
 import 'package:geokuna/features/learning/capitals.dart';
 import 'package:geokuna/features/learning/daily_planner.dart';
@@ -14,10 +15,12 @@ import 'package:geokuna/features/learning/memory.dart';
 import 'package:geokuna/features/learning/session_repository.dart';
 import 'package:geokuna/features/learning/skill.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
+import 'package:geokuna/l10n/l10n.dart';
 
 /// Simulated learners checking the core rule: do not ask about what the user
 /// already knows, focus on mistakes, and still re-check known facts.
 void main() {
+  final pl = lookupAppLocalizations(fallbackLocale);
   TestWidgetsFlutterBinding.ensureInitialized();
   late Catalog catalog;
   late CapitalCatalog capitals;
@@ -330,7 +333,10 @@ void main() {
         s = await repo.advance(s.row.id, s.index);
       }
     }
-    expect(demotedAt?.insight?.autoNotice, 'Następnym razem łatwiej.');
+    expect(
+      autoLevelNoticeText(pl, demotedAt!.insight!.autoNotice!),
+      'Następnym razem łatwiej.',
+    );
     final row = (await AutoLevelStore(db).find(targetItem))!;
     expect(row.level, LearningDifficulty.easy.name);
     expect(row.dueNow, isTrue);
@@ -373,7 +379,7 @@ void main() {
 
     next = await answer(repo, next, correct: true);
     expect(
-      next.insight?.autoNotice,
+      autoLevelNoticeText(pl, next.insight!.autoNotice!),
       'Jeszcze 1 trafienie — wrócisz do poziomu Normalny.',
     );
     next = await repo.advance(next.row.id, next.index);
@@ -402,7 +408,10 @@ void main() {
     }
     expect(day2.isAutoEasierAt(idx), isTrue);
     day2 = await answer(repo, day2, correct: true);
-    expect(day2.insight?.autoNotice, 'Wracasz do poziomu Normalny.');
+    expect(
+      autoLevelNoticeText(pl, day2.insight!.autoNotice!),
+      'Wracasz do poziomu Normalny.',
+    );
     final promoted = (await AutoLevelStore(db).find(targetItem))!;
     expect(promoted.level, LearningDifficulty.normal.name);
     expect(promoted.dueNow, isFalse);

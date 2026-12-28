@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
-import '../atlas/continent.dart';
+import '../../l10n/l10n.dart';
 import '../settings/app_preferences.dart';
 import '../settings/difficulty_sheet.dart';
 import 'flags.dart';
@@ -16,12 +16,13 @@ class FlagsSetupScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final continent = ref.watch(selectedContinentProvider);
     return Scaffold(
       appBar: regionAppBar(
         context,
         continent: continent,
-        title: '${continent.symbolsLabel} ${continent.genitive}',
+        title: l10n.symbolsTitle(continent.name),
       ),
       body: SafeArea(
         top: false,
@@ -68,26 +69,29 @@ class FlagsSetupScreen extends ConsumerWidget {
                                   padding: const EdgeInsets.all(24),
                                   children: [
                                     Text(
-                                      continent == Continent.poland
-                                          ? 'Rozpoznawaj herby województw.'
-                                          : 'Rozpoznawaj flagi ${continent.areaNoun}.',
+                                      l10n.flagsSetupTitle(continent.name),
                                       style: Theme.of(context)
                                           .textTheme
                                           .headlineSmall,
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
-                                      '${flags.facts.length} ${continent == Continent.poland ? 'herbów' : 'flag'} · 10 pytań w rundzie',
+                                      l10n.flagsSetupCount(
+                                        flags.facts.length,
+                                        continent.name,
+                                      ),
                                     ),
                                     const SizedBox(height: 16),
                                     Card.filled(
                                       child: ListTile(
                                         leading: const Icon(Icons.tune),
                                         title: Text(
-                                          'Poziom: ${selectedDifficulty.label}',
+                                          l10n.levelLabel(
+                                            selectedDifficulty.label(l10n),
+                                          ),
                                         ),
                                         subtitle: Text(
-                                          selectedDifficulty.description,
+                                          selectedDifficulty.description(l10n),
                                         ),
                                         trailing: const Icon(Icons.expand_more),
                                         onTap: () => showDifficultySheet(
@@ -96,14 +100,13 @@ class FlagsSetupScreen extends ConsumerWidget {
                                           continent: continent,
                                           current: selectedDifficulty,
                                           activeSession: pending || pendingMap,
-                                          activeNotice: 'Rozpoczęta sesja zachowuje swój poziom; wybór dotyczy innych poziomów i nowych sesji.',
+                                          activeNotice:
+                                              l10n.activeSessionLevelNotice,
                                         ),
                                       ),
                                     ),
                                     const SizedBox(height: 14),
-                                    const Text(
-                                      'Przy wpisywaniu dopuszczamy jedną literówkę. Polskie znaki nie są wymagane.',
-                                    ),
+                                    Text(l10n.flagsSetupTypo),
                                     const SizedBox(height: 16),
                                     FilledButton(
                                       onPressed: () => _start(
@@ -113,23 +116,19 @@ class FlagsSetupScreen extends ConsumerWidget {
                                       ),
                                       child: Text(
                                         pending
-                                            ? 'Wznów: ${continent == Continent.poland ? 'herby' : 'Rozpoznawaj flagi'}'
-                                            : continent == Continent.poland
-                                            ? 'Rozpoznawaj herby'
-                                            : 'Rozpoznawaj flagi',
+                                            ? l10n.flagsResume(continent.name)
+                                            : l10n.flagsStart(continent.name),
                                       ),
                                     ),
                                     const SizedBox(height: 28),
                                     Text(
-                                      '${continent.symbolLabel} na mapie',
+                                      l10n.symbolOnMap(continent.name),
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleLarge,
                                     ),
                                     const SizedBox(height: 8),
-                                    Text(
-                                      'Rozpoznaj ${continent == Continent.poland ? 'herb' : 'flagę'} i wskaż ${continent.areaAccusative} na mapie. Masz trzy próby.',
-                                    ),
+                                    Text(l10n.flagsMapHelp(continent.name)),
                                     const SizedBox(height: 12),
                                     FilledButton.tonalIcon(
                                       onPressed: () => _start(
@@ -140,8 +139,8 @@ class FlagsSetupScreen extends ConsumerWidget {
                                       icon: const Icon(Icons.public),
                                       label: Text(
                                         pendingMap
-                                            ? 'Wznów: Wskaż na mapie'
-                                            : 'Wskaż na mapie',
+                                            ? l10n.flagsMapResume
+                                            : l10n.flagsMapStart,
                                       ),
                                     ),
                                   ],

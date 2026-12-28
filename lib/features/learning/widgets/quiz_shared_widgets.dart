@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
+import '../../../l10n/l10n.dart';
 
 /// Country/flag/capital fact card with the kuna-with-loupe badge.
 class TriviaCard extends StatelessWidget {
@@ -20,7 +21,7 @@ class TriviaCard extends StatelessWidget {
         : 88.0;
     return Semantics(
       container: true,
-      label: 'Czy wiesz, że… $text',
+      label: '${context.l10n.triviaTitle} $text',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -53,7 +54,7 @@ class TriviaCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Czy wiesz, że…',
+                            context.l10n.triviaTitle,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
                                   fontSize: 18,
@@ -225,14 +226,12 @@ class ChoiceOptionList extends StatelessWidget {
 Future<void> showAnswerRulesDialog(BuildContext context) => showDialog<void>(
   context: context,
   builder: (dialogContext) => AlertDialog(
-    title: const Text('Jak sprawdzamy odpowiedzi?'),
-    content: const Text(
-      'Przy wpisywaniu akceptujemy jedną literówkę: zamianę, pominięcie, dodanie litery lub przestawienie dwóch sąsiednich liter. Wielkość liter i znaki diakrytyczne nie wpływają na wynik.',
-    ),
+    title: Text(dialogContext.l10n.answerRulesTitle),
+    content: Text(dialogContext.l10n.answerRules),
     actions: [
       TextButton(
         onPressed: () => Navigator.of(dialogContext).pop(),
-        child: const Text('Rozumiem'),
+        child: Text(dialogContext.l10n.gotIt),
       ),
     ],
   ),
@@ -247,7 +246,9 @@ class AutoEasierChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final label = countryName == null ? 'Łatwiej' : 'Łatwiej: $countryName';
+    final l10n = context.l10n;
+    final name = countryName;
+    final label = name == null ? l10n.easier : l10n.easierFor(name);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(

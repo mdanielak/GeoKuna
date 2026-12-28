@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../l10n/l10n.dart';
 import 'continent.dart';
 
 /// Horizontally scrollable row of area chips shared by Today and Atlas.
@@ -86,7 +87,7 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
             for (final option in Continent.values) ...[
               ChoiceChip(
                 key: _chips[option],
-                label: Text(option.label),
+                label: Text(option.label(context.l10n)),
                 selected: continent == option,
                 showCheckmark: false,
                 materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -100,7 +101,7 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
       ),
     );
     return Semantics(
-      label: 'Wybierz obszar',
+      label: context.l10n.chooseRegion,
       container: true,
       child: !_canScrollLeft && !_canScrollRight
           ? list

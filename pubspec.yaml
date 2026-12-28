@@ -22,6 +22,8 @@ dependencies:
   drift_flutter: ^0.3.1
   uuid: ^4.6.0
   diacritic: ^0.1.6
+  # Version pinned by flutter_localizations; used by the generated texts.
+  intl: any
   fsrs: ^2.0.1
   file_picker: ^13.3.3
 
@@ -35,7 +37,8 @@ dev_dependencies:
   sqlite3: ^3.9.1
 
 flutter:
-
+  # Texts from lib/l10n/*.arb, see l10n.yaml.
+  generate: true
   uses-material-design: true
   assets:
     - assets/content/

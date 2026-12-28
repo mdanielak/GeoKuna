@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/database/database.dart';
+import '../../../l10n/l10n.dart';
 import '../../atlas/catalog.dart';
 import '../answer_feedback.dart';
 import '../country_trivia.dart';
@@ -83,6 +84,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final session = widget.session;
     final attempt = widget.attempt;
     final flag = session.isFlagAt(session.index);
@@ -144,13 +146,14 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                           assetPath: session
                               .flagQuestionAt(session.index)
                               .assetPath,
-                          semanticLabel:
-                              '${ref.watch(selectedContinentProvider).symbolLabel} do rozpoznania',
+                          semanticLabel: l10n.symbolToRecognise(
+                            ref.watch(selectedContinentProvider).name,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        widget.catalog.continent.symbolQuestion,
+                        widget.catalog.continent.symbolQuestion(l10n),
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(fontWeight: FontWeight.w500),
                       ),
@@ -164,7 +167,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                       const SizedBox(height: 4),
                       Text(
                         question!.fact.prompt == defaultPrompt
-                            ? widget.catalog.continent.capitalPrompt
+                            ? widget.catalog.continent.capitalPrompt(l10n)
                             : question.fact.prompt,
                         style: Theme.of(context).textTheme.titleLarge
                             ?.copyWith(fontWeight: FontWeight.w400),
@@ -184,8 +187,8 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                             : question!.fact.name,
                         note: flag ? '' : question!.fact.note,
                         subject: flag
-                            ? widget.catalog.continent.areaSubject
-                            : widget.catalog.continent.capitalSubject,
+                            ? widget.catalog.continent.areaSubject(l10n)
+                            : widget.catalog.continent.capitalSubject(l10n),
                       ),
                     if (attempt != null &&
                         session.isContrastAt(session.index) &&
@@ -223,16 +226,16 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                           : _submit,
                       child: Text(
                         widget.busy
-                            ? 'Zapisuję…'
+                            ? l10n.saving
                             : attempt == null
-                            ? 'Sprawdź odpowiedź'
+                            ? l10n.checkAnswer
                             : session.gaveUpCurrent &&
                                   _practicePick == null &&
                                   !_showHelpSolution
-                            ? 'Pokaż odpowiedź'
+                            ? l10n.showAnswer
                             : session.index == session.countryIds.length - 1
-                            ? 'Zobacz wynik'
-                            : 'Następne pytanie',
+                            ? l10n.seeResult
+                            : l10n.nextQuestion,
                       ),
                     ),
                     if (attempt == null &&
@@ -252,7 +255,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                         onPressed: widget.busy
                             ? null
                             : () => _submit(gaveUp: true),
-                        child: const Text('Nie wiem, pomóż'),
+                        child: Text(l10n.giveUp),
                       ),
                     ],
                   ],
@@ -267,6 +270,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
 
   /// After „Nie wiem, pomóż”: the same question as unscored A–D practice.
   Widget _gaveUpPractice(LearningSession session) {
+    final l10n = context.l10n;
     final flag = session.isFlagAt(session.index);
     final options = flag
         ? session.flagQuestionAt(session.index).options
@@ -276,8 +280,8 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
         : session.capitalQuestionAt(session.index).fact.name;
     final note = flag ? '' : session.capitalQuestionAt(session.index).fact.note;
     final subject = flag
-        ? widget.catalog.continent.areaSubject
-        : widget.catalog.continent.capitalSubject;
+        ? widget.catalog.continent.areaSubject(l10n)
+        : widget.catalog.continent.capitalSubject(l10n);
     final colors = GeoColors.of(context);
     final pick = _practicePick;
     final right = pick == solution;
@@ -294,10 +298,10 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
             subject: subject,
           )
         else ...[
-          const Text('Wybierz poprawną odpowiedź:'),
+          Text(l10n.chooseCorrect),
           const SizedBox(height: 4),
           Text(
-            'To ćwiczenie nie zmienia oceny ani wyniku wyprawy.',
+            l10n.practiceNotScored,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 12),
@@ -336,8 +340,8 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                     Expanded(
                       child: Text(
                         right
-                            ? 'Dobrze! $subject: $solution.'
-                            : 'Poprawna odpowiedź: $solution.',
+                            ? l10n.feedbackCorrect(subject, solution)
+                            : l10n.feedbackSolution(solution),
                         style: TextStyle(
                           color: right
                               ? colors.onCorrectContainer
@@ -378,6 +382,8 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
   }
 
   Widget _capitalInput(LearningSession session) {
+    final l10n = context.l10n;
+    final region = widget.catalog.continent.name;
     final flag = session.isFlagAt(session.index);
     final options = flag
         ? session.flagQuestionAt(session.index).options
@@ -403,10 +409,10 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
       children: [
         Text(
           hint
-              ? 'Pierwsza litera: $firstLetter. Dopisz pozostałe litery.'
+              ? l10n.firstLetterHint(firstLetter)
               : flag
-              ? 'Wpisz całą nazwę ${widget.catalog.continent.areaGenitive}.'
-              : 'Wpisz całą nazwę ${widget.catalog.continent.capitalGenitive}.',
+              ? l10n.typeAreaName(region)
+              : l10n.typeCapitalName(region),
         ),
         const SizedBox(height: 16),
         TextFormField(
@@ -424,10 +430,10 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
             border: const OutlineInputBorder(),
             counterText: '',
             labelText: hint
-                ? 'Pozostałe litery'
+                ? l10n.remainingLetters
                 : flag
-                ? 'Nazwa ${widget.catalog.continent.areaGenitive}'
-                : 'Nazwa ${widget.catalog.continent.capitalGenitive}',
+                ? l10n.areaNameField(region)
+                : l10n.capitalNameField(region),
             prefixIcon: hint
                 ? Padding(
                     padding: const EdgeInsets.all(16),
@@ -441,9 +447,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
           onFieldSubmitted: (_) => _submit(),
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Dopuszczamy jedną literówkę; polskie znaki nie są wymagane.',
-        ),
+        Text(l10n.typoAllowed),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
@@ -453,7 +457,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
               minimumSize: const Size(0, 48),
             ),
             onPressed: () => showAnswerRulesDialog(context),
-            child: const Text('Jak sprawdzamy odpowiedzi?'),
+            child: Text(l10n.answerRulesTitle),
           ),
         ),
       ],
@@ -468,12 +472,12 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
     final partner = session.flagQuestionAt(session.index);
     if (target.isEmpty) return const SizedBox.shrink();
     final original = target.first;
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Semantics(
         container: true,
-        label:
-            'Porównanie flag: ${original.countryName} i ${partner.countryName}',
+        label: l10n.flagComparison(original.countryName, partner.countryName),
         child: Card.filled(
           child: Padding(
             padding: const EdgeInsets.all(12),
@@ -481,7 +485,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Porównaj te flagi',
+                  l10n.compareFlags,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 10),
@@ -519,7 +523,11 @@ class _FlagComparisonItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      FlagFrame(assetPath: assetPath, semanticLabel: 'Flaga $name', height: 72),
+      FlagFrame(
+        assetPath: assetPath,
+        semanticLabel: context.l10n.flagOf(name),
+        height: 72,
+      ),
       const SizedBox(height: 6),
       Text(name, textAlign: TextAlign.center),
     ],

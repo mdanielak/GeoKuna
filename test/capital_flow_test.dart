@@ -17,6 +17,7 @@ import 'package:geokuna/features/learning/flags.dart';
 import 'package:geokuna/features/learning/learning_screen.dart';
 import 'package:geokuna/features/atlas/continent.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
+import 'package:geokuna/l10n/l10n.dart';
 
 /// Opens a one-question capitals series (Poland) at [difficulty].
 Future<
@@ -89,7 +90,7 @@ _openCapitals(WidgetTester tester, CapitalDifficulty difficulty) async {
     expect(find.text('Stolica?'), findsOneWidget);
     expect(
       find.text(
-        'Polska · ${SkillDifficulty.fromDb(difficulty.name).level.label}',
+        'Polska · ${SkillDifficulty.fromDb(difficulty.name).level.label(lookupAppLocalizations(fallbackLocale))}',
       ),
       findsNothing,
     );

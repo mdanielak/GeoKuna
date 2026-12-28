@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../settings/app_preferences.dart';
 import 'auto_level.dart';
 import 'learning_types.dart';
@@ -28,18 +29,32 @@ class AnswerConsequences {
   final bool queuesRetry;
 }
 
-/// Feedback line for the Automatyczny step stored with a review.
-String? autoLevelNotice(String? event, String? levelName) {
+/// An Automatyczny step worth telling the learner, with the level it is about.
+typedef AutoLevelNotice = ({AutoLevelEvent event, LearningDifficulty level});
+
+/// Notice for the Automatyczny step stored with a review, if it has one.
+AutoLevelNotice? autoLevelNotice(String? event, String? levelName) {
   final step = AutoLevelEvent.values.asNameMap()[event];
   if (step == null || levelName == null) return null;
   final level = AutoLevelStore.parseLevel(levelName);
   return switch (step) {
-    AutoLevelEvent.demoted => 'Następnym razem łatwiej.',
-    AutoLevelEvent.promoted => 'Wracasz do poziomu ${level.label}.',
+    AutoLevelEvent.demoted ||
+    AutoLevelEvent.promoted => (event: step, level: level),
     // A hit below normal that did not promote: promotion needs
     // [autoPromoteAfterHits] (2) in a row, so one more is enough.
-    AutoLevelEvent.hit when level != LearningDifficulty.normal =>
-      'Jeszcze 1 trafienie — wrócisz do poziomu ${level.harder.label}.',
+    AutoLevelEvent.hit when level != LearningDifficulty.normal => (
+      event: step,
+      level: level.harder,
+    ),
     AutoLevelEvent.hit || AutoLevelEvent.miss => null,
   };
 }
+
+/// Feedback line for [notice].
+String autoLevelNoticeText(AppLocalizations l10n, AutoLevelNotice notice) =>
+    switch (notice.event) {
+      AutoLevelEvent.demoted => l10n.autoEasierNext,
+      AutoLevelEvent.promoted => l10n.autoBackTo(notice.level.label(l10n)),
+      AutoLevelEvent.hit ||
+      AutoLevelEvent.miss => l10n.autoOneMore(notice.level.label(l10n)),
+    };
