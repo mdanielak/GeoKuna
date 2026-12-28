@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/version.dart';
 import '../../core/database/database.dart' show ProgressStorage;
+import '../../l10n/app_language.dart';
 import '../../l10n/l10n.dart';
 import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
@@ -133,6 +134,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _setPace(DailyPace value) =>
       _savePreference((p) => p.setPace(value), context.l10n.paceSaveError);
 
+  Future<void> _setLanguage(LanguageChoice value) => _savePreference(
+    (p) => p.setLanguage(value),
+    context.l10n.languageSaveError,
+  );
+
   Future<void> _setDifficulty(Continent continent, LearningDifficulty value) =>
       _savePreference(
         (p) => p.setDifficulty(continent, value),
@@ -209,6 +215,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
               children: [
+                if (preferences.value case final value?) ...[
+                  // Room for the label on the border of the field.
+                  const SizedBox(height: 8),
+                  _LanguagePreference(
+                    value: value.language,
+                    enabled: !_busy,
+                    onChanged: _setLanguage,
+                  ),
+                  const SizedBox(height: 24),
+                ],
                 Text(
                   l10n.mapLookTitle,
                   style: Theme.of(context).textTheme.titleLarge,
@@ -522,6 +538,46 @@ class _AppearanceCard extends StatelessWidget {
         activeColor: scheme.primary,
         controlAffinity: ListTileControlAffinity.trailing,
       ),
+    );
+  }
+}
+
+/// First on the screen and named in both languages, so that it can be found
+/// in the wrong one.
+class _LanguagePreference extends StatelessWidget {
+  const _LanguagePreference({
+    required this.value,
+    required this.enabled,
+    required this.onChanged,
+  });
+  final LanguageChoice value;
+  final bool enabled;
+  final ValueChanged<LanguageChoice> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return DropdownButtonFormField<LanguageChoice>(
+      key: ValueKey(value),
+      initialValue: value,
+      decoration: InputDecoration(
+        labelText: l10n.languageLabel,
+        helperText: l10n.languageHelp,
+        helperMaxLines: 8,
+      ),
+      isExpanded: true,
+      items: [
+        for (final choice in LanguageChoice.values)
+          DropdownMenuItem(
+            value: choice,
+            child: Text(l10n.languageName(choice.name)),
+          ),
+      ],
+      onChanged: enabled
+          ? (choice) {
+              if (choice != null && choice != value) onChanged(choice);
+            }
+          : null,
     );
   }
 }

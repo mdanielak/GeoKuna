@@ -41,7 +41,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Ustawienia'), findsOneWidget);
-    expect(find.text('Rzeźba terenu'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Rzeźba terenu'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(tester.takeException(), isNull);
 
     await tester.ensureVisible(find.text('Nowoczesny atlas'));

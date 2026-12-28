@@ -303,7 +303,8 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
         : countryTriviaProvider;
     final upcoming = [
       for (final id in session.countryIds.skip(session.index + 1))
-        if (catalog.countries.any((c) => c.id == id)) catalog.country(id).name,
+        if (catalog.countries.any((c) => c.id == id))
+          ...catalog.country(id).mentions,
     ];
     return ref
         .watch(provider)

@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#FAF8F0",
   "theme_color": "#335C45",
-  "description": "Kuna wie, gdzie! Nauka geografii przez mapę i quizy.",
+  "description": "Nauka geografii przez mapę i quizy. Learn geography with maps and quizzes.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

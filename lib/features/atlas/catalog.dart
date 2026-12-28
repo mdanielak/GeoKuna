@@ -1,8 +1,11 @@
 import 'dart:convert';
 
+import '../../l10n/app_language.dart';
 import '../../l10n/l10n.dart';
 import 'continent.dart';
+import 'english_names.dart';
 
+import 'package:diacritic/diacritic.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart' show LatLngBounds;
@@ -16,6 +19,7 @@ class Country {
     this.small, {
     required this.plural,
     String? questionName,
+    this._mentions,
   }) : questionName = questionName ?? name;
   final String id;
   final String name;
@@ -25,6 +29,10 @@ class Country {
   final LatLng center;
   final bool small;
   final bool plural;
+  final List<String>? _mentions;
+
+  /// What gives this area away in a fact, see `CountryTriviaCatalog.pick`.
+  List<String> get mentions => _mentions ?? [name];
 
   String locationQuestion(AppLocalizations l10n) =>
       plural ? l10n.whereAre(questionName) : l10n.whereIs(questionName);
@@ -43,6 +51,52 @@ class InsetFrame {
   final LatLngBounds bounds;
 }
 
+/// Areas of a `countries.json` with their names in [language], in the
+/// alphabetical order of the pack or of the English names.
+Future<List<Country>> _loadCountries(
+  Map<String, dynamic> content,
+  Continent continent,
+  AppLanguage language,
+) async {
+  final english = language == AppLanguage.en
+      ? await EnglishArea.load(continent)
+      : null;
+  final countries = (content['countries'] as List).map((raw) {
+    final c = raw as Map<String, dynamic>;
+    final id = c['id'] as String;
+    final center = LatLng(
+      (c['latitude'] as num).toDouble(),
+      (c['longitude'] as num).toDouble(),
+    );
+    if (english == null) {
+      return Country(
+        id,
+        c['name'] as String,
+        center,
+        c['small'] as bool,
+        plural: c['plural'] as bool,
+        questionName: c['question_name'] as String?,
+      );
+    }
+    final area = english[id]!;
+    return Country(
+      id,
+      area.name,
+      center,
+      c['small'] as bool,
+      plural: area.plural,
+      questionName: area.questionName,
+      mentions: area.mentions,
+    );
+  }).toList();
+  if (english != null) {
+    countries.sort(
+      (a, b) => removeDiacritics(a.name).compareTo(removeDiacritics(b.name)),
+    );
+  }
+  return countries;
+}
+
 /// Lightweight area metadata shared by [Catalog] and [CatalogMeta].
 abstract interface class AreaCatalog {
   Continent get continent;
@@ -59,7 +113,7 @@ class CatalogMeta implements AreaCatalog {
     this.version = 'custom',
   });
 
-  static final _cache = <Continent, Future<CatalogMeta>>{};
+  static final _cache = <(Continent, AppLanguage), Future<CatalogMeta>>{};
 
   @visibleForTesting
   static void clearCache() => _cache.clear();
@@ -74,27 +128,19 @@ class CatalogMeta implements AreaCatalog {
   @override
   Country country(String id) => countries.firstWhere((c) => c.id == id);
 
-  static Future<CatalogMeta> load({Continent continent = Continent.europe}) =>
-      _cache[continent] ??= _loadUncached(continent);
+  static Future<CatalogMeta> load({
+    Continent continent = Continent.europe,
+    AppLanguage language = AppLanguage.pl,
+  }) => _cache[(continent, language)] ??= _loadUncached(continent, language);
 
-  static Future<CatalogMeta> _loadUncached(Continent continent) async {
+  static Future<CatalogMeta> _loadUncached(
+    Continent continent,
+    AppLanguage language,
+  ) async {
     final content = jsonDecode(
       await rootBundle.loadString(continent.contentPath('countries.json')),
     ) as Map<String, dynamic>;
-    final countries = (content['countries'] as List).map((raw) {
-      final c = raw as Map<String, dynamic>;
-      return Country(
-        c['id'] as String,
-        c['name'] as String,
-        LatLng(
-          (c['latitude'] as num).toDouble(),
-          (c['longitude'] as num).toDouble(),
-        ),
-        c['small'] as bool,
-        plural: c['plural'] as bool,
-        questionName: c['question_name'] as String?,
-      );
-    }).toList();
+    final countries = await _loadCountries(content, continent, language);
     return CatalogMeta(
       List.unmodifiable(countries),
       continent: continent,
@@ -134,27 +180,17 @@ class Catalog implements AreaCatalog {
   @override
   Country country(String id) => countries.firstWhere((c) => c.id == id);
 
-  static Future<Catalog> load({Continent continent = Continent.europe}) async {
+  static Future<Catalog> load({
+    Continent continent = Continent.europe,
+    AppLanguage language = AppLanguage.pl,
+  }) async {
     final content = jsonDecode(
       await rootBundle.loadString(continent.contentPath('countries.json')),
     ) as Map<String, dynamic>;
     final geometry = jsonDecode(
       await rootBundle.loadString('assets/maps/${continent.name}.geojson'),
     ) as Map<String, dynamic>;
-    final countries = (content['countries'] as List).map((raw) {
-      final c = raw as Map<String, dynamic>;
-      return Country(
-        c['id'] as String,
-        c['name'] as String,
-        LatLng(
-          (c['latitude'] as num).toDouble(),
-          (c['longitude'] as num).toDouble(),
-        ),
-        c['small'] as bool,
-        plural: c['plural'] as bool,
-        questionName: c['question_name'] as String?,
-      );
-    }).toList();
+    final countries = await _loadCountries(content, continent, language);
     final shapes = <CountryShape>[];
     for (final feature in geometry['features'] as List) {
       for (final polygon in feature['geometry']['coordinates'] as List) {

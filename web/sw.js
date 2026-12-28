@@ -217,11 +217,11 @@ async function materials(port, download) {
     await Promise.all(Array.from({ length: 6 }, worker));
     pending = await missing();
   }
-  const mb = list => (list.reduce((sum, f) => sum + f.size, 0) / 1e6).toFixed(1).replace('.', ',');
-  const status = pending.length
-    ? 'Brakuje ' + pending.length + ' z ' + files.length + ' plików (' + mb(pending) + ' MB).'
-    : 'Zapisano wszystkie materiały do nauki offline.';
-  port.postMessage({ status: status + ' Cała paczka zajmuje ' + mb(files) + ' MB.' });
+  // The app turns the numbers into a sentence in its language.
+  const bytes = list => list.reduce((sum, f) => sum + f.size, 0);
+  port.postMessage({ status: JSON.stringify({
+    missing: pending.length, total: files.length, missingSize: bytes(pending), size: bytes(files)
+  }) });
 }
 self.addEventListener('message', event => {
   const port = event.ports[0];

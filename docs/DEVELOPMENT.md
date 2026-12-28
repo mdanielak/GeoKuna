@@ -19,7 +19,7 @@ wersja Web/PWA ma w `web/index.html` bezciasteczkowy skrypt GoatCounter
 (`brodacz.goatcounter.com`, ignoruje `localhost` i jest pomijany przez `web/sw.js`);
 Android pozostaje całkowicie bez uprawnienia `INTERNET`.
 
-Teksty widoczne dla użytkownika są w `lib/l10n/app_pl.arb`, w kodzie `context.l10n.klucz`.
+Teksty widoczne dla użytkownika są w `lib/l10n/app_pl.arb` i `app_en.arb` (zmieniaj oba), w kodzie `context.l10n.klucz`.
 Po zmianie ARB: `flutter pub get` (albo `flutter gen-l10n`). Komunikaty wyjątków dla programisty zostają w kodzie.
 
 Po zmianie tabel: `dart run build_runner build` (wynik `database.g.dart` jest w repo).
@@ -32,7 +32,7 @@ Pillow; `--check` sprawdza rozmiary).
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test
-for s in map capitals capitals_en names_en flags africa asia relief trivia context; do
+for s in map capitals names_en flags africa asia relief trivia context; do
   python3 tools/data_pipeline/build_$s.py --check
 done
 for r in north_america south_america oceania; do

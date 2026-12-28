@@ -6,7 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'providers.dart';
 import 'theme.dart';
 import '../features/settings/app_preferences.dart';
+import '../l10n/app_language.dart';
 import '../l10n/l10n.dart';
+import 'page_language_stub.dart'
+    if (dart.library.js_interop) 'page_language_web.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/home/atlas_screen.dart';
@@ -161,6 +164,10 @@ class _GeoKunaAppState extends ConsumerState<GeoKunaApp>
   }
 
   @override
+  void didChangeLocales(List<Locale>? locales) =>
+      ref.invalidate(deviceLanguageProvider);
+
+  @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _router.dispose();
@@ -168,21 +175,26 @@ class _GeoKunaAppState extends ConsumerState<GeoKunaApp>
   }
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: GeoTheme.systemOverlayStyle,
-    child: MaterialApp.router(
-      title: 'GeoKuna',
-      debugShowCheckedModeBanner: false,
-      locale: const Locale('pl'),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      theme: GeoTheme.light(),
-      routerConfig: _router,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final device = ref.watch(deviceLanguageProvider);
+    final language = ref.watch(languageProvider).value ?? device;
+    setPageLanguage(language.name);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: GeoTheme.systemOverlayStyle,
+      child: MaterialApp.router(
+        title: 'GeoKuna',
+        debugShowCheckedModeBanner: false,
+        locale: language.locale,
+        supportedLocales: [for (final l in AppLanguage.values) l.locale],
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        theme: GeoTheme.light(),
+        routerConfig: _router,
+      ),
+    );
+  }
 }
 
 /// Bottom navigation for the three top-level places; Back returns to Today.

@@ -9,7 +9,7 @@ z lokalną geometrią GeoJSON — bez kafelków i bez backendu.
 | Katalog | Odpowiedzialność |
 |---|---|
 | `app/` | motyw, tokeny i wspólny nagłówek regionalny (`theme.dart`: `GeoTheme`, `GeoColors`, `regionAppBar`), routing (`app.dart`), providery (`providers.dart`) |
-| `l10n/` | teksty aplikacji: `app_pl.arb` (szablon), `context.l10n` (`l10n.dart`); `app_localizations*.dart` generuje `flutter pub get` i nie ma ich w repo |
+| `l10n/` | teksty aplikacji: `app_pl.arb` (szablon) i `app_en.arb`, `context.l10n` (`l10n.dart`), `AppLanguage`; wybór daje `languageProvider`, który przeładowuje też nazwy i ciekawostki; `app_localizations*.dart` generuje `flutter pub get` i nie ma ich w repo |
 | `core/database/` | schemat Drift, migracje; `database.g.dart` jest w repo |
 | `features/atlas/` | katalogi (`Catalog` i lekkie `CatalogMeta` bez GeoJSON) oraz parser GeoJSON (`catalog.dart`), `Continent`, `ContinentChips`, `CountryMap`, granice regionów (`region_bounds.dart`), style map, `QuizMapFrame` (kadr łatwych poziomów) |
 | `features/learning/` | sesje i zapis (`session_repository.dart`), model sesji z cache'owanym `questionData` (`learning_session.dart`), typy domenowe (`learning_types.dart`), umiejętność i jej klucze (`skill.dart`), poziom automatyczny per hasło (`auto_level.dart`), skutki ocenionej odpowiedzi — origin, krok poziomu, powtórka (`answer_consequences.dart`), plan Dziś z parami (`daily_planner.dart`), logika ekranu quizu (`quiz_controller.dart`), adapter FSRS (`memory.dart`), stolice, flagi, ocena tekstu, medale (`achievements.dart`), passa i nagrody za passę (`streaks.dart`), reset, reakcje kuny, ciekawostki, ekran quizu i wydzielone widoki (`widgets/`) |

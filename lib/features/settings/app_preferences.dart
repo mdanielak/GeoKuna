@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/database/database.dart';
+import '../../l10n/app_language.dart';
 import '../../l10n/l10n.dart';
 import '../atlas/continent.dart';
 
@@ -59,10 +60,12 @@ class AppPreferences {
   AppPreferences({
     this.appearance = MapAppearance.relief,
     this.pace = DailyPace.medium,
+    this.language = LanguageChoice.system,
     Map<Continent, LearningDifficulty> difficulties = const {},
   }) : difficulties = Map.unmodifiable(difficulties);
   final MapAppearance appearance;
   final DailyPace pace;
+  final LanguageChoice language;
   final Map<Continent, LearningDifficulty> difficulties;
   LearningDifficulty difficultyFor(Continent continent) =>
       difficulties[continent] ?? LearningDifficulty.auto;
@@ -71,6 +74,22 @@ class AppPreferences {
 class AppPreferencesStore {
   const AppPreferencesStore(this.db);
   final AppDatabase db;
+
+  static const _languageKey = 'language';
+
+  /// Decides the language once. GeoKuna was Polish only, so progress (also
+  /// from an older backup) without a language keeps Polish; a new learner
+  /// follows the phone.
+  Future<void> initLanguage() async {
+    final saved = await (db.select(
+      db.appPreferenceEntries,
+    )..where((e) => e.key.equals(_languageKey))).getSingleOrNull();
+    if (saved != null) return;
+    final started = await (db.select(db.sessions)..limit(1)).get();
+    await setLanguage(
+      started.isEmpty ? LanguageChoice.system : LanguageChoice.pl,
+    );
+  }
 
   Future<AppPreferences> load() async {
     final entries = {
@@ -88,6 +107,11 @@ class AppPreferencesStore {
               .where((v) => v.name == entries['daily_pace'])
               .firstOrNull ??
           DailyPace.medium,
+      language:
+          LanguageChoice.values
+              .where((v) => v.name == entries[_languageKey])
+              .firstOrNull ??
+          LanguageChoice.system,
       difficulties: {
         for (final continent in Continent.values)
           continent:
@@ -109,6 +133,8 @@ class AppPreferencesStore {
   Future<void> setAppearance(MapAppearance appearance) =>
       _write('map_appearance', appearance.name);
   Future<void> setPace(DailyPace pace) => _write('daily_pace', pace.name);
+  Future<void> setLanguage(LanguageChoice language) =>
+      _write(_languageKey, language.name);
   Future<void> setDifficulty(
     Continent continent,
     LearningDifficulty difficulty,
@@ -120,9 +146,10 @@ class AppPreferencesController extends AsyncNotifier<AppPreferences> {
   late AppPreferencesStore _store;
 
   @override
-  Future<AppPreferences> build() {
-    _store = AppPreferencesStore(ref.watch(databaseProvider));
-    return _store.load();
+  Future<AppPreferences> build() async {
+    final store = _store = AppPreferencesStore(ref.watch(databaseProvider));
+    await store.initLanguage();
+    return store.load();
   }
 
   Future<void> _save(Future<void> Function() action) {
@@ -139,6 +166,8 @@ class AppPreferencesController extends AsyncNotifier<AppPreferences> {
   Future<void> setAppearance(MapAppearance appearance) =>
       _save(() => _store.setAppearance(appearance));
   Future<void> setPace(DailyPace pace) => _save(() => _store.setPace(pace));
+  Future<void> setLanguage(LanguageChoice language) =>
+      _save(() => _store.setLanguage(language));
   Future<void> setDifficulty(
     Continent continent,
     LearningDifficulty difficulty,
