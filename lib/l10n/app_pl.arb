@@ -755,6 +755,7 @@
   "selected": "Wybrane",
   "searchEmpty": "Nic nie znaleziono. Zmień wyszukiwaną nazwę.",
   "mapLabel": "Mapa",
+  "otherScale": "inna skala",
   "mapHint": "Strzałki przesuwają mapę, plus i minus zmieniają powiększenie, zero przywraca widok. Tab przenosi fokus między obszarami, Z przybliża obszar, a Enter zatwierdza.",
   "panNorth": "Przesuń na północ",
   "panSouth": "Przesuń na południe",

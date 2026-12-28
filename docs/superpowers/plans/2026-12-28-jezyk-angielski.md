@@ -15,8 +15,8 @@ mapy tekstów: ma gotowe liczebniki i formy oraz sprawdza brakujące klucze.
 ## Etapy
 
 - [x] **1. Teksty:** napisy z `lib/` w `lib/l10n/app_pl.arb`; na ekranie bez zmian.
-- [ ] **2. Dane:** angielskie nazwy państw, województw, stanów i stolic (Natural Earth), noty
-  i pytania stolic, podpisy wstawek mapy; ciekawostki EN z `docs/` do paczek z kontrolą, że każde
-  `id` ma obie wersje. Skrócenie długich ciekawostek najlepiej zrobić przedtem.
-- [ ] **3. Angielski:** `app_en.arb`, przełącznik, komunikaty `web/sw.js`, `web/index.html`
+- [x] **2. Dane:** angielskie nazwy państw, województw, stanów i stolic (Natural Earth), noty
+  i pytania stolic, podpisy wstawek mapy (nazwa obszaru + `otherScale`); ciekawostki EN w `*_trivia_en.json`
+  z kontrolą, że każde `id` ma obie wersje.
+- [ ] **3. Angielski:** `app_en.arb`, przełącznik, wczytywanie danych w wybranym języku, komunikaty `web/sw.js`, `web/index.html`
   i manifest, testy obu języków, zrzuty `/shots` (320×640, tekst 200%) i lektura native speakera.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""English names of all areas and their capitals, for the PL/EN switch.
+"""English names, capitals and capital notes of all areas, for the PL/EN switch.
 
 Usage: build_names_en.py (--check | --build --src DIR)
 DIR holds three pinned Natural Earth 5.1.2 files, the same ones as in
@@ -81,6 +81,50 @@ CAPITALS = {
     'PL-08': (None, 'Gorzów Wielkopolski', []),
 }
 
+# English questions and notes for the capitals that need more than "Capital?".
+# Disputed cases stay as neutral as the Polish ones.
+PROMPTS = {
+    'NLD': 'What is the constitutional capital of this country?',
+    'CHE': 'Which city is the seat of the federal authorities?',
+    'BEN': 'What is the official capital of Benin?',
+    'BDI': 'What is the capital of Burundi?',
+    'SWZ': 'Where is the seat of the administration?',
+    'GNQ': 'What is the capital of Equatorial Guinea?',
+    'ZAF': 'Where is the seat of the executive?',
+    'CIV': 'What is the official capital of Ivory Coast?',
+    'IDN': 'What is the capital of Indonesia?',
+    'ISR': "Where is the seat of Israel's authorities?",
+    'YEM': 'What is the constitutional capital of Yemen?',
+    'PSX': 'Where is the temporary seat of the Palestinian authorities?',
+    'TWN': "Where is the seat of Taiwan's authorities?",
+    'LKA': 'What is the official capital of Sri Lanka?',
+}
+NOTES = {
+    'NLD': 'The capital is Amsterdam. The Hague is the seat of the government and parliament.',
+    'CHE': 'Bern serves as the capital of Switzerland; officially it is called the federal city.',
+    'BEN': 'Porto-Novo is the capital; the government offices are in Cotonou.',
+    'BDI': 'The capital is Gitega; Bujumbura remains the main economic centre.',
+    'SWZ': 'Mbabane is the seat of the administration; Lobamba is the seat of the king and parliament.',
+    'GNQ': 'The capital has been Ciudad de la Paz since January 2026; before that it was Malabo.',
+    'ZAF': 'Pretoria is the seat of the executive; parliament sits in Cape Town, and the Supreme Court '
+           'of Appeal in Bloemfontein.',
+    'CIV': 'Yamoussoukro is the capital; the seat of government is in Abidjan.',
+    'IDN': "Jakarta remains the capital according to the updated list of Poland's geographical names "
+           'commission (KSNG); the move to Nusantara is under way.',
+    'ISR': 'Israel designates Jerusalem as its capital. The status of Jerusalem remains disputed; the UN '
+           "does not recognise it as Israel's capital.",
+    'YEM': 'Sanaa is the constitutional capital. The current political situation and the seat of the '
+           'authorities remain complex.',
+    'PSX': 'Ramallah is the temporary seat of the Palestinian authorities; the final status of the '
+           'territory and of Jerusalem is disputed.',
+    'TWN': 'Taiwan is an area with a special international status; including it in the quiz does not '
+           'settle that status.',
+    'LKA': 'Sri Jayawardenepura Kotte is the capital; the seat of government is in Colombo.',
+}
+# Polish regions with two seats: the voivode's city, then the assembly's.
+SPLIT_SEAT = ('Two cities share the authorities of this region: the governor (voivode) sits in {}, '
+              'the regional assembly in {}. Both answers are correct.')
+
 
 def pack(area, name):
     return json.loads((CONTENT / AREAS[area] / f'{name}.json').read_text(encoding='utf-8'))[name]
@@ -156,12 +200,15 @@ def build(src):
                 # Both seats of a split region stay correct.
                 seat_aliases = capitals[area_id]['aliases']
             entry = {'name': name, 'aliases': aliases, 'question_name': question,
-                     'plural': area_id in PLURAL, 'capital': seat, 'capital_aliases': seat_aliases}
+                     'plural': area_id in PLURAL, 'capital': seat, 'capital_aliases': seat_aliases,
+                     'capital_prompt': PROMPTS.get(area_id), 'capital_note': NOTES.get(area_id)}
+            if area == 'poland' and 'note' in capitals[area_id]:
+                entry['capital_note'] = SPLIT_SEAT.format(seat, seat_aliases[0])
             areas[area][area_id] = {k: v for k, v in entry.items() if v}
     used = {i for by_id in areas.values() for i in by_id}
-    for table in (NAMES, ALIASES, ARTICLE, PLURAL, STATE_QUESTION, CAPITALS):
+    for table in (NAMES, ALIASES, ARTICLE, PLURAL, STATE_QUESTION, CAPITALS, PROMPTS, NOTES):
         assert set(table) <= used, set(table) - used
-    lines = [f'  "version": "names-en-0.1.0",\n  "license": "Public domain",\n  "sources": '
+    lines = [f'  "version": "names-en-0.2.0",\n  "license": "Public domain",\n  "sources": '
              + json.dumps([{'url': BASE + n, 'sha256': d} for n, d in SOURCES.values()])]
     body = ',\n'.join(f'    {json.dumps(area)}: {{\n' + ',\n'.join(
         f'      {json.dumps(i)}: {json.dumps(e, ensure_ascii=False)}' for i, e in by_id.items()) + '\n    }'
@@ -196,6 +243,9 @@ def check():
                {i: [c['name'], *c['aliases']] for i, c in capitals.items()})
         for area_id, entry in by_id.items():
             assert entry['name'] in entry.get('question_name', entry['name']), (area, area_id)
+            for key in ('prompt', 'note'):
+                assert (key in capitals[area_id]) == (f'capital_{key}' in entry), (area_id, key)
+            assert not entry.get('capital_prompt') or entry['capital_prompt'].endswith('?'), area_id
             assert seen.setdefault(area_id, entry) == entry, area_id  # Cyprus, Turkey, Russia
     names = data['areas']
     assert names['europe']['POL'] == {'name': 'Poland', 'capital': 'Warsaw'}
