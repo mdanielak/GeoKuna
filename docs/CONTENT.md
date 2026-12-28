@@ -154,7 +154,7 @@ w skrypcie obok zastępowanej wartości:
 - nazwy codzienne zamiast urzędowych: China, United States, Micronesia, a także Czechia
   („Czech Republic” też się liczy);
 - **województwa** — polska nazwa („Mazowieckie Voivodeship”), tak jak w angielskich ciekawostkach;
-  „Masovian” to też poprawna odpowiedź;
+  zaliczają się też „Mazowieckie”, „Masovian” i „Masovian Voivodeship”, tak samo w pozostałych;
 - stolice nieaktualne lub inne w Natural Earth: Astana, Gitega, Ciudad de la Paz, Ngerulmud;
 - **Wyspy Marshalla** — Majuro (Delap się liczy), bo tak mówią angielskie ciekawostki;
   **Kiribati** i **Tuvalu** — Bairiki i Vaiaku jak po polsku, liczą się też Tarawa i Funafuti.

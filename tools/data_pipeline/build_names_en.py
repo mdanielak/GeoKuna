@@ -138,9 +138,8 @@ def build(src):
                 source = polish[norm(item['name']).replace('ł', 'l')]
                 name = '-'.join(part[0].upper() + part[1:] for part in item['name'].split('-'))
                 question = f'{name} Voivodeship'
-                short = source['name_en'].removesuffix(' Voivodeship')
-                aliases = [n for n in dict.fromkeys([question, short, source['name'], source['name_en']])
-                           if norm(n) != norm(name)]
+                forms = dict.fromkeys([name, source['name_en'].removesuffix(' Voivodeship'), source['name']])
+                aliases = [n for form in forms for n in (form, f'{form} Voivodeship') if n != name]
             elif area == 'usa':
                 name = states[area_id]['name_en']
                 state = states[area_id]['name']
@@ -200,7 +199,10 @@ def check():
             assert seen.setdefault(area_id, entry) == entry, area_id  # Cyprus, Turkey, Russia
     names = data['areas']
     assert names['europe']['POL'] == {'name': 'Poland', 'capital': 'Warsaw'}
-    assert names['poland']['PL-14']['question_name'] == 'Mazowieckie Voivodeship'
+    for entry in names['poland'].values():  # every form counts, with and without „Voivodeship”
+        answers = {entry['name'], *entry['aliases']}
+        assert {f"{n.removesuffix(' Voivodeship')} Voivodeship" for n in answers} <= answers, entry
+    assert {'Mazowieckie Voivodeship', 'Masovian', 'Masovian Voivodeship'} <= set(names['poland']['PL-14']['aliases'])
     assert names['usa']['US-CA'] == {'name': 'California', 'capital': 'Sacramento'}
     print(f"OK: {sum(map(len, names.values()))} English area and capital names, provenance")
 
