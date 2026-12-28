@@ -64,6 +64,9 @@ git push origin main
 
 ## 5. Build i wdrożenie Web PWA na `gh-pages`
 
+Zwykła droga: Actions → „Release web” (`.github/workflows/release.yml`) na `main` — robi kroki 2 i 5.
+Uruchamiaj je tylko na polecenie użytkownika. Poniżej wersja ręczna, bez GitHuba.
+
 Zbuduj paczkę produkcyjną z `main` (`--web-content-hash` jest obowiązkowe przeciw staremu cache'owi PWA, zwłaszcza na iOS):
 
 ```bash

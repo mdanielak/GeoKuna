@@ -21,4 +21,4 @@ mapy tekstów: ma gotowe liczebniki i formy oraz sprawdza brakujące klucze.
 - [x] **3. Angielski:** `app_en.arb`, przełącznik, nazwy i ciekawostki w wybranym języku, odpowiedzi
   w obu, komunikaty offline (`web/sw.js` wysyła liczby, zdanie układa aplikacja), testy obu języków,
   zrzuty (390×844 oraz 320×640 z tekstem 200%).
-- [ ] **4. Przed wydaniem:** lektura native speakera i próba na telefonie.
+- [ ] **4. Po wydaniu 0.11.0:** lektura native speakera i próba na telefonie.

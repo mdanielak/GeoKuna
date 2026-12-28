@@ -1,6 +1,13 @@
 # Stan i plan
 
-## Stan — 2026-12-25 (wersja 0.10.1, kompilacja 12)
+## Stan — 2026-12-28 (wersja 0.11.0, kompilacja 13)
+
+- **Język angielski**: wybór w Ustawieniach, nazwy i ciekawostki w wybranym języku,
+  wpisane odpowiedzi liczą się po polsku i po angielsku. Dotychczasowi użytkownicy zostają przy polskim.
+- 293 krótsze ciekawostki (do 150 znaków); Majuro, Tarawa i Funafuti są zaliczane.
+- Wydanie na GitHub Pages z GitHub Actions („Release web”).
+
+## Wersja 0.10.1 — 2026-12-25
 
 - Po błędnym wskazaniu na mapie panel wymienia wybory i poprawną odpowiedź
   (także po trafieniu za 2. lub 3. razem), a mapa kadruje i podpisuje te obszary.
@@ -96,7 +103,7 @@ nie dowodzi retencji w miesiącach.
    przejrzane 2026-12-23 ([lista PL/EN](CIEKAWOSTKI-PL-EN.md)). Dalej: sprawdzenie
    na urządzeniu, jak czyta się karta ciekawostki — zasady w
    [CONTENT.md](CONTENT.md#jaka-ma-być-ciekawostka-zasady-redakcyjne).
-6. **Wybór języka PL/EN**: gotowy; przed wydaniem lektura native speakera i próba na telefonie; plan:
+6. **Wybór języka PL/EN**: wydany w 0.11.0; zostały lektura native speakera i próba na telefonie; plan:
    [2026-12-28-jezyk-angielski.md](superpowers/plans/2026-12-28-jezyk-angielski.md).
 7. **Obserwacja powtórek w praktyce** przez kilka dni, zanim zmienimy budżet nowości
    lub parametry FSRS.

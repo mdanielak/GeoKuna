@@ -48,6 +48,10 @@ flutter build web --no-web-resources-cdn   # przy wydaniu
 
 ### Wdrożenie na GitHub Pages
 
+Podbij wersję na `main` i uruchom Actions → „Release web” (`.github/workflows/release.yml`):
+testy, walidatory, budowa, kontrola paczki i commit na `gh-pages`. Bez nowszego numeru
+kompilacji niż na stronie wydanie się zatrzyma. Ręcznie, bez GitHuba:
+
 ```bash
 flutter build web --release --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
 ```
