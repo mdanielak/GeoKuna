@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../l10n/l10n.dart';
 import '../atlas/continent.dart';
 import '../learning/achievements.dart';
 import '../learning/learning_progress.dart';
@@ -30,20 +31,22 @@ class KnowledgeSummary {
       entries.isEmpty ? 0 : (ready * 100 / entries.length).floor();
 }
 
-String _topicLabel(String topic, Continent area) => switch (topic) {
-  'map' => 'Lokalizacja na mapie',
-  'capitals' => area.capitalsLabel,
-  'flags' => '${area.symbolsLabel} · nazwy',
-  'flagMap' => '${area.symbolLabel} na mapie',
-  _ => topic,
-};
+String _topicLabel(AppLocalizations l10n, String topic, Continent area) =>
+    switch (topic) {
+      'map' => l10n.topicMap,
+      'capitals' => area.capitalsLabel(l10n),
+      'flags' => l10n.symbolNames(area.name),
+      'flagMap' => l10n.symbolOnMap(area.name),
+      _ => topic,
+    };
 
-String _medalLabel(int medal) => switch (medal) {
-  1 => 'Brązowy',
-  2 => 'Srebrny',
-  3 => 'Złoty',
-  _ => 'Jeszcze niezdobyty',
-};
+String _medalLabel(AppLocalizations l10n, int medal) =>
+    l10n.medalName(switch (medal) {
+      1 => 'bronze',
+      2 => 'silver',
+      3 => 'gold',
+      _ => 'none',
+    });
 
 class LearningOverviewScreen extends ConsumerWidget {
   const LearningOverviewScreen({super.key, this.continent});
@@ -53,10 +56,10 @@ class LearningOverviewScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     appBar: continent == null
         ? AppBar(
-            title: const Text('Moja nauka'),
+            title: Text(context.l10n.navLearning),
             actions: [
               IconButton(
-                tooltip: 'Jak to działa?',
+                tooltip: context.l10n.howItWorksTooltip,
                 onPressed: () => context.push('/how-it-works'),
                 icon: const Icon(Icons.help_outline),
               ),
@@ -65,7 +68,7 @@ class LearningOverviewScreen extends ConsumerWidget {
         : regionAppBar(
             context,
             continent: continent!,
-            title: 'Nauka · ${continent!.label}',
+            title: context.l10n.learningOf(continent!.label(context.l10n)),
           ),
     body: SafeArea(
       child: Center(
@@ -95,7 +98,7 @@ class LearningOverviewScreen extends ConsumerWidget {
         error: (_, _) => Center(
           child: TextButton(
             onPressed: () => ref.invalidate(continentProgressProvider(region)),
-            child: const Text('Ponów odczyt'),
+            child: Text(context.l10n.retryLoad),
           ),
         ),
         data: (entries) {
@@ -133,14 +136,14 @@ class LearningOverviewScreen extends ConsumerWidget {
                 summary: areaSummary,
               ),
               const SizedBox(height: 12),
-              _medalsSection(ref, region),
+              _medalsSection(context.l10n, ref, region),
               const SizedBox(height: 12),
               _StreakRewards(region: region),
               const SizedBox(height: 12),
               Card.outlined(
                 margin: EdgeInsets.zero,
                 child: ExpansionTile(
-                  title: const Text('Co pamiętasz po przerwie?'),
+                  title: Text(context.l10n.retentionTitle),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   children: [
                     Consumer(
@@ -151,31 +154,35 @@ class LearningOverviewScreen extends ConsumerWidget {
                             error: (_, _) => TextButton(
                               onPressed: () =>
                                   ref.invalidate(retentionProvider(region)),
-                              child: const Text('Ponów odczyt'),
+                              child: Text(context.l10n.retryLoad),
                             ),
                             data: (stats) => Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                const Text(
-                                  'Pełne pisanie i mapa normalna. Liczy się pierwsza próba po przerwie od ćwiczenia danego hasła.',
-                                ),
+                                Text(context.l10n.retentionHelp),
                                 for (final (label, value) in [
-                                  ('Po co najmniej 7 dniach', stats.week.label),
                                   (
-                                    'Po co najmniej 30 dniach',
-                                    stats.month.label,
+                                    context.l10n.retentionWeek,
+                                    stats.week.label(context.l10n),
                                   ),
                                   (
-                                    'Wszystkie samodzielne próby',
-                                    stats.recall.label,
-                                  ),
-                                  ('Pomoc przy pisaniu', stats.help.label),
-                                  (
-                                    'Trafienia w powtórce po błędzie',
-                                    stats.afterMiss.label,
+                                    context.l10n.retentionMonth,
+                                    stats.month.label(context.l10n),
                                   ),
                                   (
-                                    'Karty z kolejnymi błędami',
+                                    context.l10n.retentionRecall,
+                                    stats.recall.label(context.l10n),
+                                  ),
+                                  (
+                                    context.l10n.retentionHelpUsed,
+                                    stats.help.label(context.l10n),
+                                  ),
+                                  (
+                                    context.l10n.retentionAfterMiss,
+                                    stats.afterMiss.label(context.l10n),
+                                  ),
+                                  (
+                                    context.l10n.retentionRepeated,
                                     stats.repeated.toString(),
                                   ),
                                 ])
@@ -184,9 +191,7 @@ class LearningOverviewScreen extends ConsumerWidget {
                                     child: Text('$label — $value'),
                                   ),
                                 const SizedBox(height: 12),
-                                const Text(
-                                  'Dane ze wszystkich poziomów od początku nauki w tym obszarze. Ćwiczenia bez oceny nie zwiększają wyniku. Próby po 30 dniach wchodzą też do wyniku po 7 dniach.',
-                                ),
+                                Text(context.l10n.retentionNote),
                               ],
                             ),
                           ),
@@ -202,7 +207,7 @@ class LearningOverviewScreen extends ConsumerWidget {
                 runSpacing: 4,
                 children: [
                   Text(
-                    '${region.label} (${countries.length})',
+                    '${region.label(context.l10n)} (${countries.length})',
                     style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
@@ -213,7 +218,7 @@ class LearningOverviewScreen extends ConsumerWidget {
                         queryParameters: {'continent': region.name},
                       ).toString(),
                     ),
-                    child: const Text('Wszystkie umiejętności'),
+                    child: Text(context.l10n.allSkills),
                   ),
                 ],
               ),
@@ -236,7 +241,9 @@ class LearningOverviewScreen extends ConsumerWidget {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            subtitle: Text(_countryStatus(summary)),
+                            subtitle: Text(
+                              _countryStatus(context.l10n, summary),
+                            ),
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -271,21 +278,25 @@ class LearningOverviewScreen extends ConsumerWidget {
         },
       );
 
-  Widget _medalsSection(WidgetRef ref, Continent region) => ref
+  Widget _medalsSection(
+    AppLocalizations l10n,
+    WidgetRef ref,
+    Continent region,
+  ) => ref
       .watch(continentAchievementsProvider(region))
       .when(
-        loading: () => const Card.filled(
+        loading: () => Card.filled(
           margin: EdgeInsets.zero,
           child: ListTile(
-            title: Text('Medale za naukę'),
-            subtitle: LinearProgressIndicator(),
+            title: Text(l10n.medalsTitle),
+            subtitle: const LinearProgressIndicator(),
           ),
         ),
-        error: (_, _) => const Card.filled(
+        error: (_, _) => Card.filled(
           margin: EdgeInsets.zero,
           child: ListTile(
-            title: Text('Medale za naukę'),
-            subtitle: Text('Nie udało się ich wczytać.'),
+            title: Text(l10n.medalsTitle),
+            subtitle: Text(l10n.medalsError),
           ),
         ),
         data: (achievements) {
@@ -312,15 +323,13 @@ class LearningOverviewScreen extends ConsumerWidget {
                       fit: BoxFit.contain,
                     )
                   : const Icon(Icons.workspace_premium_outlined),
-              title: const Text('Medale za naukę'),
-              subtitle: Text(
-                '$earned z $maxMedalPoints zdobytych · progi 50%, 80% i 100%',
-              ),
+              title: Text(l10n.medalsTitle),
+              subtitle: Text(l10n.medalsEarned(earned, maxMedalPoints)),
               children: [
                 for (final topic in ['map', 'capitals', 'flags', 'flagMap'])
                   ExpansionTile(
                     key: PageStorageKey('medals-$topic-${region.name}'),
-                    title: Text(_topicLabel(topic, region)),
+                    title: Text(_topicLabel(l10n, topic, region)),
                     children: [
                       for (final level in achievements.where(
                         (achievement) => achievement.topic == topic,
@@ -335,11 +344,18 @@ class LearningOverviewScreen extends ConsumerWidget {
                                   cacheWidth: 108,
                                 ),
                           title: Text(
-                            '${level.level.label} · ${_medalLabel(level.earnedMedal)}',
+                            '${level.level.label(l10n)} · ${_medalLabel(l10n, level.earnedMedal)}',
                           ),
                           subtitle: Text(
-                            '${level.qualifiedCount} / ${level.totalCount} ${region.areaNoun} zaliczonych'
-                            '${level.inheritedCount > 0 ? ' · ${level.inheritedCount} z trudniejszego poziomu' : ''}',
+                            [
+                              l10n.areasQualified(
+                                level.qualifiedCount,
+                                level.totalCount,
+                                region.name,
+                              ),
+                              if (level.inheritedCount > 0)
+                                l10n.fromHarderLevel(level.inheritedCount),
+                            ].join(' · '),
                           ),
                           trailing: Text('${level.percent}%'),
                         ),
@@ -352,21 +368,20 @@ class LearningOverviewScreen extends ConsumerWidget {
       );
 }
 
-String _countryStatus(KnowledgeSummary summary) {
-  if (summary.hard > 0 && summary.review > 0) {
-    return 'Trudne · Do powtórki: ${summary.review}';
+String _countryStatus(AppLocalizations l10n, KnowledgeSummary summary) {
+  final total = summary.entries.length;
+  final hard = summary.hard > 0;
+  if (hard || summary.review > 0) {
+    return [
+      if (hard) l10n.statusHard,
+      summary.review > 0
+          ? l10n.statusReview(summary.review)
+          : l10n.statusCurrent(summary.ready, total),
+    ].join(' · ');
   }
-  if (summary.hard > 0) {
-    return 'Trudne · Na bieżąco: ${summary.ready}/${summary.entries.length}';
-  }
-  if (summary.review > 0) return 'Do powtórki: ${summary.review}';
-  if (summary.entries.isNotEmpty && summary.ready == summary.entries.length) {
-    return 'Wszystko na bieżąco';
-  }
-  if (summary.ready > 0) {
-    return 'Na bieżąco: ${summary.ready}/${summary.entries.length}';
-  }
-  return 'Jeszcze niećwiczone';
+  if (total > 0 && summary.ready == total) return l10n.statusAllCurrent;
+  if (summary.ready > 0) return l10n.statusCurrent(summary.ready, total);
+  return l10n.statusNotPractised;
 }
 
 class _RegionSummaryCard extends ConsumerWidget {
@@ -382,6 +397,7 @@ class _RegionSummaryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final map = ref
         .watch(continentAchievementsProvider(region))
         .asData
@@ -397,20 +413,20 @@ class _RegionSummaryCard extends ConsumerWidget {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Chip(label: Text('Poziom: ${level.label}')),
+            Chip(label: Text(l10n.levelLabel(level.label(l10n)))),
             if (map != null && map.totalCount > 0)
               Chip(
                 label: Text(
-                  'Mapa: ${map.qualifiedCount}/${map.totalCount} zaliczonych',
+                  l10n.mapQualified(map.qualifiedCount, map.totalCount),
                 ),
               ),
-            Chip(label: Text('Na bieżąco: ${summary.percent}%')),
+            Chip(label: Text(l10n.statusCurrentPercent(summary.percent))),
             if (summary.review > 0)
-              Chip(label: Text('Do powtórki: ${summary.review}')),
+              Chip(label: Text(l10n.statusReview(summary.review))),
             if (summary.hard > 0)
               ActionChip(
                 avatar: const Icon(Icons.warning_amber_rounded, size: 18),
-                label: Text('Trudne: ${summary.hard}'),
+                label: Text(l10n.statusHardCount(summary.hard)),
                 onPressed: () => context.push(
                   Uri(
                     path: '/progress',
@@ -432,6 +448,7 @@ class _RegionOverviewCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = GeoColors.of(context);
     return ref
@@ -440,17 +457,17 @@ class _RegionOverviewCard extends ConsumerWidget {
           loading: () => Card.filled(
             margin: EdgeInsets.zero,
             child: ListTile(
-              title: Text(region.label),
+              title: Text(region.label(l10n)),
               subtitle: const LinearProgressIndicator(),
             ),
           ),
           error: (_, _) => Card.filled(
             margin: EdgeInsets.zero,
             child: ListTile(
-              title: Text(region.label),
-              subtitle: const Text('Nie udało się odczytać postępu'),
+              title: Text(region.label(l10n)),
+              subtitle: Text(l10n.progressLoadError),
               trailing: IconButton(
-                tooltip: 'Ponów odczyt',
+                tooltip: l10n.retryLoad,
                 onPressed: () =>
                     ref.invalidate(continentProgressProvider(region)),
                 icon: const Icon(Icons.refresh),
@@ -488,11 +505,11 @@ class _RegionOverviewCard extends ConsumerWidget {
             final streakRewardsEarned = streak?.earnedRewards.length ?? 0;
             final statusParts = [
               if (map != null && map.totalCount > 0)
-                'Mapa: ${map.qualifiedCount}/${map.totalCount} zaliczonych',
+                l10n.mapQualified(map.qualifiedCount, map.totalCount),
               if (summary.entries.isNotEmpty)
-                'Na bieżąco: ${summary.ready}/${summary.entries.length}',
-              if (summary.review > 0) 'Do powtórki: ${summary.review}',
-              if (summary.hard > 0) 'Trudne: ${summary.hard}',
+                l10n.statusCurrent(summary.ready, summary.entries.length),
+              if (summary.review > 0) l10n.statusReview(summary.review),
+              if (summary.hard > 0) l10n.statusHardCount(summary.hard),
             ];
             final started =
                 entries.any((entry) => entry.reviewCount > 0 || entry.isHard) ||
@@ -558,7 +575,7 @@ class _RegionOverviewCard extends ConsumerWidget {
                                         WrapCrossAlignment.center,
                                     children: [
                                       Text(
-                                        region.label,
+                                        region.label(l10n),
                                         style: theme.textTheme.titleMedium
                                             ?.copyWith(
                                               fontWeight: FontWeight.w700,
@@ -568,7 +585,7 @@ class _RegionOverviewCard extends ConsumerWidget {
                                       // is worth repeating on every card.
                                       if (!level.isAuto)
                                         Text(
-                                          level.label,
+                                          level.label(l10n),
                                           style: theme.textTheme.labelSmall
                                               ?.copyWith(
                                                 color: theme
@@ -587,12 +604,18 @@ class _RegionOverviewCard extends ConsumerWidget {
                               started
                                   ? mastered
                                         ? [
-                                            'Opanowano',
+                                            l10n.mastered,
                                             if (nextDue != null)
-                                              'Kolejna powtórka: ${MaterialLocalizations.of(context).formatMediumDate(nextDue.toLocal())}',
+                                              l10n.nextReviewOn(
+                                                MaterialLocalizations.of(
+                                                  context,
+                                                ).formatMediumDate(
+                                                  nextDue.toLocal(),
+                                                ),
+                                              ),
                                           ].join(' · ')
                                         : statusParts.join(' · ')
-                                  : 'Jeszcze nie zaczęto',
+                                  : l10n.notStarted,
                               style: theme.textTheme.bodySmall,
                             ),
                             if (started) ...[
@@ -604,8 +627,10 @@ class _RegionOverviewCard extends ConsumerWidget {
                                 children: [
                                   if ((earned ?? 0) > 0)
                                     Semantics(
-                                      label:
-                                          'Medale za naukę: $earned z $maxMedalPoints',
+                                      label: l10n.medalsLabel(
+                                        earned!,
+                                        maxMedalPoints,
+                                      ),
                                       excludeSemantics: true,
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
@@ -617,7 +642,10 @@ class _RegionOverviewCard extends ConsumerWidget {
                                           const SizedBox(width: 4),
                                           Flexible(
                                             child: Text(
-                                              'Medale: $earned/$maxMedalPoints',
+                                              l10n.medalsShort(
+                                                earned,
+                                                maxMedalPoints,
+                                              ),
                                               style:
                                                   theme.textTheme.labelMedium,
                                             ),
@@ -628,9 +656,16 @@ class _RegionOverviewCard extends ConsumerWidget {
                                   if (streakRewardsEarned > 0 ||
                                       (streak?.current ?? 0) > 0)
                                     Semantics(
-                                      label:
-                                          'Nagrody za passę: $streakRewardsEarned z ${streakRewards.length}'
-                                          '${(streak?.current ?? 0) > 0 ? ', aktualna passa ${daysLabel(streak!.current)}' : ''}',
+                                      label: [
+                                        l10n.streakRewardsLabel(
+                                          streakRewardsEarned,
+                                          streakRewards.length,
+                                        ),
+                                        if ((streak?.current ?? 0) > 0)
+                                          l10n.streakCurrentLabel(
+                                            l10n.daysCount(streak!.current),
+                                          ),
+                                      ].join(', '),
                                       excludeSemantics: true,
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
@@ -643,8 +678,16 @@ class _RegionOverviewCard extends ConsumerWidget {
                                           const SizedBox(width: 3),
                                           Flexible(
                                             child: Text(
-                                              'Passa: $streakRewardsEarned/${streakRewards.length}'
-                                              '${(streak?.current ?? 0) > 0 ? ' · ${daysLabel(streak!.current)}' : ''}',
+                                              [
+                                                l10n.streakShort(
+                                                  streakRewardsEarned,
+                                                  streakRewards.length,
+                                                ),
+                                                if ((streak?.current ?? 0) > 0)
+                                                  l10n.daysCount(
+                                                    streak!.current,
+                                                  ),
+                                              ].join(' · '),
                                               style:
                                                   theme.textTheme.labelMedium,
                                             ),
@@ -675,6 +718,7 @@ class _StreakRewards extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final streak = ref.watch(continentStreakProvider(region)).asData?.value;
     final earned = streak?.earnedRewards ?? const <int>[];
     final tokens = streak?.tokens ?? 0;
@@ -690,30 +734,41 @@ class _StreakRewards extends ConsumerWidget {
               ? colors.streak
               : Theme.of(context).colorScheme.onSurfaceVariant,
         ),
-        title: const Text('Passa i nagrody'),
+        title: Text(l10n.streakRewardsTitle),
         subtitle: Text(
-          'Rekord: ${daysLabel(streak?.best ?? 0)} · '
-          'Nagrody: ${earned.length}/${streakRewards.length} · '
-          'Żetony: $tokens/$maxTokens',
+          l10n.streakRewardsSummary(
+            l10n.daysCount(streak?.best ?? 0),
+            earned.length,
+            streakRewards.length,
+            tokens,
+            maxTokens,
+          ),
         ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         children: [
           Align(
             alignment: Alignment.centerLeft,
             child: Semantics(
-              label:
-                  'Żetony Nieprzykunowanie: $tokens z $maxTokens. '
-                  '${toNext == null ? 'Komplet.' : 'Następny za ${daysLabel(toNext)} passy.'}',
+              label: [
+                l10n.tokensLabel(tokens, maxTokens),
+                toNext == null
+                    ? l10n.tokensFull
+                    : l10n.tokensNext(l10n.daysCount(toNext)),
+              ].join(' '),
               excludeSemantics: true,
               child: Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 4,
                 children: [
-                  const Text('Nieprzykunowanie:'),
+                  Text(l10n.tokensHeading),
                   for (var i = 0; i < tokens; i++) const TokenIcon(),
                   Text(
-                    '$tokens z $maxTokens · '
-                    '${toNext == null ? 'komplet' : 'następny za ${daysLabel(toNext)} passy'}',
+                    [
+                      l10n.tokensOf(tokens, maxTokens),
+                      toNext == null
+                          ? l10n.tokensFullShort
+                          : l10n.tokensNextShort(l10n.daysCount(toNext)),
+                    ].join(' · '),
                   ),
                 ],
               ),
@@ -728,9 +783,9 @@ class _StreakRewards extends ConsumerWidget {
               children: [
                 for (final days in streakRewards)
                   Semantics(
-                    label:
-                        '$days dni z rzędu: '
-                        '${earned.contains(days) ? 'zdobyta' : 'jeszcze nie'}',
+                    label: earned.contains(days)
+                        ? l10n.rewardEarned(days)
+                        : l10n.rewardNotEarned(days),
                     excludeSemantics: true,
                     child: Chip(
                       backgroundColor: earned.contains(days)

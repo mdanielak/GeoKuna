@@ -14,9 +14,11 @@ import 'package:geokuna/features/learning/learning_session.dart';
 import 'package:geokuna/features/learning/learning_types.dart';
 import 'package:geokuna/features/learning/widgets/text_quiz_view.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
+import 'package:geokuna/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  final pl = lookupAppLocalizations(fallbackLocale);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('graded answer: one rule for Automatyczny step, retry and origin', () {
@@ -49,10 +51,12 @@ void main() {
       (ReviewOrigin.assisted, false, false),
     );
     expect(decide(correct: true).queuesRetry, isFalse);
-    expect(autoLevelNotice('demoted', 'easy'), 'Następnym razem łatwiej.');
-    expect(autoLevelNotice('promoted', 'easy'), 'Wracasz do poziomu Łatwy.');
+    String notice(String event, String level) =>
+        autoLevelNoticeText(pl, autoLevelNotice(event, level)!);
+    expect(notice('demoted', 'easy'), 'Następnym razem łatwiej.');
+    expect(notice('promoted', 'easy'), 'Wracasz do poziomu Łatwy.');
     expect(
-      autoLevelNotice('hit', 'veryEasy'),
+      notice('hit', 'veryEasy'),
       'Jeszcze 1 trafienie — wrócisz do poziomu Łatwy.',
     );
     expect(autoLevelNotice('hit', 'normal'), isNull);
@@ -281,7 +285,10 @@ void main() {
         [attempt],
         insight: const QuestionInsight(
           recovery: 1,
-          autoNotice: 'Następnym razem łatwiej.',
+          autoNotice: (
+            event: AutoLevelEvent.demoted,
+            level: LearningDifficulty.easy,
+          ),
         ),
       );
       await tester.pumpWidget(wrapQuiz(retrySession, attempt: attempt));

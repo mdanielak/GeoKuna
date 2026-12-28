@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../l10n/l10n.dart';
 import '../atlas/catalog.dart';
-import '../atlas/continent.dart';
 import 'capitals.dart';
 import 'country_trivia.dart';
 import 'flags.dart';
@@ -81,7 +81,9 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'To ${ref.read(selectedContinentProvider).areaAccusative} już wskazywano. Wybierz inne.',
+              context.l10n.alreadyPointed(
+                ref.read(selectedContinentProvider).name,
+              ),
             ),
           ),
         );
@@ -93,11 +95,8 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
     } catch (e, st) {
       debugPrint('LearningScreen guess error: $e\n$st');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Nie udało się zapisać próby. Spróbuj ponownie.'),
-          ),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.guessSaveError)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -131,11 +130,9 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
     } catch (e, st) {
       debugPrint('LearningScreen submit error: $e\n$st');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Nie udało się zapisać postępu. Spróbuj ponownie.'),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.answerSaveError)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -144,6 +141,7 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
 
   Future<void> _finishQuiz() async {
     if (_busy) return;
+    final l10n = context.l10n;
     setState(() => _busy = true);
     try {
       final session = _session ?? (await _initial).$2;
@@ -151,18 +149,16 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       final shouldFinish = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: Text('Zakończyć ${_noun.accusative}?'),
-          content: const Text(
-            'Zachowamy zatwierdzone odpowiedzi. Pozostałe pytania nie będą ocenione i nie wrócisz do nich.',
-          ),
+          title: Text(l10n.finishTitle(_kind)),
+          content: Text(l10n.finishHelp),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text('Wróć do ${_noun.genitive}'),
+              child: Text(l10n.finishBack(_kind)),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text('Zakończ ${_noun.accusative}'),
+              child: Text(l10n.finishConfirm(_kind)),
             ),
           ],
         ),
@@ -178,13 +174,8 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
     } catch (e, st) {
       debugPrint('LearningScreen finish error: $e\n$st');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Nie udało się zakończyć ${_noun.genitive}. Spróbuj ponownie.',
-            ),
-          ),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.finishError(_kind))));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -192,9 +183,7 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
   }
 
   /// A Dziś series is a „wyprawa”; a hand-picked training is a „quiz”.
-  ({String accusative, String genitive}) get _noun => widget.daily && !_errors
-      ? (accusative: 'wyprawę', genitive: 'wyprawy')
-      : (accusative: 'quiz', genitive: 'quizu');
+  String get _kind => widget.daily && !_errors ? 'expedition' : 'quiz';
 
   /// „Przećwicz dzisiejsze błędy”: a quiz started from Today.
   bool get _errors =>
@@ -202,26 +191,25 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final continent = ref.watch(selectedContinentProvider);
     return Scaffold(
       appBar: regionAppBar(
         context,
         continent: continent,
         title: _errors
-            ? 'Dzisiejsze błędy · ${continent.label}'
+            ? l10n.errorsOf(continent.label(l10n))
             : widget.daily
-            ? 'Wyprawa · ${continent.label}'
+            ? l10n.expeditionOf(continent.label(l10n))
             : widget.flagDifficulty != null
-            ? '${continent.symbolsLabel} ${continent.genitive}'
+            ? l10n.symbolsTitle(continent.name)
             : widget.capitalDifficulty == null
-            ? 'Mapa ${continent.genitive}'
-            : continent == Continent.usa
-            ? 'Stolice stanów USA'
-            : '${continent.capitalsLabel} ${continent.genitive}',
+            ? l10n.mapTitle(continent.name)
+            : l10n.capitalsTitle(continent.name),
         actions: _hasLoadedSession && _session != null && !_session!.completed
             ? [
                 IconButton(
-                  tooltip: 'Zakończ ${_noun.accusative}',
+                  tooltip: l10n.finishConfirm(_kind),
                   onPressed: _busy ? null : _finishQuiz,
                   style: IconButton.styleFrom(
                     backgroundColor: GeoTheme.paper.withValues(alpha: .9),
@@ -334,22 +322,29 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       for (var i = 0; i <= session.index; i++)
         if (!session.isRetryAt(i)) i,
     ].length;
-    final label = 'Pytanie $questionNumber z $baseCount';
-    if (session.isRetryAt(session.index)) return '$label · powtórka błędu';
-    if (session.isScaffoldAt(session.index)) return '$label, z podpowiedzią';
-    if (session.isContrastAt(session.index)) {
-      return '$label, para do porównania';
-    }
+    final l10n = context.l10n;
+    final label = l10n.questionNumber(questionNumber, baseCount);
+    if (session.isRetryAt(session.index)) return l10n.questionRetry(label);
+    if (session.isScaffoldAt(session.index)) return l10n.questionHint(label);
+    if (session.isContrastAt(session.index)) return l10n.questionPair(label);
     return session.originAt(session.index) == 'control'
-        ? '$label, kontrola'
+        ? l10n.questionControl(label)
         : label;
   }
 
   Widget _emptyDaily() {
+    final l10n = context.l10n;
+    final formats = MaterialLocalizations.of(context);
     final nextDue = ref.watch(dailyOverviewProvider).asData?.value.nextDue;
     final nextDueMessage = nextDue == null
-        ? 'Nowe pytania pojawią się w kolejnych dniach.'
-        : 'Następna powtórka: ${MaterialLocalizations.of(context).formatMediumDate(nextDue.toLocal())} o ${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(nextDue.toLocal()), alwaysUse24HourFormat: true)}.';
+        ? l10n.emptyNewLater
+        : l10n.emptyNextReview(
+            formats.formatMediumDate(nextDue.toLocal()),
+            formats.formatTimeOfDay(
+              TimeOfDay.fromDateTime(nextDue.toLocal()),
+              alwaysUse24HourFormat: true,
+            ),
+          );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
@@ -367,21 +362,19 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              _errors ? 'Błędy przećwiczone.' : 'Na dziś wszystko.',
+              _errors ? l10n.emptyErrorsTitle : l10n.emptyTitle,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
             Text(
-              _errors
-                  ? 'Dziś nie ma już błędów do przećwiczenia.'
-                  : nextDueMessage,
+              _errors ? l10n.emptyErrors : nextDueMessage,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
             FilledButton(
               onPressed: () => context.go('/'),
-              child: const Text('Wróć na start'),
+              child: Text(l10n.backToStart),
             ),
           ],
         ),

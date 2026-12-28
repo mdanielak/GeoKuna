@@ -10,10 +10,12 @@ import 'package:geokuna/features/learning/flags.dart';
 import 'package:geokuna/features/learning/memory.dart';
 import 'package:geokuna/features/learning/session_repository.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
+import 'package:geokuna/l10n/l10n.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  final pl = lookupAppLocalizations(fallbackLocale);
   TestWidgetsFlutterBinding.ensureInitialized();
   test('voivodeships and US states: map, capitals and symbols', () async {
     for (final (area, count, id, question, capital) in [
@@ -28,7 +30,7 @@ void main() {
     ]) {
       final catalog = await Catalog.load(continent: area);
       expect(catalog.countries, hasLength(count));
-      expect(catalog.country(id).locationQuestion, question);
+      expect(catalog.country(id).locationQuestion(pl), question);
       final capitals = await CapitalCatalog.load(continent: area);
       final flags = await FlagCatalog.load(continent: area);
       expect(capitals.facts, hasLength(count));
@@ -55,16 +57,25 @@ void main() {
     expect(kp.note, contains('sejmik'));
     final lb = poland.facts.firstWhere((f) => f.countryId == 'PL-08');
     expect(evaluateCapitalAnswer('Zielona Góra', lb).correct, isTrue);
-    expect(Continent.poland.symbolsLabel, 'Herby');
-    expect(Continent.poland.symbolQuestion, 'Którego województwa to herb?');
-    expect(Continent.usa.capitalPrompt, 'Stolica stanu?');
-    expect(Continent.europe.symbolQuestion, 'Jakie to państwo?');
+    expect(Continent.poland.symbolsLabel(pl), 'Herby');
+    expect(Continent.poland.symbolQuestion(pl), 'Którego województwa to herb?');
+    expect(Continent.usa.capitalPrompt(pl), 'Stolica stanu?');
+    expect(Continent.europe.symbolQuestion(pl), 'Jakie to państwo?');
     final usa = await Catalog.load(continent: Continent.usa);
     expect(usa.insetFrames.map((f) => f.areaId), ['US-AK', 'US-HI']);
-    expect(Continent.poland.capitalGenitive, 'miasta wojewódzkiego');
-    expect(Continent.usa.capitalGenitive, 'stolicy stanu');
-    expect(Continent.europe.capitalGenitive, 'stolicy');
-    expect(Continent.usa.smallAreaMarkerLabel, 'Mały stan — znacznik');
+    expect(
+      pl.typeCapitalName(Continent.poland.name),
+      'Wpisz całą nazwę miasta wojewódzkiego.',
+    );
+    expect(
+      pl.typeCapitalName(Continent.usa.name),
+      'Wpisz całą nazwę stolicy stanu.',
+    );
+    expect(
+      pl.typeCapitalName(Continent.europe.name),
+      'Wpisz całą nazwę stolicy.',
+    );
+    expect(Continent.usa.smallAreaMarkerLabel(pl), 'Mały stan — znacznik');
   });
 
   test(

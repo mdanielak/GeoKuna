@@ -19,6 +19,9 @@ wersja Web/PWA ma w `web/index.html` bezciasteczkowy skrypt GoatCounter
 (`brodacz.goatcounter.com`, ignoruje `localhost` i jest pomijany przez `web/sw.js`);
 Android pozostaje całkowicie bez uprawnienia `INTERNET`.
 
+Teksty widoczne dla użytkownika są w `lib/l10n/app_pl.arb`, w kodzie `context.l10n.klucz`.
+Po zmianie ARB: `flutter pub get` (albo `flutter gen-l10n`). Komunikaty wyjątków dla programisty zostają w kodzie.
+
 Po zmianie tabel: `dart run build_runner build` (wynik `database.g.dart` jest w repo).
 Ikony Androida i Web: `python3 tools/build_icons.py` (z `assets/mascot/kuna-globe.png`,
 Pillow; `--check` sprawdza rozmiary).

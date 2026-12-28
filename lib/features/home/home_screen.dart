@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../core/database/database.dart' show ProgressStorage;
-import '../../core/polish_plurals.dart';
+import '../../l10n/l10n.dart';
 import '../atlas/continent.dart';
 import '../atlas/continent_chips.dart';
 import '../learning/session_repository.dart';
@@ -37,12 +37,12 @@ class HomeScreen extends ConsumerWidget {
         title: const _Wordmark(),
         actions: [
           IconButton(
-            tooltip: 'Jak to działa?',
+            tooltip: context.l10n.howItWorksTooltip,
             onPressed: () => context.push('/how-it-works'),
             icon: const Icon(Icons.help_outline),
           ),
           IconButton(
-            tooltip: 'Ustawienia',
+            tooltip: context.l10n.settingsTitle,
             onPressed: () => context.push('/settings'),
             icon: const Icon(Icons.settings_outlined),
           ),
@@ -208,11 +208,8 @@ class _StorageWarning extends ConsumerWidget {
         child: ListTile(
           leading: Icon(Icons.warning_amber, color: scheme.onErrorContainer),
           textColor: scheme.onErrorContainer,
-          title: const Text('Ta przeglądarka nie zapisuje postępu'),
-          subtitle: const Text(
-            'Po zamknięciu aplikacji nauka zacznie się od nowa. '
-            'Otwórz GeoKunę w innej przeglądarce lub zapisz kopię w Ustawieniach.',
-          ),
+          title: Text(context.l10n.storageWarningTitle),
+          subtitle: Text(context.l10n.storageWarning),
         ),
       ),
     );
@@ -256,9 +253,12 @@ class _LoadFailed extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Nie udało się wczytać dzisiejszej wyprawy.'),
+          Text(context.l10n.todayLoadError),
           const SizedBox(height: 8),
-          OutlinedButton(onPressed: _retry, child: const Text('Ponów odczyt')),
+          OutlinedButton(
+            onPressed: _retry,
+            child: Text(context.l10n.retryLoad),
+          ),
         ],
       ),
     ),
@@ -286,6 +286,7 @@ class _Expedition extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final active = overview.activeSession;
     final streak = ref.watch(streakProvider).asData?.value;
@@ -298,19 +299,19 @@ class _Expedition extends ConsumerWidget {
         active.currentAttempt != null &&
         active.index == active.countryIds.length - 1;
     final headline = lastAnswerPending
-        ? 'Odpowiedzi zapisane'
+        ? l10n.todayAnswersSaved
         : active != null
-        ? 'Wracasz na szlak?'
+        ? l10n.todayResume
         : canStart
-        ? 'Gotowy na wyprawę?'
-        : 'Na dziś wszystko!';
+        ? l10n.todayReady
+        : l10n.todayAllDone;
     // First visit of an area: the main button is the placement quiz.
     final placement =
         overview.firstVisit && active == null && overview.newAvailable > 0;
-    final subtitle = placement
-        ? '${continent.label} · sprawdzimy, co już wiesz'
-        : '${continent.label} · '
-              '${_planText(context, overview).replaceFirst('Na dziś wszystko. ', '').replaceFirst(RegExp(r'\.$'), '')}';
+    final plan = placement
+        ? l10n.todayPlacementHint
+        : _planText(context, overview);
+    final subtitle = '${continent.label(l10n)} · $plan';
     final pose = active != null
         ? (streak != null && streak.best > 0 && streak.current == 0
               ? 'assets/v2/pose_wave.webp'
@@ -338,19 +339,19 @@ class _Expedition extends ConsumerWidget {
           ref.read(selectedContinentProvider.notifier).select(area),
       action: lastAnswerPending
           ? _StartButton(
-              label: 'Wróć do odpowiedzi',
+              label: l10n.backToAnswer,
               onPressed: () => _openAndRefresh(context, ref, '/daily'),
             )
           : placement
           ? _StartButton(
-              label: 'Sprawdź, co już wiesz',
+              label: l10n.startPlacement,
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=placement'),
             )
           : errors > 0
           ? _SecondaryStart(
               icon: Icons.replay,
-              label: 'Przećwicz dzisiejsze błędy ($errors)',
+              label: l10n.practiseErrorsCount(errors),
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=errors'),
             )
@@ -359,12 +360,14 @@ class _Expedition extends ConsumerWidget {
           : extra
           ? _SecondaryStart(
               icon: Icons.explore_outlined,
-              label: 'Nowa wyprawa!',
+              label: l10n.newExpedition,
               onPressed: () =>
                   _openAndRefresh(context, ref, '/daily?mode=extra'),
             )
           : _StartButton(
-              label: active == null ? 'Rozpocznij wyprawę' : 'Wznów wyprawę',
+              label: active == null
+                  ? l10n.startExpedition
+                  : l10n.resumeExpedition,
               onPressed: () => _openAndRefresh(context, ref, '/daily'),
             ),
     );
@@ -385,17 +388,13 @@ class _Expedition extends ConsumerWidget {
                 minimumSize: const Size.fromHeight(48),
               ),
               onPressed: () => _openAndRefresh(context, ref, '/daily'),
-              child: const Text(
-                'Pomiń sprawdzian i zacznij naukę',
-                textAlign: TextAlign.center,
-              ),
+              child: Text(l10n.skipPlacement, textAlign: TextAlign.center),
             ),
           ),
         if (overview.otherDueCount > 0) ...[
           const SizedBox(height: 6),
           Text(
-            'Na innych poziomach: ${overview.otherDueCount} '
-            '${pluralPl(overview.otherDueCount, 'powtórka', 'powtórki', 'powtórek')}.',
+            l10n.otherLevelsDue(overview.otherDueCount),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall,
           ),
@@ -601,6 +600,7 @@ class _StreakBadge extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final colors = GeoColors.of(context);
     final streak = ref.watch(streakProvider).asData?.value;
     final current = streak?.current ?? 0;
@@ -612,18 +612,26 @@ class _StreakBadge extends ConsumerWidget {
       color: current > 0 ? GeoTheme.ink : GeoTheme.mutedInk,
     );
     final state = current == 0
-        ? 'Zacznij dziś i zdobądź pierwsze dni!'
+        ? l10n.streakStart
         : streak!.practisedToday
-        ? 'Dzisiaj zaliczone.'
-        : 'Odpowiedz dziś, aby jej nie stracić.';
+        ? l10n.streakDoneToday
+        : l10n.streakKeep;
     return Semantics(
       button: true,
       onTap: () => context.push('/learning/${continent.name}'),
-      label:
-          'Passa nauki: ${daysLabel(current)}. $state '
-          'Rekord: ${daysLabel(streak?.best ?? 0)}.'
-          '${tokens > 0 ? ' Żetony Nieprzykunowanie: $tokens.' : ''}'
-          '${next == null ? '' : ' Nagroda za $next dni z rzędu: jeszcze ${daysLabel(streak!.daysToNextReward!)}.'}',
+      label: [
+        l10n.streakSummary(
+          l10n.daysCount(current),
+          state,
+          l10n.daysCount(streak?.best ?? 0),
+        ),
+        if (tokens > 0) l10n.streakTokens(tokens),
+        if (next != null)
+          l10n.streakNextReward(
+            next,
+            l10n.daysCount(streak!.daysToNextReward!),
+          ),
+      ].join(' '),
       excludeSemantics: true,
       child: _Pill(
         onTap: () => context.push('/learning/${continent.name}'),
@@ -639,7 +647,7 @@ class _StreakBadge extends ConsumerWidget {
               color: lit ? colors.streak : GeoTheme.mutedInk,
             ),
             const SizedBox(width: 2),
-            Text(daysLabel(current), style: text),
+            Text(l10n.daysCount(current), style: text),
             if (tokens > 0) ...[
               const SizedBox(width: 8),
               const TokenIcon(size: 16),
@@ -673,15 +681,19 @@ class _MapBadge extends ConsumerWidget {
         .where((a) => a.topic == 'map' && a.level == level.effectiveFixed)
         .firstOrNull;
     if (map == null || map.totalCount == 0) return const SizedBox.shrink();
-    final next = [(50, 'brązowego'), (80, 'srebrnego'), (100, 'złotego')]
+    final next = [(50, 'bronze'), (80, 'silver'), (100, 'gold')]
         .where((t) => map.qualifiedCount * 100 < map.totalCount * t.$1)
         .firstOrNull;
     final missing = next == null
         ? 0
         : (map.totalCount * next.$1 + 99) ~/ 100 - map.qualifiedCount;
-    final label =
-        '${continent.label}: ${map.qualifiedCount}/${map.totalCount} '
-        '${continent.areaNoun} zaliczonych';
+    final l10n = context.l10n;
+    final label = l10n.regionQualified(
+      continent.label(l10n),
+      map.qualifiedCount,
+      map.totalCount,
+      continent.name,
+    );
     final qualifiedRatio = (map.qualifiedCount / map.totalCount).clamp(
       0.0,
       1.0,
@@ -697,10 +709,13 @@ class _MapBadge extends ConsumerWidget {
       child: Semantics(
         button: true,
         onTap: () => context.push('/learning/${continent.name}'),
-        label:
-            'Medale mapy: $label.'
-            '${map.learningCount > 0 ? ' W nauce: ${map.learningCount}.' : ''}'
-            ' ${next == null ? 'Złoty medal zdobyty.' : 'Do ${next.$2} medalu: jeszcze $missing.'}',
+        label: [
+          l10n.mapMedals(label),
+          if (map.learningCount > 0) '${l10n.inLearning(map.learningCount)}.',
+          next == null
+              ? l10n.goldMedalEarned
+              : l10n.nextMedal(next.$2, missing),
+        ].join(' '),
         excludeSemantics: true,
         child: Material(
           color: GeoTheme.ivory,
@@ -735,7 +750,7 @@ class _MapBadge extends ConsumerWidget {
                             ),
                             if (map.learningCount > 0)
                               Text(
-                                'W nauce: ${map.learningCount}',
+                                l10n.inLearning(map.learningCount),
                                 style: Theme.of(context).textTheme.labelSmall
                                     ?.copyWith(
                                       fontWeight: FontWeight.w700,
@@ -860,10 +875,11 @@ class _TrainingRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final area = ref.watch(selectedContinentProvider);
     final items = [
       (
-        'Mapa',
+        l10n.tileMap,
         switch (area) {
           Continent.poland => 'mapa_polska',
           Continent.usa => 'mapa_usa',
@@ -871,13 +887,9 @@ class _TrainingRow extends ConsumerWidget {
         },
         '/learn',
       ),
+      (l10n.tileCapitals(area.name), 'stolice', '/learn?topic=capitals'),
       (
-        area == Continent.poland ? 'Miasta woj.' : 'Stolice',
-        'stolice',
-        '/learn?topic=capitals',
-      ),
-      (
-        area.symbolsLabel,
+        area.symbolsLabel(l10n),
         switch (area) {
           Continent.poland => 'herby',
           Continent.europe => 'flagi_europa',
@@ -901,7 +913,7 @@ class _TrainingRow extends ConsumerWidget {
                 child: Semantics(
                   button: true,
                   onTap: () => _openAndRefresh(context, ref, path),
-                  label: 'Trening: $name',
+                  label: l10n.trainingLabel(name),
                   excludeSemantics: true,
                   child: Material(
                     type: MaterialType.transparency,
@@ -965,11 +977,14 @@ class _LevelRow extends ConsumerWidget {
       dense: true,
       leading: const Icon(Icons.tune, size: 20),
       title: Text(
-        'Poziom dla ${continent.genitive}: ${current.label}',
+        context.l10n.levelForRegion(
+          continent.name,
+          current.label(context.l10n),
+        ),
         style: Theme.of(context).textTheme.labelLarge
             ?.copyWith(fontWeight: FontWeight.w700),
       ),
-      subtitle: Text(current.description),
+      subtitle: Text(current.description(context.l10n)),
       trailing: const Icon(Icons.chevron_right, size: 20),
       onTap: () => showDifficultySheet(
         context,
@@ -982,57 +997,49 @@ class _LevelRow extends ConsumerWidget {
   }
 }
 
+/// The day's plan in one line, without a closing full stop.
 String _planText(BuildContext context, MemoryOverview overview) {
+  final l10n = context.l10n;
   final active = overview.activeSession;
   if (active != null) {
     final left =
         active.countryIds.length -
         active.index -
         (active.currentAttempt == null ? 0 : 1);
-    final verb = pluralPl(left, 'Zostało', 'Zostały', 'Zostało');
-    final reservation = overview.reservedNewElsewhere > 0
-        ? ' Część dziennego limitu nowych pytań czeka w innej wyprawie.'
-        : '';
-    if (left == 0 && active.currentAttempt != null) {
-      return 'Ostatnia odpowiedź czeka na podsumowanie.';
-    }
-    return '$verb $left ${pluralPl(left, 'pytanie', 'pytania', 'pytań')} '
-        'w rozpoczętej wyprawie.$reservation';
+    if (left == 0 && active.currentAttempt != null) return l10n.planLastAnswer;
+    return [
+      l10n.planLeft(left),
+      if (overview.reservedNewElsewhere > 0) l10n.planReservedPart,
+    ].join('. ');
   }
   if (overview.plannedCount == 0) {
-    if (overview.reservedNewElsewhere > 0) {
-      return 'Nowe pytania czekają w rozpoczętej wyprawie w innym obszarze.';
-    }
-    return _calmMessage(context, overview.nextDue);
+    return overview.reservedNewElsewhere > 0
+        ? l10n.planReservedAll
+        : _calmMessage(context, overview.nextDue);
   }
-  final parts = [
-    if (overview.plannedNewCount > 0)
-      '${overview.plannedNewCount} '
-          '${pluralPl(overview.plannedNewCount, 'nowe pytanie', 'nowe pytania', 'nowych pytań')}',
-    if (overview.dueCount > 0)
-      '${overview.dueCount} '
-          '${pluralPl(overview.dueCount, 'powtórka', 'powtórki', 'powtórek')}',
-  ];
-  return '${parts.join(' i ')}.';
+  final fresh = overview.plannedNewCount, due = overview.dueCount;
+  if (due == 0) return l10n.planNew(fresh);
+  if (fresh == 0) return l10n.planReviews(due);
+  return l10n.planBoth(l10n.planNew(fresh), l10n.planReviews(due));
 }
 
 /// One message for an empty plan: when the next review is due.
 String _calmMessage(BuildContext context, DateTime? nextDue) {
-  if (nextDue == null) {
-    return 'Na dziś wszystko. Nowe pytania pojawią się jutro.';
-  }
+  final l10n = context.l10n;
+  if (nextDue == null) return l10n.planTomorrow;
   final local = nextDue.toLocal();
   final now = DateTime.now();
-  final time = MaterialLocalizations.of(
-    context,
-  ).formatTimeOfDay(TimeOfDay.fromDateTime(local), alwaysUse24HourFormat: true);
+  final formats = MaterialLocalizations.of(context);
+  final time = formats.formatTimeOfDay(
+    TimeOfDay.fromDateTime(local),
+    alwaysUse24HourFormat: true,
+  );
   if (local.year == now.year &&
       local.month == now.month &&
       local.day == now.day) {
-    return 'Na dziś wszystko. Kolejna powtórka o $time.';
+    return l10n.planNextToday(time);
   }
-  final date = MaterialLocalizations.of(context).formatMediumDate(local);
-  return 'Na dziś wszystko. Kolejna powtórka: $date o $time.';
+  return l10n.planNextOn(formats.formatMediumDate(local), time);
 }
 
 /// The day after a missed day: the sad kuna offers a „Nieprzykunowanie”
@@ -1060,7 +1067,7 @@ class _StreakRescueCardState extends ConsumerState<_StreakRescueCard> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Passa uratowana: ${daysLabel(rescue.streak)} i liczymy dalej!',
+              context.l10n.streakSaved(context.l10n.daysCount(rescue.streak)),
             ),
           ),
         );
@@ -1075,6 +1082,7 @@ class _StreakRescueCardState extends ConsumerState<_StreakRescueCard> {
     final streak = ref.watch(streakProvider).asData?.value;
     final rescue = streak?.rescue;
     if (streak == null || rescue == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
     final missed = rescue.missedDays.length;
     final theme = Theme.of(context);
     return Padding(
@@ -1096,35 +1104,32 @@ class _StreakRescueCardState extends ConsumerState<_StreakRescueCard> {
                     width: 64,
                     height: 64,
                     cacheWidth: 192,
-                    semanticLabel: 'Smutna kuna',
+                    semanticLabel: l10n.sadKuna,
                   ),
                   Text(
-                    missed == 1
-                        ? 'Wczoraj Cię tu nie było!'
-                        : 'Nie było Cię tu przez ${daysLabel(missed)}!',
+                    l10n.streakMissed(missed, l10n.daysCount(missed)),
                     style: theme.textTheme.titleMedium,
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
-                'Twoja passa (${daysLabel(rescue.streak)}) wisi na włosku. '
-                'Żeton Nieprzykunowanie uratuje '
-                '${missed == 1 ? 'opuszczony dzień' : 'każdy opuszczony dzień'}'
-                '. Masz ${tokensLabel(streak.tokens)}.',
+                l10n.streakAtRisk(
+                  l10n.daysCount(rescue.streak),
+                  missed,
+                  l10n.tokensCount(streak.tokens),
+                ),
               ),
               const SizedBox(height: 12),
               FilledButton.icon(
                 onPressed: _busy ? null : () => _decide(rescue, keep: true),
                 icon: const TokenIcon(),
-                label: Text(
-                  missed == 1 ? 'Użyj żetonu' : 'Użyj żetonów: $missed',
-                ),
+                label: Text(l10n.useTokens(missed)),
               ),
               TextButton(
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                 onPressed: _busy ? null : () => _decide(rescue, keep: false),
-                child: const Text('Nie, zacznę passę od nowa'),
+                child: Text(l10n.streakGiveUp),
               ),
             ],
           ),

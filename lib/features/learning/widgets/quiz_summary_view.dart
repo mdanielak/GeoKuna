@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/database/database.dart';
+import '../../../l10n/l10n.dart';
 import '../../atlas/catalog.dart';
 import '../../atlas/continent.dart';
 import '../learning_session.dart';
@@ -27,6 +28,8 @@ class QuizSummaryView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final kind = daily ? 'expedition' : 'quiz';
     final confirmedCount = session.attempts.length;
     final isPartial = confirmedCount < session.countryIds.length;
     final scoredAttempts = session.scoredAttempts;
@@ -43,6 +46,7 @@ class QuizSummaryView extends ConsumerWidget {
     final scoreCount = scoredAttempts.length;
     final correctScoredCount = session.correctCount;
     final mascotFeedback = quizMascotFeedback(
+      l10n,
       completedAllQuestions: !isPartial,
       choiceOnly: isChoiceOnly && scoreCount == 0,
       scoredAttempts: scoreCount,
@@ -58,12 +62,10 @@ class QuizSummaryView extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               isPartial
-                  ? (daily ? 'Wyprawa zakończona' : 'Quiz zakończony')
+                  ? l10n.summaryPartial(kind)
                   : session.isErrorsPractice
-                  ? 'Błędy przećwiczone!'
-                  : daily
-                  ? 'Dzisiejsza wyprawa ukończona!'
-                  : 'Quiz ukończony!',
+                  ? l10n.summaryErrors
+                  : l10n.summaryDone(kind),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
@@ -71,13 +73,18 @@ class QuizSummaryView extends ConsumerWidget {
             Text(
               textAlign: TextAlign.center,
               isChoiceOnly
-                  ? 'Trening rozpoznawania A–D: $correctScoredCount z $scoreCount odpowiedzi poprawnych. Każdy poziom ma osobne powtórki.'
+                  ? l10n.summaryChoice(correctScoredCount, scoreCount)
                   : isPartial
                   ? confirmedCount == 0
-                        ? 'Nie zatwierdzono żadnej odpowiedzi.'
-                        : 'Zatwierdzono $confirmedCount z ${session.countryIds.length} pytań.\n'
-                              '$correctScoredCount z $scoreCount ocenianych odpowiedzi poprawnych.'
-                  : '$correctScoredCount z $scoreCount ocenianych odpowiedzi poprawnych.',
+                        ? l10n.summaryNothing
+                        : [
+                            l10n.summaryAnswered(
+                              confirmedCount,
+                              session.countryIds.length,
+                            ),
+                            l10n.summaryScore(correctScoredCount, scoreCount),
+                          ].join('\n')
+                  : l10n.summaryScore(correctScoredCount, scoreCount),
             ),
             const SizedBox(height: 16),
             // One centred column: title, result, then the kuna's reaction.
@@ -101,14 +108,12 @@ class QuizSummaryView extends ConsumerWidget {
             ],
             if (retryCount > 0) ...[
               const SizedBox(height: 8),
-              Text(
-                'Ćwiczenia w wyprawie (powtórki i pary): $retryCount — nie liczą się do wyniku.',
-              ),
+              Text(l10n.summaryPractice(retryCount)),
             ],
             if (session.assistedIndices.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                'Odpowiedzi z pomocą: ${session.assistedIndices.length} — bez oceny pamięci mapy.',
+                l10n.summaryHelped(session.assistedIndices.length),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],
@@ -117,7 +122,7 @@ class QuizSummaryView extends ConsumerWidget {
               _ResultList(
                 rows: [
                   for (final attempt in session.attempts)
-                    _resultRow(catalog, session, attempt),
+                    _resultRow(l10n, catalog, session, attempt),
                 ],
               ),
             const SizedBox(height: 24),
@@ -129,23 +134,23 @@ class QuizSummaryView extends ConsumerWidget {
                       onPressed: () =>
                           context.pushReplacement('/daily?mode=errors'),
                       icon: const Icon(Icons.replay),
-                      label: const Text('Przećwicz dzisiejsze błędy'),
+                      label: Text(l10n.practiseErrors),
                     )
                   : FilledButton.icon(
                       onPressed: () =>
                           context.pushReplacement('/daily?mode=extra'),
                       icon: const Icon(Icons.explore_outlined),
-                      label: const Text('Nowa wyprawa!'),
+                      label: Text(l10n.newExpedition),
                     ),
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () => context.go('/'),
-                child: const Text('Wróć na start'),
+                child: Text(l10n.backToStart),
               ),
             ] else
               FilledButton(
                 onPressed: () => context.go('/'),
-                child: const Text('Wróć na start'),
+                child: Text(l10n.backToStart),
               ),
             if (!daily) ...[
               const SizedBox(height: 12),
@@ -163,9 +168,7 @@ class QuizSummaryView extends ConsumerWidget {
                   }
                 },
                 child: Text(
-                  session.isFlagAt(0)
-                      ? 'Wybierz inny poziom'
-                      : 'Obejrzyj atlas',
+                  session.isFlagAt(0) ? l10n.chooseOtherLevel : l10n.viewAtlas,
                 ),
               ),
             ],
@@ -188,57 +191,70 @@ typedef _Result = ({
   String? practiceTag,
 });
 
-_Result _resultRow(Catalog catalog, LearningSession session, Attempt attempt) {
+_Result _resultRow(
+  AppLocalizations l10n,
+  Catalog catalog,
+  LearningSession session,
+  Attempt attempt,
+) {
   final i = attempt.questionIndex;
-  final typo = attempt.typoAccepted ? ', literówka' : '';
+  final region = catalog.continent.name;
   final practiceTag = session.isRetryAt(i)
-      ? 'powtórka'
+      ? l10n.tagRetry
       : session.isScaffoldAt(i)
-      ? 'podpowiedź'
+      ? l10n.tagHint
       : session.isContrastAt(i)
-      ? 'para'
+      ? l10n.tagPair
       : null;
   String nameOf(String id) =>
       catalog.countries.any((c) => c.id == id) ? catalog.country(id).name : id;
-  final verb = attempt.difficulty == 'choice' ? 'Wybrano' : 'Wpisano';
+  String withTypo(String text) =>
+      attempt.typoAccepted ? '$text, ${l10n.resultTypo}' : text;
+  String answered(String answer) => attempt.difficulty == 'choice'
+      ? l10n.resultChosen(answer)
+      : l10n.resultTyped(answer);
   final String detail;
   String? given;
-  final symbolLower = catalog.continent.symbolLabel.toLowerCase();
+  var pointedWrong = false;
   if (session.assistedIndices.contains(i)) {
-    detail = 'z pomocą';
+    detail = l10n.resultWithHelp;
   } else if (attempt.answer.isEmpty && attempt.topic != 'map') {
     // „Nie wiem, pomóż” stores no typed answer.
     detail = attempt.topic == 'capitals'
         ? session.capitalQuestionAt(i).fact.name
-        : symbolLower;
-    given = 'Nie wiem — pomoc A–D';
+        : l10n.resultSymbol(region);
+    given = l10n.resultGaveUp;
   } else if (attempt.topic == 'capitals') {
-    detail = '${session.capitalQuestionAt(i).fact.name}$typo';
-    given = '$verb: ${attempt.answer}';
+    detail = withTypo(session.capitalQuestionAt(i).fact.name);
+    given = answered(attempt.answer);
   } else if (attempt.topic == 'flags' &&
       !SkillDifficulty.fromDb(attempt.difficulty).isMap) {
-    detail = '$symbolLower$typo';
-    given = '$verb: ${nameOf(attempt.answer)}';
+    detail = withTypo(l10n.resultSymbol(region));
+    given = answered(nameOf(attempt.answer));
   } else {
     final guesses = session.mapGuesses
         .where((g) => g.questionIndex == i)
         .toList();
-    final mapPrefix = !session.isDaily
-        ? ''
-        : attempt.topic == 'flags'
-        ? '$symbolLower na mapie · '
-        : 'mapa · ';
-    detail = !attempt.correct
-        ? '${mapPrefix}nie odnaleziono'
-        : guesses.length > 1
-        ? '${mapPrefix}za ${guesses.length}. razem'
-        : '${mapPrefix}od razu';
+    detail = [
+      if (session.isDaily)
+        attempt.topic == 'flags'
+            ? l10n.resultSymbolOnMap(region)
+            : l10n.resultMap,
+      !attempt.correct
+          ? l10n.resultNotFound
+          : guesses.length > 1
+          ? l10n.resultOnTry(guesses.length)
+          : l10n.resultAtOnce,
+    ].join(' · ');
     final wrong = [
       for (final g in guesses)
         if (g.selectedCountryId != attempt.countryId)
           nameOf(g.selectedCountryId),
     ];
-    if (wrong.isNotEmpty) given = 'Wskazano: ${wrong.join(', ')}';
+    if (wrong.isNotEmpty) {
+      given = l10n.resultPointed(wrong.join(', '));
+      pointedWrong = true;
+    }
   }
   final status = !attempt.correct
       ? _ResultStatus.wrong
@@ -250,10 +266,7 @@ _Result _resultRow(Catalog catalog, LearningSession session, Attempt attempt) {
     title: catalog.country(attempt.countryId).name,
     detail: detail,
     // Only mistakes and typos open; a clean answer has nothing to add.
-    given:
-        !attempt.correct ||
-            attempt.typoAccepted ||
-            given?.startsWith('Wskazano') == true
+    given: !attempt.correct || attempt.typoAccepted || pointedWrong
         ? given
         : null,
     practiceTag: practiceTag,
@@ -275,6 +288,7 @@ class _ResultListState extends State<_ResultList> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = GeoColors.of(context);
     return Card.outlined(
@@ -308,11 +322,11 @@ class _ResultListState extends State<_ResultList> {
                         children: [
                           if (row.practiceTag != null &&
                               row.status == _ResultStatus.wrong)
-                            const Icon(
+                            Icon(
                               Icons.replay_circle_filled,
                               size: 20,
-                              color: Color(0xFFD08A00),
-                              semanticLabel: 'Ćwiczenie — błąd',
+                              color: const Color(0xFFD08A00),
+                              semanticLabel: l10n.resultPracticeWrong,
                             )
                           else
                             switch (row.status) {
@@ -320,19 +334,19 @@ class _ResultListState extends State<_ResultList> {
                                 Icons.check_circle,
                                 size: 20,
                                 color: colors.correct,
-                                semanticLabel: 'Dobrze',
+                                semanticLabel: l10n.resultCorrect,
                               ),
                               _ResultStatus.foundLater => Icon(
                                 Icons.info_outline,
                                 size: 20,
                                 color: colors.onTypoContainer,
-                                semanticLabel: 'Odnaleziono w kolejnej próbie — błąd w pierwszej',
+                                semanticLabel: l10n.resultFoundLater,
                               ),
                               _ResultStatus.wrong => Icon(
                                 Icons.cancel,
                                 size: 20,
                                 color: colors.wrong,
-                                semanticLabel: 'Błąd',
+                                semanticLabel: l10n.resultWrong,
                               ),
                             },
                           const SizedBox(width: 10),
@@ -390,8 +404,8 @@ class _ResultListState extends State<_ResultList> {
                                         : Icons.expand_more,
                                     size: 20,
                                     semanticLabel: _open.contains(index)
-                                        ? 'Zwiń'
-                                        : 'Pokaż odpowiedź',
+                                        ? l10n.collapse
+                                        : l10n.showAnswer,
                                   )
                                 : null,
                           ),
@@ -456,7 +470,12 @@ class _StreakDays extends StatelessWidget {
             color: colors.streak,
             size: 36,
           ),
-          title: Text('Passa: ${daysLabel(days)} z rzędu · ${continent.label}'),
+          title: Text(
+            context.l10n.summaryStreak(
+              context.l10n.daysCount(days),
+              continent.label(context.l10n),
+            ),
+          ),
         ),
       ),
     );
@@ -488,12 +507,13 @@ class _StreakReward extends StatelessWidget {
             cacheWidth: 156,
             excludeFromSemantics: true,
           ),
-          title: Text('Nagroda: $days dni z rzędu!'),
+          title: Text(context.l10n.rewardToday(days)),
           subtitle: Text(
             days == streakRewards.last
-                ? 'To najwyższa nagroda za passę. Kuna jest pod wrażeniem!'
-                : 'Następna czeka za '
-                      '${streakRewards.firstWhere((d) => d > days)} dni.',
+                ? context.l10n.rewardLast
+                : context.l10n.rewardNext(
+                    streakRewards.firstWhere((d) => d > days),
+                  ),
           ),
         ),
       ),
@@ -515,10 +535,12 @@ class _TokenEarned extends StatelessWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: const TokenIcon(size: 36),
-        title: const Text('Nowy żeton: Nieprzykunowanie!'),
+        title: Text(context.l10n.newToken),
         subtitle: Text(
-          'Uratuje passę, gdy opuścisz dzień. '
-          'Masz ${tokensLabel(tokens)} (najwyżej $maxTokens).',
+          context.l10n.newTokenHelp(
+            context.l10n.tokensCount(tokens),
+            maxTokens,
+          ),
         ),
       ),
     ),

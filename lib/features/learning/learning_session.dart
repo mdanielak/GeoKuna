@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../core/database/database.dart';
+import 'answer_consequences.dart';
 import 'capitals.dart';
 import 'flags.dart';
 import 'learning_types.dart';
@@ -169,8 +170,8 @@ class QuestionInsight {
   /// A country name given by mistake for this target's flag before and again now.
   final String? confusedWithName;
 
-  /// Transition or progress message in Automatyczny difficulty mode.
-  final String? autoNotice;
+  /// Transition or progress in Automatyczny difficulty mode.
+  final AutoLevelNotice? autoNotice;
 }
 
 class MemoryOverview {

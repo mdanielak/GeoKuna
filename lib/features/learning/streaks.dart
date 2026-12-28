@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 
 import '../../core/database/database.dart';
-import '../../core/polish_plurals.dart';
 import '../atlas/continent.dart';
 
 /// Streak rewards in days. Earned once the best streak on a continent
@@ -206,9 +205,3 @@ class StreakStore {
 String dateKey(DateTime day) =>
     '${day.year}-${day.month.toString().padLeft(2, '0')}'
     '-${day.day.toString().padLeft(2, '0')}';
-
-/// Polish day count: „1 dzień”, otherwise „N dni”.
-String daysLabel(int days) => '$days ${pluralPl(days, 'dzień', 'dni', 'dni')}';
-
-/// Polish token count: „1 żeton”, „2 żetony”, „5 żetonów”.
-String tokensLabel(int n) => '$n ${pluralPl(n, 'żeton', 'żetony', 'żetonów')}';

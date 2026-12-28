@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import '../../l10n/l10n.dart';
+import '../atlas/continent.dart';
 
 class AnswerFeedback extends StatelessWidget {
   const AnswerFeedback({
@@ -10,10 +12,13 @@ class AnswerFeedback extends StatelessWidget {
     required this.answer,
     required this.solution,
     this.note = '',
-    this.subject = 'Stolica',
+    this.subject,
   });
   final bool correct, typoAccepted;
-  final String answer, solution, note, subject;
+  final String answer, solution, note;
+
+  /// What [solution] names; a capital when not given.
+  final String? subject;
   Widget _block(
     String key,
     Color background,
@@ -40,6 +45,7 @@ class AnswerFeedback extends StatelessWidget {
   );
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final colors = GeoColors.of(context);
     return Semantics(
       liveRegion: true,
@@ -52,7 +58,7 @@ class AnswerFeedback extends StatelessWidget {
               colors.typoContainer,
               colors.onTypoContainer,
               Icons.spellcheck,
-              'Dobrze — literówka zaakceptowana.\nTwoja odpowiedź: $answer',
+              l10n.feedbackTypo(answer),
             ),
             const SizedBox(height: 8),
           ] else if (!correct) ...[
@@ -62,8 +68,8 @@ class AnswerFeedback extends StatelessWidget {
               colors.onWrongContainer,
               Icons.cancel_outlined,
               answer.isEmpty
-                  ? 'Błędna odpowiedź.\nNie podano odpowiedzi.'
-                  : 'Błędna odpowiedź.\nTwoja odpowiedź: $answer',
+                  ? l10n.feedbackNoAnswer
+                  : l10n.feedbackWrong(answer),
             ),
             const SizedBox(height: 8),
           ],
@@ -73,15 +79,18 @@ class AnswerFeedback extends StatelessWidget {
             colors.onCorrectContainer,
             Icons.check_circle_outline,
             typoAccepted
-                ? 'Poprawna pisownia: $solution.'
+                ? l10n.feedbackSpelling(solution)
                 : correct
-                ? 'Dobrze! $subject: $solution.'
-                : 'Poprawna odpowiedź: $solution.',
+                ? l10n.feedbackCorrect(
+                    subject ?? l10n.capitalSubject(Continent.europe.name),
+                    solution,
+                  )
+                : l10n.feedbackSolution(solution),
           ),
           if (correct && !typoAccepted)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text('Twoja odpowiedź: $answer'),
+              child: Text(l10n.yourAnswer(answer)),
             ),
           if (note.isNotEmpty)
             Padding(

@@ -12,6 +12,7 @@ import 'continent.dart';
 import 'map_style.dart';
 import 'quiz_map_frame.dart';
 import 'region_bounds.dart';
+import '../../l10n/l10n.dart';
 import '../settings/app_preferences.dart';
 
 // The offline regional map needs one Mercator world, without repeated copies.
@@ -301,6 +302,7 @@ class _CountryMapState extends State<CountryMap> {
 
   String _areaLabel(Country country) {
     if (!widget.quizMode) return country.name;
+    final l10n = context.l10n;
     final bounds = _bounds;
     final x =
         100 *
@@ -311,10 +313,9 @@ class _CountryMapState extends State<CountryMap> {
         (bounds.north - country.center.latitude) /
         (bounds.north - bounds.south);
     final kind = country.small
-        ? widget.catalog.continent.smallAreaMarkerLabel
-        : '${widget.catalog.continent.areaSubject} na mapie';
-    return '$kind. Położenie: ${x.round()}% od zachodu, '
-        '${y.round()}% od północy.';
+        ? widget.catalog.continent.smallAreaMarkerLabel(l10n)
+        : l10n.areaOnMap(widget.catalog.continent.name);
+    return l10n.mapAreaPosition(kind, x.round(), y.round());
   }
 
   void _resetView() => _controller.fitCamera(
@@ -371,19 +372,16 @@ class _CountryMapState extends State<CountryMap> {
             container: true,
             explicitChildNodes: true,
             focusable: true,
-            label: 'Mapa',
-            hint:
-                'Strzałki przesuwają mapę, plus i minus zmieniają '
-                'powiększenie, zero przywraca widok. Tab przenosi fokus '
-                'między obszarami, Z przybliża obszar, a Enter zatwierdza.',
+            label: context.l10n.mapLabel,
+            hint: context.l10n.mapHint,
             customSemanticsActions: {
-              const CustomSemanticsAction(label: 'Przesuń na północ'): () =>
+              CustomSemanticsAction(label: context.l10n.panNorth): () =>
                   _pan(1, 0),
-              const CustomSemanticsAction(label: 'Przesuń na południe'): () =>
+              CustomSemanticsAction(label: context.l10n.panSouth): () =>
                   _pan(-1, 0),
-              const CustomSemanticsAction(label: 'Przesuń na zachód'): () =>
+              CustomSemanticsAction(label: context.l10n.panWest): () =>
                   _pan(0, -1),
-              const CustomSemanticsAction(label: 'Przesuń na wschód'): () =>
+              CustomSemanticsAction(label: context.l10n.panEast): () =>
                   _pan(0, 1),
             },
             child: Stack(
@@ -416,11 +414,19 @@ class _CountryMapState extends State<CountryMap> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _control(Icons.add, 'Przybliż mapę', () => _zoom(1)),
-                        _control(Icons.remove, 'Oddal mapę', () => _zoom(-1)),
+                        _control(
+                          Icons.add,
+                          context.l10n.zoomIn,
+                          () => _zoom(1),
+                        ),
+                        _control(
+                          Icons.remove,
+                          context.l10n.zoomOut,
+                          () => _zoom(-1),
+                        ),
                         _control(
                           Icons.fit_screen,
-                          'Pokaż cały obszar',
+                          context.l10n.zoomReset,
                           _resetView,
                         ),
                       ],
@@ -433,7 +439,10 @@ class _CountryMapState extends State<CountryMap> {
                     bottom: 8,
                     child: IgnorePointer(
                       child: Text(
-                        'Natural Earth · ${widget.catalog.countries.length} ${widget.catalog.continent.areaNoun}',
+                        context.l10n.mapFootnote(
+                          widget.catalog.countries.length,
+                          widget.catalog.continent.name,
+                        ),
                         style: const TextStyle(fontSize: 10),
                       ),
                     ),
@@ -656,8 +665,8 @@ class _CountryMapState extends State<CountryMap> {
                           liveRegion: !revealed,
                           excludeSemantics: true,
                           label: country.id == widget.revealId
-                              ? 'Poprawna odpowiedź: ${country.name}'
-                              : 'Błędna odpowiedź: ${country.name}',
+                              ? context.l10n.mapCorrectAnswer(country.name)
+                              : context.l10n.mapWrongAnswer(country.name),
                           child: Align(
                             alignment: revealed
                                 ? Alignment.center
@@ -1032,14 +1041,13 @@ class _MapAreaTargetState extends State<_MapAreaTarget> {
       focused: _keyboardFocus,
       button: confirm != null,
       onTap: confirm,
-      onTapHint: confirm != null ? 'zatwierdzić wskazanie' : null,
+      onTapHint: confirm != null ? context.l10n.confirmPoint : null,
       onDidGainAccessibilityFocus: () =>
           setState(() => _accessibilityFocus = true),
       onDidLoseAccessibilityFocus: () =>
           setState(() => _accessibilityFocus = false),
       customSemanticsActions: {
-        const CustomSemanticsAction(label: 'Przybliż ten obszar'):
-            widget.onZoom,
+        CustomSemanticsAction(label: context.l10n.zoomToArea): widget.onZoom,
       },
       child: IgnorePointer(
         child: CallbackShortcuts(

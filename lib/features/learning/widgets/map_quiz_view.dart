@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/database/database.dart';
+import '../../../l10n/l10n.dart';
 import '../../atlas/catalog.dart';
 import '../../atlas/country_map.dart';
 import '../../settings/app_preferences.dart';
+import '../answer_consequences.dart';
 import '../country_trivia.dart';
 import '../learning_session.dart';
 import '../memory.dart';
@@ -70,6 +72,7 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
       :onSelected,
       :onNext,
     ) = widget;
+    final l10n = context.l10n;
     final difficulty = session.difficultyNameAt(session.index);
     final supportLevel = switch (difficulty) {
       'mapVeryEasy' => 'veryEasy',
@@ -123,14 +126,15 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
               children: [
                 FlagFrame(
                   assetPath: session.flagQuestionAt(session.index).assetPath,
-                  semanticLabel:
-                      '${ref.watch(selectedContinentProvider).symbolLabel} do rozpoznania',
+                  semanticLabel: l10n.symbolToRecognise(
+                    ref.watch(selectedContinentProvider).name,
+                  ),
                   height: 56,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Wskaż to ${ref.watch(selectedContinentProvider).areaAccusative}',
+                    l10n.pointToArea(ref.watch(selectedContinentProvider).name),
                     style: textTheme.titleLarge,
                   ),
                 ),
@@ -138,7 +142,7 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
             )
           else
             Text(
-              catalog.country(session.targetId).locationQuestion,
+              catalog.country(session.targetId).locationQuestion(l10n),
               style: textTheme.headlineSmall,
             ),
         ],
@@ -313,8 +317,20 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
                                                   const SizedBox(width: 10),
                                                   Expanded(
                                                     child: Text(
-                                                      'Wskazano: ${catalog.country(session.currentMapGuesses.last.selectedCountryId).name}. '
-                                                      'Pozostało prób: ${3 - session.currentMapGuesses.length}.',
+                                                      l10n.pointedTriesLeft(
+                                                        catalog
+                                                            .country(
+                                                              session
+                                                                  .currentMapGuesses
+                                                                  .last
+                                                                  .selectedCountryId,
+                                                            )
+                                                            .name,
+                                                        3 -
+                                                            session
+                                                                .currentMapGuesses
+                                                                .length,
+                                                      ),
                                                       style: TextStyle(
                                                         color: colors
                                                             .onWrongContainer,
@@ -330,11 +346,11 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
                                         if (session.assistedIndices.contains(
                                           session.index,
                                         ))
-                                          const Padding(
-                                            padding: EdgeInsets.only(top: 6),
-                                            child: Text(
-                                              'Z pomocą — bez oceny pamięci mapy.',
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              top: 6,
                                             ),
+                                            child: Text(l10n.withHelpNotScored),
                                           ),
                                       ],
                                     ],
@@ -355,8 +371,8 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
                                     child: Text(
                                       session.index ==
                                               session.countryIds.length - 1
-                                          ? 'Zobacz wynik'
-                                          : 'Następne pytanie',
+                                          ? l10n.seeResult
+                                          : l10n.nextQuestion,
                                     ),
                                   ),
                                 ),
@@ -375,9 +391,10 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
   }
 
   String _feedback(Catalog catalog, LearningSession session) {
-    final result = 'Dobrze! To ${catalog.country(session.targetId).name}.';
+    final l10n = context.l10n;
+    final result = l10n.mapCorrect(catalog.country(session.targetId).name);
     return session.assistedIndices.contains(session.index)
-        ? 'Z pomocą — bez oceny pamięci mapy.\n$result'
+        ? '${l10n.withHelpNotScored}\n$result'
         : result;
   }
 }
@@ -390,6 +407,7 @@ class _GuessSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final colors = GeoColors.of(context);
     final wrong = {
       for (final guess in session.currentMapGuesses)
@@ -424,12 +442,12 @@ class _GuessSummary extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (session.assistedIndices.contains(session.index))
-          const Text('Z pomocą — bez oceny pamięci mapy.'),
+          Text(l10n.withHelpNotScored),
         if (session.currentAttempt!.correct)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Text(
-              'Odnaleziono za ${session.currentMapGuesses.length}. próbą',
+              l10n.foundOnTry(session.currentMapGuesses.length),
               style: textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -438,14 +456,14 @@ class _GuessSummary extends StatelessWidget {
         line(
           Icons.cancel_outlined,
           colors.onWrongContainer,
-          wrong.length > 1 ? 'Twoje wybory' : 'Twój wybór',
+          wrong.length > 1 ? l10n.yourChoices : l10n.yourChoice,
           wrong.map((id) => catalog.country(id).name).join(', '),
         ),
         const SizedBox(height: 6),
         line(
           Icons.check_circle_outline,
           colors.onCorrectContainer,
-          'Poprawna odpowiedź',
+          l10n.correctAnswerLabel,
           catalog.country(session.targetId).name,
         ),
       ],
@@ -464,19 +482,20 @@ class InsightNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final insight = session.insight;
     if (insight == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
     final practice = session.isPracticeAt(session.index);
     final lines = [
-      ?insight.autoNotice,
+      if (insight.autoNotice case final notice?)
+        autoLevelNoticeText(l10n, notice),
       if (!practice) ...[
         if (insight.recovery case final done?)
           done >= recoveryTarget
-              ? 'Utrwalone: $done z $recoveryTarget trafień z rzędu.'
-              : 'Do utrwalenia: $done z $recoveryTarget trafień z rzędu.',
+              ? l10n.recoveryDone(done, recoveryTarget)
+              : l10n.recoveryOpen(done, recoveryTarget),
         if (insight.confusedWithId case final other?)
-          'Powtórzona pomyłka: ${catalog.country(other).name}. '
-              'Porównaj położenie na mapie.',
+          l10n.repeatedMixUpMap(catalog.country(other).name),
         if (insight.confusedWithName case final otherName?)
-          'Powtórzona pomyłka: $otherName.',
+          l10n.repeatedMixUp(otherName),
       ],
     ];
     if (lines.isEmpty) return const SizedBox.shrink();

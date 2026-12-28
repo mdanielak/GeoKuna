@@ -3,8 +3,10 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/learning/retention.dart';
+import 'package:geokuna/l10n/l10n.dart';
 
 void main() {
+  final pl = lookupAppLocalizations(fallbackLocale);
   test(
     'delays count exposures at other levels but never award practice',
     () async {
@@ -71,7 +73,7 @@ void main() {
             );
       }
 
-      expect((await Retention.load(db, ['POL'])).week.label, 'Brak prób');
+      expect((await Retention.load(db, ['POL'])).week.label(pl), 'Brak prób');
       await add(0, 1, answer: '');
       await add(0, 3, origin: 'retry');
       await add(7, 1);
@@ -79,11 +81,11 @@ void main() {
       await add(37, 3);
       await add(67, 3);
       final stats = await Retention.load(db, ['POL']);
-      expect(stats.week.label, '50% (1 z 2)');
-      expect(stats.month.label, '100% (1 z 1)');
-      expect(stats.recall.label, '50% (2 z 4)');
-      expect(stats.help.label, '25% (1 z 4)');
-      expect(stats.afterMiss.label, '50% (1 z 2)');
+      expect(stats.week.label(pl), '50% (1 z 2)');
+      expect(stats.month.label(pl), '100% (1 z 1)');
+      expect(stats.recall.label(pl), '50% (2 z 4)');
+      expect(stats.help.label(pl), '25% (1 z 4)');
+      expect(stats.afterMiss.label(pl), '50% (1 z 2)');
       expect(stats.repeated, 1);
       expect((await Retention.load(db, ['DEU'])).week.total, 0);
     },
@@ -160,20 +162,20 @@ void main() {
       await add(7, 'write');
       await add(13, 'map');
       var stats = await Retention.load(db, ['POL']);
-      expect(stats.week.label, '100% (2 z 2)');
-      expect(stats.recall.label, '100% (5 z 5)');
+      expect(stats.week.label(pl), '100% (2 z 2)');
+      expect(stats.recall.label(pl), '100% (5 z 5)');
 
       await add(19, 'map', origin: 'assisted');
       await add(20, 'choice', origin: 'recognition');
       stats = await Retention.load(db, ['POL']);
-      expect(stats.week.label, '100% (2 z 2)');
-      expect(stats.recall.label, '100% (5 z 5)');
+      expect(stats.week.label(pl), '100% (2 z 2)');
+      expect(stats.recall.label(pl), '100% (5 z 5)');
 
       await add(25, 'map');
       await add(25, 'write');
       stats = await Retention.load(db, ['POL']);
-      expect(stats.week.label, '100% (2 z 2)');
-      expect(stats.recall.label, '100% (7 z 7)');
+      expect(stats.week.label(pl), '100% (2 z 2)');
+      expect(stats.recall.label(pl), '100% (7 z 7)');
     },
   );
 }

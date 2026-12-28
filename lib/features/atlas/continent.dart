@@ -1,62 +1,41 @@
+import '../../l10n/l10n.dart';
+
 enum Continent {
-  europe('Europa', 'Europy'),
-  africa('Afryka', 'Afryki'),
-  asia('Azja', 'Azji'),
-  northAmerica('Ameryka Północna', 'Ameryki Północnej'),
-  southAmerica('Ameryka Południowa', 'Ameryki Południowej'),
+  europe,
+  africa,
+  asia,
+  northAmerica,
+  southAmerica,
 
   /// Its map data uses longitudes shifted by 180° (tools: build_map.shift_lon),
   /// so the islands on both sides of the 180° meridian form one map.
-  oceania('Australia i Oceania', 'Australii i Oceanii'),
+  oceania,
 
   /// Voivodeships (ISO 3166-2 / TERYT ids `PL-02`…).
-  poland('Polska', 'Polski', areaNoun: 'województw'),
+  poland,
 
   /// US states (`US-AL`…), Alaska and Hawaii as framed insets.
-  usa('Stany Zjednoczone', 'Stanów Zjednoczonych', areaNoun: 'stanów');
-
-  const Continent(this.label, this.genitive, {this.areaNoun = 'państw'});
-  final String label;
-  final String genitive;
-
-  /// Genitive plural of what the map holds, e.g. „16 województw”.
-  final String areaNoun;
+  usa;
 
   // Words of the questions: countries, voivodeships (coats of arms, seats
-  // of the regional authorities) or US states (flags, state capitals).
-  bool get _poland => this == poland;
-  bool get _usa => this == usa;
-
-  /// „Wskaż to państwo”, „Wpisz całą nazwę województwa”.
-  String get areaAccusative =>
-      _poland ? 'województwo' : (_usa ? 'stan' : 'państwo');
-  String get areaGenitive =>
-      _poland ? 'województwa' : (_usa ? 'stanu' : 'państwa');
+  // of the regional authorities) or US states (flags, state capitals). The
+  // texts choose the right form by [name] (`select` in the ARB files).
+  String label(AppLocalizations l10n) => l10n.regionName(name);
 
   /// Feedback label of the correct area: „Państwo: Czechy”.
-  String get areaSubject =>
-      _poland ? 'Województwo' : (_usa ? 'Stan' : 'Państwo');
-  String get symbolsLabel => _poland ? 'Herby' : 'Flagi';
-  String get symbolLabel => _poland ? 'Herb' : 'Flaga';
-  String get symbolQuestion => _poland
-      ? 'Którego województwa to herb?'
-      : (_usa ? 'Którego stanu to flaga?' : 'Jakie to państwo?');
-  String get capitalsLabel =>
-      _poland ? 'Miasta wojewódzkie' : (_usa ? 'Stolice stanów' : 'Stolice');
-  String get capitalSubject => _poland ? 'Miasto wojewódzkie' : 'Stolica';
+  String areaSubject(AppLocalizations l10n) => l10n.areaSubject(name);
+  String symbolsLabel(AppLocalizations l10n) => l10n.symbolsLabel(name);
+  String symbolLabel(AppLocalizations l10n) => l10n.symbolLabel(name);
+  String symbolQuestion(AppLocalizations l10n) => l10n.symbolQuestion(name);
+  String capitalsLabel(AppLocalizations l10n) => l10n.capitalsLabel(name);
+  String capitalSubject(AppLocalizations l10n) => l10n.capitalSubject(name);
 
   /// Short prompt under the area name in a capital question.
-  String get capitalPrompt =>
-      _poland ? 'Miasto wojewódzkie?' : (_usa ? 'Stolica stanu?' : 'Stolica?');
-
-  /// Genitive singular for capital input hints: „Nazwa miasta wojewódzkiego”.
-  String get capitalGenitive =>
-      _poland ? 'miasta wojewódzkiego' : (_usa ? 'stolicy stanu' : 'stolicy');
+  String capitalPrompt(AppLocalizations l10n) => l10n.capitalPrompt(name);
 
   /// Screen-reader label for small-area markers during a map quiz.
-  String get smallAreaMarkerLabel => _poland
-      ? 'Małe województwo — znacznik'
-      : (_usa ? 'Mały stan — znacznik' : 'Małe państwo — znacznik');
+  String smallAreaMarkerLabel(AppLocalizations l10n) =>
+      l10n.smallAreaMarker(name);
 
   /// Region id of the v2 illustrations (`assets/v2/banner_<id>_<n>`,
   /// `quiz_header_<id>`).

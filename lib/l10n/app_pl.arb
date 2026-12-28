@@ -1,0 +1,1709 @@
+{
+  "@@locale": "pl",
+  "navToday": "Dziś",
+  "navAtlas": "Atlas",
+  "navLearning": "Moja nauka",
+  "loadErrorMessage": "Nie udało się odczytać lokalnych danych. Spróbuj ponownie.",
+  "retryLoad": "Ponów odczyt",
+  "cancel": "Anuluj",
+  "settingsTitle": "Ustawienia",
+  "regionName": "{region, select, europe{Europa} africa{Afryka} asia{Azja} northAmerica{Ameryka Północna} southAmerica{Ameryka Południowa} oceania{Australia i Oceania} poland{Polska} usa{Stany Zjednoczone} other{{region}}}",
+  "@regionName": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "atlasTitle": "Atlas {region, select, europe{Europy} africa{Afryki} asia{Azji} northAmerica{Ameryki Północnej} southAmerica{Ameryki Południowej} oceania{Australii i Oceanii} poland{Polski} usa{Stanów Zjednoczonych} other{{region}}}",
+  "@atlasTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mapTitle": "Mapa {region, select, europe{Europy} africa{Afryki} asia{Azji} northAmerica{Ameryki Północnej} southAmerica{Ameryki Południowej} oceania{Australii i Oceanii} poland{Polski} usa{Stanów Zjednoczonych} other{{region}}}",
+  "@mapTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolsTitle": "{region, select, europe{Flagi Europy} africa{Flagi Afryki} asia{Flagi Azji} northAmerica{Flagi Ameryki Północnej} southAmerica{Flagi Ameryki Południowej} oceania{Flagi Australii i Oceanii} poland{Herby Polski} usa{Flagi Stanów Zjednoczonych} other{{region}}}",
+  "@symbolsTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "capitalsTitle": "{region, select, europe{Stolice Europy} africa{Stolice Afryki} asia{Stolice Azji} northAmerica{Stolice Ameryki Północnej} southAmerica{Stolice Ameryki Południowej} oceania{Stolice Australii i Oceanii} poland{Miasta wojewódzkie Polski} usa{Stolice stanów USA} other{{region}}}",
+  "@capitalsTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "levelForRegion": "Poziom dla {region, select, europe{Europy} africa{Afryki} asia{Azji} northAmerica{Ameryki Północnej} southAmerica{Ameryki Południowej} oceania{Australii i Oceanii} poland{Polski} usa{Stanów Zjednoczonych} other{{region}}}: {level}",
+  "@levelForRegion": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseRegion": "Wybierz obszar",
+  "areaSubject": "{region, select, poland{Województwo} usa{Stan} other{Państwo}}",
+  "@areaSubject": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "areaOnMap": "{region, select, poland{Województwo na mapie} usa{Stan na mapie} other{Państwo na mapie}}",
+  "@areaOnMap": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "smallAreaMarker": "{region, select, poland{Małe województwo — znacznik} usa{Mały stan — znacznik} other{Małe państwo — znacznik}}",
+  "@smallAreaMarker": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolsLabel": "{region, select, poland{Herby} other{Flagi}}",
+  "@symbolsLabel": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolLabel": "{region, select, poland{Herb} other{Flaga}}",
+  "@symbolLabel": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolOnMap": "{region, select, poland{Herb na mapie} other{Flaga na mapie}}",
+  "@symbolOnMap": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolNames": "{region, select, poland{Herby · nazwy} other{Flagi · nazwy}}",
+  "@symbolNames": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolToRecognise": "{region, select, poland{Herb do rozpoznania} other{Flaga do rozpoznania}}",
+  "@symbolToRecognise": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolQuestion": "{region, select, poland{Którego województwa to herb?} usa{Którego stanu to flaga?} other{Jakie to państwo?}}",
+  "@symbolQuestion": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "capitalsLabel": "{region, select, poland{Miasta wojewódzkie} usa{Stolice stanów} other{Stolice}}",
+  "@capitalsLabel": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "capitalSubject": "{region, select, poland{Miasto wojewódzkie} other{Stolica}}",
+  "@capitalSubject": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "capitalPrompt": "{region, select, poland{Miasto wojewódzkie?} usa{Stolica stanu?} other{Stolica?}}",
+  "@capitalPrompt": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "whereIs": "Gdzie leży {name}?",
+  "@whereIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whereAre": "Gdzie leżą {name}?",
+  "@whereAre": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pointToArea": "{region, select, poland{Wskaż to województwo} usa{Wskaż to stan} other{Wskaż to państwo}}",
+  "@pointToArea": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "typeAreaName": "{region, select, poland{Wpisz całą nazwę województwa.} usa{Wpisz całą nazwę stanu.} other{Wpisz całą nazwę państwa.}}",
+  "@typeAreaName": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "typeCapitalName": "{region, select, poland{Wpisz całą nazwę miasta wojewódzkiego.} usa{Wpisz całą nazwę stolicy stanu.} other{Wpisz całą nazwę stolicy.}}",
+  "@typeCapitalName": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "areaNameField": "{region, select, poland{Nazwa województwa} usa{Nazwa stanu} other{Nazwa państwa}}",
+  "@areaNameField": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "capitalNameField": "{region, select, poland{Nazwa miasta wojewódzkiego} usa{Nazwa stolicy stanu} other{Nazwa stolicy}}",
+  "@capitalNameField": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyPointed": "{region, select, poland{To województwo już wskazywano. Wybierz inne.} usa{To stan już wskazywano. Wybierz inne.} other{To państwo już wskazywano. Wybierz inne.}}",
+  "@alreadyPointed": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "daysCount": "{count, plural, one{{count} dzień} few{{count} dni} many{{count} dni} other{{count} dni}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tokensCount": "{count, plural, one{{count} żeton} few{{count} żetony} many{{count} żetonów} other{{count} żetonów}}",
+  "@tokensCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapAppearanceName": "{appearance, select, atlas{Nowoczesny atlas} paper{Papierowy atlas} other{Rzeźba terenu}}",
+  "@mapAppearanceName": {
+    "placeholders": {
+      "appearance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapAppearanceDescription": "{appearance, select, atlas{Żywe kolory państw i miękki cień wybrzeży.} paper{Stary druk: sepia, linie wody i róża wiatrów.} other{Góry, rzeki i jeziora jak na mapie terenu.}}",
+  "@mapAppearanceDescription": {
+    "placeholders": {
+      "appearance": {
+        "type": "String"
+      }
+    }
+  },
+  "levelName": "{level, select, veryEasy{Bardzo łatwy} easy{Łatwy} normal{Normalny} other{Automatyczny}}",
+  "@levelName": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "levelDescription": "{level, select, veryEasy{Bliski kadr mapy · wybór A–D} easy{Lekkie przybliżenie mapy · pierwsza litera} normal{Pełna mapa · samodzielne pisanie} other{Start na normalnym · trudne hasła schodzą niżej}}",
+  "@levelDescription": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "paceName": "{pace, select, few{Mało} medium{Średnio} other{Dużo}}",
+  "@paceName": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "levelLabel": "Poziom: {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "activeExpeditionLevelNotice": "Rozpoczęta wyprawa zachowuje zapisany poziom; wybór dotyczy następnej.",
+  "activeSessionLevelNotice": "Rozpoczęta sesja zachowuje swój poziom; wybór dotyczy innych poziomów i nowych sesji.",
+  "mapLookTitle": "Wygląd mapy",
+  "mapLookHint": "Wybierz styl używany na mapach w atlasie i quizach.",
+  "settingsLoadError": "Nie udało się wczytać ustawień. Spróbuj ponownie później.",
+  "dailyLearningTitle": "Dzienna nauka",
+  "dailyLearningSummary": "{pace}: do {questions} pytań, {newCards} nowości dziennie",
+  "@dailyLearningSummary": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      },
+      "questions": {
+        "type": "int"
+      },
+      "newCards": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyLearningHelp": "To wspólny plan dla wszystkich obszarów. Dodatkowa wyprawa może wprowadzić do 3 nowych pytań ponad plan. W pierwszej wyprawie tylko błędy zużywają limit.",
+  "dailyLearningOption": "Do {questions} pytań w rundzie, {newCards} nowości dziennie",
+  "@dailyLearningOption": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "newCards": {
+        "type": "int"
+      }
+    }
+  },
+  "learningLevelTitle": "Poziom nauki",
+  "learningLevelSummary": "Osobno dla każdego obszaru ({count})",
+  "@learningLevelSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningLevelHelp": "Dotyczy nowych quizów mapy, stolic i flag na wybranym obszarze. Zaplanowane powtórki zachowują ćwiczony poziom.",
+  "quizLevelField": "Poziom quizów",
+  "howLearningWorks": "Jak działa nauka?",
+  "howLearningWorksHint": "Powtórki, zaliczenie krajów, medale i passa.",
+  "howItWorksTooltip": "Jak to działa?",
+  "backupTitle": "Kopia zapasowa",
+  "backupHelp": "Cała nauka w jednym pliku: postęp, powtórki, passa, medale i ustawienia. Przyda się przy zmianie telefonu lub przeglądarki.",
+  "backupSave": "Zapisz kopię",
+  "backupLoad": "Wczytaj kopię",
+  "backupSaveDialog": "Zapisz kopię postępu",
+  "backupPickDialog": "Wybierz kopię postępu",
+  "backupSaved": "Kopia postępu zapisana.",
+  "backupFileError": "Nie udało się obsłużyć pliku kopii.",
+  "backupLoadConfirmTitle": "Wczytać kopię?",
+  "backupLoadConfirm": "Obecny postęp na tym urządzeniu zostanie zastąpiony postępem z kopii. Tego nie da się cofnąć.",
+  "backupLoaded": "Wczytano kopię: {answers} odpowiedzi, {dayCount} dni nauki.",
+  "@backupLoaded": {
+    "placeholders": {
+      "answers": {
+        "type": "int"
+      },
+      "dayCount": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNotGeoKuna": "To nie jest plik kopii GeoKuny.",
+  "backupNewer": "Kopia pochodzi z nowszej wersji aplikacji. Zaktualizuj GeoKunę.",
+  "backupIncomplete": "Kopia jest niepełna.",
+  "backupDamaged": "Kopia jest uszkodzona. Obecny postęp został bez zmian.",
+  "mapStyleSaveError": "Nie udało się zapisać ustawienia mapy.",
+  "paceSaveError": "Nie udało się zapisać dziennej nauki.",
+  "levelSaveError": "Nie udało się zapisać poziomu trudności.",
+  "resetTitle": "Nowy początek",
+  "resetHelp": "Reset usuwa zapisane postępy na tym urządzeniu i nie da się go cofnąć. Przed resetem możesz zapisać kopię.",
+  "resetOnlyRegion": "Tylko {regionName}",
+  "@resetOnlyRegion": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "resetOnlyRegionHint": "Także wspólne karty krajów transkontynentalnych.",
+  "resetRegionField": "Obszar do resetu",
+  "resetAll": "Cała nauka",
+  "resetAllHint": "Wszystkie obszary i wszystkie rozpoczęte quizy.",
+  "resetButton": "Zresetuj naukę",
+  "saving": "Zapisuję…",
+  "resetConfirmTitle": "Rozpocząć naukę od nowa?",
+  "resetConfirmAll": "Usuniemy wszystkie wyniki, historię, rozpoczęte quizy i terminy powtórek ze wszystkich obszarów. Tego nie można cofnąć.",
+  "resetConfirmRegion": "Usuniemy sesje z zakresu {regionName} i postęp jej krajów. Kraje wspólne z innymi kontynentami także stracą postęp. Tego nie można cofnąć.",
+  "@resetConfirmRegion": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "resetKeep": "Zachowaj naukę",
+  "resetConfirm": "Usuń postęp",
+  "resetDone": "Postęp zresetowany. Możesz zacząć od nowa.",
+  "resetError": "Nie udało się zresetować nauki. Spróbuj ponownie.",
+  "aboutTrivia": "Ciekawostki: o krajach {countries}, o stolicach {capitals}, o flagach {flags}.",
+  "@aboutTrivia": {
+    "placeholders": {
+      "countries": {
+        "type": "String"
+      },
+      "capitals": {
+        "type": "String"
+      },
+      "flags": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutRegion": "{regionName}: mapa {map}, stolice {capitals}, flagi {flags}.",
+  "@aboutRegion": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      },
+      "map": {
+        "type": "String"
+      },
+      "capitals": {
+        "type": "String"
+      },
+      "flags": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutAuthor": "Autor: Maciej Danielak",
+  "storageNote": "{storage, select, device{Postęp jest zapisany na tym urządzeniu.} browser{Postęp jest zapisany w pamięci przeglądarki.} browserOneTab{Postęp jest zapisany w pamięci przeglądarki — otwieraj GeoKunę tylko w jednej karcie.} other{Postęp jest zapisany tylko do zamknięcia aplikacji.}}",
+  "@storageNote": {
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineTitle": "Nauka offline",
+  "offlineHelp": "Zapisz mapy, flagi i materiały wszystkich obszarów w tej przeglądarce. Pozostań na ekranie do końca pobierania. Po aktualizacji sprawdź kompletność.",
+  "offlineProgress": "Materiały offline",
+  "offlineCheck": "Sprawdź rozmiar i kompletność",
+  "offlineDownload": "Pobierz brakujące materiały",
+  "offlineError": "Nie udało się sprawdzić materiałów. Sprawdź połączenie, miejsce w przeglądarce i odśwież stronę.",
+  "storageWarningTitle": "Ta przeglądarka nie zapisuje postępu",
+  "storageWarning": "Po zamknięciu aplikacji nauka zacznie się od nowa. Otwórz GeoKunę w innej przeglądarce lub zapisz kopię w Ustawieniach.",
+  "todayLoadError": "Nie udało się wczytać dzisiejszej wyprawy.",
+  "todayAnswersSaved": "Odpowiedzi zapisane",
+  "todayResume": "Wracasz na szlak?",
+  "todayReady": "Gotowy na wyprawę?",
+  "todayAllDone": "Na dziś wszystko!",
+  "todayPlacementHint": "sprawdzimy, co już wiesz",
+  "backToAnswer": "Wróć do odpowiedzi",
+  "startPlacement": "Sprawdź, co już wiesz",
+  "practiseErrorsCount": "Przećwicz dzisiejsze błędy ({errors})",
+  "@practiseErrorsCount": {
+    "placeholders": {
+      "errors": {
+        "type": "int"
+      }
+    }
+  },
+  "practiseErrors": "Przećwicz dzisiejsze błędy",
+  "newExpedition": "Nowa wyprawa!",
+  "startExpedition": "Rozpocznij wyprawę",
+  "resumeExpedition": "Wznów wyprawę",
+  "skipPlacement": "Pomiń sprawdzian i zacznij naukę",
+  "otherLevelsDue": "Na innych poziomach: {count, plural, one{{count} powtórka} few{{count} powtórki} many{{count} powtórek} other{{count} powtórek}}.",
+  "@otherLevelsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakStart": "Zacznij dziś i zdobądź pierwsze dni!",
+  "streakDoneToday": "Dzisiaj zaliczone.",
+  "streakKeep": "Odpowiedz dziś, aby jej nie stracić.",
+  "streakSummary": "Passa nauki: {current}. {state} Rekord: {best}.",
+  "@streakSummary": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "streakTokens": "Żetony Nieprzykunowanie: {n}.",
+  "@streakTokens": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "streakNextReward": "Nagroda za {next} dni z rzędu: jeszcze {days}.",
+  "@streakNextReward": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "regionQualified": "{regionName}: {done}/{total} {region, select, poland{województw} usa{stanów} other{państw}} zaliczonych",
+  "@regionQualified": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mapMedals": "Medale mapy: {progress}.",
+  "@mapMedals": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "inLearning": "W nauce: {count}",
+  "@inLearning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goldMedalEarned": "Złoty medal zdobyty.",
+  "nextMedal": "Do {medal, select, bronze{brązowego} silver{srebrnego} other{złotego}} medalu: jeszcze {count}.",
+  "@nextMedal": {
+    "placeholders": {
+      "medal": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileMap": "Mapa",
+  "tileCapitals": "{region, select, poland{Miasta woj.} other{Stolice}}",
+  "@tileCapitals": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingLabel": "Trening: {name}",
+  "@trainingLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planLastAnswer": "Ostatnia odpowiedź czeka na podsumowanie",
+  "planLeft": "{left, plural, one{Zostało {left} pytanie} few{Zostały {left} pytania} many{Zostało {left} pytań} other{Zostało {left} pytań}} w rozpoczętej wyprawie",
+  "@planLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "planReservedPart": "Część dziennego limitu nowych pytań czeka w innej wyprawie",
+  "planReservedAll": "Nowe pytania czekają w rozpoczętej wyprawie w innym obszarze",
+  "planNew": "{count, plural, one{{count} nowe pytanie} few{{count} nowe pytania} many{{count} nowych pytań} other{{count} nowych pytań}}",
+  "@planNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planReviews": "{count, plural, one{{count} powtórka} few{{count} powtórki} many{{count} powtórek} other{{count} powtórek}}",
+  "@planReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planBoth": "{first} i {second}",
+  "@planBoth": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "planTomorrow": "Nowe pytania pojawią się jutro",
+  "planNextToday": "Kolejna powtórka o {time}",
+  "@planNextToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planNextOn": "Kolejna powtórka: {date} o {time}",
+  "@planNextOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "streakSaved": "Passa uratowana: {days} i liczymy dalej!",
+  "@streakSaved": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sadKuna": "Smutna kuna",
+  "streakMissed": "{missed, plural, =1{Wczoraj Cię tu nie było!} other{Nie było Cię tu przez {days}!}}",
+  "@streakMissed": {
+    "placeholders": {
+      "missed": {
+        "type": "int"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "streakAtRisk": "Twoja passa ({streak}) wisi na włosku. Żeton Nieprzykunowanie uratuje {missed, plural, =1{opuszczony dzień} other{każdy opuszczony dzień}}. Masz {tokens}.",
+  "@streakAtRisk": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      },
+      "missed": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "useTokens": "{missed, plural, =1{Użyj żetonu} other{Użyj żetonów: {missed}}}",
+  "@useTokens": {
+    "placeholders": {
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "streakGiveUp": "Nie, zacznę passę od nowa",
+  "guideTitle": "Jak działa GeoKuna?",
+  "guideIntroTitle": "Krótki przewodnik po nauce",
+  "guideIntro": "Nie pytamy w kółko o to, co już znasz — skupiamy się na trudnościach, a pewniaki sprawdzamy co jakiś czas.",
+  "guideTodayTitle": "Dzisiejsza wyprawa i powtórki",
+  "guideToday1": "Pierwsza wyprawa sprawdza, co już wiesz. Tylko błędy zużywają dzienny limit nowości. Po trafieniu z podpowiedzią powtórka przyjdzie szybciej niż po samodzielnym przypomnieniu.",
+  "guideToday2": "Zalecane tempo to do 12 pytań w rundzie i do 5 nowych pytań dziennie wspólnie dla wszystkich obszarów (Ustawienia → Dzienna nauka: mało 10 i 3, dużo 15 i 7). Najpierw wracają zaległe powtórki, trudne w pierwszej kolejności.",
+  "guideToday3": "Gdy zaległości jest dużo, zostawiamy miejsce na 1 nowe pytanie, aby nauka nie stanęła. Po ukończeniu planu możesz przećwiczyć dzisiejsze błędy (liczą się jak trening), a potem ruszyć w „Nową wyprawę”. Może ona dodać do 3 nowych pytań ponad dzienny limit i sprawdzić najsłabsze pewniaki.",
+  "guideToday4": "Ręczny trening (Mapa, Stolice, Flagi i herby) jest zawsze dostępny i nie zużywa dziennego limitu nowości.",
+  "guideQualifiedTitle": "Kiedy kraj jest zaliczony?",
+  "guideQualified1": "Umiejętność to jedna rzecz do zapamiętania: kategoria × kraj × poziom, np. Polska na mapie na poziomie Łatwym.",
+  "guideQualified2": "Zaliczona umiejętność — 2 poprawne odpowiedzi w różne dni kalendarzowe (dzień zmienia się o północy), bez błędu pomiędzy.",
+  "guideQualified3": "Zaliczony kraj — jego umiejętność jest zaliczona na wybranym poziomie albo wyższym. Ten licznik widać na ekranie Dziś i w medalach.",
+  "guideQualified4": "W nauce — po pierwszej poprawnej odpowiedzi, gdy czekasz na kolejną powtórkę (jeśli od razu znasz odpowiedź na poziomie Normalnym, kolejna powtórka wypadnie za ok. 2 tygodnie).",
+  "guideQualified5": "Na bieżąco (w zakładce Moja nauka) — wszystkie umiejętności, na które odpowiedziano poprawnie i których termin powtórki jest w przyszłości. Gdy termin minie lub padnie błąd, trafiają do „Do powtórki”.",
+  "guideMistakesTitle": "Błędy, utrwalanie i podpowiedzi",
+  "guideMistakes1": "Błędne pytanie w Dzisiejszej wyprawie wraca po 3–5 innych pytaniach jako nieoceniana „powtórka błędu”.",
+  "guideMistakes2": "Umiejętność po błędzie jest „do utrwalenia”, dopóki nie padną 3 ocenione trafienia z rzędu rozłożone w czasie. Na poziomie Automatycznym 3 błędy z rzędu w jednym haśle schodzą o poziom niżej, a 2 trafienia z rzędu pozwalają wrócić wyżej. Przy często mylonych parach oba miejsca pojawiają się jedno po drugim do porównania.",
+  "guideMistakes3": "Na mapie masz do 3 prób. Oceniamy pierwsze wskazanie. W pisaniu możesz pominąć polskie znaki i zrobić jedną literówkę. Nazwa innego miejsca z tej samej paczki, np. Irak zamiast Iranu, to błąd.",
+  "guideMistakes4": "„Nie wiem, pomóż” zapisuje błąd. Potem możesz wybrać odpowiedź A–D lub odsłonić rozwiązanie. Ćwiczenie nie zmienia wyniku.",
+  "guideLevelsTitle": "Poziomy trudności i medale",
+  "guideLevels1": "Każdy obszar ma osobny poziom: domyślny Automatyczny (start od Normalnego i zejście niżej tylko przy trudnych hasłach), Bardzo łatwy (wybór A–D i bliski kadr), Łatwy (pierwsza litera i lekkie przybliżenie) oraz Normalny (samodzielne pisanie i pełna mapa).",
+  "guideLevels2": "Poziomy mają osobne powtórki — rozpoznawanie A–D nie zalicza samodzielnego pisania. Wyższy poziom zalicza jednak niższy na pasku postępu i w medalach.",
+  "guideLevels3": "Brązowy, srebrny i złoty medal zdobywasz po zaliczeniu 50%, 80% i 100% katalogu obszaru w danej kategorii. Zdobyte medale zostają na stałe.",
+  "guideStreakTitle": "Passa i żetony Nieprzykunowanie",
+  "guideStreak1": "Każdy obszar ma własną passę dni z rzędu — liczy się od pierwszej zapisanej odpowiedzi danego dnia.",
+  "guideStreak2": "Za każde 7 dni passy zdobywasz 1 żeton Nieprzykunowanie (maksymalnie 3 na obszar). Jeśli opuścisz dzień, żeton może uratować passę przed przerwaniem.",
+  "guideStreak3": "Przerwa nie odbiera najlepszego rekordu ani zdobytych nagród za passę (od 3 do 90 dni).",
+  "guideOfflineTitle": "Offline i kopia zapasowa",
+  "guideOffline1": "GeoKuna działa w pełni lokalnie na urządzeniu — bez konta, logowania i połączenia z siecią podczas nauki.",
+  "guideOffline2": "W Ustawieniach możesz zapisać całą naukę i ustawienia do pliku kopii zapasowej oraz wczytać je na innym urządzeniu.",
+  "atlasIntroTitle": "Dokąd dziś wyruszymy?",
+  "atlasIntro": "Dotknij {region, select, poland{województwa} usa{stanu} other{państwa}} na mapie lub wybierz z listy poniżej.",
+  "@atlasIntro": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "nextTrivia": "Kolejna ciekawostka ({n}/{total})",
+  "@nextTrivia": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceAfrica": "Afryka: {count} państw ONZ (lista KSNG). Terytoria zależne i Sahara Zachodnia są tłem mapy. Geometria: Natural Earth 1:50m, v5.1.2 · domena publiczna.",
+  "@sourceAfrica": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceAsia": "Azja: {count} obszarów (państwa ONZ oraz Palestyna i Tajwan według KSNG; Cypr i Turcja wspólne z Europą). Geometria: Natural Earth 1:50m, v5.1.2 · domena publiczna.",
+  "@sourceAsia": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcePoland": "Polska: 16 województw (Dz.U. 1998 nr 96 poz. 603). Geometria: Natural Earth 1:10m, v5.1.2 · domena publiczna.",
+  "sourceUsa": "Stany Zjednoczone: 50 stanów; polskie nazwy według KSNG. Alaska i Hawaje są pokazane we wstawkach w innej skali; Dystrykt Kolumbii jest tłem mapy. Geometria: Natural Earth 1:10m.",
+  "sourceEurope": "Europa: {count} państw (państwa europejskie, Kosowo oraz wspólne z Azją Cypr i Turcja; Kaukaz i Kazachstan są lądem kontekstowym). Geometria: Natural Earth 1:50m, v5.1.2 · domena publiczna. Krym jest przypisany do Ukrainy, a północ Cypru do Cypru.",
+  "@sourceEurope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceOther": "{regionName}: {count} państw (lista KSNG). Geometria: Natural Earth 1:50m. Terytoria zależne, np. Grenlandia czy Portoryko, są tłem mapy.",
+  "@sourceOther": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchMap": "Szukaj na mapie",
+  "clearSearch": "Wyczyść wyszukiwanie",
+  "selected": "Wybrane",
+  "searchEmpty": "Nic nie znaleziono. Zmień wyszukiwaną nazwę.",
+  "mapLabel": "Mapa",
+  "mapHint": "Strzałki przesuwają mapę, plus i minus zmieniają powiększenie, zero przywraca widok. Tab przenosi fokus między obszarami, Z przybliża obszar, a Enter zatwierdza.",
+  "panNorth": "Przesuń na północ",
+  "panSouth": "Przesuń na południe",
+  "panWest": "Przesuń na zachód",
+  "panEast": "Przesuń na wschód",
+  "zoomIn": "Przybliż mapę",
+  "zoomOut": "Oddal mapę",
+  "zoomReset": "Pokaż cały obszar",
+  "mapFootnote": "Natural Earth · {count} {region, select, poland{województw} usa{stanów} other{państw}}",
+  "@mapFootnote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mapAreaPosition": "{area}. Położenie: {x}% od zachodu, {y}% od północy.",
+  "@mapAreaPosition": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "x": {
+        "type": "int"
+      },
+      "y": {
+        "type": "int"
+      }
+    }
+  },
+  "mapCorrectAnswer": "Poprawna odpowiedź: {name}",
+  "@mapCorrectAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapWrongAnswer": "Błędna odpowiedź: {name}",
+  "@mapWrongAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPoint": "zatwierdzić wskazanie",
+  "zoomToArea": "Przybliż ten obszar",
+  "learningOf": "Nauka · {regionName}",
+  "@learningOf": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "progressOf": "Postępy · {regionName}",
+  "@progressOf": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "topicMap": "Lokalizacja na mapie",
+  "medalName": "{medal, select, bronze{Brązowy} silver{Srebrny} gold{Złoty} other{Jeszcze niezdobyty}}",
+  "@medalName": {
+    "placeholders": {
+      "medal": {
+        "type": "String"
+      }
+    }
+  },
+  "retentionTitle": "Co pamiętasz po przerwie?",
+  "retentionHelp": "Pełne pisanie i mapa normalna. Liczy się pierwsza próba po przerwie od ćwiczenia danego hasła.",
+  "retentionWeek": "Po co najmniej 7 dniach",
+  "retentionMonth": "Po co najmniej 30 dniach",
+  "retentionRecall": "Wszystkie samodzielne próby",
+  "retentionHelpUsed": "Pomoc przy pisaniu",
+  "retentionAfterMiss": "Trafienia w powtórce po błędzie",
+  "retentionRepeated": "Karty z kolejnymi błędami",
+  "retentionNote": "Dane ze wszystkich poziomów od początku nauki w tym obszarze. Ćwiczenia bez oceny nie zwiększają wyniku. Próby po 30 dniach wchodzą też do wyniku po 7 dniach.",
+  "retentionNone": "Brak prób",
+  "retentionResult": "{percent}% ({hits} z {total})",
+  "@retentionResult": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allSkills": "Wszystkie umiejętności",
+  "medalsTitle": "Medale za naukę",
+  "medalsError": "Nie udało się ich wczytać.",
+  "medalsEarned": "{done} z {total} zdobytych · progi 50%, 80% i 100%",
+  "@medalsEarned": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "areasQualified": "{done} / {total} {region, select, poland{województw} usa{stanów} other{państw}} zaliczonych",
+  "@areasQualified": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "fromHarderLevel": "{count} z trudniejszego poziomu",
+  "@fromHarderLevel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statusHard": "Trudne",
+  "statusHardCount": "Trudne: {count}",
+  "@statusHardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statusReview": "Do powtórki: {count}",
+  "@statusReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statusCurrent": "Na bieżąco: {done}/{total}",
+  "@statusCurrent": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statusCurrentPercent": "Na bieżąco: {percent}%",
+  "@statusCurrentPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusAllCurrent": "Wszystko na bieżąco",
+  "statusNotPractised": "Jeszcze niećwiczone",
+  "mapQualified": "Mapa: {done}/{total} zaliczonych",
+  "@mapQualified": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLoadError": "Nie udało się odczytać postępu",
+  "mastered": "Opanowano",
+  "nextReviewOn": "Kolejna powtórka: {date}",
+  "@nextReviewOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notStarted": "Jeszcze nie zaczęto",
+  "medalsLabel": "Medale za naukę: {done} z {total}",
+  "@medalsLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "medalsShort": "Medale: {done}/{total}",
+  "@medalsShort": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "streakRewardsLabel": "Nagrody za passę: {done} z {total}",
+  "@streakRewardsLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "streakCurrentLabel": "aktualna passa {days}",
+  "@streakCurrentLabel": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "streakShort": "Passa: {done}/{total}",
+  "@streakShort": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "streakRewardsTitle": "Passa i nagrody",
+  "streakRewardsSummary": "Rekord: {best} · Nagrody: {done}/{total} · Żetony: {n}/{max}",
+  "@streakRewardsSummary": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tokensLabel": "Żetony Nieprzykunowanie: {n} z {max}.",
+  "@tokensLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tokensFull": "Komplet.",
+  "tokensNext": "Następny za {days} passy.",
+  "@tokensNext": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "tokensHeading": "Nieprzykunowanie:",
+  "tokensOf": "{n} z {max}",
+  "@tokensOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tokensFullShort": "komplet",
+  "tokensNextShort": "następny za {days} passy",
+  "@tokensNextShort": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardEarned": "{next} dni z rzędu: zdobyta",
+  "@rewardEarned": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardNotEarned": "{next} dni z rzędu: jeszcze nie",
+  "@rewardNotEarned": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "searchArea": "{region, select, poland{Szukaj województwa} usa{Szukaj stanu} other{Szukaj państwa}}",
+  "@searchArea": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "Wszystkie",
+  "statusCount": "{status}: {count}",
+  "@statusCount": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillField": "Umiejętność",
+  "filterEmpty": "Brak umiejętności pasujących do filtrów.",
+  "filterClear": "Wyczyść filtry",
+  "progressStatus": "{status, select, review{Do powtórki} practising{Ćwiczysz} other{Za mało danych}}",
+  "@progressStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "statusQualified": "Zaliczono",
+  "recoveryProgress": "Trudne: {done} z {target} trafień z rzędu",
+  "@recoveryProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "nextReviewAt": "Następna powtórka: {date}",
+  "@nextReviewAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gradedAttempts": "Ocenione próby: {count}",
+  "@gradedAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillAreaOnMap": "{region, select, poland{województwo na mapie} usa{stan na mapie} other{państwo na mapie}}",
+  "@skillAreaOnMap": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "skillMapEasyShort": "mapa (łatwy)",
+  "skillMapVeryEasyShort": "mapa (bardzo łatwy)",
+  "skillChooseArea": "{region, select, poland{wybór województwa A–D} usa{wybór stanu A–D} other{wybór państwa A–D}}",
+  "@skillChooseArea": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "skillFirstLetter": "pierwsza litera",
+  "skillWrite": "samodzielne pisanie",
+  "skillChoice": "wybór A–D",
+  "skillMapEasy": "Mapa · łatwy",
+  "skillMapVeryEasy": "Mapa · bardzo łatwy",
+  "autoEasierNext": "Następnym razem łatwiej.",
+  "autoBackTo": "Wracasz do poziomu {level}.",
+  "@autoBackTo": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "autoOneMore": "Jeszcze 1 trafienie — wrócisz do poziomu {level}.",
+  "@autoOneMore": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "easier": "Łatwiej",
+  "easierFor": "Łatwiej: {name}",
+  "@easierFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guessSaveError": "Nie udało się zapisać próby. Spróbuj ponownie.",
+  "answerSaveError": "Nie udało się zapisać postępu. Spróbuj ponownie.",
+  "finishTitle": "Zakończyć {kind, select, expedition{wyprawę} other{quiz}}?",
+  "@finishTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "finishHelp": "Zachowamy zatwierdzone odpowiedzi. Pozostałe pytania nie będą ocenione i nie wrócisz do nich.",
+  "finishBack": "Wróć do {kind, select, expedition{wyprawy} other{quizu}}",
+  "@finishBack": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "finishConfirm": "Zakończ {kind, select, expedition{wyprawę} other{quiz}}",
+  "@finishConfirm": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "finishError": "Nie udało się zakończyć {kind, select, expedition{wyprawy} other{quizu}}. Spróbuj ponownie.",
+  "@finishError": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "errorsOf": "Dzisiejsze błędy · {regionName}",
+  "@errorsOf": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "expeditionOf": "Wyprawa · {regionName}",
+  "@expeditionOf": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "questionNumber": "Pytanie {n} z {total}",
+  "@questionNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questionRetry": "{question} · powtórka błędu",
+  "@questionRetry": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "questionHint": "{question}, z podpowiedzią",
+  "@questionHint": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "questionPair": "{question}, para do porównania",
+  "@questionPair": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "questionControl": "{question}, kontrola",
+  "@questionControl": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyNewLater": "Nowe pytania pojawią się w kolejnych dniach.",
+  "emptyNextReview": "Następna powtórka: {date} o {time}.",
+  "@emptyNextReview": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyErrorsTitle": "Błędy przećwiczone.",
+  "emptyTitle": "Na dziś wszystko.",
+  "emptyErrors": "Dziś nie ma już błędów do przećwiczenia.",
+  "backToStart": "Wróć na start",
+  "flagsSetupTitle": "{region, select, poland{Rozpoznawaj herby województw.} usa{Rozpoznawaj flagi stanów.} other{Rozpoznawaj flagi państw.}}",
+  "@flagsSetupTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "flagsSetupCount": "{count} {region, select, poland{herbów} other{flag}} · 10 pytań w rundzie",
+  "@flagsSetupCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "flagsSetupTypo": "Przy wpisywaniu dopuszczamy jedną literówkę. Polskie znaki nie są wymagane.",
+  "flagsStart": "{region, select, poland{Rozpoznawaj herby} other{Rozpoznawaj flagi}}",
+  "@flagsStart": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "flagsResume": "{region, select, poland{Wznów: herby} other{Wznów: Rozpoznawaj flagi}}",
+  "@flagsResume": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "flagsMapHelp": "{region, select, poland{Rozpoznaj herb i wskaż województwo na mapie. Masz trzy próby.} usa{Rozpoznaj flagę i wskaż stan na mapie. Masz trzy próby.} other{Rozpoznaj flagę i wskaż państwo na mapie. Masz trzy próby.}}",
+  "@flagsMapHelp": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "flagsMapStart": "Wskaż na mapie",
+  "flagsMapResume": "Wznów: Wskaż na mapie",
+  "triviaTitle": "Czy wiesz, że…",
+  "answerRulesTitle": "Jak sprawdzamy odpowiedzi?",
+  "answerRules": "Przy wpisywaniu akceptujemy jedną literówkę: zamianę, pominięcie, dodanie litery lub przestawienie dwóch sąsiednich liter. Wielkość liter i znaki diakrytyczne nie wpływają na wynik.",
+  "gotIt": "Rozumiem",
+  "checkAnswer": "Sprawdź odpowiedź",
+  "showAnswer": "Pokaż odpowiedź",
+  "seeResult": "Zobacz wynik",
+  "nextQuestion": "Następne pytanie",
+  "giveUp": "Nie wiem, pomóż",
+  "chooseCorrect": "Wybierz poprawną odpowiedź:",
+  "practiceNotScored": "To ćwiczenie nie zmienia oceny ani wyniku wyprawy.",
+  "firstLetterHint": "Pierwsza litera: {letter}. Dopisz pozostałe litery.",
+  "@firstLetterHint": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingLetters": "Pozostałe litery",
+  "typoAllowed": "Dopuszczamy jedną literówkę; polskie znaki nie są wymagane.",
+  "flagComparison": "Porównanie flag: {first} i {second}",
+  "@flagComparison": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "compareFlags": "Porównaj te flagi",
+  "flagOf": "Flaga {name}",
+  "@flagOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackTypo": "Dobrze — literówka zaakceptowana.\nTwoja odpowiedź: {answer}",
+  "@feedbackTypo": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackNoAnswer": "Błędna odpowiedź.\nNie podano odpowiedzi.",
+  "feedbackWrong": "Błędna odpowiedź.\nTwoja odpowiedź: {answer}",
+  "@feedbackWrong": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackSpelling": "Poprawna pisownia: {solution}.",
+  "@feedbackSpelling": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackCorrect": "Dobrze! {subject}: {solution}.",
+  "@feedbackCorrect": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackSolution": "Poprawna odpowiedź: {solution}.",
+  "@feedbackSolution": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
+  "yourAnswer": "Twoja odpowiedź: {answer}",
+  "@yourAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "pointedTriesLeft": "Wskazano: {name}. Pozostało prób: {left}.",
+  "@pointedTriesLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "withHelpNotScored": "Z pomocą — bez oceny pamięci mapy.",
+  "mapCorrect": "Dobrze! To {name}.",
+  "@mapCorrect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foundOnTry": "Odnaleziono za {n}. próbą",
+  "@foundOnTry": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yourChoice": "Twój wybór",
+  "yourChoices": "Twoje wybory",
+  "correctAnswerLabel": "Poprawna odpowiedź",
+  "recoveryDone": "Utrwalone: {done} z {target} trafień z rzędu.",
+  "@recoveryDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryOpen": "Do utrwalenia: {done} z {target} trafień z rzędu.",
+  "@recoveryOpen": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatedMixUpMap": "Powtórzona pomyłka: {name}. Porównaj położenie na mapie.",
+  "@repeatedMixUpMap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatedMixUp": "Powtórzona pomyłka: {name}.",
+  "@repeatedMixUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryPartial": "{kind, select, expedition{Wyprawa zakończona} other{Quiz zakończony}}",
+  "@summaryPartial": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryErrors": "Błędy przećwiczone!",
+  "summaryDone": "{kind, select, expedition{Dzisiejsza wyprawa ukończona!} other{Quiz ukończony!}}",
+  "@summaryDone": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryChoice": "Trening rozpoznawania A–D: {done} z {total} odpowiedzi poprawnych. Każdy poziom ma osobne powtórki.",
+  "@summaryChoice": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryNothing": "Nie zatwierdzono żadnej odpowiedzi.",
+  "summaryAnswered": "Zatwierdzono {answered} z {total} pytań.",
+  "@summaryAnswered": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryScore": "{done} z {total} ocenianych odpowiedzi poprawnych.",
+  "@summaryScore": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryPractice": "Ćwiczenia w wyprawie (powtórki i pary): {count} — nie liczą się do wyniku.",
+  "@summaryPractice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryHelped": "Odpowiedzi z pomocą: {count} — bez oceny pamięci mapy.",
+  "@summaryHelped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseOtherLevel": "Wybierz inny poziom",
+  "viewAtlas": "Obejrzyj atlas",
+  "resultTypo": "literówka",
+  "tagRetry": "powtórka",
+  "tagHint": "podpowiedź",
+  "tagPair": "para",
+  "resultWithHelp": "z pomocą",
+  "resultGaveUp": "Nie wiem — pomoc A–D",
+  "resultChosen": "Wybrano: {answer}",
+  "@resultChosen": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "resultTyped": "Wpisano: {answer}",
+  "@resultTyped": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "resultPointed": "Wskazano: {names}",
+  "@resultPointed": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "resultSymbol": "{region, select, poland{herb} other{flaga}}",
+  "@resultSymbol": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "resultSymbolOnMap": "{region, select, poland{herb na mapie} other{flaga na mapie}}",
+  "@resultSymbolOnMap": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "resultMap": "mapa",
+  "resultNotFound": "nie odnaleziono",
+  "resultOnTry": "za {n}. razem",
+  "@resultOnTry": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resultAtOnce": "od razu",
+  "resultPracticeWrong": "Ćwiczenie — błąd",
+  "resultCorrect": "Dobrze",
+  "resultFoundLater": "Odnaleziono w kolejnej próbie — błąd w pierwszej",
+  "resultWrong": "Błąd",
+  "collapse": "Zwiń",
+  "summaryStreak": "Passa: {days} z rzędu · {regionName}",
+  "@summaryStreak": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardToday": "Nagroda: {next} dni z rzędu!",
+  "@rewardToday": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardLast": "To najwyższa nagroda za passę. Kuna jest pod wrażeniem!",
+  "rewardNext": "Następna czeka za {next} dni.",
+  "@rewardNext": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "newToken": "Nowy żeton: Nieprzykunowanie!",
+  "newTokenHelp": "Uratuje passę, gdy opuścisz dzień. Masz {tokens} (najwyżej {max}).",
+  "@newTokenHelp": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "kunaRestLabel": "Kuna odpoczywa.",
+  "kunaRest1": "Każda wyprawa może poczekać. Kuna trzyma za Ciebie kciuki!",
+  "kunaRest2": "Zrób spokojnie przerwę. Wrócimy do nauki, kiedy zechcesz.",
+  "kunaRest3": "Odpocznij chwilę. Czeka nas jeszcze wiele ciekawych miejsc!",
+  "kunaPracticeLabel": "Kuna jest wesoła.",
+  "kunaPractice1": "Dzięki za wspólny trening! Fajnie poznawać świat razem.",
+  "kunaPractice2": "Dzięki za trening! Fajnie poznawać świat razem.",
+  "kunaPractice3": "Świetnie, że ćwiczysz! Wiedza rośnie z każdą wyprawą.",
+  "kunaLowLabel": "Kuna jest lekko zasmucona i wspiera w nauce.",
+  "kunaLow1": "Spokojnie, od tego są powtórki. Dasz radę!",
+  "kunaLow2": "Pomyłki pokazują, co warto powtórzyć. Spróbujemy jeszcze raz!",
+  "kunaLow3": "Każda wyprawa czegoś uczy. Następnym razem pójdzie łatwiej!",
+  "kunaFairLabel": "Kuna jest zamyślona i zachęca do dalszej nauki.",
+  "kunaFair1": "Już wiemy, co warto jeszcze poćwiczyć. Ruszajmy dalej!",
+  "kunaFair2": "Dobra wyprawa! Kilka powtórek i będzie coraz łatwiej.",
+  "kunaFair3": "Masz już pierwsze odpowiedzi. Kuna pomoże utrwalić kolejne!",
+  "kunaBetterLabel": "Kuna zachęcająco mruga i dopinguje.",
+  "kunaBetter1": "Coraz lepiej! Utrwalmy to, co już umiesz.",
+  "kunaBetter2": "Świetnie Ci idzie — jeszcze trochę i mapa nie będzie miała tajemnic!",
+  "kunaBetter3": "Brawo! Każda poprawna odpowiedź dodaje Ci geograficznej mocy!",
+  "kunaGreatLabel": "Kuna jest wesoła, zaciska pięść i gratuluje.",
+  "kunaGreat1": "Świetna wyprawa! Każda powtórka pomaga pamiętać.",
+  "kunaGreat2": "Brawo! Naprawdę dobrze znasz już ten kawałek świata!",
+  "kunaGreat3": "Ależ przygoda! Tak dobrze wskazujesz drogę na mapie!",
+  "kunaPerfectLabel": "Kuna daje serduszko i gratuluje kompletu.",
+  "kunaPerfect1": "Komplet odpowiedzi! Ogromne serduszko dla Ciebie!",
+  "kunaPerfect2": "Sto procent! Kuna jest z Ciebie bardzo dumna!",
+  "kunaPerfect3": "Wszystko poprawnie! Wysyłam Ci geograficzne serduszko!"
+}

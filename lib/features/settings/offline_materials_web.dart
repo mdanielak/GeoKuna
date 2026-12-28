@@ -2,6 +2,8 @@ import 'dart:js_interop';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
+
 @JS('geoKunaMaterials')
 external JSPromise<JSString> _materials(
   JSBoolean download,
@@ -37,9 +39,7 @@ class _OfflineCardState extends State<_OfflineCard> {
       if (mounted) setState(() => status = result.toDart);
     } catch (_) {
       if (mounted) {
-        setState(
-          () => status = 'Nie udało się sprawdzić materiałów. Sprawdź połączenie, miejsce w przeglądarce i odśwież stronę.',
-        );
+        setState(() => status = context.l10n.offlineError);
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -54,17 +54,18 @@ class _OfflineCardState extends State<_OfflineCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Nauka offline', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 6),
-          const Text(
-            'Zapisz mapy, flagi i materiały wszystkich obszarów w tej przeglądarce. Pozostań na ekranie do końca pobierania. Po aktualizacji sprawdź kompletność.',
+          Text(
+            context.l10n.offlineTitle,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
+          const SizedBox(height: 6),
+          Text(context.l10n.offlineHelp),
           if (busy)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: LinearProgressIndicator(
                 value: progress,
-                semanticsLabel: 'Materiały offline',
+                semanticsLabel: context.l10n.offlineProgress,
               ),
             ),
           if (status != null)
@@ -77,11 +78,11 @@ class _OfflineCardState extends State<_OfflineCard> {
             ),
           OutlinedButton(
             onPressed: busy ? null : () => run(false),
-            child: const Text('Sprawdź rozmiar i kompletność'),
+            child: Text(context.l10n.offlineCheck),
           ),
           FilledButton(
             onPressed: busy ? null : () => run(true),
-            child: const Text('Pobierz brakujące materiały'),
+            child: Text(context.l10n.offlineDownload),
           ),
         ],
       ),

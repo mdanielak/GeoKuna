@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../l10n/l10n.dart';
 import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import '../atlas/continent_chips.dart';
@@ -54,7 +55,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
       appBar: regionAppBar(
         context,
         continent: continent,
-        title: 'Atlas ${continent.genitive}',
+        title: context.l10n.atlasTitle(continent.name),
       ),
       body: ref
           .watch(catalogProvider)
@@ -108,7 +109,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                                           ),
                                           const SizedBox(height: 10),
                                           Text(
-                                            _sourceNote(catalog),
+                                            _sourceNote(context.l10n, catalog),
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall,
@@ -189,7 +190,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                           ),
                           const SizedBox(height: 20),
                           Text(
-                            _sourceNote(catalog),
+                            _sourceNote(context.l10n, catalog),
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
@@ -216,12 +217,12 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Dokąd dziś wyruszymy?',
+          context.l10n.atlasIntroTitle,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 4),
         Text(
-          'Dotknij ${continent.areaGenitive} na mapie lub wybierz z listy poniżej.',
+          context.l10n.atlasIntro(continent.name),
           style: Theme.of(context).textTheme.bodyMedium
               ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
@@ -254,6 +255,7 @@ class _SelectedAreaCardState extends ConsumerState<_SelectedAreaCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final areaId = widget.areaId;
     final area = widget.catalog.country(areaId);
     final theme = Theme.of(context);
@@ -290,7 +292,8 @@ class _SelectedAreaCardState extends ConsumerState<_SelectedAreaCard> {
                 if (flag != null) ...[
                   FlagFrame(
                     assetPath: flag.assetPath,
-                    semanticLabel: '${continent.symbolLabel}: ${area.name}',
+                    semanticLabel:
+                        '${continent.symbolLabel(l10n)}: ${area.name}',
                     width: 68,
                     height: 48,
                     padding: 4,
@@ -306,7 +309,7 @@ class _SelectedAreaCardState extends ConsumerState<_SelectedAreaCard> {
                       if (capital != null) ...[
                         const SizedBox(height: 2),
                         Text(
-                          '${continent.capitalSubject}: ${capital.name}',
+                          '${continent.capitalSubject(l10n)}: ${capital.name}',
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                             fontWeight: FontWeight.w600,
@@ -335,7 +338,10 @@ class _SelectedAreaCardState extends ConsumerState<_SelectedAreaCard> {
                     onPressed: () => setState(() => _triviaIndex++),
                     icon: const Icon(Icons.refresh, size: 18),
                     label: Text(
-                      'Kolejna ciekawostka (${(_triviaIndex % facts.length) + 1}/${facts.length})',
+                      l10n.nextTrivia(
+                        _triviaIndex % facts.length + 1,
+                        facts.length,
+                      ),
                     ),
                   ),
                 ),
@@ -347,29 +353,14 @@ class _SelectedAreaCardState extends ConsumerState<_SelectedAreaCard> {
   }
 }
 
-String _sourceNote(Catalog catalog) => switch (catalog.continent) {
-  Continent.africa =>
-    'Afryka: ${catalog.countries.length} państw ONZ (lista KSNG). '
-        'Terytoria zależne i Sahara Zachodnia są tłem mapy. '
-        'Geometria: Natural Earth 1:50m, v5.1.2 · domena publiczna.',
-  Continent.asia =>
-    'Azja: ${catalog.countries.length} obszarów (państwa ONZ oraz Palestyna '
-        'i Tajwan według KSNG; Cypr i Turcja wspólne z Europą). '
-        'Geometria: Natural Earth 1:50m, v5.1.2 · domena publiczna.',
-  Continent.poland =>
-    'Polska: 16 województw (Dz.U. 1998 nr 96 poz. 603). '
-        'Geometria: Natural Earth 1:10m, v5.1.2 · domena publiczna.',
-  Continent.usa =>
-    'Stany Zjednoczone: 50 stanów; polskie nazwy według KSNG. '
-        'Alaska i Hawaje są pokazane we wstawkach w innej skali; '
-        'Dystrykt Kolumbii jest tłem mapy. Geometria: Natural Earth 1:10m.',
-  Continent.europe =>
-    'Europa: ${catalog.countries.length} państw (państwa europejskie, Kosowo '
-        'oraz wspólne z Azją Cypr i Turcja; Kaukaz i Kazachstan są lądem '
-        'kontekstowym). Geometria: Natural Earth 1:50m, v5.1.2 · domena '
-        'publiczna. Krym jest przypisany do Ukrainy, a północ Cypru do Cypru.',
-  _ =>
-    '${catalog.continent.label}: ${catalog.countries.length} państw (lista KSNG). '
-        'Geometria: Natural Earth 1:50m. Terytoria zależne, '
-        'np. Grenlandia czy Portoryko, są tłem mapy.',
-};
+String _sourceNote(AppLocalizations l10n, Catalog catalog) {
+  final count = catalog.countries.length;
+  return switch (catalog.continent) {
+    Continent.africa => l10n.sourceAfrica(count),
+    Continent.asia => l10n.sourceAsia(count),
+    Continent.poland => l10n.sourcePoland,
+    Continent.usa => l10n.sourceUsa,
+    Continent.europe => l10n.sourceEurope(count),
+    final other => l10n.sourceOther(other.label(l10n), count),
+  };
+}

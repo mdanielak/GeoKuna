@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import '../settings/app_preferences.dart';
@@ -6,12 +7,11 @@ import 'skill.dart';
 
 // These describe observed practice, never a percentage of mastered geography.
 enum LearningProgressStatus {
-  review('Do powtórki'),
-  practising('Ćwiczysz'),
-  insufficient('Za mało danych');
+  review,
+  practising,
+  insufficient;
 
-  const LearningProgressStatus(this.label);
-  final String label;
+  String label(AppLocalizations l10n) => l10n.progressStatus(name);
 }
 
 class LearningProgressEntry {
@@ -46,22 +46,26 @@ class LearningProgressEntry {
 
   String get skillKey => '$topic:$difficulty';
   Continent get _area => Continent.ofArea(country.id);
-  String get skillLabel => topic == 'flags'
-      ? switch (difficulty) {
-          'map' => '${_area.symbolLabel} · ${_area.areaAccusative} na mapie',
-          'mapEasy' => '${_area.symbolLabel} · mapa (łatwy)',
-          'mapVeryEasy' => '${_area.symbolLabel} · mapa (bardzo łatwy)',
-          'choice' => '${_area.symbolLabel} · wybór ${_area.areaGenitive} A–D',
-          'firstLetter' => '${_area.symbolLabel} · pierwsza litera',
-          _ => '${_area.symbolLabel} · samodzielne pisanie',
-        }
+  String skillLabel(AppLocalizations l10n) => topic == 'flags'
+      ? [
+          _area.symbolLabel(l10n),
+          switch (difficulty) {
+            'map' => l10n.skillAreaOnMap(_area.name),
+            'mapEasy' => l10n.skillMapEasyShort,
+            'mapVeryEasy' => l10n.skillMapVeryEasyShort,
+            'choice' => l10n.skillChooseArea(_area.name),
+            'firstLetter' => l10n.skillFirstLetter,
+            _ => l10n.skillWrite,
+          },
+        ].join(' · ')
       : switch (difficulty) {
-          'map' => 'Lokalizacja na mapie',
-          'mapEasy' => 'Mapa · łatwy',
-          'mapVeryEasy' => 'Mapa · bardzo łatwy',
-          'choice' => '${_area.capitalSubject} · wybór A–D',
-          'firstLetter' => '${_area.capitalSubject} · pierwsza litera',
-          'write' => '${_area.capitalSubject} · samodzielne pisanie',
+          'map' => l10n.topicMap,
+          'mapEasy' => l10n.skillMapEasy,
+          'mapVeryEasy' => l10n.skillMapVeryEasy,
+          'choice' => '${_area.capitalSubject(l10n)} · ${l10n.skillChoice}',
+          'firstLetter' =>
+            '${_area.capitalSubject(l10n)} · ${l10n.skillFirstLetter}',
+          'write' => '${_area.capitalSubject(l10n)} · ${l10n.skillWrite}',
           _ => difficulty,
         };
 }

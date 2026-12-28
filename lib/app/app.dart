@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'providers.dart';
 import 'theme.dart';
 import '../features/settings/app_preferences.dart';
+import '../l10n/l10n.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/home/atlas_screen.dart';
@@ -173,8 +174,11 @@ class _GeoKunaAppState extends ConsumerState<GeoKunaApp>
       title: 'GeoKuna',
       debugShowCheckedModeBanner: false,
       locale: const Locale('pl'),
-      supportedLocales: const [Locale('pl')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       theme: GeoTheme.light(),
       routerConfig: _router,
     ),
@@ -198,21 +202,21 @@ class _TabShell extends StatelessWidget {
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (index) =>
             shell.goBranch(index, initialLocation: index == shell.currentIndex),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.today_outlined),
-            selectedIcon: Icon(Icons.today),
-            label: 'Dziś',
+            icon: const Icon(Icons.today_outlined),
+            selectedIcon: const Icon(Icons.today),
+            label: context.l10n.navToday,
           ),
           NavigationDestination(
-            icon: Icon(Icons.map_outlined),
-            selectedIcon: Icon(Icons.map),
-            label: 'Atlas',
+            icon: const Icon(Icons.map_outlined),
+            selectedIcon: const Icon(Icons.map),
+            label: context.l10n.navAtlas,
           ),
           NavigationDestination(
-            icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights),
-            label: 'Moja nauka',
+            icon: const Icon(Icons.insights_outlined),
+            selectedIcon: const Icon(Icons.insights),
+            label: context.l10n.navLearning,
           ),
         ],
       ),
@@ -232,12 +236,9 @@ class LoadError extends StatelessWidget {
         children: [
           const Icon(Icons.cloud_off_outlined, size: 40),
           const SizedBox(height: 16),
-          const Text(
-            'Nie udało się odczytać lokalnych danych. Spróbuj ponownie.',
-            textAlign: TextAlign.center,
-          ),
+          Text(context.l10n.loadErrorMessage, textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          FilledButton(onPressed: onRetry, child: const Text('Ponów odczyt')),
+          FilledButton(onPressed: onRetry, child: Text(context.l10n.retryLoad)),
         ],
       ),
     ),
