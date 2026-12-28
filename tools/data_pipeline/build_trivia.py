@@ -37,7 +37,7 @@ def validate(prefix, path, require_complete=True):
             assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)+', fact['id']), fact
             assert fact['id'] not in seen_ids, f"Duplicate fact ID: {fact['id']}"
             seen_ids.add(fact['id'])
-            assert 20 <= len(fact['text']) <= 250, fact
+            assert 20 <= len(fact['text']) <= 150, fact
             parsed = urlparse(fact['source_url'])
             assert parsed.scheme == 'https' and parsed.netloc, fact
             assert fact['source_title'].strip(), fact

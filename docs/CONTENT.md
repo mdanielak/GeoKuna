@@ -223,7 +223,7 @@ Koszt pamięci na Androidzie wymaga sprawdzenia na telefonie.
 
 ## Ciekawostki
 
-`assets/content/country_trivia.json` (wersja 0.10.0, 2026-12-23): po 3 fakty
+`assets/content/country_trivia.json` (wersja 0.11.0, 2026-12-28): po 3 fakty
 o każdym ze 197 krajów oraz 16 województw i 50 stanów (789) — rekordy w skali świata lub kontynentu, wynalazki,
 „pierwsze” i „jedyne”, przyroda i zabytki UNESCO. Rekord: trwałe `id`, tekst,
 tytuł i URL źródła, data `checked`.
@@ -242,7 +242,7 @@ ta wymaga przeglądu człowieka. `--allow-incomplete` służy tylko roboczej kon
 
 ### Ciekawostki o flagach
 
-`assets/content/flag_trivia.json` (wersja 0.9.0): po 3 fakty o fladze każdego
+`assets/content/flag_trivia.json` (wersja 0.10.0): po 3 fakty o fladze każdego
 ze 197 krajów i 50 stanów oraz 2–3 o herbie województwa (775), według zasad poniżej — geneza barw i symboli, pierwsze
 użycie i rok przyjęcia, co przedstawia godło, nietypowości. Źródło każdego
 faktu: artykuł Wikipedii o fladze (polski lub angielski) w przypiętej wersji
@@ -254,7 +254,7 @@ pomija fakt, który wspomina kraj pytany dalej w tej samej serii. Walidator:
 
 ### Ciekawostki o stolicach
 
-`assets/content/capital_trivia.json` (0.8.0, 2026-12-23): po 3 fakty o stolicy
+`assets/content/capital_trivia.json` (0.9.0, 2026-12-28): po 3 fakty o stolicy
 każdego ze 197 krajów oraz o mieście wojewódzkim i stolicy stanu (789) — założenie i dawne nazwy, „pierwsze” i rekordy,
 wydarzenia z datą. Źródła jak przy flagach: artykuł Wikipedii o mieście (pl lub
 en) w przypiętej wersji (`?oldid=`), tekst to parafraza tylko tego, co w niej
@@ -280,7 +280,7 @@ nowe i poprawiane fakty przechodzą przez tę listę.
   spadający z nieba w 1219 r.), osobno udokumentowana data.
 - **Wyjaśnia „dlaczego”.** Najlepsze fakty łączą dwie rzeczy, które uczeń zna
   albo zapamięta: barwy z herbu, nazwę z rzeki, datę z wydarzeniem.
-- **Samodzielna i krótka.** 1–2 zdania (walidator: 20–250 znaków), zrozumiała
+- **Samodzielna i krótka.** 1–2 zdania (walidator: 20–150 znaków), zrozumiała
   bez pytania; bez „ten kraj”, gdy nazwa jest potrzebna.
 - **Trzy różne fakty na kraj** — różne tematy, nie trzy warianty tego samego.
   Herb województwa może mieć dwa, jeśli trzeci byłby tylko nazwiskiem i datą.
