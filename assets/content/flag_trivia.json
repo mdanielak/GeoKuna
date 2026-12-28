@@ -1,5 +1,5 @@
 {
-  "version": "flag-trivia-0.9.0",
+  "version": "flag-trivia-0.10.0",
   "status": "verified",
   "countries": {
     "AFG": [
@@ -19,7 +19,7 @@
       },
       {
         "id": "flag-afg-1298",
-        "text": "Za granicą wciąż używa się też czarno-czerwono-zielonej flagi Republiki Islamskiej. W jej godle widnieje rok 1298 kalendarza solarnego, czyli 1919 — rok niepodległości.",
+        "text": "Za granicą wciąż używa się flagi Republiki Islamskiej. W jej godle jest rok 1298 kalendarza solarnego, czyli 1919 — rok niepodległości.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384665350",
         "source_title": "Wikipedia (en): Flag of Afghanistan, wersja 1384665350",
         "checked": "2026-11-15"
@@ -28,7 +28,7 @@
     "AGO": [
       {
         "id": "flag-ago-1975",
-        "text": "Flagę przyjęto 11 listopada 1975 r., w dniu niepodległości od Portugalii, po 13 latach wojny. Wzorowano ją na fladze ruchu MPLA, a zaprojektował ją Henrique de Carvalho Santos.",
+        "text": "Flagę przyjęto w dniu niepodległości od Portugalii, 11 listopada 1975 r., po 13 latach wojny. Wzorowano ją na fladze ruchu MPLA.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384378366",
         "source_title": "Wikipedia (en): Flag of Angola, wersja 1384378366",
         "checked": "2026-11-15"
@@ -51,14 +51,14 @@
     "ALB": [
       {
         "id": "flag-alb-skanderbeg",
-        "text": "Czarny dwugłowy orzeł na czerwieni to herb rodu Kastriotów. Używał go Skanderbeg, który w XV wieku przez 25 lat walczył z Turkami — bohater narodowy Albanii.",
+        "text": "Czarny dwugłowy orzeł na czerwieni to herb Skanderbega, bohatera narodowego, który w XV wieku przez 25 lat walczył z Turkami.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042541",
         "source_title": "Wikipedia (pl): Flaga Albanii, wersja 79042541",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-alb-wlora",
-        "text": "Podobny wzór przyjęto w 1912 r. na kongresie we Wlorze, gdzie 28 listopada proklamowano niepodległość. Dlatego 28 listopada Albania obchodzi Dzień Flagi.",
+        "text": "Podobny wzór przyjęto w 1912 r. na kongresie, który 28 listopada proklamował niepodległość. Dlatego tego dnia Albania obchodzi Dzień Flagi.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042541",
         "source_title": "Wikipedia (pl): Flaga Albanii, wersja 79042541",
         "checked": "2026-11-15"
@@ -143,7 +143,7 @@
     "AUT": [
       {
         "id": "flag-aut-1230",
-        "text": "To jedna z najstarszych flag państwowych w użyciu: pierwszy zapis pochodzi z 1230 r. Wywodzi się z herbu Babenbergów — srebrnego pasa na czerwonym polu.",
+        "text": "To jedna z najstarszych używanych flag państwowych, znana od 1230 r. Wywodzi się z herbu Babenbergów: srebrnego pasa na czerwieni.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382988610",
         "source_title": "Wikipedia (en): Flag of Austria, wersja 1382988610",
         "checked": "2026-11-15"
@@ -166,7 +166,7 @@
     "AZE": [
       {
         "id": "flag-aze-osmanska",
-        "text": "Pierwsza flaga Azerbejdżanu z czerwca 1918 r. była czerwona, z białym półksiężycem i gwiazdą — prawie jak osmańska. Po kilku miesiącach zaczęto szukać wzoru, który wyrażałby więcej niż samą tureckość.",
+        "text": "Pierwsza flaga Azerbejdżanu z 1918 r. była czerwona, z białym półksiężycem i gwiazdą — prawie jak osmańska. Szybko zaczęto szukać innej.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392213050",
         "source_title": "Wikipedia (en): Flag of Azerbaijan, wersja 1392213050",
         "checked": "2026-12-23"
@@ -219,7 +219,7 @@
       },
       {
         "id": "flag-bel-1830",
-        "text": "27 sierpnia 1830 r., dzień po zamieszkach w brukselskim teatrze La Monnaie, powstańcy zastąpili na ratuszu flagę Francji trójkolorową — wtedy jeszcze w poziomych pasach.",
+        "text": "W sierpniu 1830 r. powstańcy w Brukseli zastąpili flagę Francji własną trójkolorową. Jej pasy były wtedy jeszcze poziome.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376492944",
         "source_title": "Wikipedia (en): Flag of Belgium, wersja 1376492944",
         "checked": "2026-11-15"
@@ -258,7 +258,7 @@
     "BFA": [
       {
         "id": "flag-bfa-wolta",
-        "text": "Flaga Górnej Wolty miała pasy czarny, biały i czerwony — jak trzy rzeki: Czarna, Biała i Czerwona Wolta. Była niemal identyczna z flagą Cesarstwa Niemieckiego.",
+        "text": "Flaga Górnej Wolty miała pasy czarny, biały i czerwony, jak nazwy jej trzech rzek. Była niemal identyczna z flagą Cesarstwa Niemieckiego.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1361797654",
         "source_title": "Wikipedia (en): Flag of Burkina Faso, wersja 1361797654",
         "checked": "2026-11-15"
@@ -288,7 +288,7 @@
       },
       {
         "id": "flag-bgd-mapa",
-        "text": "Flaga z wojny o niepodległość w 1971 r. miała w kole żółtą mapę kraju. Usunięto ją w 1972 r., m.in. bo trudno ją było dobrze wyszyć po obu stronach płata.",
+        "text": "W 1971 r. flaga miała w kole żółtą mapę kraju. Usunięto ją rok później, m.in. bo trudno ją było wyszyć po obu stronach.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381072862",
         "source_title": "Wikipedia (en): Flag of Bangladesh, wersja 1381072862",
         "checked": "2026-11-15"
@@ -304,7 +304,7 @@
     "BGR": [
       {
         "id": "flag-bgr-rosja",
-        "text": "Flagę przyjęto w 1878 r. na wzór rosyjskiej, bo Rosja pomogła Bułgarom wywalczyć niepodległość od Turcji. Zmieniono tylko środkowy pas z niebieskiego na zielony.",
+        "text": "Flagę przyjęto w 1878 r. na wzór rosyjskiej, bo Rosja pomogła Bułgarom w walce o niepodległość. Niebieski pas zmieniono na zielony.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042546",
         "source_title": "Wikipedia (pl): Flaga Bułgarii, wersja 79042546",
         "checked": "2026-11-15"
@@ -327,7 +327,7 @@
     "BHR": [
       {
         "id": "flag-bhr-piraci",
-        "text": "Najdawniejsze flagi Bahrajnu były czysto czerwone. W 1820 r., po traktacie z Brytyjczykami, dodano biały pas — także po to, by odróżnić je od flag piratów.",
+        "text": "Dawne flagi Bahrajnu były czysto czerwone. Po traktacie z Brytyjczykami w 1820 r. dodano biel, także by odróżnić je od flag piratów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1340008037",
         "source_title": "Wikipedia (en): Flag of Bahrain, wersja 1340008037",
         "checked": "2026-11-15"
@@ -426,7 +426,7 @@
       },
       {
         "id": "flag-btn-perly",
-        "text": "Smok trzyma w łapach klejnoty zwane „perłami doskonałości” — symbol bogactwa i mądrości. Żółć oznacza władzę królów z dynastii Wangchuck, a pomarańcz buddyjskie klasztory.",
+        "text": "Smok trzyma klejnoty — symbol bogactwa i mądrości. Żółć oznacza władzę królów, a pomarańcz buddyjskie klasztory.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041533",
         "source_title": "Wikipedia (pl): Flaga Bhutanu, wersja 79041533",
         "checked": "2026-11-15"
@@ -472,7 +472,7 @@
       },
       {
         "id": "flag-caf-polaczenie",
-        "text": "Błękit i biel to barwy Francji, zieleń i żółć — Afryki, a łączący je czerwony pionowy pas oznacza jedność i wzajemny szacunek Europejczyków i Afrykańczyków.",
+        "text": "Błękit i biel to barwy Francji, zieleń i żółć — Afryki. Łączący je czerwony pas oznacza jedność Europejczyków i Afrykańczyków.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1371825991",
         "source_title": "Wikipedia (en): Flag of the Central African Republic, wersja 1371825991",
         "checked": "2026-11-15"
@@ -534,7 +534,7 @@
     "CIV": [
       {
         "id": "flag-civ-loubao",
-        "text": "Projekt pomarańczowo-biało-zielony zgłosił Germain Coffi Gadeau. Augustin Loubao chciał zamienić pomarańcz na czerwień, symbol krwi — ale pomarańcz został.",
+        "text": "Przy wyborze flagi Augustin Loubao chciał zamienić pomarańcz na czerwień, symbol krwi. Pomarańcz jednak został.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=75346127",
         "source_title": "Wikipedia (pl): Flaga Wybrzeża Kości Słoniowej, wersja 75346127",
         "checked": "2026-11-15"
@@ -626,7 +626,7 @@
     "COM": [
       {
         "id": "flag-com-wyspy",
-        "text": "Cztery pasy to cztery główne wyspy: żółty Mohéli, czerwony Anjouan, niebieski Wielki Komor i biały Majotta — wyspa, która należy do Francji, ale Komory uważają ją za swoją.",
+        "text": "Cztery pasy to cztery główne wyspy. Biały oznacza Majottę, która należy do Francji, ale Komory uważają ją za swoją.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378562009",
         "source_title": "Wikipedia (en): Flag of the Comoros, wersja 1378562009",
         "checked": "2026-11-15"
@@ -672,7 +672,7 @@
     "CYP": [
       {
         "id": "flag-cyp-guney",
-        "text": "Flagę z 1960 r. zaprojektował turecki Cypryjczyk İsmet Güney. Wybrano neutralne symbole — mapę wyspy i gałązki oliwne — na znak pokoju Greków i Turków.",
+        "text": "Flagę z 1960 r. zaprojektował turecki Cypryjczyk İsmet Güney. Mapa wyspy i gałązki oliwne to znak pokoju Greków i Turków.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375735198",
         "source_title": "Wikipedia (en): Flag of Cyprus, wersja 1375735198",
         "checked": "2026-11-15"
@@ -771,7 +771,7 @@
       },
       {
         "id": "flag-dnk-guinness",
-        "text": "Księga rekordów Guinnessa uznaje go za najstarszą nieprzerwanie używaną flagę narodową — od 1625 r. Królowie Danii używali białego krzyża na czerwieni już w XIV wieku.",
+        "text": "Według Księgi Guinnessa to najstarsza nieprzerwanie używana flaga narodowa: od 1625 r. Królowie używali jej wzoru już w XIV wieku.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381363447",
         "source_title": "Wikipedia (en): Dannebrog, wersja 1381363447",
         "checked": "2026-11-15"
@@ -794,7 +794,7 @@
       },
       {
         "id": "flag-dza-zielen-barbarossy",
-        "text": "Zielono-białe barwy flagi wywodzi się z chorągwi emira Abdelkadera, który w XIX w. dowodził oporem przeciw Francuzom. Podobno zieleni używał już korsarz Barbarossa.",
+        "text": "Zieleń i biel wywodzi się z chorągwi emira Abdelkadera, który w XIX w. dowodził oporem przeciw Francuzom.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389732506",
         "source_title": "Wikipedia (en): Flag of Algeria, wersja 1389732506",
         "checked": "2026-12-23"
@@ -810,7 +810,7 @@
     "EGY": [
       {
         "id": "flag-egy-1952",
-        "text": "Pasy pochodzą z Flagi Wyzwolenia Arabów z rewolucji 1952 r., gdy Wolni Oficerowie obalili króla Faruka. Czerwień to krew przelana w walce z kolonializmem.",
+        "text": "Pasy pochodzą z Flagi Wyzwolenia Arabów z rewolucji 1952 r., która obaliła króla. Czerwień to krew przelana w walce z kolonializmem.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385653568",
         "source_title": "Wikipedia (en): Flag of Egypt, wersja 1385653568",
         "checked": "2026-11-15"
@@ -833,7 +833,7 @@
     "ERI": [
       {
         "id": "flag-eri-galazka",
-        "text": "Gałązkę oliwną w wieńcu wzięto z flagi Erytrei z lat 1952–1962, z czasów federacji z Etiopią; układ i barwy — z flagi Erytrejskiego Ludowego Frontu Wyzwolenia.",
+        "text": "Gałązkę oliwną w wieńcu wzięto z flagi Erytrei z lat 1952–1962, a układ i barwy — z flagi Erytrejskiego Ludowego Frontu Wyzwolenia.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385576414",
         "source_title": "Wikipedia (en): Flag of Eritrea, wersja 1385576414",
         "checked": "2026-11-15"
@@ -879,7 +879,7 @@
     "EST": [
       {
         "id": "flag-est-vironia",
-        "text": "Flaga wywodzi się z flagi estońskiego związku studentów Vironia, zaprojektowanej przez poetę Jaana Bergmanna. Pierwszy raz pojawiła się 29 września 1881 r. w Tartu.",
+        "text": "Flaga wywodzi się z flagi estońskiego związku studentów Vironia. Pierwszy raz pojawiła się w 1881 r. w Tartu.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79509171",
         "source_title": "Wikipedia (pl): Flaga Estonii, wersja 79509171",
         "checked": "2026-11-15"
@@ -902,14 +902,14 @@
     "ETH": [
       {
         "id": "flag-eth-panafrykanizm",
-        "text": "Etiopia przez długi czas była jedynym niepodległym krajem Afryki, więc jej zieleń, żółć i czerwień stały się barwami panafrykańskimi — mają je m.in. flagi Ghany, Mali i Senegalu.",
+        "text": "Etiopia była długo jedynym niepodległym krajem Afryki. Jej zieleń, żółć i czerwień stały się więc barwami panafrykańskimi.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79531667",
         "source_title": "Wikipedia (pl): Flaga Etiopii, wersja 79531667",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-eth-menelik",
-        "text": "Trójkolorową flagę wprowadził cesarz Menelik II 11 października 1897 r., rok po zwycięstwie nad Włochami pod Aduą. Na środkowym pasie była pierwsza litera jego imienia.",
+        "text": "Trójkolorową flagę wprowadził w 1897 r. cesarz Menelik II, rok po pokonaniu Włochów pod Aduą. Widniała na niej pierwsza litera jego imienia.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383326497",
         "source_title": "Wikipedia (en): Flag of Ethiopia, wersja 1383326497",
         "checked": "2026-11-15"
@@ -932,7 +932,7 @@
       },
       {
         "id": "flag-fin-topelius",
-        "text": "Już w 1862 r. poeta Zacharias Topelius zaproponował, by flaga jachtowa stała się narodową. Przyjęto ją po wojnie domowej w 1918 r., w niepodległej Finlandii.",
+        "text": "Już w 1862 r. poeta Zacharias Topelius zaproponował, by flaga jachtowa stała się narodową. Przyjęto ją w 1918 r.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042307",
         "source_title": "Wikipedia (pl): Flaga Finlandii, wersja 79042307",
         "checked": "2026-11-15"
@@ -985,7 +985,7 @@
       },
       {
         "id": "flag-gab-zakaz",
-        "text": "Francuzi zakazali kolonii własnej flagi, bo bali się, że rozbudzi to dążenia niepodległościowe. Gabon dostał autonomię dopiero w 1958 r., po referendum.",
+        "text": "Francuzi zakazali kolonii własnej flagi, bo bali się, że rozbudzi to dążenia niepodległościowe.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1372780641",
         "source_title": "Wikipedia (en): Flag of Gabon, wersja 1372780641",
         "checked": "2026-11-15"
@@ -1008,7 +1008,7 @@
       },
       {
         "id": "flag-gbr-1606",
-        "text": "Pierwszą wspólną flagę Anglii i Szkocji przyjęto w 1606 r. z rozkazu Jakuba I. Czerwony krzyż obwiedziono bielą, bo heraldyka nie pozwala kłaść czerwieni na błękit.",
+        "text": "Pierwsza wspólna flaga Anglii i Szkocji jest z 1606 r. Czerwony krzyż ma białą obwódkę, bo w heraldyce czerwieni nie kładzie się na błękit.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80517795",
         "source_title": "Wikipedia (pl): Flaga Wielkiej Brytanii, wersja 80517795",
         "checked": "2026-11-15"
@@ -1017,7 +1017,7 @@
     "GEO": [
       {
         "id": "flag-geo-sredniowiecze",
-        "text": "To chorągiew średniowiecznego Królestwa Gruzji: biało-czerwony krzyż jerozolimski widnieje na XIV-wiecznej mapie braci Pizzigano. Oficjalnie wróciła w 2004 r.",
+        "text": "To chorągiew średniowiecznego Królestwa Gruzji. Jej krzyż jest już na mapie z XIV wieku, a oficjalnie wróciła w 2004 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385508859",
         "source_title": "Wikipedia (en): Flag of Georgia (country), wersja 1385508859",
         "checked": "2026-11-15"
@@ -1063,7 +1063,7 @@
     "GIN": [
       {
         "id": "flag-gin-ghana",
-        "text": "Barwy wzięto od ruchu Rassemblement Démocratique Africain, a ten przejął je z flagi Ghany. Pierwszy prezydent Gwinei, Sékou Touré, był bliskim współpracownikiem Kwame Nkrumaha z Ghany.",
+        "text": "Barwy pochodzą pośrednio z flagi Ghany. Pierwszy prezydent Gwinei był bliskim współpracownikiem Kwame Nkrumaha z Ghany.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1365387167",
         "source_title": "Wikipedia (en): Flag of Guinea, wersja 1365387167",
         "checked": "2026-11-15"
@@ -1109,7 +1109,7 @@
     "GNB": [
       {
         "id": "flag-gnb-paigc",
-        "text": "Flaga wywodzi się ze sztandaru partii PAIGC, która walczyła o niepodległość Gwinei Bissau i Wysp Zielonego Przylądka. Po niepodległości usunięto napis PAIGC spod gwiazdy.",
+        "text": "Flaga wywodzi się ze sztandaru partii PAIGC, która walczyła o niepodległość. Potem usunięto z niej napis PAIGC spod gwiazdy.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041983",
         "source_title": "Wikipedia (pl): Flaga Gwinei Bissau, wersja 79041983",
         "checked": "2026-11-15"
@@ -1155,7 +1155,7 @@
     "GRC": [
       {
         "id": "flag-grc-sylaby",
-        "text": "Dziewięć pasów oficjalnie nic nie znaczy, ale najpopularniejsze wyjaśnienie mówi, że to dziewięć sylab hasła powstańców „Eleftheria i thanatos” — „Wolność albo śmierć”.",
+        "text": "Dziewięć pasów oficjalnie nic nie znaczy. Popularnie to dziewięć sylab hasła powstańców „Eleftheria i thanatos” („Wolność albo śmierć”).",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383973458",
         "source_title": "Wikipedia (en): Flag of Greece, wersja 1383973458",
         "checked": "2026-11-15"
@@ -1169,7 +1169,7 @@
       },
       {
         "id": "flag-grc-odcien",
-        "text": "Odcień błękitu zmieniał się w historii od jasnego do ciemnego; ciemny jest coraz częstszy od końca lat 60. XX wieku. Grecy mówią na flagę „Galanolefki” — „Błękitno-biała”.",
+        "text": "Odcień błękitu zmieniał się od jasnego do ciemnego. Grecy mówią na flagę „Galanolefki” — „Błękitno-biała”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383973458",
         "source_title": "Wikipedia (en): Flag of Greece, wersja 1383973458",
         "checked": "2026-11-15"
@@ -1215,7 +1215,7 @@
       },
       {
         "id": "flag-hun-1957",
-        "text": "W obecnej formie, bez żadnego herbu, obowiązuje od 23 maja 1957 r. Była jedną z trzech flag państw socjalistycznych w Europie bez symboli socjalistycznych — obok polskiej i czechosłowackiej.",
+        "text": "Bez herbu obowiązuje od 1957 r. Obok polskiej i czechosłowackiej nie miała symboli socjalistycznych, choć Węgry były państwem socjalistycznym.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377671030",
         "source_title": "Wikipedia (en): Flag of Hungary, wersja 1377671030",
         "checked": "2026-11-15"
@@ -1224,7 +1224,7 @@
     "IDN": [
       {
         "id": "flag-idn-hotel-yamato",
-        "text": "W 1945 r. młodzi Indonezyjczycy zdjęli z hotelu Yamato w Surabai flagę Holandii i oderwali niebieski pas. Została czerwono-biała flaga Indonezji, którą wciągnęli z powrotem.",
+        "text": "W 1945 r. młodzi Indonezyjczycy zdjęli z hotelu flagę Holandii i oderwali niebieski pas. Została czerwono-biała flaga Indonezji.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388531693",
         "source_title": "Wikipedia (en): Flag of Indonesia, wersja 1388531693",
         "checked": "2026-12-23"
@@ -1270,7 +1270,7 @@
     "IRL": [
       {
         "id": "flag-irl-kokarda",
-        "text": "Zieleń i pomarańcz pierwszy raz połączono w kokardzie w Cork w marcu 1830 r. — na znak jedności katolików i protestantów. Biel dodała Emelia Eleanor Hamilton z Dublina.",
+        "text": "Zieleń i pomarańcz połączono w kokardzie w Cork w 1830 r. na znak jedności katolików i protestantów. Biel dodano później.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383572588",
         "source_title": "Wikipedia (en): Flag of Ireland, wersja 1383572588",
         "checked": "2026-11-15"
@@ -1307,7 +1307,7 @@
       },
       {
         "id": "flag-irn-tulipan",
-        "text": "Godło na fladze Iranu to napis „Allah” w kształcie tulipana. Według dawnego wierzenia na grobie młodego żołnierza, który zginął za ojczyznę, wyrasta czerwony tulipan.",
+        "text": "Godło na fladze to napis „Allah” w kształcie tulipana. Według dawnego wierzenia tulipan wyrasta na grobie poległego za ojczyznę.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391903134",
         "source_title": "Wikipedia (en): Emblem of Iran, wersja 1391903134",
         "checked": "2026-12-23"
@@ -1316,7 +1316,7 @@
     "IRQ": [
       {
         "id": "flag-irq-saddam",
-        "text": "Napis „Allahu Akbar” dodano w 1991 r., w czasie wojny w Zatoce Perskiej, na polecenie Saddama Husajna — pismem wzorowanym na jego odręcznym. W 2004 r. zastąpiono je pismem kufickim.",
+        "text": "Napis „Allahu Akbar” dodano w 1991 r. na polecenie Saddama Husajna, pismem wzorowanym na jego własnym. W 2004 r. pismo zmieniono.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80787951",
         "source_title": "Wikipedia (pl): Flaga Iraku, wersja 80787951",
         "checked": "2026-11-15"
@@ -1339,14 +1339,14 @@
     "ISL": [
       {
         "id": "flag-isl-thordarson",
-        "text": "Według projektanta Matthíasa Þórðarsona błękit oznacza góry, biel śnieg, a czerwień ogień wulkanów. Czerwony krzyż miał też podkreślać więź z Norwegią, skąd przybyli pierwsi osadnicy.",
+        "text": "Według projektanta błękit oznacza góry, biel śnieg, a czerwień ogień wulkanów. Czerwony krzyż podkreśla też więź z Norwegią.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79888785",
         "source_title": "Wikipedia (pl): Flaga Islandii, wersja 79888785",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-isl-1915",
-        "text": "Biało-niebieską flagę z krzyżem pokazano publicznie w 1897 r. Czerwony krzyż wewnątrz białego dodano w 1915 r., m.in. by odróżnić ją od podobnych flag.",
+        "text": "Biało-niebieską flagę z krzyżem pokazano w 1897 r. Czerwony krzyż dodano w 1915 r., m.in. by odróżnić ją od podobnych.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383895238",
         "source_title": "Wikipedia (en): Flag of Iceland, wersja 1383895238",
         "checked": "2026-11-15"
@@ -1362,7 +1362,7 @@
     "ISR": [
       {
         "id": "flag-isr-bazylea",
-        "text": "Flaga powtarza wzór flagi syjonistycznej, pokazanej na I Kongresie Syjonistycznym w Bazylei w 1897 r. Państwo Izrael przyjęło ją 28 października 1948 r.",
+        "text": "Flaga powtarza wzór pokazany na I Kongresie Syjonistycznym w Bazylei w 1897 r. Państwo Izrael przyjęło ją w 1948 r.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81184200",
         "source_title": "Wikipedia (pl): Flaga Izraela, wersja 81184200",
         "checked": "2026-11-15"
@@ -1385,7 +1385,7 @@
     "ITA": [
       {
         "id": "flag-ita-bolonia",
-        "text": "Trójkolorowa flaga pierwszy raz pojawiła się w 1795 r. w Bolonii, podczas studenckich zamieszek. W 1796 r. Napoleon przyjął ją dla Legionu Lombardzkiego.",
+        "text": "Trójkolor pierwszy raz pojawił się w 1795 r. w Bolonii, podczas studenckich zamieszek. Rok później przyjął go Napoleon.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042347",
         "source_title": "Wikipedia (pl): Flaga Włoch, wersja 79042347",
         "checked": "2026-11-15"
@@ -1399,7 +1399,7 @@
       },
       {
         "id": "flag-ita-rewolucja",
-        "text": "Trzy pionowe pasy nawiązują do flagi rewolucji francuskiej. Potocznie zieleń to nadzieja, biel ośnieżone Alpy, a czerwień krew walczących o zjednoczenie Włoch.",
+        "text": "Trzy pasy nawiązują do flagi rewolucji francuskiej. Potocznie zieleń to nadzieja, biel ośnieżone Alpy, a czerwień krew.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042347",
         "source_title": "Wikipedia (pl): Flaga Włoch, wersja 79042347",
         "checked": "2026-11-15"
@@ -1431,14 +1431,14 @@
     "JPN": [
       {
         "id": "flag-jpn-607",
-        "text": "Słońce jako symbol Japonii pojawia się już w 607 r.: list do cesarza Chin podpisano „od Cesarza wschodzącego słońca”. Japońska nazwa kraju, Nihon, znaczy „początek słońca”.",
+        "text": "Już w 607 r. list do cesarza Chin podpisano „od Cesarza wschodzącego słońca”. Nazwa kraju, Nihon, znaczy „początek słońca”.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79888786",
         "source_title": "Wikipedia (pl): Flaga Japonii, wersja 79888786",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-jpn-1999",
-        "text": "Choć Hinomaru od dawna uchodził za flagę Japonii, prawnie został nią dopiero 13 sierpnia 1999 r. Wcześniej, od 1870 r., był tylko flagą statków handlowych i marynarki.",
+        "text": "Choć Hinomaru od dawna uchodził za flagę Japonii, prawnie został nią dopiero w 1999 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384334080",
         "source_title": "Wikipedia (en): Flag of Japan, wersja 1384334080",
         "checked": "2026-11-15"
@@ -1454,7 +1454,7 @@
     "KAZ": [
       {
         "id": "flag-kaz-orzel",
-        "text": "Na turkusowym tle lśni złote słońce o 32 promieniach, a pod nim szybuje orzeł stepowy. Flagę zaprojektował Szaken Nijazbekow; przyjęto ją 4 czerwca 1992 r.",
+        "text": "Na turkusowym tle lśni złote słońce o 32 promieniach, a pod nim szybuje orzeł stepowy. Flagę przyjęto w 1992 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376457970",
         "source_title": "Wikipedia (en): Flag of Kazakhstan, wersja 1376457970",
         "checked": "2026-11-15"
@@ -1546,7 +1546,7 @@
     "KOR": [
       {
         "id": "flag-kor-1876",
-        "text": "Korea nie miała flagi aż do 1876 r. Brak stał się kłopotem przy negocjacjach traktatu z Japonią, gdy Japończycy wywiesili swoją flagę, a Korea nie miała czego pokazać.",
+        "text": "Korea nie miała flagi do 1876 r. Gdy podczas rozmów o traktacie Japończycy wywiesili swoją, Korea nie miała czego pokazać.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377626318",
         "source_title": "Wikipedia (en): Flag of South Korea, wersja 1377626318",
         "checked": "2026-11-15"
@@ -1629,7 +1629,7 @@
       },
       {
         "id": "flag-lao-slon",
-        "text": "Do 1975 r. na fladze Laosu był biały trójgłowy słoń pod dziewięcioma parasolami — królewski symbol Azji Południowo-Wschodniej. Obecny wzór zatwierdzono 2 grudnia 1975 r.",
+        "text": "Do 1975 r. na fladze Laosu był biały trójgłowy słoń pod dziewięcioma parasolami — symbol królewski.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79039077",
         "source_title": "Wikipedia (pl): Flaga Laosu, wersja 79039077",
         "checked": "2026-11-15"
@@ -1638,14 +1638,14 @@
     "LBN": [
       {
         "id": "flag-lbn-cedr",
-        "text": "Liban słynął z cedrów już w czasach biblijnych. Cedr pojawił się na fladze w 1861 r., za panowania osmańskiego. Oficjalnie jest cały zielony — także pień.",
+        "text": "Liban słynął z cedrów już w czasach biblijnych. Na flagę cedr trafił w 1861 r. Oficjalnie jest cały zielony, także pień.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=78501875",
         "source_title": "Wikipedia (pl): Flaga Libanu, wersja 78501875",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-lbn-snieg-i-krew",
-        "text": "Barwy flagi Libanu tłumaczy się różnie. Według jednej z wykładni biel to ośnieżone góry i pokój, czerwień — poświęcenie, a zielony cedr — nieśmiertelność i nadzieja.",
+        "text": "Według jednej z wykładni biel to ośnieżone góry i pokój, czerwień — poświęcenie, a zielony cedr — nieśmiertelność i nadzieja.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390561797",
         "source_title": "Wikipedia (en): Flag of Lebanon, wersja 1390561797",
         "checked": "2026-12-23"
@@ -1661,7 +1661,7 @@
     "LBR": [
       {
         "id": "flag-lbr-usa",
-        "text": "Flaga przypomina flagę USA, bo Liberię założyli wyzwoleni niewolnicy i wolni czarni ze Stanów Zjednoczonych i Karaibów. Przyjęto ją 24 sierpnia 1847 r.",
+        "text": "Flaga przypomina flagę USA, bo Liberię założyli wyzwoleni niewolnicy i wolni czarni ze Stanów Zjednoczonych i Karaibów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1370753851",
         "source_title": "Wikipedia (en): Flag of Liberia, wersja 1370753851",
         "checked": "2026-11-15"
@@ -1776,14 +1776,14 @@
     "LTU": [
       {
         "id": "flag-ltu-1918",
-        "text": "Żółto-zielono-czerwoną flagę przyjęto 25 kwietnia 1918 r., w okresie pierwszej niepodległości. Po latach radzieckich wróciła 18 listopada 1988 r. — jeszcze przed odzyskaniem niepodległości.",
+        "text": "Flagę przyjęto w 1918 r., w okresie pierwszej niepodległości. Wróciła w 1988 r. — jeszcze przed odzyskaniem niepodległości.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383908278",
         "source_title": "Wikipedia (en): Flag of Lithuania, wersja 1383908278",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-ltu-swit",
-        "text": "Barwy flagi Litwy tworzą obraz świtu: żółć to wschodzące słońce, czerwień — chmury w jego blasku, a zieleń — pola i lasy. Żółty pas dodał Tadas Daugirdas.",
+        "text": "Barwy flagi Litwy tworzą obraz świtu: żółć to wschodzące słońce, czerwień — chmury w jego blasku, a zieleń — pola i lasy.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392887608",
         "source_title": "Wikipedia (en): Flag of Lithuania, wersja 1392887608",
         "checked": "2026-12-23"
@@ -1813,7 +1813,7 @@
       },
       {
         "id": "flag-lux-lew",
-        "text": "Krótko po 1845 r. mieszkańcy zaczęli domagać się flagi z lwem w koronie na biało-niebieskim tle i w 1890 r. zatwierdzono taki wzór. Później wrócono do trójkoloru.",
+        "text": "W XIX wieku mieszkańcy domagali się flagi z lwem w koronie na biało-niebieskim tle. Zatwierdzono ją w 1890 r., ale potem wrócił trójkolor.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79182555",
         "source_title": "Wikipedia (pl): Flaga Luksemburga, wersja 79182555",
         "checked": "2026-11-15"
@@ -1829,7 +1829,7 @@
       },
       {
         "id": "flag-lva-legenda",
-        "text": "Według legendy ciała poległych żołnierzy wracały z wojny w prześcieradłach, które przesiąkały krwią — poza miejscem przy kręgosłupie. Stąd biały pas na czerwieni.",
+        "text": "Według legendy ciała poległych wracały w prześcieradłach przesiąkniętych krwią — poza miejscem przy kręgosłupie. Stąd biały pas na czerwieni.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79938687",
         "source_title": "Wikipedia (pl): Flaga Łotwy, wersja 79938687",
         "checked": "2026-11-15"
@@ -1868,7 +1868,7 @@
     "MCO": [
       {
         "id": "flag-mco-grimaldi",
-        "text": "Czerwień i biel to barwy herbowe rodu Grimaldich, władców Monako, co najmniej od 1339 r. Obecny wzór przyjęto 4 kwietnia 1881 r., za księcia Karola III.",
+        "text": "Czerwień i biel to barwy rodu Grimaldich, władców Monako, co najmniej od 1339 r. Obecny wzór przyjęto w 1881 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1367034076",
         "source_title": "Wikipedia (en): Flag of Monaco, wersja 1367034076",
         "checked": "2026-11-15"
@@ -1914,7 +1914,7 @@
     "MDG": [
       {
         "id": "flag-mdg-merina",
-        "text": "Biel i czerwień to barwy władców przedkolonialnego Królestwa Meriny, podbitego przez Francję w 1896 r. Zieleń to barwa Hova — chłopów, którzy walczyli o niepodległość.",
+        "text": "Biel i czerwień to barwy władców Królestwa Meriny, podbitego przez Francję w 1896 r. Zieleń to barwa chłopów Hova.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=75229899",
         "source_title": "Wikipedia (pl): Flaga Madagaskaru, wersja 75229899",
         "checked": "2026-11-15"
@@ -1960,7 +1960,7 @@
     "MKD": [
       {
         "id": "flag-mkd-vergina",
-        "text": "Pierwsza flaga z 1992 r. miała Słońce z Werginy, symbol dawnych królów Macedonii. Grecja żądała jego usunięcia i w 1994 r. nałożyła embargo. Zniosła je w październiku 1995 r.",
+        "text": "Pierwsza flaga miała Słońce z Werginy, symbol dawnych królów Macedonii. Zmieniono ją po greckim embargu z lat 1994–1995.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1378847204",
         "source_title": "Wikipedia (en): Flag of North Macedonia, wersja 1378847204",
         "checked": "2026-11-15"
@@ -1983,7 +1983,7 @@
     "MLI": [
       {
         "id": "flag-mli-kanaga",
-        "text": "Pierwsza flaga z 1959 r. miała na złotym pasie czarną kanagę — postać człowieka z rękami uniesionymi ku niebu. Usunięto ją w 1961 r. z powodu sprzeciwu muzułmanów.",
+        "text": "Pierwsza flaga miała czarną kanagę — postać z rękami uniesionymi ku niebu. Usunięto ją w 1961 r. z powodu sprzeciwu muzułmanów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1365386975",
         "source_title": "Wikipedia (en): Flag of Mali, wersja 1365386975",
         "checked": "2026-11-15"
@@ -2006,14 +2006,14 @@
     "MLT": [
       {
         "id": "flag-mlt-krzyz",
-        "text": "W rogu jest Krzyż Jerzego — odznaczenie od króla Jerzego VI z 1942 r. za odwagę Maltańczyków w czasie oblężenia. To jedyna flaga państwowa z napisem po angielsku: „For Gallantry”.",
+        "text": "W rogu jest Krzyż Jerzego, nadany w 1942 r. za odwagę Maltańczyków. To jedyna flaga państwowa z napisem po angielsku: „For Gallantry”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381358363",
         "source_title": "Wikipedia (en): Flag of Malta, wersja 1381358363",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-mlt-roger",
-        "text": "Według tradycji biel i czerwień to proporzec rodu de Hauteville. Hrabia Roger, który w XI wieku wyparł z wyspy Arabów, miał podarować Maltańczykom połowę proporca.",
+        "text": "Według tradycji hrabia Roger, który w XI wieku wyparł z wyspy Arabów, podarował Maltańczykom połowę swojego biało-czerwonego proporca.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79888791",
         "source_title": "Wikipedia (pl): Flaga Malty, wersja 79888791",
         "checked": "2026-11-15"
@@ -2059,7 +2059,7 @@
       },
       {
         "id": "flag-mne-vucji-do",
-        "text": "W bitwie pod Vučji Do w 1876 r. Czarnogórcy walczyli pod czerwoną flagą z białym krzyżem. Tę samą flagę podniesiono w Cetinje w 1878 r., gdy uznano niepodległość.",
+        "text": "W bitwie pod Vučji Do w 1876 r. Czarnogórcy walczyli pod czerwoną flagą z białym krzyżem. Podniesiono ją też, gdy uznano niepodległość.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382587362",
         "source_title": "Wikipedia (en): Flag of Montenegro, wersja 1382587362",
         "checked": "2026-11-15"
@@ -2181,7 +2181,7 @@
       },
       {
         "id": "flag-mwi-unia",
-        "text": "Barwy przypominają flagę panafrykańską Powszechnego Stowarzyszenia na rzecz Poprawy Bytu Murzynów: czerń to ludność Afryki, czerwień krew walki, zieleń przyroda.",
+        "text": "Barwy przypominają flagę panafrykańską: czerń to ludność Afryki, czerwień krew walki, zieleń przyroda.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385523313",
         "source_title": "Wikipedia (en): Flag of Malawi, wersja 1385523313",
         "checked": "2026-11-15"
@@ -2213,7 +2213,7 @@
     "NAM": [
       {
         "id": "flag-nam-870",
-        "text": "Na konkurs wpłynęło 870 projektów. Ostateczna flaga łączy trzy z nich — Theo Jankowskiego, Dona Stevensona i Ortrud Clay — i została przyjęta jednogłośnie 2 lutego 1990 r.",
+        "text": "Na konkurs wpłynęło 870 projektów. Ostateczna flaga łączy trzy z nich. Przyjęto ją jednogłośnie 2 lutego 1990 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382393943",
         "source_title": "Wikipedia (en): Flag of Namibia, wersja 1382393943",
         "checked": "2026-11-15"
@@ -2289,7 +2289,7 @@
       },
       {
         "id": "flag-nld-pomarancz",
-        "text": "Pierwotnie górny pas był pomarańczowy — od barw Wilhelma I Orańskiego. W XVII wieku zastąpiła go czerwień, m.in. dlatego, że pomarańczowy barwnik z czasem czerwieniał.",
+        "text": "Górny pas był pierwotnie pomarańczowy, od Wilhelma I Orańskiego. Zastąpiła go czerwień, m.in. bo barwnik z czasem czerwieniał.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79042560",
         "source_title": "Wikipedia (pl): Flaga Holandii, wersja 79042560",
         "checked": "2026-11-15"
@@ -2312,7 +2312,7 @@
       },
       {
         "id": "flag-nor-wolnosc",
-        "text": "Norweską flagę zaprojektował w 1821 r. Fredrik Meltzer. Wybrał czerwień, biel i błękit jako barwy wolności — jak na flagach Francji, Holandii, USA i Wielkiej Brytanii.",
+        "text": "Flagę zaprojektował w 1821 r. Fredrik Meltzer. Czerwień, biel i błękit wybrał jako barwy wolności — jak na flagach Francji i USA.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391614171",
         "source_title": "Wikipedia (en): Flag of Norway, wersja 1391614171",
         "checked": "2026-12-23"
@@ -2335,14 +2335,14 @@
       },
       {
         "id": "flag-npl-himalaje",
-        "text": "Dwa trójkąty symbolizują Himalaje oraz hinduizm i buddyzm. Księżyc i słońce oznaczały początkowo rody króla i premiera, a także życzenie, by naród trwał jak one.",
+        "text": "Dwa trójkąty to Himalaje oraz hinduizm i buddyzm. Księżyc i słońce wyrażają życzenie, by naród trwał tak długo jak one.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79475809",
         "source_title": "Wikipedia (pl): Flaga Nepalu, wersja 79475809",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-npl-rimal",
-        "text": "Na prośbę króla Mahendry inżynier Shankar Nath Rimal opracował dokładną konstrukcję flagi. Przyjęto ją 16 grudnia 1962 r.; jej geometrię opisuje konstytucja.",
+        "text": "Dokładną konstrukcję flagi opracował inżynier Shankar Nath Rimal. Przyjęto ją w 1962 r., a jej geometrię opisuje konstytucja.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385831183",
         "source_title": "Wikipedia (en): Flag of Nepal, wersja 1385831183",
         "checked": "2026-11-15"
@@ -2374,7 +2374,7 @@
     "PAK": [
       {
         "id": "flag-pak-liga",
-        "text": "Pierwowzorem była flaga Ligi Muzułmańskiej, działającej w Indiach od 1906 r.: zieleń i biały półksiężyc z gwiazdą. Po oddzieleniu od Indii dodano biały pas przy drzewcu.",
+        "text": "Pierwowzorem była flaga Ligi Muzułmańskiej: zieleń, biały półksiężyc i gwiazda. Po oddzieleniu od Indii dodano biały pas.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79039289",
         "source_title": "Wikipedia (pl): Flaga Pakistanu, wersja 79039289",
         "checked": "2026-11-15"
@@ -2411,7 +2411,7 @@
       },
       {
         "id": "flag-phl-hongkong",
-        "text": "Pierwszą flagę Filipin uszyły w Hongkongu trzy kobiety: Marcela Agoncillo, jej mała córka Lorenza i Delfina Herbosa de Natividad, siostrzenica bohatera narodowego José Rizala.",
+        "text": "Pierwszą flagę Filipin uszyły w Hongkongu trzy kobiety: Marcela Agoncillo, jej mała córka i siostrzenica bohatera José Rizala.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392919669",
         "source_title": "Wikipedia (en): Flag of the Philippines, wersja 1392919669",
         "checked": "2026-12-23"
@@ -2420,7 +2420,7 @@
     "POL": [
       {
         "id": "flag-pol-herby",
-        "text": "Biel i czerwień przyjęto jako barwy narodowe w 1831 r. Pochodzą z herbów Rzeczypospolitej Obojga Narodów: Orła Białego i litewskiej Pogoni — oba białe na czerwonym polu.",
+        "text": "Biel i czerwień są barwami narodowymi od 1831 r. Pochodzą z herbów Orła Białego i litewskiej Pogoni — obu białych na czerwonym polu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379080691",
         "source_title": "Wikipedia (en): Flag of Poland, wersja 1379080691",
         "checked": "2026-11-15"
@@ -2443,7 +2443,7 @@
     "PRK": [
       {
         "id": "flag-prk-1948",
-        "text": "Flagę przyjęto 8 września 1948 r., wraz z pierwszą konstytucją Korei Północnej. Władze przypisują projekt Kim Ir Senowi, choć wcześniej za autora uznawano artystę Kim Chu-gyonga.",
+        "text": "Flagę przyjęto w 1948 r. Władze przypisują projekt Kim Ir Senowi, choć wcześniej za autora uznawano artystę Kim Chu-gyonga.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385772683",
         "source_title": "Wikipedia (en): Flag of North Korea, wersja 1385772683",
         "checked": "2026-11-15"
@@ -2618,7 +2618,7 @@
       },
       {
         "id": "flag-sau-zaloba",
-        "text": "Flagi Arabii Saudyjskiej nigdy nie opuszcza się do połowy masztu, nawet na znak żałoby. Widnieje na niej wyznanie wiary, więc uznano by to za bluźnierstwo.",
+        "text": "Flagi Arabii Saudyjskiej nigdy nie opuszcza się do połowy masztu. Jest na niej wyznanie wiary, więc uznano by to za bluźnierstwo.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708016",
         "source_title": "Wikipedia (en): Flag of Saudi Arabia, wersja 1386708016",
         "checked": "2026-12-23"
@@ -2627,7 +2627,7 @@
     "SDN": [
       {
         "id": "flag-sdn-mahdi",
-        "text": "Czarny pas nawiązuje do czarnej chorągwi, którą w 1881 r. samozwańczy Mahdi Muhammad Ahmad wręczył Abdallahiemu ibn Muhammadowi, jednemu ze swoich kalifów.",
+        "text": "Czarny pas nawiązuje do czarnej chorągwi, którą w 1881 r. samozwańczy Mahdi wręczył jednemu ze swoich kalifów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385054265",
         "source_title": "Wikipedia (en): Flag of Sudan, wersja 1385054265",
         "checked": "2026-11-15"
@@ -2664,7 +2664,7 @@
       },
       {
         "id": "flag-sds-gwiazda",
-        "text": "W 2023 r. władze ogłosiły, że poprawna wersja ma jasnoniebieski trójkąt i gwiazdę stojącą prosto. Rozpowszechnianie flag z przekrzywioną gwiazdą jest teraz nielegalne.",
+        "text": "W 2023 r. władze ogłosiły, że gwiazda na fladze ma stać prosto. Rozpowszechnianie flag z przekrzywioną jest nielegalne.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377191434",
         "source_title": "Wikipedia (en): Flag of South Sudan, wersja 1377191434",
         "checked": "2026-11-15"
@@ -2673,7 +2673,7 @@
     "SEN": [
       {
         "id": "flag-sen-federacja",
-        "text": "W 1959 r. Senegal i Mali utworzyły Federację Mali. Rozpadła się 20 sierpnia 1960 r., dwa miesiące po niepodległości, a Senegal przerobił jej flagę na własną.",
+        "text": "Senegal i Mali tworzyły Federację Mali. Rozpadła się w sierpniu 1960 r., a Senegal przerobił jej flagę na własną.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79030428",
         "source_title": "Wikipedia (pl): Flaga Senegalu, wersja 79030428",
         "checked": "2026-11-15"
@@ -2696,7 +2696,7 @@
     "SGP": [
       {
         "id": "flag-sgp-gwiazdy-i-polksiezyc",
-        "text": "Flaga Singapuru to kompromis: według Lee Kuan Yewa Chińczycy chcieli gwiazd jak na fladze Chin, a Malajowie półksiężyca, symbolu islamu. Połączono jedno i drugie.",
+        "text": "Flaga to kompromis: według Lee Kuan Yewa Chińczycy chcieli gwiazd jak na fladze Chin, a Malajowie półksiężyca, symbolu islamu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390963786",
         "source_title": "Wikipedia (en): Flag of Singapore, wersja 1390963786",
         "checked": "2026-12-23"
@@ -2710,7 +2710,7 @@
       },
       {
         "id": "flag-sgp-cala-czerwona",
-        "text": "Wicepremier Toh Chin Chye chciał, by tło flagi Singapuru było całe czerwone. Rząd odmówił, bo czerwień kojarzyła się z komunizmem — i dodano biały pas.",
+        "text": "Wicepremier Toh Chin Chye chciał całej czerwonej flagi. Rząd odmówił, bo czerwień kojarzyła się z komunizmem — i dodano biały pas.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390963786",
         "source_title": "Wikipedia (en): Flag of Singapore, wersja 1390963786",
         "checked": "2026-12-23"
@@ -2818,7 +2818,7 @@
       },
       {
         "id": "flag-stp-pinto",
-        "text": "Flagę zaprojektował Manuel Pinto da Costa, pierwszy prezydent kraju. Jest prawie identyczna z flagą ruchu niepodległościowego MLSTP — różni się szerokością pasów 2:3:2.",
+        "text": "Flagę zaprojektował pierwszy prezydent kraju. Od flagi ruchu niepodległościowego MLSTP różni się tylko szerokością pasów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1367627505",
         "source_title": "Wikipedia (en): Flag of São Tomé and Príncipe, wersja 1367627505",
         "checked": "2026-11-15"
@@ -2834,7 +2834,7 @@
     "SVK": [
       {
         "id": "flag-svk-1848",
-        "text": "Pierwsza słowacka flaga pojawiła się w 1848 r., w czasie Wiosny Ludów. Była identyczna z rosyjską, ale nie była jej kopią — barwy pochodziły z herbu Słowacji.",
+        "text": "Pierwsza słowacka flaga z 1848 r. była identyczna z rosyjską, ale nie była jej kopią — barwy pochodziły z herbu Słowacji.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80507135",
         "source_title": "Wikipedia (pl): Flaga Słowacji, wersja 80507135",
         "checked": "2026-11-15"
@@ -2857,14 +2857,14 @@
     "SVN": [
       {
         "id": "flag-svn-triglav",
-        "text": "Na herbie jest Triglav — najwyższy szczyt Słowenii — a pod nim dwie faliste linie: Adriatyk i rzeki. Trzy złote gwiazdy pochodzą z herbu hrabiów Cylejskich z XIV–XV wieku.",
+        "text": "Na herbie jest Triglav, najwyższy szczyt Słowenii, a pod nim Adriatyk i rzeki. Trzy gwiazdy pochodzą z herbu hrabiów Cylejskich.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382915169",
         "source_title": "Wikipedia (en): Flag of Slovenia, wersja 1382915169",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-svn-kraina",
-        "text": "Pierwszą flagą w tych barwach była flaga Księstwa Krainy z Wiosny Ludów w 1848 r. — barwy wzięto z herbu Krainy. Obecną flagę przyjęto 24 czerwca 1991 r.",
+        "text": "Barwy wzięto z herbu Krainy, której flagi użyto pierwszy raz w 1848 r. Obecną flagę Słowenii przyjęto w 1991 r.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=78494022",
         "source_title": "Wikipedia (pl): Flaga Słowenii, wersja 78494022",
         "checked": "2026-11-15"
@@ -2880,7 +2880,7 @@
     "SWE": [
       {
         "id": "flag-swe-1569",
-        "text": "W edykcie z 1569 r. król Jan III Waza nakazał, by na wszystkich chorągwiach bojowych był żółty krzyż. Najstarsze wizerunki niebieskiej flagi z żółtym krzyżem są z końca XVI wieku.",
+        "text": "W 1569 r. król Jan III Waza nakazał, by na wszystkich chorągwiach bojowych był żółty krzyż. Niebieska flaga z krzyżem znana jest z końca XVI w.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80232753",
         "source_title": "Wikipedia (pl): Flaga Szwecji, wersja 80232753",
         "checked": "2026-11-15"
@@ -2949,7 +2949,7 @@
     "SYR": [
       {
         "id": "flag-syr-kalifaty",
-        "text": "Na fladze niepodległości zieleń oznaczała kalifat Raszydunów, biel Umajjadów, a czerń Abbasydów. Trzy czerwone gwiazdy to dawne państwa Aleppo, Damaszek i Dajr az-Zaur.",
+        "text": "Na fladze niepodległości zieleń, biel i czerń to trzy dawne kalifaty, a trzy czerwone gwiazdy — dawne państwa, w tym Aleppo i Damaszek.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385807772",
         "source_title": "Wikipedia (en): Flag of Syria, wersja 1385807772",
         "checked": "2026-11-15"
@@ -3018,7 +3018,7 @@
     "THA": [
       {
         "id": "flag-tha-do-gory-nogami",
-        "text": "Według przekazów w 1917 r. król Rama VI zobaczył flagę ze słoniem zawieszoną do góry nogami. Wprowadził więc symetryczne pasy, których nie da się powiesić źle.",
+        "text": "W 1917 r. król Rama VI miał zobaczyć flagę ze słoniem powieszoną do góry nogami. Wprowadził więc pasy, których nie da się powiesić źle.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=75229816",
         "source_title": "Wikipedia (pl): Flaga Tajlandii, wersja 75229816",
         "checked": "2026-11-15"
@@ -3032,7 +3032,7 @@
       },
       {
         "id": "flag-tha-ententa",
-        "text": "Trójkolor przyjęto 28 września 1917 r., gdy Syjam przystąpił do wojny z Niemcami. Flaga miała odtąd te same barwy co flagi Wielkiej Brytanii, Francji, Rosji i USA.",
+        "text": "Trójkolor przyjęto w 1917 r., gdy Syjam przystąpił do wojny z Niemcami. Miał te same barwy co flagi Wielkiej Brytanii, Francji, Rosji i USA.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381034832",
         "source_title": "Wikipedia (en): Flag of Thailand, wersja 1381034832",
         "checked": "2026-11-15"
@@ -3048,7 +3048,7 @@
       },
       {
         "id": "flag-tjk-sojusz",
-        "text": "Według rozporządzenia o fladze symbolizuje „nierozerwalny sojusz robotników, chłopów i inteligencji”: czerwień to praca, zieleń chłopi, a biel inteligencja.",
+        "text": "Flaga ma symbolizować sojusz robotników, chłopów i inteligencji: czerwień to praca, zieleń chłopi, a biel inteligencja.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79106437",
         "source_title": "Wikipedia (pl): Flaga Tadżykistanu, wersja 79106437",
         "checked": "2026-11-15"
@@ -3087,7 +3087,7 @@
     "TLS": [
       {
         "id": "flag-tls-barwy",
-        "text": "Według konstytucji żółć na fladze Timoru Wschodniego to ślady kolonializmu, czerń — ciemnota, którą trzeba pokonać, czerwień — walka o wyzwolenie, a biel — pokój.",
+        "text": "Według konstytucji żółć to ślady kolonializmu, czerń — ciemnota do pokonania, czerwień — walka o wyzwolenie, a biel — pokój.",
         "source_url": "https://constitution.org/1-Constitution/cons/east_timor/constitution-eng.htm",
         "source_title": "Constitution of East Timor (English), Section 15",
         "checked": "2026-12-23"
@@ -3133,14 +3133,14 @@
     "TUR": [
       {
         "id": "flag-tur-kosowo",
-        "text": "Według jednej z opowieści po bitwie na Kosowym Polu tureccy żołnierze szukali nocą poległych w kałużach krwi, w których odbijały się księżyc i gwiazda poranna.",
+        "text": "Według opowieści po bitwie na Kosowym Polu tureccy żołnierze zobaczyli księżyc i gwiazdę poranną odbite w kałużach krwi.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79888804",
         "source_title": "Wikipedia (pl): Flaga Turcji, wersja 79888804",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-tur-1844",
-        "text": "Biały półksiężyc z gwiazdą na czerwieni był flagą Imperium Osmańskiego od 1844 r. Republika Turcji po 1923 r. zachowała ją, a w 1936 r. ustawa ściśle określiła wymiary.",
+        "text": "Biały półksiężyc z gwiazdą na czerwieni był flagą Imperium Osmańskiego od 1844 r. Republika Turcji zachowała ją po 1923 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382252230",
         "source_title": "Wikipedia (en): Flag of Turkey, wersja 1382252230",
         "checked": "2026-11-15"
@@ -3163,7 +3163,7 @@
       },
       {
         "id": "flag-twn-piec-kolorow",
-        "text": "W latach 1912–1928 Republika Chińska używała Flagi Pięciu Kolorów: czerwień — Hanowie, żółć — Mandżurowie, błękit — Mongołowie, biel — Hui, czerń — Tybetańczycy.",
+        "text": "Do 1928 r. Republika Chińska miała Flagę Pięciu Kolorów. Każdy oznaczał lud: Hanów, Mandżurów, Mongołów, Hui i Tybetańczyków.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80261393",
         "source_title": "Wikipedia (pl): Flaga Republiki Chińskiej, wersja 80261393",
         "checked": "2026-11-15"
@@ -3186,7 +3186,7 @@
       },
       {
         "id": "flag-tza-skos-dla-odroznienia",
-        "text": "Flagi Tanganiki i Zanzibaru miały pasy poziome. Na wspólnej ułożono je na skos — podobno by żaden z krajów nie był ważniejszy i by flaga się wyróżniała.",
+        "text": "Flagi Tanganiki i Zanzibaru miały pasy poziome. Na wspólnej ułożono je na skos, podobno by żaden kraj nie był ważniejszy.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708634",
         "source_title": "Wikipedia (en): Flag of Tanzania, wersja 1386708634",
         "checked": "2026-12-23"
@@ -3209,14 +3209,14 @@
       },
       {
         "id": "flag-uga-upc",
-        "text": "Czerń, żółć i czerwień to barwy Ugandyjskiego Kongresu Ludowego, partii założonej w 1955 r. Czerń oznacza ludy Afryki, żółć słońce, a czerwień braterstwo.",
+        "text": "Barwy pochodzą od partii Ugandyjski Kongres Ludowy. Czerń oznacza ludy Afryki, żółć słońce, a czerwień braterstwo.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79039109",
         "source_title": "Wikipedia (pl): Flaga Ugandy, wersja 79039109",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-uga-zielona",
-        "text": "Pierwszy projekt flagi niepodległej Ugandy był zielono-niebieski z żółtym żurawiem. Zmiana rządu tuż przed niepodległością sprawiła, że wybrano inny wzór.",
+        "text": "Pierwszy projekt flagi Ugandy był zielono-niebieski z żółtym żurawiem. Wybrano inny, bo tuż przed niepodległością zmienił się rząd.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379371839",
         "source_title": "Wikipedia (en): Flag of Uganda, wersja 1379371839",
         "checked": "2026-11-15"
@@ -3317,7 +3317,7 @@
     "YEM": [
       {
         "id": "flag-yem-1990",
-        "text": "Flagę przyjęto 22 maja 1990 r., w dniu zjednoczenia Jemenu Północnego i Południowego. Z flag obu państw usunięto to, co je wyróżniało, i zostały wspólne pasy.",
+        "text": "Flagę przyjęto w dniu zjednoczenia Jemenu Północnego i Południowego, 22 maja 1990 r. Z flag obu państw zostały wspólne pasy.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377202277",
         "source_title": "Wikipedia (en): Flag of Yemen, wersja 1377202277",
         "checked": "2026-11-15"
@@ -3347,14 +3347,14 @@
       },
       {
         "id": "flag-zaf-oranje",
-        "text": "Poprzednia flaga z 1928 r. nazywała się „Oranje, Blanje, Blou” — była przeróbką flagi holenderskiej, z małymi flagami Wielkiej Brytanii, Oranii i Transwalu w środku.",
+        "text": "Poprzednia flaga, z 1928 r., była przeróbką holenderskiej. W środku miała małe flagi Wielkiej Brytanii, Oranii i Transwalu.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80719535",
         "source_title": "Wikipedia (pl): Flaga Południowej Afryki, wersja 80719535",
         "checked": "2026-11-15"
       },
       {
         "id": "flag-zaf-ornat",
-        "text": "Autor flagi Frederick Brownell przyznał, że zielony kształt litery Y podpowiedziały mu ornaty anglikańskich księży. Można go czytać jako łączenie się różnych dróg w jedną.",
+        "text": "Autor flagi Frederick Brownell przyznał, że zielony kształt litery Y podpowiedziały mu ornaty anglikańskich księży.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392950175",
         "source_title": "Wikipedia (en): Flag of South Africa, wersja 1392950175",
         "checked": "2026-12-23"
@@ -3377,7 +3377,7 @@
       },
       {
         "id": "flag-zmb-barwy",
-        "text": "Czerwień oznacza wolność, czerń obywateli, pomarańcz bogactwa mineralne, a orzeł — zdolność wznoszenia się ponad problemy. W 1996 r. rozjaśniono zieleń.",
+        "text": "Czerwień oznacza wolność, czerń obywateli, pomarańcz bogactwa mineralne, a orzeł — zdolność wznoszenia się ponad problemy.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041868",
         "source_title": "Wikipedia (pl): Flaga Zambii, wersja 79041868",
         "checked": "2026-11-15"
@@ -3409,7 +3409,7 @@
     "ATG": [
       {
         "id": "flag-atg-konkurs",
-        "text": "Flagę Antigui i Barbudy przyjęto 27 lutego 1967 r., gdy wyspy uzyskały samorząd; w konkursie wzięło udział ponad 600 osób, wygrał rzeźbiarz Reginald Samuel.",
+        "text": "Flagę wybrano w konkursie, w którym wzięło udział ponad 600 osób. Wygrał rzeźbiarz Reginald Samuel. Przyjęto ją w 1967 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1373762550",
         "source_title": "Wikipedia (en): Flag of Antigua and Barbuda, wersja 1373762550",
         "checked": "2026-11-16"
@@ -3432,7 +3432,7 @@
     "BHS": [
       {
         "id": "flag-bhs-piraci",
-        "text": "Dawna kolonialna odznaka Bahamów przedstawiała brytyjski okręt goniący dwa statki pirackie i dewizę „Expulsis piratis restituta commercia” — „Piraci wypędzeni, handel przywrócony”.",
+        "text": "Dawna odznaka Bahamów przedstawiała brytyjski okręt goniący piratów i dewizę „Piraci wypędzeni, handel przywrócony”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1372688355",
         "source_title": "Wikipedia (en): Flag of the Bahamas, wersja 1372688355",
         "checked": "2026-11-16"
@@ -3455,7 +3455,7 @@
     "BRB": [
       {
         "id": "flag-brb-trojzab",
-        "text": "Flagę Barbadosu nazywa się „Złamanym Trójzębem”: trójząb Posejdona trzymała Brytania w herbie kolonii, a złamane drzewce oznacza zerwanie z rządami kolonialnymi.",
+        "text": "Trójząb trzymała Brytania w herbie kolonii. Na fladze Barbadosu jest złamany — to znak zerwania z rządami kolonialnymi.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1372688340",
         "source_title": "Wikipedia (en): Flag of Barbados, wersja 1372688340",
         "checked": "2026-11-16"
@@ -3485,14 +3485,14 @@
       },
       {
         "id": "flag-blz-mahon",
-        "text": "Herb na fladze Belize przypomina o wyrębie drzew, od którego zaczęło się tu brytyjskie osadnictwo; widnieją na nim drwale, narzędzia i drzewo mahoniowe.",
+        "text": "Drwale, narzędzia i mahoń w herbie na fladze Belize przypominają o wyrębie drzew, od którego zaczęło się brytyjskie osadnictwo.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380431342",
         "source_title": "Wikipedia (en): Flag of Belize, wersja 1380431342",
         "checked": "2026-11-16"
       },
       {
         "id": "flag-blz-czerwone",
-        "text": "Czerwone pasy u góry i u dołu dodano do flagi Belize dopiero przy niepodległości w 1981 r., bo opozycyjna partia UDP sprzeciwiała się niebiesko-białej fladze w barwach PUP.",
+        "text": "Czerwone pasy dodano do flagi Belize dopiero w 1981 r., bo opozycja sprzeciwiała się niebiesko-białej fladze w barwach partii PUP.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380431342",
         "source_title": "Wikipedia (en): Flag of Belize, wersja 1380431342",
         "checked": "2026-11-16"
@@ -3538,7 +3538,7 @@
       },
       {
         "id": "flag-dom-1844",
-        "text": "Flagę Dominikany zaprojektował Juan Pablo Duarte; pierwszy raz wciągnięto ją 28 lutego 1844 r., a uszyły ją cztery kobiety, m.in. María Trinidad Sánchez.",
+        "text": "Flagę Dominikany zaprojektował Juan Pablo Duarte. Uszyły ją cztery kobiety, a pierwszy raz wciągnięto ją 28 lutego 1844 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377731741",
         "source_title": "Wikipedia (en): Flag of the Dominican Republic, wersja 1377731741",
         "checked": "2026-11-16"
@@ -3577,7 +3577,7 @@
       },
       {
         "id": "flag-gtm-pionowe",
-        "text": "Od 17 sierpnia 1871 r. Gwatemala ma pasy pionowe zamiast poziomych, by jej flaga różniła się od innych flag w barwach dawnej federacji; ten dzień to Święto Flagi.",
+        "text": "Od 1871 r. Gwatemala ma pasy pionowe zamiast poziomych, by jej flaga różniła się od innych w barwach dawnej federacji.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382437952",
         "source_title": "Wikipedia (en): Flag of Guatemala, wersja 1382437952",
         "checked": "2026-11-16"
@@ -3662,7 +3662,7 @@
     "CAN": [
       {
         "id": "flag-can-wiatr",
-        "text": "Jedenaście czubków liścia na fladze Kanady nic nie oznacza. Ten kształt wybrano po próbach w tunelu aerodynamicznym, bo na wietrze był najwyraźniejszy.",
+        "text": "Jedenaście czubków liścia nic nie oznacza. Kształt wybrano po próbach w tunelu aerodynamicznym, bo na wietrze był najwyraźniejszy.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392199894",
         "source_title": "Wikipedia (en): Flag of Canada, wersja 1392199894",
         "checked": "2026-12-23"
@@ -3708,7 +3708,7 @@
     "CUB": [
       {
         "id": "flag-cub-samotna",
-        "text": "Flagę Kuby, zwaną „flagą samotnej gwiazdy”, zaprojektował w połowie XIX w. poeta i redaktor gazety La Verdad, Miguel Teurbe Tolón, razem z gen. Narciso Lópezem.",
+        "text": "Flagę Kuby, zwaną „flagą samotnej gwiazdy”, zaprojektował w XIX w. poeta Miguel Teurbe Tolón z gen. Narciso Lópezem.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80829101",
         "source_title": "Wikipedia (pl): Flaga Kuby, wersja 80829101",
         "checked": "2026-11-16"
@@ -3768,7 +3768,7 @@
       },
       {
         "id": "flag-nic-1908",
-        "text": "Nikaragua wróciła do niebiesko-białej flagi federacji Ameryki Środkowej w 1908 r., z nadzieją na odrodzenie unii; oficjalną flagą stała się ona w 1971 r.",
+        "text": "W 1908 r. Nikaragua wróciła do niebiesko-białej flagi federacji Ameryki Środkowej, z nadzieją na odrodzenie unii.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384649357",
         "source_title": "Wikipedia (en): Flag of Nicaragua, wersja 1384649357",
         "checked": "2026-11-16"
@@ -3784,7 +3784,7 @@
       },
       {
         "id": "flag-pan-slonca",
-        "text": "Pierwszy projekt flagi Panamy, autorstwa żony Philippe'a Bunau-Varilli, wzorowano na fladze USA — z dwoma połączonymi słońcami symbolizującymi obie Ameryki.",
+        "text": "Pierwszy projekt flagi Panamy, autorstwa żony Bunau-Varilli, wzorowano na fladze USA. Dwa połączone słońca oznaczały obie Ameryki.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1369121488",
         "source_title": "Wikipedia (en): Flag of Panama, wersja 1369121488",
         "checked": "2026-11-16"
@@ -3860,7 +3860,7 @@
       },
       {
         "id": "flag-vct-barwy",
-        "text": "Błękit na fladze Saint Vincent i Grenadyn to niebo i morze, a zieleń — bujna roślinność. Złoto tłumaczy się jako piasek i słońce albo ciepło mieszkańców.",
+        "text": "Błękit to niebo i morze, a zieleń — bujna roślinność. Złoto tłumaczy się jako piasek i słońce albo ciepło mieszkańców.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386708585",
         "source_title": "Wikipedia (en): Flag of Saint Vincent and the Grenadines, wersja 1386708585",
         "checked": "2026-12-23"
@@ -3869,7 +3869,7 @@
     "SLV": [
       {
         "id": "flag-slv-usa",
-        "text": "W latach 1865–1912 flaga Salwadoru przypominała flagę USA: dziewięć niebiesko-białych pasów i białe gwiazdy w czerwonym polu, po jednej na departament.",
+        "text": "W latach 1865–1912 flaga Salwadoru przypominała flagę USA: miała niebiesko-białe pasy i białe gwiazdy w czerwonym polu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1356640618",
         "source_title": "Wikipedia (en): Flag of El Salvador, wersja 1356640618",
         "checked": "2026-11-16"
@@ -3883,7 +3883,7 @@
       },
       {
         "id": "flag-slv-trojkat",
-        "text": "Trójkąt w godle Salwadoru symbolizuje równość, a jego trzy kąty — trzy władze: ustawodawczą, wykonawczą i sądowniczą; 14 grup liści to 14 departamentów.",
+        "text": "Trójkąt w godle Salwadoru symbolizuje równość, a jego kąty — trzy władze. 14 grup liści to 14 departamentów.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79041477",
         "source_title": "Wikipedia (pl): Flaga Salwadoru, wersja 79041477",
         "checked": "2026-11-16"
@@ -3975,7 +3975,7 @@
       },
       {
         "id": "flag-bra-habsburg",
-        "text": "Na fladze cesarskiej zieleń oznaczała ród Bragança cesarza Piotra I, a żółć — ród Habsburgów jego żony, cesarzowej Marii Leopoldyny; barwy pozostały na obecnej fladze.",
+        "text": "Na fladze cesarskiej zieleń oznaczała ród Bragança cesarza Piotra I, a żółć — Habsburgów, ród jego żony. Barwy zostały do dziś.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385106213",
         "source_title": "Wikipedia (en): Flag of Brazil, wersja 1385106213",
         "checked": "2026-11-16"
@@ -3991,7 +3991,7 @@
       },
       {
         "id": "flag-chl-gwiazda",
-        "text": "Biel na fladze Chile oznacza śnieg na szczytach Andów, czerwień — krew patriotów, a pojedyncza gwiazda to, że Chile jest państwem unitarnym, a nie federacją.",
+        "text": "Biel to śnieg na szczytach Andów, czerwień — krew patriotów, a jedna gwiazda to znak, że Chile nie jest federacją.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80396401",
         "source_title": "Wikipedia (pl): Flaga Chile, wersja 80396401",
         "checked": "2026-11-16"
@@ -4014,7 +4014,7 @@
       },
       {
         "id": "flag-ecu-ocean",
-        "text": "Według jednej z interpretacji czerwień i żółć flagi Ekwadoru pochodzą z flagi Hiszpanii, a niebieski pas to ocean oddzielający Amerykę Południową od Hiszpanii.",
+        "text": "Według jednej z interpretacji czerwień i żółć pochodzą z flagi Hiszpanii, a niebieski pas to ocean oddzielający ją od Ameryki Południowej.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79040819",
         "source_title": "Wikipedia (pl): Flaga Ekwadoru, wersja 79040819",
         "checked": "2026-11-16"
@@ -4090,7 +4090,7 @@
       },
       {
         "id": "flag-pry-francia",
-        "text": "Różne strony flagi Paragwaju pochodzą z czasów rządów José de Francii (1814–1840); flagę przyjęto w 1842 r., a w 2013 r. przybliżono do pierwotnego wzoru.",
+        "text": "Flaga Paragwaju ma dwie różne strony — od czasów rządów José de Francii (1814–1840). Przyjęto ją w 1842 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379459886",
         "source_title": "Wikipedia (en): Flag of Paraguay, wersja 1379459886",
         "checked": "2026-11-16"
@@ -4129,7 +4129,7 @@
       },
       {
         "id": "flag-sur-gwiazdy",
-        "text": "Flaga Surinamu z lat 1959–1975 miała pięć kolorowych gwiazd — po jednej dla głównych grup etnicznych — połączonych czarną elipsą; krytykowano ją za podkreślanie różnic.",
+        "text": "Flaga Surinamu z lat 1959–1975 miała pięć kolorowych gwiazd dla głównych grup etnicznych. Krytykowano ją za podkreślanie różnic.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1364643569",
         "source_title": "Wikipedia (en): Flag of Suriname, wersja 1364643569",
         "checked": "2026-11-16"
@@ -4329,7 +4329,7 @@
     "NZL": [
       {
         "id": "flag-nzl-waitangi",
-        "text": "W 1834 r. zgromadzenie wodzów maoryskich w Waitangi wybrało flagę z krzyżem św. Jerzego i czterema gwiazdami w kantonie — jedną z trzech zaprojektowanych przez misjonarza Henry'ego Williamsa.",
+        "text": "W 1834 r. wodzowie maoryscy zebrani w Waitangi wybrali flagę spośród trzech zaprojektowanych przez misjonarza Henry'ego Williamsa.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384487767",
         "source_title": "Wikipedia (en): Flag of New Zealand, wersja 1384487767",
         "checked": "2026-11-16"
@@ -4366,7 +4366,7 @@
       },
       {
         "id": "flag-plw-1981",
-        "text": "Flagę Palau przyjęto 1 stycznia 1981 r., gdy wyspy odłączyły się od terytorium powierniczego ONZ; błękit oznacza też przejście od obcej władzy do samorządu.",
+        "text": "Flagę przyjęto 1 stycznia 1981 r., gdy Palau odłączyło się od terytorium ONZ. Błękit oznacza przejście od obcej władzy do samorządu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1364640364",
         "source_title": "Wikipedia (en): Flag of Palau, wersja 1364640364",
         "checked": "2026-11-16"
@@ -4389,7 +4389,7 @@
       },
       {
         "id": "flag-png-niemcy",
-        "text": "Czerń, biel i czerwień to barwy flagi Cesarstwa Niemieckiego, które do I wojny światowej władało częścią Nowej Gwinei. Flagę przyjęto w 1971 r., cztery lata przed niepodległością.",
+        "text": "Czerń, biel i czerwień to barwy Cesarstwa Niemieckiego, które do I wojny światowej władało częścią Nowej Gwinei.",
         "source_url": "https://www.worldatlas.com/flags/papua-new-guinea",
         "source_title": "World Atlas: Flags of Papua New Guinea",
         "checked": "2026-12-25"
@@ -4536,7 +4536,7 @@
     "PL-02": [
       {
         "id": "flag-pl-02-henryk",
-        "text": "Czarny orzeł z półksiężycem i krzyżem w herbie Dolnego Śląska to herb księcia Henryka II Pobożnego; księżyc z krzyżem odziedziczył on po ojcu, Henryku Brodatym.",
+        "text": "Czarny orzeł w herbie Dolnego Śląska to herb Henryka II Pobożnego. Księżyc z krzyżem odziedziczył on po ojcu, Henryku Brodatym.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77737848",
         "source_title": "Wikipedia (pl): Herb województwa dolnośląskiego, wersja 77737848",
         "checked": "2026-11-16"
@@ -4575,7 +4575,7 @@
     "PL-06": [
       {
         "id": "flag-pl-06-grunwald",
-        "text": "W bitwie pod Grunwaldem w 1410 r. ziemia lubelska walczyła pod czerwoną chorągwią z białym jeleniem w skoku, ze złotą koroną na szyi — tym samym, co dziś w herbie.",
+        "text": "Pod Grunwaldem w 1410 r. ziemia lubelska walczyła pod czerwoną chorągwią z białym jeleniem ze złotą koroną na szyi. Jest dziś w herbie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1334370633",
         "source_title": "Wikipedia (en): Coat of arms of the Lublin Voivodeship, wersja 1334370633",
         "checked": "2026-11-16"
@@ -4646,7 +4646,7 @@
       },
       {
         "id": "flag-pl-14-oborniki",
-        "text": "Orzeł z poprzedniego herbu Mazowsza okazał się łudząco podobny do orła z herbu Obornik, miasta w Wielkopolsce. W 2006 r. podważyła go komisja heraldyczna.",
+        "text": "Orzeł z poprzedniego herbu Mazowsza był łudząco podobny do orła z herbu wielkopolskich Obornik. W 2006 r. podważyła go komisja heraldyczna.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=72117486",
         "source_title": "Wikipedia (pl): Herb województwa mazowieckiego, wersja 72117486",
         "checked": "2026-12-23"
@@ -4733,7 +4733,7 @@
       },
       {
         "id": "flag-pl-24-dwa-orly",
-        "text": "Złotego orła na błękicie mają w herbie dwa województwa: śląskie i opolskie. To znak Piastów górnośląskich; dolnośląscy używali czarnego orła na złotym tle.",
+        "text": "Złotego orła na błękicie mają dwa województwa: śląskie i opolskie. To znak Piastów górnośląskich; dolnośląscy mieli czarnego na złocie.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81547601",
         "source_title": "Wikipedia (pl): Herb Śląska, wersja 81547601",
         "checked": "2026-12-23"
@@ -4749,7 +4749,7 @@
       },
       {
         "id": "flag-pl-26-relikwiarz",
-        "text": "Podwójny krzyż w herbie świętokrzyskiego nawiązuje do relikwiarza z Łysej Góry. Według tradycji podarował go tamtejszemu klasztorowi Władysław Łokietek.",
+        "text": "Podwójny krzyż w herbie świętokrzyskiego nawiązuje do relikwiarza z Łysej Góry — według tradycji daru Władysława Łokietka.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=77568773",
         "source_title": "Wikipedia (pl): Herb województwa świętokrzyskiego, wersja 77568773",
         "checked": "2026-12-23"
@@ -5427,7 +5427,7 @@
     "US-ND": [
       {
         "id": "flag-us-nd-piechota",
-        "text": "Zgodnie z prawem stanowym flaga Dakoty Północnej powtarza sztandar 1. Pułku Piechoty Dakoty Północnej z wojny z Hiszpanią i wojny filipińsko-amerykańskiej.",
+        "text": "Flaga Dakoty Północnej powtarza sztandar miejscowego 1. Pułku Piechoty z wojny z Hiszpanią i wojny filipińsko-amerykańskiej.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385236833",
         "source_title": "Wikipedia (en): Flag of North Dakota, wersja 1385236833",
         "checked": "2026-11-16"

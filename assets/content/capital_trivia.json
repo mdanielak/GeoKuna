@@ -1,5 +1,5 @@
 {
-  "version": "capital-trivia-0.8.0",
+  "version": "capital-trivia-0.9.0",
   "status": "verified",
   "countries": {
     "AFG": [
@@ -28,7 +28,7 @@
     "AGO": [
       {
         "id": "capital-ago-zelazny-palac",
-        "text": "Żelazny Pałac w Luandzie przypisuje się Gustave'owi Eiffelowi. Podobno płynął na Madagaskar, ale statek osiadł na mieliźnie, a ładunek przejęli Portugalczycy.",
+        "text": "Żelazny Pałac w Luandzie, przypisywany Eiffelowi, miał podobno trafić na Madagaskar. Statek osiadł na mieliźnie i ładunek przejęli Portugalczycy.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380307812",
         "source_title": "Wikipedia (en): Palácio de Ferro, wersja 1380307812",
         "checked": "2026-12-23"
@@ -58,7 +58,7 @@
       },
       {
         "id": "capital-alb-piramida",
-        "text": "Betonową Piramidę w Tiranie otwarto w 1988 r. jako muzeum dyktatora Envera Hodży. Po przebudowie mieści centrum, w którym młodzi uczą się programowania i robotyki.",
+        "text": "Betonowa Piramida w Tiranie była muzeum dyktatora Envera Hodży. Dziś młodzi uczą się w niej programowania i robotyki.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391651860",
         "source_title": "Wikipedia (en): Pyramid of Tirana, wersja 1391651860",
         "checked": "2026-12-23"
@@ -120,7 +120,7 @@
     "ARM": [
       {
         "id": "capital-arm-erebuni",
-        "text": "Erywań powstał jako twierdza Erebuni, założona w 782 r. p.n.e. przez króla Urartu Argiszti I. To jedno z najstarszych nieprzerwanie zamieszkanych miast świata.",
+        "text": "Erywań powstał jako twierdza Erebuni, założona w 782 r. p.n.e. To jedno z najstarszych nieprzerwanie zamieszkanych miast świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384650629",
         "source_title": "Wikipedia (en): Yerevan, wersja 1384650629",
         "checked": "2026-11-15"
@@ -173,7 +173,7 @@
       },
       {
         "id": "capital-aze-plomienne-wieze",
-        "text": "Trzy wieżowce Flame Towers w Baku mają kształt płomieni. Ich elewacje to ogromne ekrany LED, na których płonie ogień — nawiązanie do przydomka „Kraina Ognia”.",
+        "text": "Wieżowce Flame Towers w Baku mają kształt płomieni, a na ich ekranach LED płonie ogień. To nawiązanie do przydomka „Kraina Ognia”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392827567",
         "source_title": "Wikipedia (en): Flame Towers, wersja 1392827567",
         "checked": "2026-12-23"
@@ -272,7 +272,7 @@
       },
       {
         "id": "capital-bfa-fespaco",
-        "text": "Co dwa lata Wagadugu gości wielki festiwal filmów z całej Afryki. Główną nagrodą jest Złoty Ogier Yennengi — legendarnej księżniczki, matki ludu Mossi.",
+        "text": "Co dwa lata Wagadugu gości wielki festiwal filmów z Afryki. Główna nagroda to Złoty Ogier Yennengi, legendarnej matki ludu Mossi.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388338246",
         "source_title": "Wikipedia (en): Panafrican Film and Television Festival of Ouagadougou, wersja 1388338246",
         "checked": "2026-12-23"
@@ -304,14 +304,14 @@
     "BGR": [
       {
         "id": "capital-bgr-madrosc",
-        "text": "Nazwa „Sofia” znaczy po grecku „mądrość”. Pierwszy raz pojawia się w 1376 r., ale dawnej słowiańskiej nazwy Sredec używano oficjalnie do połowy XIX wieku.",
+        "text": "„Sofia” znaczy po grecku „mądrość”. Nazwa pojawia się w 1376 r., ale do połowy XIX wieku oficjalnie używano słowiańskiej: Sredec.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80754126",
         "source_title": "Wikipedia (pl): Sofia, wersja 80754126",
         "checked": "2026-11-15"
       },
       {
         "id": "capital-bgr-serdika",
-        "text": "Historia miasta zaczyna się od zdobycia celtyckiej Serdiki przez Rzymian w 29 r. p.n.e. W 809 r. chan Krum włączył je do Pierwszego Carstwa Bułgarskiego.",
+        "text": "Sofia zaczęła się od celtyckiej Serdiki, zdobytej przez Rzymian w 29 r. p.n.e. Do Bułgarii włączył ją chan Krum w 809 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385501710",
         "source_title": "Wikipedia (en): Sofia, wersja 1385501710",
         "checked": "2026-11-15"
@@ -334,14 +334,14 @@
       },
       {
         "id": "capital-bhr-wiatraki",
-        "text": "Bahrain World Trade Center to pierwszy na świecie wieżowiec z wbudowanymi turbinami wiatrowymi. Trzy wielkie wiatraki wiszą na mostach między jego wieżami.",
+        "text": "Bahrain World Trade Center to pierwszy na świecie wieżowiec z wbudowanymi turbinami wiatrowymi. Wiszą na mostach między wieżami.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391019669",
         "source_title": "Wikipedia (en): Bahrain World Trade Center, wersja 1391019669",
         "checked": "2026-12-23"
       },
       {
         "id": "capital-bhr-swiatynia-kryszny",
-        "text": "W Manamie, stolicy muzułmańskiego kraju, od około 200 lat stoi świątynia hinduska. Zbudowali ją przybysze z Sindhu i poświęcili Krysznie przedstawionemu jako siedmioletnie dziecko.",
+        "text": "W Manamie, stolicy muzułmańskiego kraju, od około 200 lat stoi hinduska świątynia Kryszny. Zbudowali ją przybysze z Sindhu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388857715",
         "source_title": "Wikipedia (en): Shrinathji Temple, Bahrain, wersja 1388857715",
         "checked": "2026-12-23"
@@ -396,7 +396,7 @@
     "BRN": [
       {
         "id": "capital-brn-kampong-ayer",
-        "text": "Kampong Ayer to wioska na palach licząca ponad 1000 lat, uważana za największą taką na świecie. W 1981 r. mieszkało tu 28 tysięcy ludzi, dziś około 10 tysięcy.",
+        "text": "Kampong Ayer to licząca ponad 1000 lat wioska na palach, uważana za największą na świecie. Mieszka tu około 10 tysięcy ludzi.",
         "source_url": "https://historyrise.com/bruneis-historic-kampong-ayer-water-village-civilization/",
         "source_title": "History Rise: Brunei’s Historic Kampong Ayer",
         "checked": "2026-12-23"
@@ -488,7 +488,7 @@
     "CHE": [
       {
         "id": "capital-che-niedzwiedz",
-        "text": "Według legendy założyciel Berna, książę Bertold V, obiecał nazwać miasto od pierwszego zwierzęcia upolowanego na łowach — był nim niedźwiedź (Bär). Niedźwiedź jest w herbie od lat 20. XIII wieku.",
+        "text": "Według legendy książę Bertold V nazwał Berno od pierwszego zwierzęcia upolowanego na łowach: niedźwiedzia (Bär). Jest on w herbie miasta.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384625813",
         "source_title": "Wikipedia (en): Bern, wersja 1384625813",
         "checked": "2026-11-15"
@@ -548,7 +548,7 @@
       },
       {
         "id": "capital-civ-concorde",
-        "text": "Lotnisko w Jamusukro ma pas, na którym mógł lądować naddźwiękowy Concorde. W 1994 r. przyleciał nim prezydent Francji na pogrzeb pierwszego prezydenta kraju.",
+        "text": "Lotnisko w Jamusukro mogło przyjąć Concorde'a. W 1994 r. prezydent Francji przyleciał nim na pogrzeb pierwszego prezydenta kraju.",
         "source_url": "https://www.andrewjones.london/articles/yamoussoukro",
         "source_title": "Andrew Jones: Yamoussoukro",
         "checked": "2026-12-23"
@@ -672,21 +672,21 @@
     "CYP": [
       {
         "id": "capital-cyp-podzial",
-        "text": "Po częściowym podziale w 1964 r. turecka inwazja w 1974 r. przecięła miasto na pół. Północną część Turcy cypryjscy uważają za stolicę Cypru Północnego, uznawanego tylko przez Turcję.",
+        "text": "Turecka inwazja w 1974 r. przecięła Nikozję na pół. Turcy cypryjscy uważają północ za stolicę państwa uznawanego tylko przez Turcję.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80985718",
         "source_title": "Wikipedia (pl): Nikozja, wersja 80985718",
         "checked": "2026-11-15"
       },
       {
         "id": "capital-cyp-przejscie",
-        "text": "Ulicę Ledra w centrum Nikozji przez dziesięciolecia przecinała bariera. Przejście między grecką i turecką częścią miasta otwarto tam w kwietniu 2008 r.",
+        "text": "Ulicę Ledra w Nikozji przez dziesięciolecia przecinała bariera. Przejście między grecką i turecką częścią otwarto w 2008 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392096746",
         "source_title": "Wikipedia (en): Ledra Street, wersja 1392096746",
         "checked": "2026-12-23"
       },
       {
         "id": "capital-cyp-gwiazda",
-        "text": "Stare miasto w Nikozji otacza twierdza w kształcie gwiazdy z 11 bastionami. Wenecjanie zaczęli ją budować w 1567 r., a pod mury wyburzyli domy, kościoły i pałace.",
+        "text": "Stare miasto w Nikozji otacza twierdza w kształcie gwiazdy z 11 bastionami. Wenecjanie zaczęli ją budować w 1567 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389439401",
         "source_title": "Wikipedia (en): Walls of Nicosia, wersja 1389439401",
         "checked": "2026-12-23"
@@ -847,7 +847,7 @@
       },
       {
         "id": "capital-eri-fiat-tagliero",
-        "text": "Stacja benzynowa Fiat Tagliero w Asmarze wygląda jak samolot. Architekt podobno zagroził wykonawcy śmiercią, by usunął podpory spod 15-metrowych skrzydeł. Nie runęły.",
+        "text": "Stacja Fiat Tagliero w Asmarze wygląda jak samolot. Podobno architekt groźbą zmusił wykonawcę, by usunął podpory skrzydeł. Nie runęły.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1387117935",
         "source_title": "Wikipedia (en): Fiat Tagliero Building, wersja 1387117935",
         "checked": "2026-12-23"
@@ -955,7 +955,7 @@
       },
       {
         "id": "capital-fra-eiffel",
-        "text": "Wieżę Eiffla miano rozebrać po 20 latach. Eiffel urządził na niej laboratorium, ale uratowało ją głównie radio: okazała się świetnym masztem antenowym.",
+        "text": "Wieżę Eiffla miano rozebrać po 20 latach. Uratowało ją głównie radio, bo okazała się świetnym masztem antenowym.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80772304",
         "source_title": "Wikipedia (pl): Wieża Eiffla, wersja 80772304",
         "checked": "2026-12-23"
@@ -1017,7 +1017,7 @@
     "GEO": [
       {
         "id": "capital-geo-sokol-i-bazant",
-        "text": "Według legendy sokół króla Wachtanga I i upolowany przez niego bażant wpadły do gorącego źródła. Król kazał założyć tu miasto, a jego nazwa pochodzi od słowa „ciepły”.",
+        "text": "Według legendy sokół króla Wachtanga I i jego zdobycz wpadły do gorącego źródła. Król założył tu miasto o nazwie od słowa „ciepły”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392282819",
         "source_title": "Wikipedia (en): Tbilisi, wersja 1392282819",
         "checked": "2026-12-23"
@@ -1040,7 +1040,7 @@
     "GHA": [
       {
         "id": "capital-gha-mrowki",
-        "text": "Nazwa Akra pochodzi z języka twi i oznacza mrówki-żołnierzy. Historyk Carl Christian Reindorf porównywał ich wojowniczość i wędrówki z dziejami ludu Ga.",
+        "text": "Nazwa Akra pochodzi z języka twi i oznacza mrówki-żołnierzy. Porównywano do nich wojowniczość i wędrówki ludu Ga.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385482382",
         "source_title": "Wikipedia (en): Accra, wersja 1385482382",
         "checked": "2026-11-15"
@@ -1132,7 +1132,7 @@
     "GNQ": [
       {
         "id": "capital-gnq-budowa",
-        "text": "Na początku 2026 r. stolicę Gwinei Równikowej przeniesiono z wyspiarskiego Malabo do Ciudad de la Paz na kontynencie. Urzędy dostały rok na przeprowadzkę.",
+        "text": "Na początku 2026 r. stolicę Gwinei Równikowej przeniesiono z wyspiarskiego Malabo do Ciudad de la Paz na kontynencie.",
         "source_url": "https://www.africanews.com/2026/01/05/equatorial-guinea-relocates-capital/",
         "source_title": "Africanews: Equatorial Guinea relocates capital",
         "checked": "2026-12-23"
@@ -1224,7 +1224,7 @@
     "IDN": [
       {
         "id": "capital-idn-batawia",
-        "text": "W 1619 r. Holenderska Kompania Wschodnioindyjska zdobyła i zburzyła Dżajakartę, a na jej miejscu zbudowała Batawię — od Batawów, plemienia uważanego przez Holendrów za przodków.",
+        "text": "W 1619 r. Holendrzy zburzyli Dżajakartę i zbudowali Batawię, nazwaną od Batawów — plemienia, które uważali za swoich przodków.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384289390",
         "source_title": "Wikipedia (en): Jakarta, wersja 1384289390",
         "checked": "2026-11-15"
@@ -1238,7 +1238,7 @@
       },
       {
         "id": "capital-idn-meczet-i-katedra",
-        "text": "Największy meczet Azji Południowo-Wschodniej, Istiqlal w Dżakarcie, zaprojektował chrześcijanin. Meczet celowo zbudowano naprzeciw katedry, na znak zgody między religiami.",
+        "text": "Największy meczet Azji Południowo-Wschodniej, Istiqlal w Dżakarcie, zaprojektował chrześcijanin. Celowo stanął naprzeciw katedry.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384356500",
         "source_title": "Wikipedia (en): Istiqlal Mosque, Jakarta, wersja 1384356500",
         "checked": "2026-12-23"
@@ -1330,7 +1330,7 @@
       },
       {
         "id": "capital-irq-rece-saddama",
-        "text": "Łuki triumfalne w Bagdadzie to olbrzymie dłonie ze skrzyżowanymi mieczami. Wzorowano je na odlewach rąk Saddama Husajna, a na jednym z kciuków jest jego odcisk palca.",
+        "text": "Łuki triumfalne w Bagdadzie to olbrzymie dłonie z mieczami, wzorowane na rękach Saddama Husajna. Na kciuku jest jego odcisk palca.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385019322",
         "source_title": "Wikipedia (en): Victory Arch, wersja 1385019322",
         "checked": "2026-12-23"
@@ -1346,7 +1346,7 @@
       },
       {
         "id": "capital-isl-hofdi",
-        "text": "W październiku 1986 r. w domu Höfði w Reykjavíku spotkali się Reagan i Gorbaczow. Rozmowy zerwano, ale utorowały drogę do układu rozbrojeniowego z 1987 r.",
+        "text": "W 1986 r. w Reykjavíku spotkali się Reagan i Gorbaczow. Rozmowy zerwano, ale utorowały drogę do układu rozbrojeniowego z 1987 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388007088",
         "source_title": "Wikipedia (en): Reykjavík Summit, wersja 1388007088",
         "checked": "2026-12-23"
@@ -1362,7 +1362,7 @@
     "ISR": [
       {
         "id": "capital-isr-drabina",
-        "text": "Pod oknem Bazyliki Grobu Pańskiego w Jerozolimie co najmniej od lat 20. XVIII wieku stoi drabina. Nie wolno jej ruszyć bez zgody wszystkich sześciu wyznań, które dzielą świątynię.",
+        "text": "Przy Bazylice Grobu Pańskiego w Jerozolimie od XVIII wieku stoi drabina. Ruszyć ją można tylko za zgodą sześciu wyznań dzielących świątynię.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1367745370",
         "source_title": "Wikipedia (en): Immovable Ladder, wersja 1367745370",
         "checked": "2026-12-23"
@@ -1376,7 +1376,7 @@
       },
       {
         "id": "capital-isr-klucze",
-        "text": "Klucza do Bazyliki Grobu Pańskiego w Jerozolimie strzeże muzułmańska rodzina, a drzwi otwiera druga. Dzięki temu żadne z chrześcijańskich wyznań nie jest uprzywilejowane.",
+        "text": "Klucza do Bazyliki Grobu Pańskiego strzeże muzułmańska rodzina, a drzwi otwiera druga. Żadne wyznanie chrześcijańskie nie ma pierwszeństwa.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388194746",
         "source_title": "Wikipedia (en): Church of the Holy Sepulchre, wersja 1388194746",
         "checked": "2026-12-23"
@@ -1415,7 +1415,7 @@
       },
       {
         "id": "capital-jor-filadelfia",
-        "text": "W starożytności miasto nazywało się Rabbath Ammon, potem — w czasach hellenistycznych i rzymskich — Filadelfia. Nazwę Amman nadali mu muzułmanie w VII wieku.",
+        "text": "W czasach hellenistycznych i rzymskich Amman nazywał się Filadelfia. Obecną nazwę nadali mu muzułmanie w VII wieku.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385838616",
         "source_title": "Wikipedia (en): Amman, wersja 1385838616",
         "checked": "2026-11-15"
@@ -1523,7 +1523,7 @@
     "KHM": [
       {
         "id": "capital-khm-penh",
-        "text": "Nazwa pochodzi od świątyni Wat Phnom („wzgórze”) i od pani Penh, założycielki miasta. Według legendy znalazła w rzece posążki Buddy i usypała dla nich wzgórze.",
+        "text": "Phnom Penh: „phnom” to wzgórze, a Penh to założycielka miasta. Według legendy usypała je dla posążków Buddy znalezionych w rzece.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385537438",
         "source_title": "Wikipedia (en): Phnom Penh, wersja 1385537438",
         "checked": "2026-11-15"
@@ -1569,7 +1569,7 @@
     "KOS": [
       {
         "id": "capital-kos-newborn",
-        "text": "W Prisztinie stoi pomnik z wielkich liter NEWBORN — „nowo narodzony”. Odsłonięto go w dniu ogłoszenia niepodległości w 2008 r., a co roku w rocznicę jest malowany na nowo.",
+        "text": "W Prisztinie stoi napis z wielkich liter: NEWBORN („nowo narodzony”). Odsłonięto go w dniu niepodległości w 2008 r. i co roku się go maluje.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1361320568",
         "source_title": "Wikipedia (en): Newborn monument, wersja 1361320568",
         "checked": "2026-12-23"
@@ -1583,7 +1583,7 @@
       },
       {
         "id": "capital-kos-clinton",
-        "text": "W Prisztinie jest bulwar Billa Clintona, a przy nim jego pomnik. Tak mieszkańcy podziękowali prezydentowi USA za pomoc podczas wojny w Kosowie w latach 1998–1999.",
+        "text": "W Prisztinie jest bulwar Billa Clintona z jego pomnikiem — podziękowanie za pomoc podczas wojny w Kosowie w latach 1998–1999.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391956834",
         "source_title": "Wikipedia (en): Bill Clinton Boulevard, wersja 1391956834",
         "checked": "2026-12-23"
@@ -1606,7 +1606,7 @@
       },
       {
         "id": "capital-kwt-gielda-w-garazu",
-        "text": "Na początku lat 80. w stolicy Kuwejtu działała nieoficjalna giełda w klimatyzowanym garażu. Zanim runęła w 1982 r., była na papierze jedną z największych na świecie.",
+        "text": "W stolicy Kuwejtu w klimatyzowanym garażu działała nieoficjalna giełda. Zanim runęła w 1982 r., była na papierze jedną z największych świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384418623",
         "source_title": "Wikipedia (en): Souk Al-Manakh stock market crash, wersja 1384418623",
         "checked": "2026-12-23"
@@ -1615,14 +1615,14 @@
     "LAO": [
       {
         "id": "capital-lao-sandal",
-        "text": "„Wiang” po laotańsku to miasto otoczone murem, a „chan” może znaczyć drewno sandałowe albo księżyc — stąd nazwa „miasto sandałowego drewna” lub „miasto księżyca”.",
+        "text": "Wientian to „miasto sandałowego drewna” albo „miasto księżyca”: laotańskie „chan” może znaczyć jedno i drugie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384851594",
         "source_title": "Wikipedia (en): Vientiane, wersja 1384851594",
         "checked": "2026-11-15"
       },
       {
         "id": "capital-lao-pionowy-pas",
-        "text": "Bramę Patuxai w Wientian zbudowano podobno z amerykańskiego cementu przeznaczonego na lotnisko. Dlatego żartobliwie nazywa się ją „pionowym pasem startowym”.",
+        "text": "Bramę Patuxai w Wientian zbudowano podobno z cementu przeznaczonego na lotnisko. Dlatego zwie się ją „pionowym pasem startowym”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392825048",
         "source_title": "Wikipedia (en): Patuxai, wersja 1392825048",
         "checked": "2026-12-23"
@@ -1638,7 +1638,7 @@
     "LBN": [
       {
         "id": "capital-lbn-wybuch",
-        "text": "Wybuch 2750 ton saletry amonowej w porcie w Bejrucie w 2020 r. był jednym z najsilniejszych niejądrowych w historii. Słyszano go nawet na Cyprze, około 200 km dalej.",
+        "text": "Wybuch 2750 ton saletry w porcie w Bejrucie w 2020 r. był jednym z najsilniejszych niejądrowych w historii. Słyszano go nawet na Cyprze.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392569887",
         "source_title": "Wikipedia (en): 2020 Beirut explosion, wersja 1392569887",
         "checked": "2026-12-23"
@@ -1675,7 +1675,7 @@
       },
       {
         "id": "capital-lbr-1822",
-        "text": "Monrovię założyło w 1822 r. Amerykańskie Towarzystwo Kolonizacyjne, które sprowadzało tu wyzwolonych niewolników ze Stanów Zjednoczonych i Indii Zachodnich.",
+        "text": "Monrovię założono w 1822 r. dla wyzwolonych niewolników ze Stanów Zjednoczonych i Indii Zachodnich.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79565385",
         "source_title": "Wikipedia (pl): Monrovia, wersja 79565385",
         "checked": "2026-11-15"
@@ -1790,7 +1790,7 @@
       },
       {
         "id": "capital-ltu-uzupis",
-        "text": "Wileńska dzielnica Užupis (Zarzecze) 1 kwietnia 1997 r. ogłosiła się niepodległą republiką. Jej konstytucja wisi na ścianie przy ulicy w wielu językach.",
+        "text": "Wileńska dzielnica Zarzecze (Užupis) 1 kwietnia 1997 r. ogłosiła się republiką. Jej konstytucja wisi na ścianie w wielu językach.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1388137074",
         "source_title": "Wikipedia (en): Užupis, wersja 1388137074",
         "checked": "2026-12-23"
@@ -1813,7 +1813,7 @@
       },
       {
         "id": "capital-lux-ue",
-        "text": "Miasto Luksemburg jest jedną z trzech głównych siedzib instytucji Unii Europejskiej — obok Brukseli i Strasburga. To tu działa Trybunał Sprawiedliwości UE.",
+        "text": "Luksemburg to obok Brukseli i Strasburga jedna z trzech głównych siedzib Unii Europejskiej. Działa tu Trybunał Sprawiedliwości UE.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389856073",
         "source_title": "Wikipedia (en): Luxembourg City, wersja 1389856073",
         "checked": "2026-12-23"
@@ -1829,7 +1829,7 @@
       },
       {
         "id": "capital-lva-choinka",
-        "text": "Ryga i Tallinn spierają się, gdzie stanęła pierwsza choinka. Ryga podaje rok 1510, Tallinn 1441, a w obu miastach drzewko miało stawiać kupieckie Bractwo Czarnogłowych.",
+        "text": "Ryga i Tallinn spierają się, gdzie stanęła pierwsza choinka. Ryga podaje rok 1510, a Tallinn 1441.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392890669",
         "source_title": "Wikipedia (en): Christmas tree, wersja 1392890669",
         "checked": "2026-12-23"
@@ -1997,7 +1997,7 @@
       },
       {
         "id": "capital-mli-amadou-i-mariam",
-        "text": "Z Bamako pochodził słynny niewidomy duet Amadou i Mariam. Poznali się w instytucie dla niewidomej młodzieży, zostali małżeństwem i razem grali na całym świecie.",
+        "text": "Z Bamako pochodził niewidomy duet Amadou i Mariam. Poznali się w instytucie dla niewidomych, pobrali i grali razem na całym świecie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391498892",
         "source_title": "Wikipedia (en): Amadou & Mariam, wersja 1391498892",
         "checked": "2026-12-23"
@@ -2006,7 +2006,7 @@
     "MLT": [
       {
         "id": "capital-mlt-teatr",
-        "text": "Teatr Manoel w Valletcie uchodzi za trzeci najstarszy czynny teatr w Europie. Zbudowano go w 1731 r. na polecenie wielkiego mistrza zakonu maltańskiego.",
+        "text": "Teatr Manoel w Valletcie, zbudowany w 1731 r. przez zakon maltański, uchodzi za trzeci najstarszy czynny teatr w Europie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1377063017",
         "source_title": "Wikipedia (en): Manoel Theatre, wersja 1377063017",
         "checked": "2026-12-23"
@@ -2089,7 +2089,7 @@
       },
       {
         "id": "capital-mng-czyngis-na-koniu",
-        "text": "Około 50 km od Ułan Bator stoi najwyższy pomnik konny świata — 40-metrowy Czyngis-chan ze stali. Przez pierś i szyję konia można wejść do jego głowy, na punkt widokowy.",
+        "text": "Koło Ułan Bator stoi najwyższy pomnik konny świata: 40-metrowy Czyngis-chan ze stali. W głowie konia jest punkt widokowy.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385877047",
         "source_title": "Wikipedia (en): Equestrian statue of Genghis Khan, wersja 1385877047",
         "checked": "2026-12-23"
@@ -2151,7 +2151,7 @@
       },
       {
         "id": "capital-mus-aapravasi",
-        "text": "Aapravasi Ghat, wpisany na listę UNESCO, to pozostałość punktu imigracyjnego, przez który Brytyjczycy sprowadzali robotników z Indii, Afryki i Azji do pracy na plantacjach trzciny cukrowej.",
+        "text": "Przez Aapravasi Ghat Brytyjczycy sprowadzali robotników z Indii, Afryki i Azji na plantacje trzciny. Dziś to miejsce jest na liście UNESCO.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383579095",
         "source_title": "Wikipedia (en): Port Louis, wersja 1383579095",
         "checked": "2026-11-15"
@@ -2181,7 +2181,7 @@
       },
       {
         "id": "capital-mwi-apartheid",
-        "text": "Malawi jako pierwszy niepodległy kraj czarnej Afryki nawiązało stosunki dyplomatyczne z RPA rządzoną przez białych — w 1967 r. Dziś przedstawicielstwo RPA działa w Lilongwe.",
+        "text": "W 1967 r. Malawi jako pierwszy niepodległy kraj czarnej Afryki nawiązało stosunki dyplomatyczne z RPA rządzoną przez białych.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1369741771",
         "source_title": "Wikipedia (en): Malawi–South Africa relations, wersja 1369741771",
         "checked": "2026-12-23"
@@ -2282,7 +2282,7 @@
     "NLD": [
       {
         "id": "capital-nld-gielda",
-        "text": "Giełda w Amsterdamie, założona w 1602 r., uchodzi za najstarszą nowoczesną giełdę papierów wartościowych na świecie — handlowano na niej akcjami Kompanii Wschodnioindyjskiej.",
+        "text": "Giełda w Amsterdamie z 1602 r. uchodzi za najstarszą nowoczesną na świecie. Handlowano na niej akcjami Kompanii Wschodnioindyjskiej.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385685829",
         "source_title": "Wikipedia (en): Amsterdam, wersja 1385685829",
         "checked": "2026-11-15"
@@ -2404,7 +2404,7 @@
       },
       {
         "id": "capital-phl-thrilla",
-        "text": "Słynna walka Muhammada Alego z Joe Frazierem z 1975 r. przeszła do historii jako „Thrilla in Manila”. Nazwa wzięła się z rymowanki Alego, choć ring stał w sąsiednim Quezon City.",
+        "text": "Walkę Alego z Frazierem z 1975 r. nazwano „Thrilla in Manila”. Nazwa wzięła się z rymowanki Alego, choć ring stał w Quezon City.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391472021",
         "source_title": "Wikipedia (en): Thrilla in Manila, wersja 1391472021",
         "checked": "2026-12-23"
@@ -2450,7 +2450,7 @@
       },
       {
         "id": "capital-prk-luk-triumfalny",
-        "text": "Łuk Triumfalny w Pjongjangu wzorowano na paryskim, ale jest od niego o 10 m wyższy. Ma ponad 25 tysięcy bloków — po jednym za każdy dzień życia Kim Ir Sena do 70. urodzin.",
+        "text": "Łuk Triumfalny w Pjongjangu jest o 10 m wyższy od paryskiego. Ma po jednym bloku za każdy dzień życia Kim Ir Sena do 70. urodzin.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381732919",
         "source_title": "Wikipedia (en): Arch of Triumph (Pyongyang), wersja 1381732919",
         "checked": "2026-12-23"
@@ -2466,7 +2466,7 @@
     "PRT": [
       {
         "id": "capital-prt-1147",
-        "text": "W 1147 r. Lizbonę zdobył pierwszy król Portugalii Alfons I Zdobywca z pomocą krzyżowców. Pierwszym biskupem miasta został angielski krzyżowiec Gilbert z Hastings.",
+        "text": "W 1147 r. Lizbonę zdobył z pomocą krzyżowców pierwszy król Portugalii. Pierwszym biskupem został angielski krzyżowiec.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81207368",
         "source_title": "Wikipedia (pl): Lizbona, wersja 81207368",
         "checked": "2026-11-15"
@@ -2519,7 +2519,7 @@
       },
       {
         "id": "capital-qat-wyspa-peia",
-        "text": "Słynnego architekta I. M. Peia namówiono do powrotu z emerytury, by zaprojektował Muzeum Sztuki Islamskiej w Dosze. Poprosił o osobną wyspę, żeby nikt nie zabudował mu otoczenia.",
+        "text": "I. M. Pei wrócił z emerytury, by zaprojektować Muzeum Sztuki Islamskiej w Dosze. Zażądał osobnej wyspy, by nic go nie zasłoniło.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386761971",
         "source_title": "Wikipedia (en): Museum of Islamic Art, Doha, wersja 1386761971",
         "checked": "2026-12-23"
@@ -2572,7 +2572,7 @@
       },
       {
         "id": "capital-rus-cerkiew",
-        "text": "W miejscu zburzonej moskiewskiej cerkwi Chrystusa Zbawiciela przez ponad 30 lat działał basen „Moskwa” — przez pewien czas największy odkryty basen świata. Zamknięto go w latach 90. XX wieku, a cerkiew odbudowano.",
+        "text": "Na miejscu zburzonej moskiewskiej cerkwi Chrystusa Zbawiciela przez ponad 30 lat działał basen. Potem cerkiew odbudowano.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381370044",
         "source_title": "Wikipedia (en): Moskva Pool, wersja 1381370044",
         "checked": "2026-12-23"
@@ -2673,7 +2673,7 @@
     "SEN": [
       {
         "id": "capital-sen-rajd-dakar",
-        "text": "Rajd Dakar kończył się w Dakarze do 2007 r. Potem z obawy przed zamachami przeniesiono go do Ameryki Południowej, a od 2020 r. jeździ się po Arabii Saudyjskiej.",
+        "text": "Rajd Dakar kończył się w Dakarze do 2007 r. Przez groźbę zamachów trafił do Ameryki Południowej, a od 2020 r. do Arabii Saudyjskiej.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389057541",
         "source_title": "Wikipedia (en): Dakar Rally, wersja 1389057541",
         "checked": "2026-12-23"
@@ -2710,7 +2710,7 @@
       },
       {
         "id": "capital-sgp-churchill",
-        "text": "15 lutego 1942 r. w Singapurze poddało się Japończykom około 80 tysięcy żołnierzy. Churchill nazwał to „najgorszą katastrofą i największą kapitulacją w brytyjskiej historii”.",
+        "text": "W 1942 r. w Singapurze poddało się Japończykom około 80 tysięcy żołnierzy. Churchill nazwał to największą kapitulacją w brytyjskiej historii.",
         "source_url": "https://winstonchurchill.hillsdale.edu/singapore-guns/",
         "source_title": "The Churchill Project: Churchill and the Guns of Singapore",
         "checked": "2026-12-23"
@@ -2818,7 +2818,7 @@
       },
       {
         "id": "capital-stp-porwane-dzieci",
-        "text": "Pod koniec XV w. król Portugalii odebrał żydowskim rodzinom dzieci — podobno prawie 2000 — i zesłał je na Wyspę Świętego Tomasza. Po roku miało żyć tylko 600.",
+        "text": "Pod koniec XV w. król Portugalii odebrał żydowskim rodzinom podobno prawie 2000 dzieci i wywiózł na Wyspę Św. Tomasza. Po roku miało żyć 600.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385926351",
         "source_title": "Wikipedia (en): History of the Jews in São Tomé and Príncipe, wersja 1385926351",
         "checked": "2026-12-23"
@@ -2871,7 +2871,7 @@
       },
       {
         "id": "capital-svn-smok",
-        "text": "Smok jest w herbie Lublany. Według greckiej legendy Argonauci wracający ze złotym runem trafili na wielkie jezioro i mokradła niedaleko dzisiejszego miasta.",
+        "text": "Smok jest w herbie Lublany. Według greckiej legendy Argonauci ze złotym runem trafili na mokradła niedaleko dzisiejszego miasta.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392942865",
         "source_title": "Wikipedia (en): Ljubljana, wersja 1392942865",
         "checked": "2026-12-23"
@@ -3064,7 +3064,7 @@
     "TKM": [
       {
         "id": "capital-tkm-marmur",
-        "text": "Po trzęsieniu ziemi w 1948 r., które zniszczyło większość miasta, Aszchabad odbudowano jako „Białe Miasto” — monumentalne budowle obłożono drogim białym marmurem.",
+        "text": "Po trzęsieniu ziemi z 1948 r. Aszchabad odbudowano jako „Białe Miasto”: monumentalne budowle obłożono białym marmurem.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383903152",
         "source_title": "Wikipedia (en): Ashgabat, wersja 1383903152",
         "checked": "2026-11-15"
@@ -3078,7 +3078,7 @@
       },
       {
         "id": "capital-tkm-zloty-posag",
-        "text": "Na szczycie Łuku Neutralności w Aszchabadzie stał złocony posąg prezydenta Nijazowa, który obracał się zawsze twarzą do słońca. Po przeniesieniu pomnika już się nie kręci.",
+        "text": "Złocony posąg prezydenta Nijazowa w Aszchabadzie obracał się zawsze twarzą do słońca. Po przeniesieniu pomnika już się nie kręci.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1379605050",
         "source_title": "Wikipedia (en): Neutrality Monument, wersja 1379605050",
         "checked": "2026-12-23"
@@ -3101,7 +3101,7 @@
       },
       {
         "id": "capital-tls-rafy-atauro",
-        "text": "Naprzeciw Dili leży wyspa Atauro. W 2016 r. naukowcy naliczyli przy jej rafach więcej gatunków ryb na jednym stanowisku niż gdziekolwiek indziej na świecie.",
+        "text": "Naprzeciw Dili leży wyspa Atauro. W 2016 r. naukowcy naliczyli przy jej rafach najwięcej gatunków ryb na stanowisko na świecie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390132032",
         "source_title": "Wikipedia (en): Atauro, wersja 1390132032",
         "checked": "2026-12-23"
@@ -3202,7 +3202,7 @@
     "UGA": [
       {
         "id": "capital-uga-impala",
-        "text": "Wzgórze, na którym Brytyjczycy zbudowali fort, było terenem łowieckim króla Bugandy pełnym antylop impala. „Wzgórze impali” — po lugandyjsku Akasozi k'empala — dało nazwę Kampali.",
+        "text": "Brytyjczycy zbudowali fort na wzgórzu pełnym antylop, gdzie polował król Bugandy. „Wzgórze impali” dało nazwę Kampali.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384661568",
         "source_title": "Wikipedia (en): Kampala, wersja 1384661568",
         "checked": "2026-11-15"
@@ -3301,7 +3301,7 @@
       },
       {
         "id": "capital-vnm-miecz-i-zolw",
-        "text": "Nazwa jeziora Hoàn Kiếm w centrum Hanoi znaczy „Jezioro Zwróconego Miecza”. Według legendy złoty żółw odebrał tu cesarzowi magiczny miecz, którym pokonał on Chińczyków.",
+        "text": "Hoàn Kiếm w Hanoi to „Jezioro Zwróconego Miecza”. Według legendy złoty żółw odebrał tu cesarzowi magiczny miecz.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1382608845",
         "source_title": "Wikipedia (en): Hoàn Kiếm Lake, wersja 1382608845",
         "checked": "2026-12-23"
@@ -3324,7 +3324,7 @@
       },
       {
         "id": "capital-yem-palimpsest",
-        "text": "Podczas remontu Wielkiego Meczetu w Sanie w 1972 r. znaleziono jeden z najstarszych rękopisów Koranu. Pod widocznym tekstem kryje się drugi, starszy, wymazany z pergaminu.",
+        "text": "W Wielkim Meczecie w Sanie znaleziono w 1972 r. jeden z najstarszych rękopisów Koranu. Pod tekstem kryje się drugi, starszy, wymazany.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391522079",
         "source_title": "Wikipedia (en): Sanaa manuscript, wersja 1391522079",
         "checked": "2026-12-23"
@@ -3377,7 +3377,7 @@
       },
       {
         "id": "capital-zmb-aleja-bohaterow",
-        "text": "Przy stadionie w Lusace pochowano piłkarzy reprezentacji Zambii, którzy zginęli w katastrofie lotniczej w 1993 r. To miejsce nazywa się „Heroes' Acre”.",
+        "text": "Przy stadionie w Lusace pochowano piłkarzy reprezentacji Zambii, którzy zginęli w katastrofie lotniczej w 1993 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376653507",
         "source_title": "Wikipedia (en): 1993 Zambia national football team plane crash, wersja 1376653507",
         "checked": "2026-12-23"
@@ -3439,7 +3439,7 @@
       },
       {
         "id": "capital-bhs-piraci",
-        "text": "Na początku XVIII w. Nassau było stolicą „republiki piratów”. Według gubernatora Bermudów piratów było tam ponad tysiąc, a mieszkańców tylko około stu.",
+        "text": "Na początku XVIII w. Nassau było stolicą „republiki piratów”. Piratów miało być ponad tysiąc, a mieszkańców tylko około stu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390189691",
         "source_title": "Wikipedia (en): Flying Gang, wersja 1390189691",
         "checked": "2026-12-23"
@@ -3455,7 +3455,7 @@
     "BRB": [
       {
         "id": "capital-brb-bridge",
-        "text": "Nazwa Bridgetown wzięła się od mostu nad Careenage zbudowanego po 1654 r. i od nazwiska sir Tobiasa Bridge'a; wcześniej było to Miasto Świętego Michała.",
+        "text": "Nazwa Bridgetown wzięła się od mostu zbudowanego po 1654 r. i od nazwiska sir Tobiasa Bridge'a.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375155845",
         "source_title": "Wikipedia (en): Bridgetown, wersja 1375155845",
         "checked": "2026-11-16"
@@ -3800,7 +3800,7 @@
     "KNA": [
       {
         "id": "capital-kna-stolica",
-        "text": "Basseterre, założone przez Francuzów w 1627 r., było za gubernatora de Poincy stolicą całych Francuskich Indii Zachodnich, w tym Gwadelupy i Martyniki.",
+        "text": "Basseterre, założone przez Francuzów w 1627 r., było kiedyś stolicą całych Francuskich Indii Zachodnich, z Gwadelupą i Martyniką.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383629274",
         "source_title": "Wikipedia (en): Basseterre, wersja 1383629274",
         "checked": "2026-11-16"
@@ -3876,7 +3876,7 @@
       },
       {
         "id": "capital-slv-zniszczenia",
-        "text": "San Salvador kilkanaście razy niszczyły wybuchy wulkanu i trzęsienia ziemi; po trzęsieniu z 1854 r. stolicę przeniesiono na krótko do Nueva San Salvador.",
+        "text": "San Salvador kilkanaście razy niszczyły wulkan i trzęsienia ziemi. Po tym z 1854 r. stolicę na krótko przeniesiono.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=79999553",
         "source_title": "Wikipedia (pl): San Salvador, wersja 79999553",
         "checked": "2026-11-16"
@@ -3915,7 +3915,7 @@
     "ARG": [
       {
         "id": "capital-arg-dwukrotnie",
-        "text": "Buenos Aires zakładano dwa razy: w 1536 r. Pedro de Mendoza nazwał osadę Nuestra Señora Santa María del Buen Aire, a w 1580 r. miasto odbudował Juan de Garay.",
+        "text": "Buenos Aires zakładano dwa razy: w 1536 r. zrobił to Pedro de Mendoza, a w 1580 r. miasto odbudował Juan de Garay.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80948855",
         "source_title": "Wikipedia (pl): Buenos Aires, wersja 80948855",
         "checked": "2026-11-16"
@@ -4030,7 +4030,7 @@
     "GUY": [
       {
         "id": "capital-guy-nazwy",
-        "text": "Georgetown założyli w 1782 r. Francuzi jako Longchamps; w 1784 r. Holendrzy nazwali je Stabroek, a w 1812 r. Brytyjczycy — Georgetown, na cześć Jerzego III.",
+        "text": "Georgetown założyli w 1782 r. Francuzi jako Longchamps. Holendrzy nazwali je Stabroek, a Brytyjczycy — na cześć Jerzego III.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381242673",
         "source_title": "Wikipedia (en): Georgetown, Guyana, wersja 1381242673",
         "checked": "2026-11-16"
@@ -4152,7 +4152,7 @@
       },
       {
         "id": "capital-tto-czerwony-dom",
-        "text": "Siedzibę parlamentu w Port-of-Spain nazywa się Czerwonym Domem. Poprzedni gmach pomalowano tak w 1897 r. na jubileusz królowej Wiktorii i nazwa została.",
+        "text": "Parlament w Port-of-Spain nazywa się Czerwonym Domem. Poprzedni gmach pomalowano tak w 1897 r. na jubileusz królowej Wiktorii.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1381774515",
         "source_title": "Wikipedia (en): Red House (Trinidad and Tobago), wersja 1381774515",
         "checked": "2026-12-23"
@@ -4221,7 +4221,7 @@
       },
       {
         "id": "capital-aus-griffin",
-        "text": "Canberra to w całości miasto planowane według projektu amerykańskich architektów Waltera Burleya Griffina i Marion Mahony Griffin; nazwę nadano jej w 1913 r.",
+        "text": "Canberra to w całości miasto planowane. Zaprojektowali je amerykańscy architekci Walter Burley Griffin i Marion Mahony Griffin.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385909981",
         "source_title": "Wikipedia (en): Canberra, wersja 1385909981",
         "checked": "2026-11-16"
@@ -4421,7 +4421,7 @@
     "WSM": [
       {
         "id": "capital-wsm-tajfun",
-        "text": "15 marca 1889 r. siedem okrętów Niemiec, USA i Wielkiej Brytanii nie chciało opuścić portu Apia przed tajfunem, by żaden nie „stracił twarzy” — uciekł tylko brytyjski Calliope.",
+        "text": "W 1889 r. siedem obcych okrętów nie chciało opuścić Apii przed tajfunem, by nie „stracić twarzy”. Uciekł tylko brytyjski Calliope.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375634293",
         "source_title": "Wikipedia (en): Apia, wersja 1375634293",
         "checked": "2026-11-16"
@@ -4619,7 +4619,7 @@
       },
       {
         "id": "capital-pl-08-christa-wolf",
-        "text": "W Gorzowie, wtedy niemieckim Landsbergu, urodziła się Christa Wolf — jedna z najważniejszych pisarek NRD. Dzieciństwo opisała w książce „Wzorce dzieciństwa” z 1976 r.",
+        "text": "W Gorzowie, wtedy niemieckim Landsbergu, urodziła się Christa Wolf — jedna z najważniejszych pisarek NRD.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1387406806",
         "source_title": "Wikipedia (en): Christa Wolf, wersja 1387406806",
         "checked": "2026-12-23"
@@ -4635,7 +4635,7 @@
       },
       {
         "id": "capital-pl-10-muzeum",
-        "text": "Muzeum Sztuki w Łodzi jest jednym z najstarszych muzeów sztuki nowoczesnej na świecie. Jego kolekcję zaczęli tworzyć awangardowi artyści na przełomie lat 20. i 30. XX wieku.",
+        "text": "Muzeum Sztuki w Łodzi to jedno z najstarszych muzeów sztuki nowoczesnej na świecie. Kolekcję zaczęli tworzyć awangardowi artyści.",
         "source_url": "https://msl.org.pl/en/history",
         "source_title": "Muzeum Sztuki w Łodzi: History",
         "checked": "2026-12-23"
@@ -4973,7 +4973,7 @@
     "US-AZ": [
       {
         "id": "capital-us-az-hohokam",
-        "text": "Lud Hohokam zamieszkiwał okolice Phoenix przez 2000 lat i zbudował kanały nawadniające, których trasy wykorzystano potem przy budowie współczesnych kanałów.",
+        "text": "Lud Hohokam przez 2000 lat żył w okolicach Phoenix i budował kanały nawadniające. Ich trasami biegną współczesne kanały.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385856716",
         "source_title": "Wikipedia (en): Phoenix, Arizona, wersja 1385856716",
         "checked": "2026-11-16"
@@ -4996,7 +4996,7 @@
     "US-CA": [
       {
         "id": "capital-us-ca-moraga",
-        "text": "W 1808 r. hiszpański kawalerzysta Gabriel Moraga nazwał rzekę Río del Santísimo Sacramento — od Najświętszego Sakramentu; od niej pochodzi nazwa miasta.",
+        "text": "Hiszpan Gabriel Moraga nazwał w 1808 r. rzekę od Najświętszego Sakramentu (Santísimo Sacramento). Od rzeki pochodzi nazwa miasta.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384489169",
         "source_title": "Wikipedia (en): Sacramento, California, wersja 1384489169",
         "checked": "2026-11-16"
@@ -5525,7 +5525,7 @@
     "US-ND": [
       {
         "id": "capital-us-nd-otto",
-        "text": "W 1873 r. kolej Northern Pacific nazwała miasto Bismarck na cześć kanclerza Niemiec Ottona von Bismarcka, licząc na niemieckich osadników i inwestycje.",
+        "text": "W 1873 r. kolej nazwała miasto Bismarck na cześć kanclerza Niemiec, licząc na niemieckich osadników i inwestycje.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383841536",
         "source_title": "Wikipedia (en): Bismarck, North Dakota, wersja 1383841536",
         "checked": "2026-11-16"
@@ -5601,7 +5601,7 @@
       },
       {
         "id": "capital-us-nj-boze-narodzenie",
-        "text": "W noc Bożego Narodzenia 1776 r. Washington przeprawił się przez rzekę Delaware pełną kry. Rano zaskoczył w Trenton niemieckie wojska w służbie brytyjskiej.",
+        "text": "W noc Bożego Narodzenia 1776 r. Washington przeprawił się przez pełną kry Delaware. W Trenton zaskoczył niemieckie wojska w służbie brytyjskiej.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386321407",
         "source_title": "Wikipedia (en): Battle of Trenton, wersja 1386321407",
         "checked": "2026-12-23"
@@ -5617,7 +5617,7 @@
     "US-NM": [
       {
         "id": "capital-us-nm-1610",
-        "text": "Santa Fe założono w 1610 r. jako stolicę prowincji Nowej Hiszpanii — to najstarsza stolica stanowa w USA i najstarsza europejska osada na zachód od Missisipi.",
+        "text": "Santa Fe z 1610 r. to najstarsza stolica stanowa w USA i najstarsza europejska osada na zachód od Missisipi.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384999087",
         "source_title": "Wikipedia (en): Santa Fe, New Mexico, wersja 1384999087",
         "checked": "2026-11-16"

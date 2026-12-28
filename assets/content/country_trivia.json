@@ -1,11 +1,11 @@
 {
-  "version": "country-trivia-0.10.0",
+  "version": "country-trivia-0.11.0",
   "status": "verified",
   "countries": {
     "AFG": [
       {
         "id": "country-afg-buzkaszi",
-        "text": "Sportem narodowym Afganistanu jest buzkaszi: jeźdźcy na koniach wyrywają sobie tuszę kozy lub cielęcia — dziś często sztuczną — i próbują donieść ją do celu.",
+        "text": "Sport narodowy Afganistanu to buzkaszi: jeźdźcy na koniach wyrywają sobie tuszę kozy lub cielęcia i próbują donieść ją do celu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392512293",
         "source_title": "Wikipedia (en): Buzkashi, wersja 1392512293",
         "checked": "2026-12-23"
@@ -19,7 +19,7 @@
       },
       {
         "id": "country-afg-lazuryt",
-        "text": "W afgańskim Badachszanie lazuryt wydobywa się od co najmniej 6 tysięcy lat. Tym niebieskim kamieniem ozdobiono maskę Tutanchamona, a w Europie mielono go na ultramarynę.",
+        "text": "W afgańskim Badachszanie lazuryt wydobywa się od co najmniej 6 tysięcy lat. Tym niebieskim kamieniem ozdobiono maskę Tutanchamona.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389627187",
         "source_title": "Wikipedia (en): Lapis lazuli, wersja 1389627187",
         "checked": "2026-12-23"
@@ -42,7 +42,7 @@
       },
       {
         "id": "country-ago-palanca",
-        "text": "Po wojnie domowej nie było pewne, czy czarna antylopa olbrzymia z Angoli przetrwała. W 2005 r. uchwyciły ją fotopułapki, a kilka lat później śmigłowiec przywiózł stadu samca.",
+        "text": "Po wojnie domowej w Angoli nie było pewne, czy czarna antylopa olbrzymia przetrwała. Dopiero w 2005 r. uchwyciły ją fotopułapki.",
         "source_url": "https://link.springer.com/chapter/10.1007/978-3-031-24880-1_3",
         "source_title": "Springer: Angolan Giant Sable – Rediscovery, Rescue and Recovery",
         "checked": "2026-12-23"
@@ -111,7 +111,7 @@
       },
       {
         "id": "country-are-parytet",
-        "text": "W 2025 r. ZEA były jedynym krajem arabskim, w którym kobiety zajmowały połowę miejsc w parlamencie. Na całym świecie co najmniej połowę miały w siedmiu krajach.",
+        "text": "W 2025 r. kobiety zajmowały połowę miejsc w parlamencie ZEA, jako jedynym arabskim. Na świecie co najmniej połowę miały w siedmiu krajach.",
         "source_url": "https://geofactbook.com/fact/women-in-national-parliaments/2025",
         "source_title": "Geo Factbook: Women in National Parliaments 2025 (dane IPU)",
         "checked": "2026-12-23"
@@ -134,7 +134,7 @@
       },
       {
         "id": "country-arm-sewan",
-        "text": "Jezioro Sewan leży 1900 m n.p.m. i jest jednym z największych słodkowodnych jezior górskich Eurazji. To zarazem największy zbiornik wodny całego Kaukazu.",
+        "text": "Jezioro Sewan w Armenii to największy zbiornik wodny Kaukazu. Leży 1900 m n.p.m., wśród największych słodkowodnych jezior górskich Eurazji.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391418593",
         "source_title": "Wikipedia (en): Lake Sevan, wersja 1391418593",
         "checked": "2026-12-23"
@@ -249,7 +249,7 @@
       },
       {
         "id": "country-ben-ganvie",
-        "text": "Ganvié to wioska na jeziorze, w której mieszka około 20 tysięcy ludzi. Założyli ją uciekinierzy, którzy na wodzie chronili się przed łowcami niewolników.",
+        "text": "Ganvié to wioska na jeziorze, w której mieszka około 20 tysięcy ludzi. Założyli ją uciekinierzy chroniący się przed łowcami niewolników.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389826368",
         "source_title": "Wikipedia (en): Ganvie, wersja 1389826368",
         "checked": "2026-12-23"
@@ -288,14 +288,14 @@
       },
       {
         "id": "country-bgd-enklawa",
-        "text": "Do 2015 r. w Bangladeszu leżał skrawek Indii otoczony Bangladeszem, otoczony Indiami, otoczonymi Bangladeszem. Była to jedyna taka potrójna enklawa na świecie, wielkości boiska piłkarskiego.",
+        "text": "Do 2015 r. w Bangladeszu był skrawek Indii otoczony Bangladeszem, otoczony Indiami, otoczonymi Bangladeszem — jedyna taka enklawa świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1321013879",
         "source_title": "Wikipedia (en): Dahala Khagrabari, wersja 1321013879",
         "checked": "2026-12-23"
       },
       {
         "id": "country-bgd-jezyk-ojczysty",
-        "text": "Międzynarodowy Dzień Języka Ojczystego wywodzi się z Bangladeszu. 21 lutego 1952 r. policja strzelała w Dhace do ludzi, którzy upominali się o prawa języka bengalskiego.",
+        "text": "Międzynarodowy Dzień Języka Ojczystego upamiętnia 21 lutego 1952 r., gdy w Dhace policja strzelała do obrońców języka bengalskiego.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391517256",
         "source_title": "Wikipedia (en): International Mother Language Day, wersja 1391517256",
         "checked": "2026-12-23"
@@ -350,14 +350,14 @@
     "BIH": [
       {
         "id": "country-bih-stecki",
-        "text": "W 2016 r. na listę UNESCO wpisano cmentarze ze stećkami, czyli średniowiecznymi kamiennymi nagrobkami. Leżą w Bośni i Hercegowinie oraz trzech sąsiednich krajach.",
+        "text": "W 2016 r. na listę UNESCO wpisano cmentarze ze stećkami — średniowiecznymi kamiennymi nagrobkami z Bośni i Hercegowiny i trzech sąsiednich krajów.",
         "source_url": "https://unescomontenegro.com/world-heritage/stecci-medieval-tombstones/",
         "source_title": "UNESCO Montenegro: Stećci",
         "checked": "2026-12-23"
       },
       {
         "id": "country-bih-olimpiada",
-        "text": "W 1984 r. Sarajewo zorganizowało zimowe igrzyska olimpijskie. Góry Bjelašnica, Jahorina i Igman to dziś najchętniej odwiedzane ośrodki narciarskie kraju.",
+        "text": "W 1984 r. Sarajewo zorganizowało zimowe igrzyska olimpijskie. Olimpijskie góry to dziś najchętniej odwiedzane ośrodki narciarskie kraju.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383014388",
         "source_title": "Wikipedia (en): Bosnia and Herzegovina, wersja 1383014388",
         "checked": "2026-11-15"
@@ -380,7 +380,7 @@
       },
       {
         "id": "country-blr-szczerbo",
-        "text": "Gimnastyk Witalij Szczerbo z Białorusi to jedyny mężczyzna w ponad stuletniej historii mistrzostw świata, który był mistrzem we wszystkich 8 konkurencjach.",
+        "text": "Gimnastyk Witalij Szczerbo z Białorusi jako jedyny mężczyzna w historii zdobył mistrzostwo świata we wszystkich 8 konkurencjach.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384221722",
         "source_title": "Wikipedia (en): Belarus, wersja 1384221722",
         "checked": "2026-11-15"
@@ -396,7 +396,7 @@
     "BRN": [
       {
         "id": "country-brn-baru-nah",
-        "text": "Według legendy pierwszy sułtan, Muhammad Shah, na widok tych ziem zawołał „Baru nah!” („to jest to” albo „tam!”) — od tego okrzyku ma pochodzić nazwa Brunei.",
+        "text": "Według legendy pierwszy sułtan na widok tych ziem zawołał „Baru nah!” („to jest to!”). Od tego okrzyku ma pochodzić nazwa Brunei.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80960936",
         "source_title": "Wikipedia (pl): Brunei, wersja 80960936",
         "checked": "2026-11-15"
@@ -587,7 +587,7 @@
       },
       {
         "id": "country-cod-burze",
-        "text": "Dwa z trzech miejsc na świecie, w których pioruny biją najczęściej, leżą w DR Konga: Kabare i Kampene. Więcej wyładowań jest tylko nad jeziorem Maracaibo w Wenezueli.",
+        "text": "Dwa z trzech miejsc świata, gdzie pioruny biją najczęściej, leżą w DR Konga: Kabare i Kampene. Więcej jest tylko nad wenezuelskim Maracaibo.",
         "source_url": "https://www.cbsnews.com/news/the-places-on-earth-most-likely-to-be-struck-by-lightning/",
         "source_title": "CBS News: The places on Earth most likely to be struck by lightning",
         "checked": "2026-12-23"
@@ -801,7 +801,7 @@
       },
       {
         "id": "country-dza-hanba-z-gijon",
-        "text": "Na mundialu 1982 Algierię wyeliminował mecz RFN–Austria: obu drużynom pasował wynik 1:0, więc przestały atakować. Odtąd ostatnie mecze w grupie grane są równocześnie.",
+        "text": "Na mundialu 1982 RFN i Austria przestały atakować przy wyniku, który eliminował Algierię. Odtąd ostatnie mecze grup gra się równocześnie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1389441821",
         "source_title": "Wikipedia (en): Disgrace of Gijón, wersja 1389441821",
         "checked": "2026-12-23"
@@ -863,7 +863,7 @@
       },
       {
         "id": "country-esp-palmy",
-        "text": "Największy gaj palmowy w Europie rośnie w hiszpańskim Elche. Muzułmańscy władcy nawadniali go metodami z Afryki Północnej, a od 2000 r. jest na liście UNESCO.",
+        "text": "Największy gaj palmowy w Europie rośnie w hiszpańskim Elche. Muzułmańscy władcy nawadniali go metodami z Afryki Północnej.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391425049",
         "source_title": "Wikipedia (en): Palmeral of Elche, wersja 1391425049",
         "checked": "2026-12-23"
@@ -879,7 +879,7 @@
     "EST": [
       {
         "id": "country-est-e-rezydencja",
-        "text": "Estonia jako pierwszy kraj na świecie wprowadziła e-rezydencję — cyfrową tożsamość dla cudzoziemców. Należy do najbardziej zinformatyzowanych państw świata.",
+        "text": "Estonia jako pierwszy kraj na świecie wprowadziła e-rezydencję — cyfrową tożsamość dla cudzoziemców.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81063099",
         "source_title": "Wikipedia (pl): Estonia, wersja 81063099",
         "checked": "2026-11-15"
@@ -1063,7 +1063,7 @@
     "GIN": [
       {
         "id": "country-gin-jedyne-nie",
-        "text": "W referendum z 1958 r. Gwinea jako jedyna francuska kolonia odrzuciła konstytucję Francji. „Nie” powiedziało ponad 95% głosujących i kraj od razu stał się niepodległy.",
+        "text": "W referendum z 1958 r. Gwinea jako jedyna francuska kolonia odrzuciła konstytucję Francji i od razu stała się niepodległa.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383686910",
         "source_title": "Wikipedia (en): 1958 Guinean constitutional referendum, wersja 1383686910",
         "checked": "2026-12-23"
@@ -1254,7 +1254,7 @@
       },
       {
         "id": "country-ind-szachy",
-        "text": "Szachy najpewniej wywodzą się z Indii, z gry czaturanga znanej od około VI–VII wieku. Jej nazwa oznacza cztery części armii: słonie, rydwany, konnicę i piechotę.",
+        "text": "Szachy najpewniej pochodzą z Indii, z gry czaturanga. Jej nazwa oznacza cztery części armii: słonie, rydwany, konnicę i piechotę.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391372397",
         "source_title": "Wikipedia (en): Chaturanga, wersja 1391372397",
         "checked": "2026-12-23"
@@ -1514,7 +1514,7 @@
       },
       {
         "id": "country-kgz-manas",
-        "text": "Kirgiski epos o Manasie należy do najdłuższych na świecie. Jedna z wersji ma około 500 tysięcy wersów — kilkanaście razy więcej niż „Iliada” i „Odyseja” razem.",
+        "text": "Kirgiski epos o Manasie ma w jednej z wersji około 500 tysięcy wersów — kilkanaście razy więcej niż „Iliada” i „Odyseja” razem.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391259723",
         "source_title": "Wikipedia (en): Epic of Manas, wersja 1391259723",
         "checked": "2026-12-23"
@@ -1638,7 +1638,7 @@
     "LBN": [
       {
         "id": "country-lbn-alfabet",
-        "text": "Z alfabetu Fenicjan, mającego 22 litery, wywodzą się pisma greckie, łacińskie, hebrajskie i arabskie. Litera A pochodzi ostatecznie od egipskiego hieroglifu.",
+        "text": "Z alfabetu Fenicjan, mającego 22 litery, wywodzą się pisma greckie, łacińskie, hebrajskie i arabskie.",
         "source_url": "https://the-epoch-institute.org/encyclopedia/phoenician-alphabet",
         "source_title": "The Epoch Institute: Phoenician alphabet",
         "checked": "2026-12-23"
@@ -1652,7 +1652,7 @@
       },
       {
         "id": "country-lbn-jaskinia-jeita",
-        "text": "W jaskini Jeita w Libanie wisi największy znany stalaktyt świata. Dolną część zwiedza się łodzią, bo płynie nią rzeka z wodą pitną dla ponad miliona ludzi.",
+        "text": "W jaskini Jeita w Libanie wisi największy znany stalaktyt świata. Rzeka z jej dolnej części daje wodę pitną ponad milionowi ludzi.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390886240",
         "source_title": "Wikipedia (en): Jeita Grotto, wersja 1390886240",
         "checked": "2026-12-23"
@@ -1707,7 +1707,7 @@
     "LIE": [
       {
         "id": "country-lie-telefon",
-        "text": "20 września 1951 r. Liechtenstein jako pierwszy kraj w Europie w pełni zautomatyzował telefony. Od tej pory nie trzeba było prosić telefonistki o połączenie.",
+        "text": "W 1951 r. Liechtenstein jako pierwszy kraj w Europie w pełni zautomatyzował telefony. Telefonistka nie musiała już łączyć rozmów.",
         "source_url": "https://www.lie-zeit.li/2023/11/vor-125-jahren-wurde-das-telefonnetz-in-liechtenstein-in-betrieb-genommen/",
         "source_title": "lie:zeit: 125 Jahre Telefonnetz in Liechtenstein",
         "checked": "2026-12-23"
@@ -1730,7 +1730,7 @@
     "LKA": [
       {
         "id": "country-lka-drzewo",
-        "text": "Według kronik drzewo Sri Maha Bodhi posadzono w III wieku p.n.e. z gałązki drzewa Buddy. To najstarsze posadzone przez człowieka drzewo o znanej historii.",
+        "text": "Drzewo Sri Maha Bodhi wyrosło według kronik z gałązki drzewa Buddy. To najstarsze posadzone przez człowieka drzewo o znanej historii.",
         "source_url": "https://www.atlasobscura.com/places/jaya-sri-maha-bodhi-tree",
         "source_title": "Atlas Obscura: Jaya Sri Maha Bodhi",
         "checked": "2026-12-23"
@@ -1753,7 +1753,7 @@
     "LSO": [
       {
         "id": "country-lso-wysoko",
-        "text": "Lesotho to jedyny niepodległy kraj leżący w całości wysoko w górach — jego najniższy punkt jest najwyżej położonym „najniższym punktem” spośród wszystkich państw.",
+        "text": "Lesotho to jedyny niepodległy kraj leżący w całości wysoko w górach. Żadne inne państwo nie ma tak wysoko swojego najniższego punktu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384373582",
         "source_title": "Wikipedia (en): Lesotho, wersja 1384373582",
         "checked": "2026-11-15"
@@ -1776,7 +1776,7 @@
     "LTU": [
       {
         "id": "country-ltu-gora-krzyzy",
-        "text": "Górę Krzyży na Litwie władze radzieckie trzykrotnie zrównały buldożerami. Ludzie nocami przynosili nowe krzyże i w 2006 r. było ich już około 100 tysięcy.",
+        "text": "Górę Krzyży na Litwie władze radzieckie trzykrotnie zrównały buldożerami. Za każdym razem ludzie nocami przynosili nowe krzyże.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391553433",
         "source_title": "Wikipedia (en): Hill of Crosses, wersja 1391553433",
         "checked": "2026-12-23"
@@ -1882,7 +1882,7 @@
       },
       {
         "id": "country-mco-policja",
-        "text": "Monako nie ma marynarki ani lotnictwa, ale ma jedną z największych na świecie policji w przeliczeniu na mieszkańca — 515 policjantów na 38 tysięcy ludzi.",
+        "text": "Monako nie ma marynarki ani lotnictwa, ale ma jedną z największych policji świata na mieszkańca: 515 policjantów na 38 tysięcy ludzi.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385592284",
         "source_title": "Wikipedia (en): Monaco, wersja 1385592284",
         "checked": "2026-11-15"
@@ -2006,7 +2006,7 @@
     "MLT": [
       {
         "id": "country-mlt-ggantija",
-        "text": "Świątynie Ġgantija na Gozo, zbudowane około 3500 r. p.n.e., należą do najstarszych wolnostojących budowli na świecie — są starsze niż piramidy egipskie.",
+        "text": "Świątynie Ġgantija na Gozo zbudowano około 3500 r. p.n.e. Są starsze niż piramidy egipskie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385189887",
         "source_title": "Wikipedia (en): Malta, wersja 1385189887",
         "checked": "2026-11-15"
@@ -2089,7 +2089,7 @@
       },
       {
         "id": "country-mng-jaja-dinozaurow",
-        "text": "Na Płonących Klifach w Mongolii w 1923 r. pierwszy raz rozpoznano jaja dinozaurów. Skorupki znaleziono już w 1859 r. we Francji, ale wzięto je za jaja olbrzymich ptaków.",
+        "text": "W 1923 r. na Płonących Klifach w Mongolii pierwszy raz rozpoznano jaja dinozaurów. Wcześniejsze znalezisko z Francji wzięto za jaja ptaków.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390472065",
         "source_title": "Wikipedia (en): Dinosaur egg, wersja 1390472065",
         "checked": "2026-12-23"
@@ -2144,14 +2144,14 @@
     "MUS": [
       {
         "id": "country-mus-dodo",
-        "text": "Mauritius był jedynym miejscem na świecie, gdzie żył dodo — nielotny ptak, który wyginął wkrótce po przybyciu ludzi i stał się symbolem wymierania przez człowieka.",
+        "text": "Mauritius był jedynym domem dodo — nielotnego ptaka, który wyginął wkrótce po przybyciu ludzi i stał się symbolem wymierania.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385165973",
         "source_title": "Wikipedia (en): Mauritius, wersja 1385165973",
         "checked": "2026-11-15"
       },
       {
         "id": "country-mus-znaczki",
-        "text": "W 1847 r. Mauritius jako piąty kraj na świecie wydał znaczki pocztowe. Znaczki „Post Office” z tamtego roku należą do najrzadszych i najcenniejszych na świecie.",
+        "text": "W 1847 r. Mauritius jako piąty kraj świata wydał znaczki pocztowe. Tamte znaczki „Post Office” należą do najcenniejszych na świecie.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80143261",
         "source_title": "Wikipedia (pl): Mauritius, wersja 80143261",
         "checked": "2026-11-15"
@@ -2181,7 +2181,7 @@
       },
       {
         "id": "country-mwi-maravi",
-        "text": "Nazwa Malawi pochodzi od ludu Maravi, który przywędrował z południowego Konga ok. 1400 r. W XVI wieku jego imperium sięgało od Jeziora Malawi po Zambezi.",
+        "text": "Nazwa Malawi pochodzi od ludu Maravi. W XVI wieku jego imperium sięgało od Jeziora Malawi po Zambezi.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385450775",
         "source_title": "Wikipedia (en): Malawi, wersja 1385450775",
         "checked": "2026-11-15"
@@ -2220,7 +2220,7 @@
       },
       {
         "id": "country-nam-meteoryt-hoba",
-        "text": "W 1920 r. rolnik w Namibii miał zahaczyć pługiem o metal. Był to Hoba — największy znany meteoryt w jednym kawałku, ważący ponad 60 ton. Leży tam do dziś.",
+        "text": "W 1920 r. rolnik w Namibii miał zahaczyć pługiem o metal. Był to Hoba, największy znany meteoryt w jednym kawałku: ponad 60 ton.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390440417",
         "source_title": "Wikipedia (en): Hoba meteorite, wersja 1390440417",
         "checked": "2026-12-23"
@@ -2381,14 +2381,14 @@
       },
       {
         "id": "country-pak-mehrgarh",
-        "text": "Neolityczne stanowisko Mehrgarh w Beludżystanie ma 8500 lat. Później nad Indusem rozkwitła cywilizacja doliny Indusu z miastami Mohendżo-Daro i Harappa.",
+        "text": "Neolityczne stanowisko Mehrgarh w Beludżystanie ma 8500 lat — jest starsze niż słynne miasta doliny Indusu, Mohendżo-Daro i Harappa.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385810714",
         "source_title": "Wikipedia (en): Pakistan, wersja 1385810714",
         "checked": "2026-11-15"
       },
       {
         "id": "country-pak-pilki",
-        "text": "Pakistańskie miasto Sialkot szyje ogromną część piłek futbolowych świata — według niektórych szacunków ponad połowę. Od 2014 r. powstają tu też oficjalne piłki mundialu.",
+        "text": "Pakistańskie Sialkot szyje ogromną część piłek futbolowych świata, według niektórych szacunków ponad połowę — także piłki mundialu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1386074609",
         "source_title": "Wikipedia (en): Sialkot, wersja 1386074609",
         "checked": "2026-12-23"
@@ -2443,7 +2443,7 @@
     "PRK": [
       {
         "id": "country-prk-stadion",
-        "text": "Stadion Pierwszego Maja w Pjongjangu uchodzi za największy na świecie. Oficjalnie mieści 150 tysięcy widzów, ale po policzeniu krzesełek wyszło niecałe 114 tysięcy.",
+        "text": "Stadion w Pjongjangu uchodzi za największy na świecie. Oficjalnie mieści 150 tysięcy widzów, ale krzesełek naliczono niecałe 114 tysięcy.",
         "source_url": "https://stadiumdb.com/stadiums/pkr/rungrado_may_day_stadium",
         "source_title": "StadiumDB: Rungrado May Day Stadium",
         "checked": "2026-12-23"
@@ -2489,14 +2489,14 @@
     "PSX": [
       {
         "id": "country-psx-haft",
-        "text": "W 2021 r. palestyński haft wpisano na listę niematerialnego dziedzictwa UNESCO. Dawniej wzory na stroju kobiety zdradzały jej stan cywilny i rodzinną miejscowość.",
+        "text": "Palestyński haft jest na liście UNESCO. Dawniej wzory na stroju kobiety zdradzały jej stan cywilny i rodzinną miejscowość.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384409873",
         "source_title": "Wikipedia (en): Palestine, wersja 1384409873",
         "checked": "2026-11-15"
       },
       {
         "id": "country-psx-knafe",
-        "text": "Z Nablusu pochodzi najpopularniejsza odmiana knafe — deseru z chrupiących nitek ciasta, sera i syropu. W 2009 r. upieczono tam knafe na rekord Guinnessa.",
+        "text": "Z Nablusu pochodzi najpopularniejsza odmiana knafe — deseru z chrupiących nitek ciasta, sera i syropu.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390680985",
         "source_title": "Wikipedia (en): Knafeh, wersja 1390680985",
         "checked": "2026-12-23"
@@ -2618,7 +2618,7 @@
       },
       {
         "id": "country-sau-odsalarnia",
-        "text": "W arabskim Ras al-Chajr działa od 2014 r. gigantyczna odsalarnia, która łączy dwie metody: odparowanie i filtrowanie przez membrany. W 2017 r. była największą taką na świecie.",
+        "text": "W saudyjskim Ras al-Chajr działa od 2014 r. gigantyczna odsalarnia. W 2017 r. była największą na świecie wśród łączących dwie metody.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1307447635",
         "source_title": "Wikipedia (en): Ras Al-Khair Power and Desalination Plant, wersja 1307447635",
         "checked": "2026-12-23"
@@ -2765,7 +2765,7 @@
     "SOM": [
       {
         "id": "country-som-cynamon",
-        "text": "Źródło cynamonu i innych przypraw było pilnie strzeżoną tajemnicą kupców arabskich i somalijskich — Grecy i Rzymianie sądzili, że to Półwysep Somalijski.",
+        "text": "Kupcy arabscy i somalijscy ukrywali, skąd biorą cynamon. Grecy i Rzymianie sądzili, że pochodzi z Półwyspu Somalijskiego.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385711567",
         "source_title": "Wikipedia (en): Somalia, wersja 1385711567",
         "checked": "2026-11-15"
@@ -2795,7 +2795,7 @@
       },
       {
         "id": "country-srb-wampir",
-        "text": "Słowo „wampir” trafiło do francuskiego i niemieckiego z języka serbskiego. W XVIII wieku austriaccy urzędnicy opisywali, jak Serbowie wykopują zwłoki, by „zabijać wampiry”.",
+        "text": "Słowo „wampir” rozeszło się po Europie z serbskiego. W XVIII w. austriaccy urzędnicy opisywali, jak Serbowie „zabijają wampiry”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392078162",
         "source_title": "Wikipedia (en): Vampire, wersja 1392078162",
         "checked": "2026-12-23"
@@ -2857,7 +2857,7 @@
     "SVN": [
       {
         "id": "country-svn-flet",
-        "text": "Przebita kość niedźwiedzia jaskiniowego sprzed około 43 tysięcy lat, znaleziona w jaskini Divje Babe, może być najstarszym instrumentem muzycznym na świecie.",
+        "text": "Przebita kość niedźwiedzia sprzed około 43 tysięcy lat, znaleziona w jaskini Divje Babe, może być najstarszym instrumentem świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384819716",
         "source_title": "Wikipedia (en): Slovenia, wersja 1384819716",
         "checked": "2026-11-15"
@@ -2926,7 +2926,7 @@
     "SYC": [
       {
         "id": "country-syc-coco-de-mer",
-        "text": "Na Seszelach rośnie lodoicja seszelska — palma, której owoc zawiera najcięższe nasiono na świecie, ważące nawet 25 kg. Owoc tonie, więc palma nie mogła się rozprzestrzenić.",
+        "text": "Lodoicja seszelska ma najcięższe nasiona na świecie, nawet 25 kg. Jej owoc tonie w wodzie, więc palma nie mogła się rozprzestrzenić.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=80822271",
         "source_title": "Wikipedia (pl): Seszele, wersja 80822271",
         "checked": "2026-11-15"
@@ -2956,7 +2956,7 @@
       },
       {
         "id": "country-syr-najstarsza-piesn",
-        "text": "W ruinach Ugarit w Syrii znaleziono glinianą tabliczkę z hymnem do bogini Nikkal sprzed około 3400 lat. To najstarszy prawie w całości zachowany zapis nutowy świata.",
+        "text": "W Ugarit w Syrii znaleziono tabliczkę z hymnem sprzed około 3400 lat — najstarszy prawie w całości zachowany zapis nutowy świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391690632",
         "source_title": "Wikipedia (en): Hurrian songs, wersja 1391690632",
         "checked": "2026-12-23"
@@ -2972,7 +2972,7 @@
     "TCD": [
       {
         "id": "country-tcd-jezioro",
-        "text": "Nazwa kraju pochodzi od Jeziora Czad — a ta od słowa „jezioro” w języku kanuri. Jezioro to resztka ogromnego zbiornika, który 7 tysięcy lat temu zajmował całą kotlinę.",
+        "text": "Nazwa Czad pochodzi od jeziora, a „czad” to w języku kanuri właśnie „jezioro”. To resztka ogromnego zbiornika sprzed 7 tysięcy lat.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384635931",
         "source_title": "Wikipedia (en): Chad, wersja 1384635931",
         "checked": "2026-11-15"
@@ -3018,7 +3018,7 @@
     "THA": [
       {
         "id": "country-tha-kolonie",
-        "text": "Tajlandia to jedyne państwo Azji Południowo-Wschodniej, którego nigdy nie skolonizowało żadne mocarstwo zachodnie — m.in. dlatego, że Brytyjczycy i Francuzi traktowali ją jako bufor.",
+        "text": "Tajlandia to jedyny kraj Azji Południowo-Wschodniej, którego nie skolonizował Zachód. Brytyjczycy i Francuzi traktowali ją jako bufor.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385278748",
         "source_title": "Wikipedia (en): Thailand, wersja 1385278748",
         "checked": "2026-11-15"
@@ -3032,7 +3032,7 @@
       },
       {
         "id": "country-tha-red-bull",
-        "text": "Red Bull wywodzi się z Tajlandii. Austriak Dietrich Mateschitz odkrył w 1982 r., że tamtejszy napój Krating Daeng — „czerwony byk” — pomaga mu po długim locie.",
+        "text": "Red Bull wywodzi się z Tajlandii. W 1982 r. Austriak Dietrich Mateschitz odkrył tam napój Krating Daeng, czyli „czerwony byk”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383593044",
         "source_title": "Wikipedia (en): Krating Daeng, wersja 1383593044",
         "checked": "2026-12-23"
@@ -3048,7 +3048,7 @@
       },
       {
         "id": "country-tjk-naturalna-tama",
-        "text": "W 1911 r. trzęsienie ziemi strąciło w Tadżykistanie zbocze góry, które przegrodziło rzekę. Tak powstało jezioro Sarez i najwyższa naturalna tama świata, wysoka na ponad pół kilometra.",
+        "text": "W 1911 r. osuwisko po trzęsieniu ziemi w Tadżykistanie przegrodziło rzekę. Powstała najwyższa naturalna tama świata: ponad pół kilometra.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1366624019",
         "source_title": "Wikipedia (en): Sarez Lake, wersja 1366624019",
         "checked": "2026-12-23"
@@ -3064,7 +3064,7 @@
     "TKM": [
       {
         "id": "country-tkm-krater",
-        "text": "W Turkmenistanie od dziesięcioleci płonie krater gazowy w Derweze. Być może zapłonął po radzieckim wierceniu w 1971 r., ale nikt nie wie tego na pewno.",
+        "text": "W Turkmenistanie od dziesięcioleci płonie krater gazowy w Derweze. Być może zapłonął po wierceniu w 1971 r., ale nikt nie wie tego na pewno.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384745825",
         "source_title": "Wikipedia (en): Turkmenistan, wersja 1384745825",
         "checked": "2026-11-15"
@@ -3133,7 +3133,7 @@
     "TUR": [
       {
         "id": "country-tur-zapasy",
-        "text": "Turniej zapasów w oliwie Kırkpınar w Edirne wywodzi się według tradycji z XIV wieku. Uchodzi za najstarsze wciąż organizowane zawody sportowe na świecie.",
+        "text": "Turniej zapasów w oliwie Kırkpınar w Edirne, według tradycji z XIV wieku, uchodzi za najstarsze wciąż organizowane zawody sportowe świata.",
         "source_url": "https://www.nationalgeographic.com/travel/article/inside-turkeys-ancient-oil-wrestling-championship-kirkpinar",
         "source_title": "National Geographic: Inside Turkey’s ancient oil wrestling championship",
         "checked": "2026-12-23"
@@ -3170,7 +3170,7 @@
       },
       {
         "id": "country-twn-smieciarki",
-        "text": "Śmieciarki na Tajwanie grają „Dla Elizy” Beethovena albo „Modlitwę dziewicy” polskiej kompozytorki Tekli Bądarzewskiej. To sygnał, że pora wynieść śmieci.",
+        "text": "Śmieciarki na Tajwanie grają „Dla Elizy” albo „Modlitwę dziewicy” polskiej kompozytorki Bądarzewskiej. To znak, że pora wynieść śmieci.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1368925220",
         "source_title": "Wikipedia (en): Waste management in Taiwan, wersja 1368925220",
         "checked": "2026-12-23"
@@ -3248,7 +3248,7 @@
     "UZB": [
       {
         "id": "country-uzb-podwojnie",
-        "text": "Uzbekistan to jeden z zaledwie dwóch krajów świata podwójnie śródlądowych — wszyscy jego sąsiedzi też nie mają dostępu do morza. Drugi to Liechtenstein.",
+        "text": "Uzbekistan jest podwójnie śródlądowy: wszyscy jego sąsiedzi też nie mają dostępu do morza. Drugi taki kraj to Liechtenstein.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385723152",
         "source_title": "Wikipedia (en): Uzbekistan, wersja 1385723152",
         "checked": "2026-11-15"
@@ -3262,7 +3262,7 @@
       },
       {
         "id": "country-uzb-zakazana-sztuka",
-        "text": "W uzbeckim Nukusie jest kolekcja rosyjskiej awangardy, która uchodzi za drugą największą na świecie. Igor Sawicki zbierał tu dzieła, których zakazał Stalin.",
+        "text": "W uzbeckim Nukusie Igor Sawicki zebrał dzieła rosyjskiej awangardy zakazane przez Stalina. To podobno druga taka kolekcja świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391487202",
         "source_title": "Wikipedia (en): Nukus Museum of Art, wersja 1391487202",
         "checked": "2026-12-23"
@@ -3393,7 +3393,7 @@
       },
       {
         "id": "country-zwe-kariba",
-        "text": "Jezioro Kariba na Zambezi to największy sztuczny zbiornik świata pod względem objętości: mieści cztery razy więcej wody niż ten przy Zaporze Trzech Przełomów.",
+        "text": "Jezioro Kariba na Zambezi to pod względem objętości największy sztuczny zbiornik świata: cztery razy większy niż przy Zaporze Trzech Przełomów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1375435195",
         "source_title": "Wikipedia (en): Lake Kariba, wersja 1375435195",
         "checked": "2026-12-23"
@@ -3409,21 +3409,21 @@
     "ATG": [
       {
         "id": "country-atg-fregaty",
-        "text": "Na lagunie Codrington na Barbudzie gnieździ się największa na Karaibach kolonia fregat. Samce wabią samice, nadymając czerwony worek na gardle jak balon.",
+        "text": "Na Barbudzie gnieździ się największa na Karaibach kolonia fregat. Samce wabią samice, nadymając czerwony worek na gardle jak balon.",
         "source_url": "https://caribbeanbirdingtrail.org/sites/antigua-and-barbuda/codrington-lagoon/",
         "source_title": "Caribbean Birding Trail: Codrington Lagoon",
         "checked": "2026-12-23"
       },
       {
         "id": "country-atg-klaas",
-        "text": "W 1736 r. zniewolony Prince Klaas zaplanował na Antigui powstanie. Chciał obalić kolonialne władze i stworzyć niezależne królestwo rządzone przez Afrykanów.",
+        "text": "W 1736 r. zniewolony Prince Klaas zaplanował na Antigui powstanie, by stworzyć niezależne królestwo rządzone przez Afrykanów.",
         "source_url": "https://gis.gov.ag/?page_id=98",
         "source_title": "Rząd Antigui i Barbudy: Prince Klaas",
         "checked": "2026-12-23"
       },
       {
         "id": "country-atg-straz",
-        "text": "Pierwsze siły zbrojne na Antigui założyli w 1897 r. plantatorzy cukru do ochrony pól przed podpalaczami — dlatego straż pożarna do dziś działa w ramach policji.",
+        "text": "Siły zbrojne na Antigui założyli w 1897 r. plantatorzy, by chronić pola przed podpalaczami. Dlatego straż pożarna do dziś należy do policji.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81011560",
         "source_title": "Wikipedia (pl): Antigua i Barbuda, wersja 81011560",
         "checked": "2026-11-16"
@@ -3593,7 +3593,7 @@
     "HTI": [
       {
         "id": "country-hti-rewolucja",
-        "text": "Haiti to jedyne państwo w historii powstałe w wyniku buntu niewolników; rewolucja z lat 1791–1804 uczyniła je też pierwszym krajem Ameryk, który zniósł niewolnictwo.",
+        "text": "Haiti to jedyne państwo w historii powstałe w wyniku buntu niewolników. Jako pierwszy kraj Ameryk zniosło też niewolnictwo.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385519348",
         "source_title": "Wikipedia (en): Haiti, wersja 1385519348",
         "checked": "2026-11-16"
@@ -3607,7 +3607,7 @@
       },
       {
         "id": "country-hti-szpital",
-        "text": "Po trzęsieniu ziemi z 2010 r. w Mirebalais na Haiti zbudowano duży szpital zasilany energią słoneczną. W kwietniu 2025 r. zamknięto go z powodu ataków gangów.",
+        "text": "Po trzęsieniu ziemi z 2010 r. w Mirebalais na Haiti zbudowano duży szpital na energię słoneczną. W 2025 r. zamknięto go przez ataki gangów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385519348",
         "source_title": "Wikipedia (en): Haiti, wersja 1385519348",
         "checked": "2026-11-16"
@@ -3669,7 +3669,7 @@
       },
       {
         "id": "country-can-jeziora",
-        "text": "Kanada ma największą na świecie powierzchnię jezior słodkowodnych — dlatego pod względem samego lądu spada z 2. na 4. miejsce wśród największych krajów.",
+        "text": "Kanada ma największą na świecie powierzchnię jezior słodkowodnych. Licząc sam ląd, spada z 2. na 4. miejsce wśród największych krajów.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385747734",
         "source_title": "Wikipedia (en): Canada, wersja 1385747734",
         "checked": "2026-11-16"
@@ -3715,7 +3715,7 @@
       },
       {
         "id": "country-cub-hiv",
-        "text": "W 2015 r. Kuba jako pierwszy kraj na świecie wyeliminowała przenoszenie HIV i kiły z matki na dziecko — WHO nazwała to jednym z największych osiągnięć zdrowia publicznego.",
+        "text": "W 2015 r. Kuba jako pierwszy kraj na świecie wyeliminowała przenoszenie HIV i kiły z matki na dziecko, co potwierdziła WHO.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384302894",
         "source_title": "Wikipedia (en): Cuba, wersja 1384302894",
         "checked": "2026-11-16"
@@ -3745,7 +3745,7 @@
       },
       {
         "id": "country-mex-mundial",
-        "text": "Po mundialach z 1970 i 1986 r. Meksyk jako pierwszy kraj na świecie został gospodarzem lub współgospodarzem męskich mistrzostw świata w piłce nożnej po raz trzeci.",
+        "text": "Meksyk jako pierwszy kraj na świecie gościł męski mundial po raz trzeci. Poprzednie rozegrano tam w 1970 i 1986 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385499064",
         "source_title": "Wikipedia (en): Mexico, wersja 1385499064",
         "checked": "2026-11-16"
@@ -3754,14 +3754,14 @@
     "NIC": [
       {
         "id": "country-nic-rekiny",
-        "text": "W jeziorze Nikaragua, największym w Ameryce Środkowej, żyją rekiny. Uważano je za osobny gatunek, ale to żarłacze tępogłowe, które wpływają z morza rzeką San Juan.",
+        "text": "W jeziorze Nikaragua żyją rekiny. Uważano je za osobny gatunek, ale to żarłacze tępogłowe, które wpływają z morza rzeką San Juan.",
         "source_url": "https://ranchosantana.com/blog/sharks-of-lake-nicaragua/",
         "source_title": "Rancho Santana: Sharks of Lake Nicaragua",
         "checked": "2026-12-23"
       },
       {
         "id": "country-nic-nazwa",
-        "text": "Nazwa Nikaragua pochodzi od Nicānāhuac — tak lud Nicarao, mówiący językiem nawat, nazywał region Nicoya; Hiszpanie przekształcili ją, kojarząc z agua („woda”).",
+        "text": "Nazwa Nikaragua pochodzi od Nicānāhuac, jak lud Nicarao nazywał swój region. Hiszpanie skojarzyli ją z agua („woda”).",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384877986",
         "source_title": "Wikipedia (en): Nicaragua, wersja 1384877986",
         "checked": "2026-11-16"
@@ -3807,7 +3807,7 @@
       },
       {
         "id": "country-kna-krzysztof",
-        "text": "Kolumb, który jako pierwszy Europejczyk zobaczył wyspy w 1493 r., nazwał większą z nich na cześć św. Krzysztofa — swojego patrona i patrona podróżnych.",
+        "text": "Kolumb zobaczył wyspy w 1493 r. i nazwał większą z nich na cześć św. Krzysztofa — swojego patrona i patrona podróżnych.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384461517",
         "source_title": "Wikipedia (en): Saint Kitts and Nevis, wersja 1384461517",
         "checked": "2026-11-16"
@@ -3869,7 +3869,7 @@
     "SLV": [
       {
         "id": "country-slv-izalco",
-        "text": "Wulkan Izalco w Salwadorze wybuchał tak często, że jego nocne błyski widać było z morza. Nazwano go „Latarnią morską Pacyfiku”. Ostatni raz wybuchł w 1966 r.",
+        "text": "Wulkan Izalco w Salwadorze wybuchał tak często, że nocą błyski było widać z morza. Nazwano go „Latarnią morską Pacyfiku”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1380779716",
         "source_title": "Wikipedia (en): Izalco (volcano), wersja 1380779716",
         "checked": "2026-12-23"
@@ -3892,7 +3892,7 @@
     "USA": [
       {
         "id": "country-usa-ameryka",
-        "text": "Nazwa „America” to żeńska forma łacińskiego imienia Amerigo Vespucciego; jako nazwy miejsca użyli jej po raz pierwszy w 1507 r. kartografowie Waldseemüller i Ringmann.",
+        "text": "„America” to żeńska forma łacińskiego imienia Amerigo Vespucciego. Jako nazwy lądu użyli jej pierwszy raz dwaj kartografowie w 1507 r.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385853817",
         "source_title": "Wikipedia (en): United States, wersja 1385853817",
         "checked": "2026-11-16"
@@ -3915,7 +3915,7 @@
     "ARG": [
       {
         "id": "country-arg-radio",
-        "text": "27 sierpnia 1920 r. z teatru w Buenos Aires nadano na żywo „Parsifala” Wagnera. Tak zaczęła działać jedna z pierwszych na świecie stacji radiowych ze stałym programem.",
+        "text": "W 1920 r. z teatru w Buenos Aires nadano na żywo „Parsifala” Wagnera. Tak ruszyła jedna z pierwszych na świecie stałych stacji radiowych.",
         "source_url": "https://www.marambio.aq/loslocosdelaazotea.html",
         "source_title": "Fundación Marambio: Los locos de la azotea",
         "checked": "2026-12-23"
@@ -3929,7 +3929,7 @@
       },
       {
         "id": "country-arg-srebro",
-        "text": "Nazwa Argentyna pochodzi od łacińskiego argentum („srebro”) i wiąże się z legendą o górach pełnych srebra, w którą wierzyli pierwsi europejscy odkrywcy.",
+        "text": "Nazwa Argentyna pochodzi od łacińskiego argentum („srebro”) — od legendy o górach pełnych srebra, w którą wierzyli odkrywcy.",
         "source_url": "https://pl.wikipedia.org/w/index.php?oldid=81011448",
         "source_title": "Wikipedia (pl): Argentyna, wersja 81011448",
         "checked": "2026-11-16"
@@ -3952,7 +3952,7 @@
       },
       {
         "id": "country-bol-droga-smierci",
-        "text": "Boliwijska Droga Śmierci uchodziła za najniebezpieczniejszą na świecie: według szacunków ginęło na niej nawet 200–300 osób rocznie. Dziś zjeżdżają nią rowerzyści.",
+        "text": "Na boliwijskiej Drodze Śmierci ginęło według szacunków nawet 200–300 osób rocznie. Dziś zjeżdżają nią rowerzyści.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383544982",
         "source_title": "Wikipedia (en): Yungas Road, wersja 1383544982",
         "checked": "2026-12-23"
@@ -4076,7 +4076,7 @@
     "PRY": [
       {
         "id": "country-pry-guarani",
-        "text": "Ponad 90% mieszkańców Paragwaju mówi obok hiszpańskiego dialektami języka guarani — to najwyższy w Ameryce Łacińskiej odsetek władających językiem rdzennym.",
+        "text": "Ponad 90% mieszkańców Paragwaju mówi też językiem guarani. To najwyższy w Ameryce Łacińskiej odsetek władających językiem rdzennym.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385509205",
         "source_title": "Wikipedia (en): Paraguay, wersja 1385509205",
         "checked": "2026-11-16"
@@ -4106,7 +4106,7 @@
       },
       {
         "id": "country-per-malinowski",
-        "text": "Kolej z Limy do La Oroya zaprojektował polski inżynier Ernest Malinowski. Wspina się na 4781 m n.p.m. i przez ponad 100 lat była najwyżej położona na świecie.",
+        "text": "Kolej z Limy do La Oroya zaprojektował Polak Ernest Malinowski. Wspina się na 4781 m i przez ponad 100 lat była najwyższa na świecie.",
         "source_url": "https://whc.unesco.org/en/tentativelists/6416/",
         "source_title": "UNESCO: Peruvian Central Railway",
         "checked": "2026-12-23"
@@ -4159,7 +4159,7 @@
       },
       {
         "id": "country-tto-mundial",
-        "text": "W 2006 r. Trynidad i Tobago był najmniejszym krajem, jaki awansował na piłkarski mundial. Rekord odebrała mu Islandia w 2018 r., a jej — Curaçao w 2026 r.",
+        "text": "W 2006 r. Trynidad i Tobago był najmniejszym krajem na piłkarskim mundialu. Rekord odebrała mu Islandia w 2018, a jej Curaçao w 2026 r.",
         "source_url": "https://blog.wego.com/the-smallest-countries-at-the-world-cup/",
         "source_title": "Wego: The smallest countries at the 2026 World Cup",
         "checked": "2026-12-23"
@@ -4228,7 +4228,7 @@
       },
       {
         "id": "country-aus-flinders",
-        "text": "Nazwa Australia pochodzi od łacińskiej Terra Australis, hipotetycznego lądu południowego; spopularyzował ją Matthew Flinders, który opłynął kontynent w 1803 r.",
+        "text": "Nazwa Australia pochodzi od Terra Australis, hipotetycznego lądu południowego. Spopularyzował ją Matthew Flinders, który opłynął kontynent.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385626763",
         "source_title": "Wikipedia (en): Australia, wersja 1385626763",
         "checked": "2026-11-16"
@@ -4320,7 +4320,7 @@
       },
       {
         "id": "country-nru-fosforyty",
-        "text": "Fosforyty odkrył na Nauru w 1900 r. Albert Fuller Ellis; dochody z ich wydobycia dały wyspie w latach 60. i 70. XX w. jeden z najwyższych dochodów na mieszkańca na świecie.",
+        "text": "Fosforyty odkryto na Nauru w 1900 r. W latach 60. i 70. dały wyspie jeden z najwyższych dochodów na mieszkańca na świecie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385814755",
         "source_title": "Wikipedia (en): Nauru, wersja 1385814755",
         "checked": "2026-11-16"
@@ -4382,7 +4382,7 @@
       },
       {
         "id": "country-png-rolnictwo",
-        "text": "Rolnictwo w górach Nowej Gwinei narodziło się samodzielnie około 7000 r. p.n.e. — to jedno z nielicznych miejsc na świecie, gdzie ludzie sami udomowili rośliny.",
+        "text": "W górach Nowej Gwinei rolnictwo narodziło się samodzielnie około 7000 r. p.n.e. Na świecie jest tylko kilka takich miejsc.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385798866",
         "source_title": "Wikipedia (en): Papua New Guinea, wersja 1385798866",
         "checked": "2026-11-16"
@@ -4421,7 +4421,7 @@
     "TON": [
       {
         "id": "country-ton-suwerennosc",
-        "text": "Tonga nigdy nie oddała swojej suwerenności żadnemu obcemu mocarstwu; Wielka Brytania prowadziła tylko jej sprawy zagraniczne na mocy traktatu przyjaźni.",
+        "text": "Tonga nigdy nie oddała suwerenności obcemu mocarstwu. Wielka Brytania prowadziła tylko jej sprawy zagraniczne.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385946637",
         "source_title": "Wikipedia (en): Tonga, wersja 1385946637",
         "checked": "2026-11-16"
@@ -4451,7 +4451,7 @@
       },
       {
         "id": "country-tuv-metaverse",
-        "text": "15 listopada 2022 r. Tuvalu, zagrożone podnoszeniem się oceanu, ogłosiło jako pierwszy kraj świata budowę swojej cyfrowej kopii w metawersum, by ocalić dziedzictwo.",
+        "text": "W 2022 r. Tuvalu, zagrożone przez ocean, jako pierwszy kraj świata ogłosiło budowę swojej cyfrowej kopii, by ocalić dziedzictwo.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385801553",
         "source_title": "Wikipedia (en): Tuvalu, wersja 1385801553",
         "checked": "2026-11-16"
@@ -4550,7 +4550,7 @@
       },
       {
         "id": "country-pl-02-koscioly-pokoju",
-        "text": "Kościoły Pokoju w Świdnicy i Jaworze wolno było zbudować tylko z drewna, słomy i gliny, bez wież. Mimo to są to największe szachulcowe świątynie w Europie.",
+        "text": "Kościoły Pokoju w Świdnicy i Jaworze wolno było zbudować tylko z drewna, słomy i gliny. To największe szachulcowe świątynie w Europie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1366153081",
         "source_title": "Wikipedia (en): Churches of Peace, wersja 1366153081",
         "checked": "2026-12-23"
@@ -4628,7 +4628,7 @@
     "PL-10": [
       {
         "id": "country-pl-10-gaz",
-        "text": "W styczniu 1915 r. pod Bolimowem Niemcy wystrzelili w stronę Rosjan 18 tysięcy pocisków z gazem łzawiącym. Atak się nie udał, bo na mrozie gaz prawie nie działał.",
+        "text": "W styczniu 1915 r. pod Bolimowem Niemcy wystrzelili 18 tysięcy pocisków z gazem łzawiącym. Na mrozie gaz prawie nie zadziałał.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1321484147",
         "source_title": "Wikipedia (en): Xylyl bromide, wersja 1321484147",
         "checked": "2026-12-23"
@@ -4750,7 +4750,7 @@
       },
       {
         "id": "country-pl-20-zubr",
-        "text": "Ostatniego dzikiego żubra w Puszczy Białowieskiej zabito wkrótce po I wojnie światowej, w 1919 lub 1921 r. Gatunek przetrwał w ogrodach zoologicznych, a do puszczy wrócił dzięki hodowli.",
+        "text": "Ostatniego dzikiego żubra w Puszczy Białowieskiej zabito wkrótce po I wojnie światowej. Gatunek przetrwał w ogrodach zoologicznych i wrócił.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1390282273",
         "source_title": "Wikipedia (en): European bison, wersja 1390282273",
         "checked": "2026-12-23"
@@ -4812,7 +4812,7 @@
     "PL-26": [
       {
         "id": "country-pl-26-krzemionki",
-        "text": "W Krzemionkach od 3900 do 1600 r. p.n.e. wydobywano krzemień pasiasty — to jeden z największych prehistorycznych zespołów kopalń krzemienia w Europie, wpisany na listę UNESCO.",
+        "text": "W Krzemionkach od 3900 r. p.n.e. wydobywano krzemień pasiasty. To jeden z największych prahistorycznych zespołów kopalń w Europie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376965286",
         "source_title": "Wikipedia (en): Świętokrzyskie Voivodeship, wersja 1376965286",
         "checked": "2026-11-16"
@@ -4865,7 +4865,7 @@
       },
       {
         "id": "country-pl-30-enigma",
-        "text": "W 1929 r. wojsko zorganizowało na uniwersytecie w Poznaniu tajny kurs szyfrów. Trzej absolwenci — Rejewski, Różycki i Zygalski — wkrótce łamali Enigmę.",
+        "text": "W 1929 r. wojsko urządziło w Poznaniu tajny kurs szyfrów. Trzej absolwenci — Rejewski, Różycki i Zygalski — wkrótce łamali Enigmę.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1376216551",
         "source_title": "Wikipedia (en): Cipher Bureau (Poland), wersja 1376216551",
         "checked": "2026-12-23"
@@ -5233,7 +5233,7 @@
       },
       {
         "id": "country-us-in-indy",
-        "text": "Indianapolis 500, wyścig na torze Indianapolis Motor Speedway, przyciąga co roku ponad 350 tys. widzów — to największe jednodniowe wydarzenie sportowe na świecie.",
+        "text": "Wyścig Indianapolis 500 przyciąga ponad 350 tys. widzów. To największe jednodniowe wydarzenie sportowe na świecie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385625747",
         "source_title": "Wikipedia (en): Indiana, wersja 1385625747",
         "checked": "2026-11-16"
@@ -5325,7 +5325,7 @@
       },
       {
         "id": "country-us-ma-plymouth",
-        "text": "Kolonię Plymouth w Massachusetts założyli w 1620 r. pielgrzymi z „Mayflower”; po pierwszych żniwach obchodzili trzydniowe „pierwsze Święto Dziękczynienia”.",
+        "text": "Kolonię Plymouth w Massachusetts założyli w 1620 r. pielgrzymi z „Mayflower”. Po żniwach obchodzili „pierwsze Święto Dziękczynienia”.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1383291825",
         "source_title": "Wikipedia (en): Massachusetts, wersja 1383291825",
         "checked": "2026-11-16"
@@ -5401,7 +5401,7 @@
       },
       {
         "id": "country-us-mi-porcupine",
-        "text": "Góry Porcupine w Michigan zbudowane są m.in. ze skał wulkanicznych sprzed około 1,1 miliarda lat. Powstały, gdy kontynent zaczął pękać, ale nie rozpadł się na dwoje.",
+        "text": "Góry Porcupine w Michigan mają skały sprzed 1,1 miliarda lat. Powstały, gdy kontynent zaczął pękać, ale nie rozpadł się na dwoje.",
         "source_url": "https://www.nps.gov/articles/parkscience32_1_19-29_stein_et_al_3817.htm",
         "source_title": "National Park Service: Using Lake Superior parks to explain the Midcontinent Rift",
         "checked": "2026-12-23"
@@ -5447,7 +5447,7 @@
       },
       {
         "id": "country-us-mo-piwo",
-        "text": "Z St. Louis w Missouri pochodzi piwo Budweiser. Jego producenta, firmę Anheuser-Busch, w 2008 r. przejął belgijski InBev — tak powstał największy koncern piwny świata.",
+        "text": "Z St. Louis w Missouri pochodzi piwo Budweiser. W 2008 r. jego producenta przejął belgijski InBev i powstał największy koncern piwny świata.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392633743",
         "source_title": "Wikipedia (en): Anheuser-Busch, wersja 1392633743",
         "checked": "2026-12-23"
@@ -5456,7 +5456,7 @@
     "US-MS": [
       {
         "id": "country-us-ms-mis-teddy",
-        "text": "Pluszowy miś to po angielsku „teddy bear” po polowaniu w Missisipi w 1902 r. Prezydent Theodore „Teddy” Roosevelt nie chciał strzelić do uwiązanego niedźwiedzia.",
+        "text": "Pluszowy miś to „teddy bear” od polowania w Missisipi w 1902 r. Prezydent „Teddy” Roosevelt nie chciał strzelić do uwiązanego niedźwiedzia.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1391268214",
         "source_title": "Wikipedia (en): Teddy bear, wersja 1391268214",
         "checked": "2026-12-23"
@@ -5479,7 +5479,7 @@
     "US-MT": [
       {
         "id": "country-us-mt-rankin",
-        "text": "Jeannette Rankin z Montany, wybrana do Kongresu w 1916 r., była pierwszą kobietą na stanowisku federalnym w USA; jako jedyna głosowała przeciw udziałowi USA w obu wojnach światowych.",
+        "text": "Jeannette Rankin z Montany, pierwsza kobieta na stanowisku federalnym w USA, jako jedyna głosowała przeciw udziałowi w obu wojnach światowych.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385602955",
         "source_title": "Wikipedia (en): Montana, wersja 1385602955",
         "checked": "2026-11-16"
@@ -5493,7 +5493,7 @@
       },
       {
         "id": "country-us-mt-platek-sniegu",
-        "text": "W Montanie miały spaść w 1887 r. największe płatki śniegu świata, szerokie na 38 cm. Podaje je Księga Guinnessa, choć zwykle płatki są kilka razy mniejsze.",
+        "text": "W Montanie miały spaść w 1887 r. największe płatki śniegu świata, szerokie na 38 cm. Podaje je Księga Guinnessa.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392945158",
         "source_title": "Wikipedia (en): Snowflake, wersja 1392945158",
         "checked": "2026-12-23"
@@ -5792,7 +5792,7 @@
       },
       {
         "id": "country-us-ri-zmiana-nazwy",
-        "text": "Do 2020 r. najmniejszy stan USA nazywał się oficjalnie Rhode Island i Plantacje Providence. Końcówkę usunięto w referendum, bo kojarzyła się z niewolnictwem.",
+        "text": "Do 2020 r. stan nazywał się oficjalnie Rhode Island i Plantacje Providence. Końcówkę usunięto w referendum, bo kojarzyła się z niewolnictwem.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1392755525",
         "source_title": "Wikipedia (en): Rhode Island, wersja 1392755525",
         "checked": "2026-12-23"
@@ -5870,7 +5870,7 @@
     "US-TX": [
       {
         "id": "country-us-tx-gwiazda",
-        "text": "Przydomek Teksasu „Stan Samotnej Gwiazdy” pochodzi od jedynej gwiazdy na fladze Republiki Teksasu z 1836 r., z czasów walki o niepodległość od Meksyku.",
+        "text": "Przydomek Teksasu, „Stan Samotnej Gwiazdy”, pochodzi od jedynej gwiazdy na fladze Republiki Teksasu z czasów walki o niepodległość.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1384647318",
         "source_title": "Wikipedia (en): Texas, wersja 1384647318",
         "checked": "2026-11-16"
@@ -5962,7 +5962,7 @@
     "US-WA": [
       {
         "id": "country-us-wa-coulee",
-        "text": "Zapora Grand Coulee w stanie Waszyngton, ukończona w 1941 r., była w chwili budowy największą zaporą na świecie i do dziś jest największą konstrukcją betonową w USA.",
+        "text": "Zapora Grand Coulee w stanie Waszyngton z 1941 r. była wtedy największa na świecie. To wciąż największa betonowa budowla USA.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385799493",
         "source_title": "Wikipedia (en): Washington (state), wersja 1385799493",
         "checked": "2026-11-16"
@@ -6022,7 +6022,7 @@
       },
       {
         "id": "country-us-wv-weston",
-        "text": "Główny budynek szpitala w Weston w Wirginii Zachodniej to największa budowla z ręcznie ciosanego piaskowca na półkuli zachodniej — większy jest tylko moskiewski Kreml.",
+        "text": "Szpital w Weston w Wirginii Zachodniej to największa budowla z ręcznie ciosanego piaskowca po Kremlu w Moskwie.",
         "source_url": "https://en.wikipedia.org/w/index.php?oldid=1385748040",
         "source_title": "Wikipedia (en): West Virginia, wersja 1385748040",
         "checked": "2026-11-16"
