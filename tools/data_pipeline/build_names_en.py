@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""English names of all areas and their capitals, for the PL/EN switch.
+
+Usage: build_names_en.py (--check | --build --src DIR)
+DIR holds three pinned Natural Earth 5.1.2 files, the same ones as in
+build_map.py, build_subdivisions.py and build_capitals_en.py. Names come from
+NAME_EN / name_en. Every departure from them is listed below with the source
+value it replaces, so a new source version cannot change it unnoticed. Keys
+are the area ids: the learner's progress does not depend on the language.
+--check is offline.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from build_capitals_en import norm
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTENT = ROOT / 'assets/content'
+OUTPUT = CONTENT / 'names_en.json'
+BASE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/'
+SOURCES = {
+    'countries': ('ne_50m_admin_0_countries.geojson',
+                  '3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb'),
+    'admin1': ('ne_10m_admin_1_states_provinces.geojson',
+               '22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5'),
+    'places': ('ne_10m_populated_places.geojson',
+               '9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b'),
+}
+# Area (Continent enum name) -> folder of its packs.
+AREAS = {'europe': '', 'africa': 'africa', 'asia': 'asia', 'northAmerica': 'northAmerica',
+         'southAmerica': 'southAmerica', 'oceania': 'oceania', 'poland': 'poland', 'usa': 'usa'}
+# id: (Natural Earth value, name used here). Short everyday names; Czechia is
+# the short name registered with the UN since 2016.
+NAMES = {
+    'CHN': ("People's Republic of China", 'China'),
+    'USA': ('United States of America', 'United States'),
+    'FSM': ('Federated States of Micronesia', 'Micronesia'),
+    'GMB': ('The Gambia', 'Gambia'),
+    'BHS': ('The Bahamas', 'Bahamas'),
+    'CZE': ('Czech Republic', 'Czechia'),
+}
+# Other full names in common use that must count as the right answer. No
+# two-letter codes: one typo is allowed, so "UK" would accept almost anything.
+ALIASES = {
+    'CZE': ['Czech Republic'], 'TUR': ['Türkiye'], 'NLD': ['Holland'], 'VAT': ['Vatican'],
+    'GBR': ['Great Britain'], 'COD': ['DR Congo', 'Congo-Kinshasa'],
+    'COG': ['Congo', 'Congo-Brazzaville'], 'CPV': ['Cabo Verde'], 'CIV': ["Côte d'Ivoire"],
+    'SWZ': ['Swaziland'], 'MMR': ['Burma'], 'TLS': ['Timor-Leste'], 'ARE': ['UAE'],
+    'USA': ['United States of America', 'USA'], 'FSM': ['Federated States of Micronesia'],
+    'KNA': ['St. Kitts and Nevis'], 'LCA': ['St. Lucia'], 'VCT': ['St. Vincent and the Grenadines'],
+}
+# Names used with „the” in a sentence: "Where is the Netherlands?".
+ARTICLE = {'NLD', 'GBR', 'GMB', 'COD', 'COG', 'CAF', 'COM', 'SYC', 'PHL', 'MDV', 'ARE', 'BHS',
+           'DOM', 'USA', 'MHL', 'SLB'}
+# "Where are the Maldives?"
+PLURAL = {'COM', 'SYC', 'PHL', 'MDV', 'BHS', 'MHL', 'SLB'}
+# States that share their name with a better known city.
+STATE_QUESTION = {'US-WA', 'US-NY'}
+# The places file has another code for South Sudan than the countries file.
+PLACE_CODES = {'SDS': 'SSD'}
+# id: (Natural Earth value or None, name used here, other accepted names).
+CAPITALS = {
+    'KAZ': ('Nur-Sultan', 'Astana', []),                 # renamed back in 2022
+    'BDI': ('Bujumbura', 'Gitega', []),                  # as in the bundled pack
+    'GNQ': ('Malabo', 'Ciudad de la Paz', []),           # as in the bundled pack
+    'PLW': ('Melekeok', 'Ngerulmud', []),                # as in the bundled pack
+    'NRU': (None, 'Yaren', []),
+    'PSX': (None, 'Ramallah', []),                       # two region capitals in the source
+    # The bundled pack names the seat of government on the atoll; English
+    # sources (and our English facts for Majuro) usually name the atoll.
+    'KIR': ('South Tarawa', 'Bairiki', ['South Tarawa', 'Tarawa']),
+    'TUV': ('Funafuti', 'Vaiaku', ['Funafuti']),
+    'MHL': ('Majuro', 'Majuro', ['Delap']),
+    'USA': ('Washington', 'Washington', ['Washington, D.C.', 'Washington DC']),
+    'ATG': ("Saint John's", "St. John's", ["Saint John's"]),
+    'GRD': ("St. George's", "St. George's", ["Saint George's"]),
+    'LKA': ('Sri Jayawardenepura Kotte', 'Sri Jayawardenepura Kotte', ['Kotte']),
+    'US-MN': ('Saint Paul', 'Saint Paul', ['St. Paul']),
+    'PL-08': (None, 'Gorzów Wielkopolski', []),
+}
+
+
+def pack(area, name):
+    return json.loads((CONTENT / AREAS[area] / f'{name}.json').read_text(encoding='utf-8'))[name]
+
+
+def load(src):
+    out = {}
+    for key, (name, digest) in SOURCES.items():
+        data = (src / name).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == digest, name
+        out[key] = [f['properties'] for f in json.loads(data)['features']]
+    return out
+
+
+def capital(area_id, bundled, places, state=None):
+    accepted = {norm(n) for n in [bundled['name'], *bundled['aliases']]}
+    if state:
+        hits = [p for p in places if p['ADM0_A3'] == 'USA' and p['FEATURECLA'] == 'Admin-1 capital'
+                and p['ADM1NAME'] == state]
+    elif area_id.startswith('PL-'):
+        hits = [p for p in places if p['ADM0_A3'] == 'POL' and p['FEATURECLA'] in
+                ('Admin-0 capital', 'Admin-1 capital') and norm(p['NAME_PL']) in accepted]
+    else:
+        hits = [p for p in places if p['ADM0_A3'] == PLACE_CODES.get(area_id, area_id)
+                and p['FEATURECLA'].startswith('Admin-0 capital')]
+        if len(hits) > 1:
+            hits = [p for p in hits if accepted & {norm(p[k]) for k in ('NAME_PL', 'NAME', 'NAME_EN')}]
+    found = {p['NAME_EN'] for p in hits}
+    if area_id in CAPITALS:
+        source, name, aliases = CAPITALS[area_id]
+        assert source is None or source in found, (area_id, found)
+        return name, aliases
+    # Everywhere else the source must name the very city of the bundled pack.
+    match = [p for p in hits if accepted & {norm(p[k]) for k in ('NAME_PL', 'NAME', 'NAME_EN', 'NAMEASCII')}]
+    assert len(match) == 1, (area_id, found, bundled['name'])
+    return match[0]['NAME_EN'], []
+
+
+def build(src):
+    data = load(src)
+    countries = {p['ADM0_A3']: p for p in data['countries']}
+    states = {p['iso_3166_2']: p for p in data['admin1'] if p['adm0_a3'] == 'USA'}
+    # Natural Earth has the letter codes, the packs the TERYT ones: join by the Polish name.
+    polish = {norm(p['name_pl']).removeprefix('wojewodztwo ').replace('ł', 'l'): p
+              for p in data['admin1'] if p['adm0_a3'] == 'POL'}
+    areas = {}
+    for area in AREAS:
+        capitals = {c['country_id']: c for c in pack(area, 'capitals')}
+        areas[area] = {}
+        for item in pack(area, 'countries'):
+            area_id, state, aliases, question = item['id'], None, list(ALIASES.get(item['id'], [])), None
+            if area == 'poland':
+                # English readers meet the Polish forms on signs and in our facts;
+                # the translated ones ("Masovian") count as answers too.
+                source = polish[norm(item['name']).replace('ł', 'l')]
+                name = '-'.join(part[0].upper() + part[1:] for part in item['name'].split('-'))
+                question = f'{name} Voivodeship'
+                short = source['name_en'].removesuffix(' Voivodeship')
+                aliases = [n for n in dict.fromkeys([question, short, source['name'], source['name_en']])
+                           if norm(n) != norm(name)]
+            elif area == 'usa':
+                name = states[area_id]['name_en']
+                state = states[area_id]['name']
+                question = f'the state of {name}' if area_id in STATE_QUESTION else None
+            else:
+                name = countries[area_id]['NAME_EN']
+                if area_id in NAMES:
+                    expected, chosen = NAMES[area_id]
+                    assert name == expected, (area_id, name)
+                    name = chosen
+                question = f'the {name}' if area_id in ARTICLE else None
+            seat, seat_aliases = capital(area_id, capitals[area_id], data['places'], state)
+            if area == 'poland':
+                # Both seats of a split region stay correct.
+                seat_aliases = capitals[area_id]['aliases']
+            entry = {'name': name, 'aliases': aliases, 'question_name': question,
+                     'plural': area_id in PLURAL, 'capital': seat, 'capital_aliases': seat_aliases}
+            areas[area][area_id] = {k: v for k, v in entry.items() if v}
+    used = {i for by_id in areas.values() for i in by_id}
+    for table in (NAMES, ALIASES, ARTICLE, PLURAL, STATE_QUESTION, CAPITALS):
+        assert set(table) <= used, set(table) - used
+    lines = [f'  "version": "names-en-0.1.0",\n  "license": "Public domain",\n  "sources": '
+             + json.dumps([{'url': BASE + n, 'sha256': d} for n, d in SOURCES.values()])]
+    body = ',\n'.join(f'    {json.dumps(area)}: {{\n' + ',\n'.join(
+        f'      {json.dumps(i)}: {json.dumps(e, ensure_ascii=False)}' for i, e in by_id.items()) + '\n    }'
+        for area, by_id in areas.items())
+    OUTPUT.write_text('{\n' + lines[0] + ',\n  "areas": {\n' + body + '\n  }\n}\n',
+                      encoding='utf-8', newline='\n')
+    check()
+
+
+def unique(area, names, polish):
+    """An English answer never equals the answer for another area, in either language."""
+    owner = {}
+    for source in (polish, names):
+        for area_id, answers in source.items():
+            for answer in answers:
+                assert answer == answer.strip() and answer, (area, area_id, answer)
+                assert owner.setdefault(norm(answer), area_id) == area_id, (area, area_id, answer)
+
+
+def check():
+    data = json.loads(OUTPUT.read_text(encoding='utf-8'))
+    assert [(s['url'], s['sha256']) for s in data['sources']] == [(BASE + n, d) for n, d in SOURCES.values()]
+    assert list(data['areas']) == list(AREAS)
+    seen = {}
+    for area, by_id in data['areas'].items():
+        countries = {c['id']: c for c in pack(area, 'countries')}
+        capitals = {c['country_id']: c for c in pack(area, 'capitals')}
+        assert set(by_id) == set(countries) == set(capitals), area
+        unique(area, {i: [e['name'], *e.get('aliases', [])] for i, e in by_id.items()},
+               {i: [c['name']] for i, c in countries.items()})
+        unique(area, {i: [e['capital'], *e.get('capital_aliases', [])] for i, e in by_id.items()},
+               {i: [c['name'], *c['aliases']] for i, c in capitals.items()})
+        for area_id, entry in by_id.items():
+            assert entry['name'] in entry.get('question_name', entry['name']), (area, area_id)
+            assert seen.setdefault(area_id, entry) == entry, area_id  # Cyprus, Turkey, Russia
+    names = data['areas']
+    assert names['europe']['POL'] == {'name': 'Poland', 'capital': 'Warsaw'}
+    assert names['poland']['PL-14']['question_name'] == 'Mazowieckie Voivodeship'
+    assert names['usa']['US-CA'] == {'name': 'California', 'capital': 'Sacramento'}
+    print(f"OK: {sum(map(len, names.values()))} English area and capital names, provenance")
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--check', action='store_true')
+    group.add_argument('--build', action='store_true')
+    parser.add_argument('--src', type=Path)
+    args = parser.parse_args()
+    if args.check:
+        check()
+    elif args.src:
+        build(args.src)
+    else:
+        parser.error('--build requires --src')

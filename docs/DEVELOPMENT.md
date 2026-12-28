@@ -29,7 +29,7 @@ Pillow; `--check` sprawdza rozmiary).
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test
-for s in map capitals capitals_en flags africa asia relief trivia context; do
+for s in map capitals capitals_en names_en flags africa asia relief trivia context; do
   python3 tools/data_pipeline/build_$s.py --check
 done
 for r in north_america south_america oceania; do

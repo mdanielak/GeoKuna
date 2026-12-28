@@ -144,6 +144,24 @@ nazwy jeszcze nieakceptowane (18: m.in. Vienna, Prague, Warsaw, Rome). Astana
 pominięta (Natural Earth ma jeszcze „Nur-Sultan”). Zweryfikowane paczki stolic
 pozostają bez zmian.
 
+### Nazwy angielskie (dla wyboru języka)
+
+`assets/content/names_en.json` (`build_names_en.py`) ma angielskie nazwy wszystkich obszarów
+i stolic pod tymi samymi kodami co paczki; aplikacja jeszcze ich nie używa. Źródło: `NAME_EN`
+i `name_en` z przypiętego Natural Earth 5.1.2 (domena publiczna). Każde odstępstwo jest
+w skrypcie obok zastępowanej wartości:
+
+- nazwy codzienne zamiast urzędowych: China, United States, Micronesia, a także Czechia
+  („Czech Republic” też się liczy);
+- **województwa** — polska nazwa („Mazowieckie Voivodeship”), tak jak w angielskich ciekawostkach;
+  „Masovian” to też poprawna odpowiedź;
+- stolice nieaktualne lub inne w Natural Earth: Astana, Gitega, Ciudad de la Paz, Ngerulmud;
+- **Wyspy Marshalla** — Majuro (Delap się liczy), bo tak mówią angielskie ciekawostki;
+  **Kiribati** i **Tuvalu** — Bairiki i Vaiaku jak po polsku, liczą się też Tarawa i Funafuti.
+
+`question_name` podaje nazwę w pytaniu („the Netherlands”), a `plural` — „Where are…”.
+`--check` pilnuje kompletu kodów i tego, by odpowiedź nie pasowała do dwóch obszarów w żadnym języku.
+
 Przypadki szczególne:
 
 - **Szwajcaria** — pytanie o siedzibę władz federalnych: Berno ([EDA](https://www.aboutswitzerland.eda.admin.ch/en/political-system)).
