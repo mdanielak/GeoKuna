@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the source-backed, offline trivia packs: countries, flags, capitals."""
+"""Validate the offline trivia packs (countries, flags, capitals) and their English texts."""
 import argparse
 import json
 import re
@@ -16,8 +16,20 @@ PACKS = {
 }
 
 
+def validate_english(path, data):
+    """Every fact has an English text made for this very version of the pack."""
+    english = json.loads(path.with_name(f'{path.stem}_en.json').read_text(encoding='utf-8'))
+    assert english['translation_of'] == data['version'], 'Review the English texts after changing the Polish pack'
+    ids = [fact['id'] for facts in data['countries'].values() for fact in facts]
+    assert list(english['texts']) == ids, sorted(set(ids) ^ set(english['texts'])) or 'Different order'
+    for fact_id, text in english['texts'].items():
+        assert text == text.strip() and 20 <= len(text) <= 170, (fact_id, len(text))
+    assert len(set(english['texts'].values())) == len(ids), 'Duplicate English text'
+
+
 def validate(prefix, path, require_complete=True):
     data = json.loads(path.read_text(encoding='utf-8'))
+    validate_english(path, data)
     assert re.fullmatch(prefix + r'-\d+\.\d+\.\d+(?:-draft)?', data['version'])
     expected = set()
     folders = ['africa', 'asia', 'northAmerica', 'southAmerica', 'oceania', 'poland', 'usa']

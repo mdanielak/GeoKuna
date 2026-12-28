@@ -38,9 +38,8 @@ class CountryShape {
 
 /// A framed inset with its own scale (Alaska, Hawaii), in map coordinates.
 class InsetFrame {
-  const InsetFrame(this.areaId, this.label, this.bounds);
+  const InsetFrame(this.areaId, this.bounds);
   final String areaId;
-  final String label;
   final LatLngBounds bounds;
 }
 
@@ -192,7 +191,6 @@ class Catalog implements AreaCatalog {
         for (final f in (content['inset_frames'] as List?) ?? const [])
           InsetFrame(
             f['id'] as String,
-            f['label'] as String,
             LatLngBounds(
               LatLng(
                 (f['bounds_wsen'][1] as num).toDouble(),

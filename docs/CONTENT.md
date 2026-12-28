@@ -159,7 +159,8 @@ w skrypcie obok zastępowanej wartości:
 - **Wyspy Marshalla** — Majuro (Delap się liczy), bo tak mówią angielskie ciekawostki;
   **Kiribati** i **Tuvalu** — Bairiki i Vaiaku jak po polsku, liczą się też Tarawa i Funafuti.
 
-`question_name` podaje nazwę w pytaniu („the Netherlands”), a `plural` — „Where are…”.
+`capital_prompt` i `capital_note` to angielskie pytania i objaśnienia przy stolicach nietypowych lub spornych,
+tak samo neutralne jak polskie. `question_name` podaje nazwę w pytaniu („the Netherlands”), a `plural` — „Where are…”.
 `--check` pilnuje kompletu kodów i tego, by odpowiedź nie pasowała do dwóch obszarów w żadnym języku.
 
 Przypadki szczególne:
@@ -279,8 +280,11 @@ en) w przypiętej wersji (`?oldid=`), tekst to parafraza tylko tego, co w niej
 jest. Klucz to kraj (jak w innych paczkach), więc kraj z dwoma stolicami ma
 fakty o tej z `capitals.json`. Pokazywane po pytaniach o stolicę.
 
-Angielskie wersje wszystkich 2353 faktów czekają na wybór języka w aplikacji: nowe i poprawione (966) w
-[CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md), pozostałe (1387) w [CIEKAWOSTKI-PL-EN-STARSZE.md](CIEKAWOSTKI-PL-EN-STARSZE.md); źródła zebrano w [bibliografii](CIEKAWOSTKI-BIBLIOGRAFIA.md).
+Angielskie wersje wszystkich 2353 faktów są w `*_trivia_en.json` obok polskich paczek (`id` → tekst, do 170 znaków);
+aplikacja użyje ich po dodaniu wyboru języka. Źródła i daty zostają w polskiej paczce. `translation_of` to wersja polskiej
+paczki: po jej podniesieniu `build_trivia.py --check` nie przejdzie, dopóki nie przejrzysz angielskiej. Pary obok siebie,
+wygodne do lektury: nowe i poprawione (966) w [CIEKAWOSTKI-PL-EN.md](CIEKAWOSTKI-PL-EN.md), pozostałe (1387)
+w [CIEKAWOSTKI-PL-EN-STARSZE.md](CIEKAWOSTKI-PL-EN-STARSZE.md). Źródła zebrano w [bibliografii](CIEKAWOSTKI-BIBLIOGRAFIA.md).
 
 ### Jaka ma być ciekawostka (zasady redakcyjne)
 

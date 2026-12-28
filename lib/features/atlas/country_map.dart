@@ -918,9 +918,10 @@ class _CountryMapState extends State<CountryMap> {
           final boxWidth = (se.dx - nw.dx).abs();
           final boxHeight = (se.dy - nw.dy).abs();
           if (boxHeight < 14) continue;
+          final scale = context.l10n.otherScale;
           final text = widget.quizMode
-              ? (boxWidth >= 46 ? 'inna skala' : null)
-              : frame.label;
+              ? (boxWidth >= 46 ? scale : null)
+              : '${widget.catalog.country(frame.areaId).name} — $scale';
           if (text == null) continue;
           markers.add(
             Marker(
