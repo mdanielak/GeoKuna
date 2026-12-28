@@ -39,6 +39,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - `lib/l10n/app_pl.arb` i `app_en.arb` — teksty aplikacji (każdy klucz w obu) (nie wpisuj ich w kodzie); `context.l10n`, liczebniki przez `plural`, formy obszarów przez `select`
 - `lib/app/theme.dart` — tokeny: role Material + `GeoColors` (nie wpisuj `Color(0x…)` w UI; mapy: `map_style.dart`)
 - `lib/features/atlas/country_map.dart` + `quiz_map_frame.dart` — mapa quizu, kadr łatwych poziomów
+- `lib/features/progress/progress_map.dart` — nieruchoma mapa postępu (Moja nauka); bez zoomu, żeby nie blokowała przewijania
 - `test/adaptive_learning_test.dart` — symulacja ucznia; pierwszy test do uruchomienia po zmianie reguł
 
 ## Pułapki

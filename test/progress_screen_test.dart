@@ -141,6 +141,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Medale'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('5 z 36'), findsOneWidget);
+      await tester.tap(find.text('Medale'));
+      await tester.pumpAndSettle();
       expect(
         find.text('5 z 36 zdobytych · progi 50%, 80% i 100%'),
         findsOneWidget,
@@ -275,20 +283,28 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Passa i nagrody'), 200);
-      expect(find.text('Passa i nagrody'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Passa'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.textContaining('Nieprzykunowanie:'), findsNothing);
-      await tester.ensureVisible(find.text('Passa i nagrody'));
+      await tester.ensureVisible(find.text('Passa'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Passa i nagrody'));
+      await tester.tap(find.text('Passa'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.textContaining('Nieprzykunowanie:'),
         200,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(find.textContaining('Nieprzykunowanie:'), findsOneWidget);
       final retention = find.text('Co pamiętasz po przerwie?');
-      await tester.scrollUntilVisible(retention, 150);
+      await tester.scrollUntilVisible(
+        retention,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.ensureVisible(retention);
       await tester.pumpAndSettle();
       await tester.tap(retention);

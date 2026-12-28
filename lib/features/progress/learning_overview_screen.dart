@@ -5,12 +5,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../l10n/l10n.dart';
+import '../atlas/catalog.dart';
 import '../atlas/continent.dart';
 import '../learning/achievements.dart';
 import '../learning/learning_progress.dart';
+import '../learning/learning_types.dart';
+import '../learning/skill.dart';
 import '../learning/streaks.dart';
 import '../learning/token_icon.dart';
 import '../settings/app_preferences.dart';
+import 'progress_map.dart';
 
 /// A transparent practice indicator, not a claim of long-term mastery.
 class KnowledgeSummary {
@@ -85,13 +89,42 @@ class LearningOverviewScreen extends ConsumerWidget {
                       ),
                   ],
                 )
-              : _details(context, ref, continent!),
+              : _RegionDetails(key: ValueKey(continent), region: continent!),
         ),
       ),
     ),
   );
+}
 
-  Widget _details(BuildContext context, WidgetRef ref, Continent region) => ref
+class _RegionDetails extends ConsumerStatefulWidget {
+  const _RegionDetails({super.key, required this.region});
+  final Continent region;
+
+  @override
+  ConsumerState<_RegionDetails> createState() => _RegionDetailsState();
+}
+
+enum _Panel { medals, streak }
+
+class _RegionDetailsState extends ConsumerState<_RegionDetails> {
+  /// Category shown on the map; „Mapa” matches the count on Today.
+  var _category = SkillCategory.map;
+  _Panel? _open;
+
+  Continent get region => widget.region;
+
+  void _openProgress(Map<String, String> filters) => context.push(
+    Uri(
+      path: '/progress',
+      queryParameters: {'continent': region.name, ...filters},
+    ).toString(),
+  );
+
+  void _openCountry(Country country) =>
+      _openProgress({'country': country.name});
+
+  @override
+  Widget build(BuildContext context) => ref
       .watch(continentProgressProvider(region))
       .when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -130,15 +163,13 @@ class LearningOverviewScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             children: [
-              _RegionSummaryCard(
-                region: region,
-                level: level,
-                summary: areaSummary,
-              ),
-              const SizedBox(height: 12),
-              _medalsSection(context.l10n, ref, region),
-              const SizedBox(height: 12),
-              _StreakRewards(region: region),
+              _progressCard(level, levelEntries, areaSummary),
+              if (entries.any((e) => e.reviewCount > 0)) ...[
+                const SizedBox(height: 16),
+                _toReview(countries, areaSummary),
+              ],
+              const SizedBox(height: 16),
+              _rewards(),
               const SizedBox(height: 12),
               Card.outlined(
                 margin: EdgeInsets.zero,
@@ -199,35 +230,23 @@ class LearningOverviewScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  Text(
-                    '${region.label(context.l10n)} (${countries.length})',
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  TextButton(
-                    onPressed: () => context.push(
-                      Uri(
-                        path: '/progress',
-                        queryParameters: {'continent': region.name},
-                      ).toString(),
-                    ),
-                    child: Text(context.l10n.allSkills),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 12),
               Card.outlined(
                 margin: EdgeInsets.zero,
                 clipBehavior: Clip.antiAlias,
-                child: Column(
+                child: ExpansionTile(
+                  key: PageStorageKey('areas-${region.name}'),
+                  title: Text(
+                    context.l10n.allAreas(region.name, countries.length),
+                  ),
                   children: [
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () => _openProgress(const {}),
+                        child: Text(context.l10n.allSkills),
+                      ),
+                    ),
                     for (final (index, country) in countries.indexed) ...[
                       if (index > 0) const Divider(height: 1),
                       Builder(
@@ -256,15 +275,7 @@ class LearningOverviewScreen extends ConsumerWidget {
                               ],
                             ),
                             onTap: () {
-                              context.push(
-                                Uri(
-                                  path: '/progress',
-                                  queryParameters: {
-                                    'continent': region.name,
-                                    'country': country.first.country.name,
-                                  },
-                                ).toString(),
-                              );
+                              _openCountry(country.first.country);
                             },
                           );
                         },
@@ -278,94 +289,569 @@ class LearningOverviewScreen extends ConsumerWidget {
         },
       );
 
-  Widget _medalsSection(
-    AppLocalizations l10n,
-    WidgetRef ref,
-    Continent region,
-  ) => ref
-      .watch(continentAchievementsProvider(region))
-      .when(
-        loading: () => Card.filled(
-          margin: EdgeInsets.zero,
-          child: ListTile(
-            title: Text(l10n.medalsTitle),
-            subtitle: const LinearProgressIndicator(),
+  Widget _progressCard(
+    LearningDifficulty level,
+    List<LearningProgressEntry> entries,
+    KnowledgeSummary summary,
+  ) {
+    final l10n = context.l10n;
+    final states = <String, AreaState>{};
+    final due = <String>{};
+    for (final entry in entries) {
+      if (_categoryOf(entry) != _category) continue;
+      states[entry.country.id] = entry.qualified
+          ? AreaState.qualified
+          : entry.reviewCount > 0
+          ? AreaState.learning
+          : AreaState.fresh;
+      if (entry.status == LearningProgressStatus.review) {
+        due.add(entry.country.id);
+      }
+    }
+    int count(AreaState state) => states.values.where((s) => s == state).length;
+    final legend = [
+      (count(AreaState.qualified), l10n.mapStateQualified, AreaState.qualified),
+      (count(AreaState.learning), l10n.mapStateLearning, AreaState.learning),
+      (count(AreaState.fresh), l10n.mapStateNew, AreaState.fresh),
+      (due.length, l10n.mapStateReview, null),
+    ];
+    final data = ref.watch(areaMapProvider(region)).asData?.value;
+    final muted = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: GeoTheme.mutedInk);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            spacing: 8,
+            children: [
+              for (final category in SkillCategory.values)
+                ChoiceChip(
+                  label: Text(_categoryLabel(l10n, category, region)),
+                  selected: category == _category,
+                  showCheckmark: false,
+                  onSelected: (_) => setState(() => _category = category),
+                ),
+            ],
           ),
         ),
-        error: (_, _) => Card.filled(
+        const SizedBox(height: 8),
+        Card(
           margin: EdgeInsets.zero,
-          child: ListTile(
-            title: Text(l10n.medalsTitle),
-            subtitle: Text(l10n.medalsError),
+          color: GeoTheme.ivory,
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                container: true,
+                image: true,
+                label: [
+                  l10n.progressMapLabel(region.label(l10n)),
+                  for (final (n, name, _) in legend) '$name: $n',
+                ].join('. '),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SizedBox(
+                    height: ProgressMap.heightFor(region, constraints.maxWidth),
+                    child: data == null
+                        ? null
+                        : ProgressMap(
+                            catalog: data.catalog,
+                            states: states,
+                            due: due,
+                            onSelected: _openCountry,
+                          ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                child: ExcludeSemantics(
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceAround,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      for (final (n, name, state) in legend)
+                        _LegendItem(count: n, name: name, state: state),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+                child: Text(
+                  '${l10n.levelLabel(level.label(l10n))} · '
+                  '${l10n.statusCurrentPercent(summary.percent)}\n'
+                  '${l10n.progressMapHint(region.name)}',
+                  textAlign: TextAlign.center,
+                  style: muted,
+                ),
+              ),
+            ],
           ),
         ),
-        data: (achievements) {
-          final earned = achievements.fold<int>(
-            0,
-            (total, item) => total + item.earnedMedal,
-          );
-          return Card.filled(
+      ],
+    );
+  }
+
+  /// Areas with a review waiting in any category, hard ones first.
+  Widget _toReview(
+    List<List<LearningProgressEntry>> countries,
+    KnowledgeSummary summary,
+  ) {
+    final l10n = context.l10n;
+    final waiting = [
+      for (final country in countries)
+        if (country.any((e) => e.status == LearningProgressStatus.review))
+          country,
+    ];
+    final flags = ref.watch(areaMapProvider(region)).asData?.value.flags;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.toReviewTitle,
+                style: GeoTheme.heading(Theme.of(context).textTheme.titleMedium)
+                    ?.copyWith(fontSize: 18),
+              ),
+            ),
+            if (summary.hard > 0)
+              ActionChip(
+                avatar: const Icon(Icons.warning_amber_rounded, size: 18),
+                label: Text(l10n.statusHardCount(summary.hard)),
+                onPressed: () => _openProgress(const {'hard': '1'}),
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        if (waiting.isEmpty)
+          Text(l10n.toReviewNone)
+        else
+          Card(
+            margin: EdgeInsets.zero,
+            color: GeoTheme.ivory,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (index, country) in waiting.take(3).indexed) ...[
+                  if (index > 0) const Divider(height: 1),
+                  ListTile(
+                    leading: _AreaSymbol(
+                      flags?[country.first.country.id],
+                      framed: region != Continent.poland,
+                    ),
+                    title: Text(
+                      country.first.country.name,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      [
+                        for (final entry in country)
+                          if (entry.status == LearningProgressStatus.review)
+                            _categoryLabel(
+                              l10n,
+                              _categoryOf(entry),
+                              region,
+                            ).toLowerCase(),
+                      ].join(', '),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _openCountry(country.first.country),
+                  ),
+                ],
+                if (waiting.length > 3) ...[
+                  const Divider(height: 1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    onPressed: () => _openProgress(const {'review': '1'}),
+                    child: Text(l10n.showAll(waiting.length)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Medals and streak side by side; a tap unfolds the details below.
+  Widget _rewards() {
+    final l10n = context.l10n;
+    final colors = GeoColors.of(context);
+    final achievements = ref.watch(continentAchievementsProvider(region));
+    final earned =
+        achievements.asData?.value.fold<int>(
+          0,
+          (total, item) => total + item.earnedMedal,
+        ) ??
+        0;
+    final streak = ref.watch(continentStreakProvider(region)).asData?.value;
+    final days = streak?.current ?? 0;
+    void toggle(_Panel panel) =>
+        setState(() => _open = _open == panel ? null : panel);
+    final cards = [
+      _RewardCard(
+        icon: earned > 0
+            ? Image.asset(
+                earned == maxMedalPoints
+                    ? 'assets/v2/pose_summit.webp'
+                    : 'assets/v2/pose_medal.webp',
+                fit: BoxFit.contain,
+              )
+            : const Icon(Icons.workspace_premium_outlined, size: 30),
+        title: l10n.medalsCard,
+        value: achievements.hasError
+            ? l10n.medalsError
+            : l10n.tokensOf(earned, maxMedalPoints),
+        open: _open == _Panel.medals,
+        onTap: () => toggle(_Panel.medals),
+      ),
+      _RewardCard(
+        icon: Icon(
+          Icons.local_fire_department,
+          size: 30,
+          color: days > 0 || (streak?.earnedRewards.isNotEmpty ?? false)
+              ? colors.streak
+              : GeoTheme.mutedInk,
+        ),
+        title: l10n.streakCard,
+        value: l10n.daysCount(days),
+        open: _open == _Panel.streak,
+        onTap: () => toggle(_Panel.streak),
+      ),
+    ];
+    final large = MediaQuery.textScalerOf(context).scale(10) > 14;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (large) ...[
+          cards.first,
+          const SizedBox(height: 8),
+          cards.last,
+        ] else
+          Row(
+            spacing: 10,
+            children: [for (final card in cards) Expanded(child: card)],
+          ),
+        if (_open != null) ...[
+          const SizedBox(height: 8),
+          Card.outlined(
             margin: EdgeInsets.zero,
             clipBehavior: Clip.antiAlias,
-            child: ExpansionTile(
-              leading: earned == maxMedalPoints
-                  ? Image.asset(
-                      'assets/v2/pose_summit.webp',
-                      width: 40,
-                      height: 40,
-                      fit: BoxFit.contain,
-                    )
-                  : earned > 0
-                  ? Image.asset(
-                      'assets/v2/pose_medal.webp',
-                      width: 40,
-                      height: 40,
-                      fit: BoxFit.contain,
-                    )
-                  : const Icon(Icons.workspace_premium_outlined),
-              title: Text(l10n.medalsTitle),
-              subtitle: Text(l10n.medalsEarned(earned, maxMedalPoints)),
+            child: switch (_open!) {
+              _Panel.medals => _MedalDetails(
+                region: region,
+                achievements: achievements.asData?.value ?? const [],
+                earned: earned,
+              ),
+              _Panel.streak => _StreakDetails(streak: streak),
+            },
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+SkillCategory _categoryOf(LearningProgressEntry entry) =>
+    Skill.of(entry.topic, entry.country.id, entry.difficulty).category;
+
+String _categoryLabel(
+  AppLocalizations l10n,
+  SkillCategory category,
+  Continent area,
+) => switch (category) {
+  SkillCategory.map => l10n.tileMap,
+  SkillCategory.capitals => l10n.tileCapitals(area.name),
+  SkillCategory.flags => area.symbolsLabel(l10n),
+  SkillCategory.flagMap => l10n.symbolOnMap(area.name),
+};
+
+class _LegendItem extends StatelessWidget {
+  const _LegendItem({required this.count, required this.name, this.state});
+  final int count;
+  final String name;
+
+  /// Null for the review dot.
+  final AreaState? state;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          '$count',
+          style: GeoTheme.heading(text.titleLarge)?.copyWith(height: 1.1),
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4,
+          children: [
+            Container(
+              width: 11,
+              height: 11,
+              decoration: BoxDecoration(
+                color: state?.color ?? ProgressMap.dueColor,
+                shape: state == null ? BoxShape.circle : BoxShape.rectangle,
+                borderRadius: state == null ? null : BorderRadius.circular(3),
+                border: Border.all(
+                  color: GeoTheme.ink,
+                  width: state == null ? 1.5 : .8,
+                ),
+              ),
+            ),
+            Text(name, style: text.bodySmall),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Flag or coat of arms; the space stays while the pack is loading.
+class _AreaSymbol extends StatelessWidget {
+  const _AreaSymbol(this.asset, {required this.framed});
+  final String? asset;
+
+  /// A flag needs an edge on a light card; a coat of arms has its own.
+  final bool framed;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 40,
+    height: 28,
+    child: asset == null
+        ? null
+        : FittedBox(
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                border: framed
+                    ? Border.all(color: GeoTheme.fieldBorder, width: .8)
+                    : null,
+              ),
+              child: Image.asset(asset!, height: 28, cacheHeight: 84),
+            ),
+          ),
+  );
+}
+
+class _RewardCard extends StatelessWidget {
+  const _RewardCard({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.open,
+    required this.onTap,
+  });
+  final Widget icon;
+  final String title, value;
+  final bool open;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Semantics(
+      button: true,
+      expanded: open,
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: GeoTheme.ivory,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+            child: Row(
               children: [
-                for (final topic in ['map', 'capitals', 'flags', 'flagMap'])
-                  ExpansionTile(
-                    key: PageStorageKey('medals-$topic-${region.name}'),
-                    title: Text(_topicLabel(l10n, topic, region)),
+                SizedBox.square(dimension: 36, child: icon),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (final level in achievements.where(
-                        (achievement) => achievement.topic == topic,
-                      ))
-                        ListTile(
-                          leading: level.earnedMedal == 0
-                              ? const Icon(Icons.workspace_premium_outlined)
-                              : Image.asset(
-                                  'assets/v2/medal_${const ['braz', 'srebro', 'zloto'][level.earnedMedal - 1]}.webp',
-                                  width: 36,
-                                  height: 36,
-                                  cacheWidth: 108,
-                                ),
-                          title: Text(
-                            '${level.level.label(l10n)} · ${_medalLabel(l10n, level.earnedMedal)}',
-                          ),
-                          subtitle: Text(
-                            [
-                              l10n.areasQualified(
-                                level.qualifiedCount,
-                                level.totalCount,
-                                region.name,
-                              ),
-                              if (level.inheritedCount > 0)
-                                l10n.fromHarderLevel(level.inheritedCount),
-                            ].join(' · '),
-                          ),
-                          trailing: Text('${level.percent}%'),
-                        ),
+                      Text(title, style: GeoTheme.heading(text.titleMedium)),
+                      Text(value, style: text.bodySmall),
                     ],
+                  ),
+                ),
+                Icon(open ? Icons.expand_less : Icons.expand_more, size: 20),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MedalDetails extends StatelessWidget {
+  const _MedalDetails({
+    required this.region,
+    required this.achievements,
+    required this.earned,
+  });
+  final Continent region;
+  final List<CategoryAchievement> achievements;
+  final int earned;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Text(l10n.medalsEarned(earned, maxMedalPoints)),
+        ),
+        for (final topic in ['map', 'capitals', 'flags', 'flagMap'])
+          ExpansionTile(
+            key: PageStorageKey('medals-$topic-${region.name}'),
+            title: Text(_topicLabel(l10n, topic, region)),
+            children: [
+              for (final level in achievements.where(
+                (achievement) => achievement.topic == topic,
+              ))
+                ListTile(
+                  leading: level.earnedMedal == 0
+                      ? const Icon(Icons.workspace_premium_outlined)
+                      : Image.asset(
+                          'assets/v2/medal_${const ['braz', 'srebro', 'zloto'][level.earnedMedal - 1]}.webp',
+                          width: 36,
+                          height: 36,
+                          cacheWidth: 108,
+                        ),
+                  title: Text(
+                    '${level.level.label(l10n)} · ${_medalLabel(l10n, level.earnedMedal)}',
+                  ),
+                  subtitle: Text(
+                    [
+                      l10n.areasQualified(
+                        level.qualifiedCount,
+                        level.totalCount,
+                        region.name,
+                      ),
+                      if (level.inheritedCount > 0)
+                        l10n.fromHarderLevel(level.inheritedCount),
+                    ].join(' · '),
+                  ),
+                  trailing: Text('${level.percent}%'),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+/// Record, tokens and rewards of the region's streak.
+class _StreakDetails extends StatelessWidget {
+  const _StreakDetails({required this.streak});
+  final StreakSummary? streak;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final streak = this.streak;
+    final earned = streak?.earnedRewards ?? const <int>[];
+    final tokens = streak?.tokens ?? 0;
+    final toNext = streak == null ? tokenEveryDays : streak.daysToNextToken;
+    final colors = GeoColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.streakRewardsSummary(
+              l10n.daysCount(streak?.best ?? 0),
+              earned.length,
+              streakRewards.length,
+              tokens,
+              maxTokens,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Semantics(
+              label: [
+                l10n.tokensLabel(tokens, maxTokens),
+                toNext == null
+                    ? l10n.tokensFull
+                    : l10n.tokensNext(l10n.daysCount(toNext)),
+              ].join(' '),
+              excludeSemantics: true,
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
+                children: [
+                  Text(l10n.tokensHeading),
+                  for (var i = 0; i < tokens; i++) const TokenIcon(),
+                  Text(
+                    [
+                      l10n.tokensOf(tokens, maxTokens),
+                      toNext == null
+                          ? l10n.tokensFullShort
+                          : l10n.tokensNextShort(l10n.daysCount(toNext)),
+                    ].join(' · '),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final days in streakRewards)
+                  Semantics(
+                    label: earned.contains(days)
+                        ? l10n.rewardEarned(days)
+                        : l10n.rewardNotEarned(days),
+                    excludeSemantics: true,
+                    child: Chip(
+                      backgroundColor: earned.contains(days)
+                          ? colors.triviaContainer
+                          : null,
+                      avatar: Icon(
+                        earned.contains(days)
+                            ? Icons.local_fire_department
+                            : Icons.local_fire_department_outlined,
+                        color: earned.contains(days)
+                            ? colors.streak
+                            : Theme.of(context).colorScheme.outline,
+                      ),
+                      label: Text('$days'),
+                    ),
                   ),
               ],
             ),
-          );
-        },
-      );
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 String _countryStatus(AppLocalizations l10n, KnowledgeSummary summary) {
@@ -382,63 +868,6 @@ String _countryStatus(AppLocalizations l10n, KnowledgeSummary summary) {
   if (total > 0 && summary.ready == total) return l10n.statusAllCurrent;
   if (summary.ready > 0) return l10n.statusCurrent(summary.ready, total);
   return l10n.statusNotPractised;
-}
-
-class _RegionSummaryCard extends ConsumerWidget {
-  const _RegionSummaryCard({
-    required this.region,
-    required this.level,
-    required this.summary,
-  });
-
-  final Continent region;
-  final LearningDifficulty level;
-  final KnowledgeSummary summary;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final map = ref
-        .watch(continentAchievementsProvider(region))
-        .asData
-        ?.value
-        .where((a) => a.topic == 'map' && a.level == level.effectiveFixed)
-        .firstOrNull;
-    return Card.filled(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Chip(label: Text(l10n.levelLabel(level.label(l10n)))),
-            if (map != null && map.totalCount > 0)
-              Chip(
-                label: Text(
-                  l10n.mapQualified(map.qualifiedCount, map.totalCount),
-                ),
-              ),
-            Chip(label: Text(l10n.statusCurrentPercent(summary.percent))),
-            if (summary.review > 0)
-              Chip(label: Text(l10n.statusReview(summary.review))),
-            if (summary.hard > 0)
-              ActionChip(
-                avatar: const Icon(Icons.warning_amber_rounded, size: 18),
-                label: Text(l10n.statusHardCount(summary.hard)),
-                onPressed: () => context.push(
-                  Uri(
-                    path: '/progress',
-                    queryParameters: {'continent': region.name, 'hard': '1'},
-                  ).toString(),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 /// Region progress card with an explicit learning status, medals and streak.
@@ -708,105 +1137,5 @@ class _RegionOverviewCard extends ConsumerWidget {
             );
           },
         );
-  }
-}
-
-/// Streak rewards of one continent as a collapsible panel matching medals.
-class _StreakRewards extends ConsumerWidget {
-  const _StreakRewards({required this.region});
-  final Continent region;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final streak = ref.watch(continentStreakProvider(region)).asData?.value;
-    final earned = streak?.earnedRewards ?? const <int>[];
-    final tokens = streak?.tokens ?? 0;
-    final toNext = streak == null ? tokenEveryDays : streak.daysToNextToken;
-    final colors = GeoColors.of(context);
-    return Card.filled(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: ExpansionTile(
-        leading: Icon(
-          Icons.local_fire_department,
-          color: earned.isNotEmpty || (streak?.current ?? 0) > 0
-              ? colors.streak
-              : Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-        title: Text(l10n.streakRewardsTitle),
-        subtitle: Text(
-          l10n.streakRewardsSummary(
-            l10n.daysCount(streak?.best ?? 0),
-            earned.length,
-            streakRewards.length,
-            tokens,
-            maxTokens,
-          ),
-        ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Semantics(
-              label: [
-                l10n.tokensLabel(tokens, maxTokens),
-                toNext == null
-                    ? l10n.tokensFull
-                    : l10n.tokensNext(l10n.daysCount(toNext)),
-              ].join(' '),
-              excludeSemantics: true,
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 4,
-                children: [
-                  Text(l10n.tokensHeading),
-                  for (var i = 0; i < tokens; i++) const TokenIcon(),
-                  Text(
-                    [
-                      l10n.tokensOf(tokens, maxTokens),
-                      toNext == null
-                          ? l10n.tokensFullShort
-                          : l10n.tokensNextShort(l10n.daysCount(toNext)),
-                    ].join(' · '),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final days in streakRewards)
-                  Semantics(
-                    label: earned.contains(days)
-                        ? l10n.rewardEarned(days)
-                        : l10n.rewardNotEarned(days),
-                    excludeSemantics: true,
-                    child: Chip(
-                      backgroundColor: earned.contains(days)
-                          ? colors.triviaContainer
-                          : null,
-                      avatar: Icon(
-                        earned.contains(days)
-                            ? Icons.local_fire_department
-                            : Icons.local_fire_department_outlined,
-                        color: earned.contains(days)
-                            ? colors.streak
-                            : Theme.of(context).colorScheme.outline,
-                      ),
-                      label: Text('$days'),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }

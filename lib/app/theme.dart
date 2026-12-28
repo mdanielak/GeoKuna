@@ -34,6 +34,13 @@ abstract final class GeoTheme {
   static const progressTrack = Color(0xFFE5DEC8);
   static const bannerScrim = Color(0x59082616);
 
+  /// Rounded letters of headings, close to the logo (bundled, one weight).
+  static TextStyle? heading(TextStyle? style) => style?.copyWith(
+    fontFamily: 'Nunito',
+    fontWeight: FontWeight.w800,
+    letterSpacing: -.2,
+  );
+
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(seedColor: seed, surface: paper)
         .copyWith(
@@ -49,18 +56,12 @@ abstract final class GeoTheme {
           surfaceContainerHighest: creamCard,
         );
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-    // Type scale: Roboto (bundled, offline). Headings that carry the
-    // question or a screen's subject are bold; app bar titles stay regular.
+    // Type scale: Roboto (bundled, offline); headings that carry the
+    // question or a screen's subject in Nunito.
     final text = base.textTheme.copyWith(
-      headlineMedium: base.textTheme.headlineMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      headlineSmall: base.textTheme.headlineSmall?.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      titleLarge: base.textTheme.titleLarge?.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
+      headlineMedium: heading(base.textTheme.headlineMedium),
+      headlineSmall: heading(base.textTheme.headlineSmall),
+      titleLarge: heading(base.textTheme.titleLarge),
       labelMedium: base.textTheme.labelMedium?.copyWith(
         fontWeight: FontWeight.w600,
       ),
@@ -74,11 +75,8 @@ abstract final class GeoTheme {
         systemOverlayStyle: systemOverlayStyle,
         centerTitle: false,
         iconTheme: const IconThemeData(color: ink),
-        titleTextStyle: base.textTheme.titleLarge?.copyWith(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: scheme.onSurface,
-        ),
+        titleTextStyle: heading(base.textTheme.titleLarge)
+            ?.copyWith(fontSize: 22, color: scheme.onSurface),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -222,8 +220,8 @@ AppBar regionAppBar(
   ),
   title: Text(
     title,
-    style: Theme.of(context).textTheme.titleMedium
-        ?.copyWith(fontWeight: FontWeight.w700),
+    style: GeoTheme.heading(Theme.of(context).textTheme.titleMedium)
+        ?.copyWith(fontSize: 18),
   ),
   actions: actions,
 );

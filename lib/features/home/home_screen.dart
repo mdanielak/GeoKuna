@@ -289,7 +289,6 @@ class _Expedition extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final active = overview.activeSession;
-    final streak = ref.watch(streakProvider).asData?.value;
     final canStart = overview.plannedCount > 0 || active != null;
     final planDone = active == null && overview.plannedCount == 0;
     final errors = planDone ? overview.errorsPending : 0;
@@ -312,25 +311,11 @@ class _Expedition extends ConsumerWidget {
         ? l10n.todayPlacementHint
         : _planText(context, overview);
     final subtitle = '${continent.label(l10n)} · $plan';
-    final pose = active != null
-        ? (streak != null && streak.best > 0 && streak.current == 0
-              ? 'assets/v2/pose_wave.webp'
-              : 'assets/v2/pose_sign.webp')
-        : overview.plannedCount > 0
-        ? (streak?.best ?? 0) > 0 && (streak?.current ?? 0) == 0
-              ? 'assets/v2/pose_wave.webp'
-              : 'assets/v2/pose_pack.webp'
-        : errors > 0
-        ? 'assets/v2/pose_sign.webp'
-        : overview.nextDue != null
-        ? 'assets/v2/pose_tea.webp'
-        : 'assets/v2/pose_hammock.webp';
     final banner = _Banner(
       continent: continent,
       localDay: localDay,
       headline: headline,
       subtitle: subtitle,
-      pose: pose,
       landscape: landscape,
       expandImage: expandBanner,
       height: bannerHeight,
@@ -412,7 +397,6 @@ class _Banner extends StatelessWidget {
     required this.localDay,
     required this.headline,
     required this.subtitle,
-    required this.pose,
     required this.landscape,
     required this.expandImage,
     required this.height,
@@ -423,7 +407,6 @@ class _Banner extends StatelessWidget {
   final Continent continent;
   final DateTime localDay;
   final String headline, subtitle;
-  final String pose;
   final bool landscape;
   final bool expandImage;
   final double height, width;
@@ -501,44 +484,23 @@ class _Banner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        headline,
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                          color: GeoTheme.ink,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      subtitle,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
+          Semantics(
+            header: true,
+            child: Text(
+              headline,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontSize: 26,
+                height: 1.2,
+                color: GeoTheme.ink,
               ),
-              const SizedBox(width: 8),
-              ExcludeSemantics(
-                child: Image.asset(
-                  pose,
-                  width: 52,
-                  height: 56,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ],
+            ),
+          ),
+          Text(
+            subtitle,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 8),
           if (landscape)
@@ -855,8 +817,7 @@ class _StartButton extends StatelessWidget {
       shape: const StadiumBorder(
         side: BorderSide(color: Colors.white, width: 2.5),
       ),
-      textStyle: Theme.of(context).textTheme.titleLarge
-          ?.copyWith(fontWeight: FontWeight.w700),
+      textStyle: Theme.of(context).textTheme.titleLarge,
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -871,8 +832,7 @@ class _StartButton extends StatelessWidget {
   );
 }
 
-/// Training tiles (v2.5 pack): the picture without text, the name as real
-/// text on the tile's calm lower band.
+/// Training tiles: a picture on a plain cream card, the name as real text.
 class _TrainingRow extends ConsumerWidget {
   const _TrainingRow({required this.maxTile});
   final double maxTile;
@@ -903,8 +863,8 @@ class _TrainingRow extends ConsumerWidget {
         '/flags',
       ),
     ];
-    final label = Theme.of(context).textTheme.titleMedium
-        ?.copyWith(fontWeight: FontWeight.w800, color: GeoTheme.ink);
+    final label = GeoTheme.heading(Theme.of(context).textTheme.titleMedium)
+        ?.copyWith(color: GeoTheme.ink);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -913,41 +873,40 @@ class _TrainingRow extends ConsumerWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: maxTile),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Semantics(
                   button: true,
                   onTap: () => _openAndRefresh(context, ref, path),
                   label: l10n.trainingLabel(name),
                   excludeSemantics: true,
                   child: Material(
-                    type: MaterialType.transparency,
+                    color: GeoTheme.creamCard,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      side: const BorderSide(color: GeoTheme.border),
+                    ),
+                    clipBehavior: Clip.antiAlias,
                     child: InkWell(
-                      customBorder: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
                       onTap: () => _openAndRefresh(context, ref, path),
                       child: AspectRatio(
-                        aspectRatio: 1,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              'assets/v2/tile_$art.webp',
-                              cacheWidth: 432,
-                            ),
-                            FractionallySizedBox(
-                              alignment: Alignment.bottomCenter,
-                              heightFactor: .3,
-                              widthFactor: .66,
-                              child: Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(name, style: label),
+                        aspectRatio: 1.08,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Image.asset(
+                                  'assets/v2/icon_$art.webp',
+                                  fit: BoxFit.contain,
                                 ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 4),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(name, style: label),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

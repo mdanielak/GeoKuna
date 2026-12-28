@@ -857,7 +857,6 @@
     }
   },
   "allSkills": "Wszystkie umiejętności",
-  "medalsTitle": "Medale za naukę",
   "medalsError": "Nie udało się ich wczytać.",
   "medalsEarned": "{done} z {total} zdobytych · progi 50%, 80% i 100%",
   "@medalsEarned": {
@@ -1004,7 +1003,6 @@
       }
     }
   },
-  "streakRewardsTitle": "Passa i nagrody",
   "streakRewardsSummary": "Rekord: {best} · Nagrody: {done}/{total} · Żetony: {n}/{max}",
   "@streakRewardsSummary": {
     "placeholders": {
@@ -1752,6 +1750,49 @@
         "optionalParameters": {
           "decimalDigits": 1
         }
+      }
+    }
+  },
+  "progressMapLabel": "Mapa postępu: {regionName}",
+  "@progressMapLabel": {
+    "placeholders": {
+      "regionName": {
+        "type": "String"
+      }
+    }
+  },
+  "progressMapHint": "Dotknij {region, select, poland{województwa} usa{stanu} other{państwa}}, aby zobaczyć szczegóły.",
+  "@progressMapHint": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mapStateQualified": "Zaliczone",
+  "mapStateLearning": "W nauce",
+  "mapStateReview": "Powtórka",
+  "mapStateNew": "Nowe",
+  "toReviewTitle": "Do powtórki",
+  "toReviewNone": "Na dziś nic do powtórki.",
+  "showAll": "Pokaż wszystkie ({count})",
+  "@showAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medalsCard": "Medale",
+  "streakCard": "Passa",
+  "allAreas": "{region, select, poland{Wszystkie województwa} usa{Wszystkie stany} other{Wszystkie państwa}} ({count})",
+  "@allAreas": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   }
