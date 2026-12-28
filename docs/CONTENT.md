@@ -198,7 +198,7 @@ czarno-czerwono-zielony; to nie stanowisko polityczne).
 `assets/v2/` (WebP, ok. 5,9 MB): logo, kuna w 7 emocjach (reakcje po
 quizie), bannery Dziś (`banner_<region>_{1,2}`, wariant
 zmienia się co dzień), paski nagłówków quizu (`quiz_header_<region>`), kafelki treningu bez napisu
-(`tile_*`, nazwę dopisuje aplikacja), medale, żeton Nieprzykunowanie i kuna z
+(`icon_*`, rysunki bez tła, nazwę dopisuje aplikacja), medale, żeton Nieprzykunowanie i kuna z
 lupą (karta ciekawostki). Źródło: paczki GeoKuna v2.3, v2.4 i v2.5 dostarczone przez
 właściciela projektu (oryginały PNG poza repozytorium, przeskalowane do 1080 px /
 768 px). Teksty i przyciski rysuje aplikacja. To dekoracje: nie są źródłem

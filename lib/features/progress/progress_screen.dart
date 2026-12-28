@@ -16,17 +16,20 @@ class ProgressScreen extends ConsumerStatefulWidget {
     this.continent,
     this.initialCountry,
     this.initialHardOnly = false,
+    this.initialReviewOnly = false,
   });
   final Continent? continent;
   final String? initialCountry;
-  final bool initialHardOnly;
+  final bool initialHardOnly, initialReviewOnly;
   @override
   ConsumerState<ProgressScreen> createState() => _ProgressScreenState();
 }
 
 class _ProgressScreenState extends ConsumerState<ProgressScreen> {
   late final _search = TextEditingController(text: widget.initialCountry);
-  LearningProgressStatus? _status;
+  late LearningProgressStatus? _status = widget.initialReviewOnly
+      ? LearningProgressStatus.review
+      : null;
   late bool _hardOnly = widget.initialHardOnly;
   String _skill = 'all';
 

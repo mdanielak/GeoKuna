@@ -1,6 +1,12 @@
 # Stan i plan
 
-## Stan — 2026-12-28 (wersja 0.11.1, kompilacja 14)
+## Stan — 2026-12-28 (wersja 0.12.0, kompilacja 15)
+
+- **Mapa postępu** w szczegółach obszaru (Moja nauka): zaliczone, w nauce, nowe i kropka przy powtórce,
+  osobno dla mapy, stolic, flag i flag na mapie. Pod nią powtórki; medale i passa zwinięte.
+- Dziś: jedna kuna, kafelki `icon_*` na kremowych kartach; nagłówki krojem Nunito (OFL, `assets/fonts/`).
+
+## Wersje 0.11.0 i 0.11.1 — 2026-12-28
 
 - **Język angielski**: wybór w Ustawieniach, nazwy i ciekawostki w wybranym języku,
   wpisane odpowiedzi liczą się po polsku i po angielsku. Dotychczasowi użytkownicy zostają przy polskim.

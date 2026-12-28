@@ -207,6 +207,22 @@ final retentionProvider = FutureProvider.autoDispose
       return Retention.load(db, catalog.countries.map((c) => c.id));
     });
 
+/// Map shapes and flag pictures of any area, for its progress map.
+final areaMapProvider = FutureProvider.autoDispose
+    .family<({Catalog catalog, Map<String, String> flags}), Continent>((
+      ref,
+      area,
+    ) async {
+      final language = await ref.watch(languageProvider.future);
+      final flags = await FlagCatalog.load(continent: area, language: language);
+      return (
+        catalog: area == ref.watch(selectedContinentProvider)
+            ? await ref.watch(catalogProvider.future)
+            : await Catalog.load(continent: area, language: language),
+        flags: {for (final f in flags.facts) f.countryId: f.assetPath},
+      );
+    });
+
 final continentProgressProvider = FutureProvider.autoDispose
     .family<List<LearningProgressEntry>, Continent>((ref, continent) async {
       final db = ref.watch(databaseProvider);

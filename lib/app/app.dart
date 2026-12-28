@@ -68,6 +68,7 @@ GoRouter _createRouter() => GoRouter(
           continent: continent,
           initialCountry: state.uri.queryParameters['country'],
           initialHardOnly: state.uri.queryParameters['hard'] == '1',
+          initialReviewOnly: state.uri.queryParameters['review'] == '1',
         );
       },
     ),
