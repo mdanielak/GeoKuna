@@ -2,21 +2,21 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.9ed4aa48.bin",
-      "hash": "9ed4aa48",
-      "size": 569392,
+      "url": "assets/AssetManifest.79716353.bin",
+      "hash": "79716353",
+      "size": 569560,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.05cb37e3.json",
-      "hash": "05cb37e3",
-      "size": 759194,
+      "url": "assets/AssetManifest.bin.08019d10.json",
+      "hash": "08019d10",
+      "size": 759418,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.b33d0fa6.json",
-      "hash": "b33d0fa6",
-      "size": 176,
+      "url": "assets/FontManifest.508aeaae.json",
+      "hash": "508aeaae",
+      "size": 274,
       "urlHashed": true
     },
     {
@@ -1877,6 +1877,18 @@
       "url": "assets/assets/flags/usa-0.1.0/us-wy.ed9a18c7.png",
       "hash": "ed9a18c7",
       "size": 28831,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Nunito-ExtraBold.09918a32.ttf",
+      "hash": "09918a32",
+      "size": 66320,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/OFL-Nunito.580df76c.txt",
+      "hash": "580df76c",
+      "size": 4385,
       "urlHashed": true
     },
     {
@@ -28124,6 +28136,54 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/v2/icon_flagi_europa.543a84d5.webp",
+      "hash": "543a84d5",
+      "size": 13588,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_flagi_swiat.54ae0069.webp",
+      "hash": "54ae0069",
+      "size": 31142,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_flagi_usa.f153c8fb.webp",
+      "hash": "f153c8fb",
+      "size": 17860,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_herby.c5050551.webp",
+      "hash": "c5050551",
+      "size": 30288,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_mapa.cc25f4f9.webp",
+      "hash": "cc25f4f9",
+      "size": 24492,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_mapa_polska.49b01d26.webp",
+      "hash": "49b01d26",
+      "size": 23842,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_mapa_usa.a5b9542f.webp",
+      "hash": "a5b9542f",
+      "size": 26850,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/icon_stolice.835495b0.webp",
+      "hash": "835495b0",
+      "size": 23428,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/v2/kuna_determined.33807e44.webp",
       "hash": "33807e44",
       "size": 73938,
@@ -28298,54 +28358,6 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/v2/tile_flagi_europa.0de54434.webp",
-      "hash": "0de54434",
-      "size": 25558,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_flagi_swiat.d1f7a1b8.webp",
-      "hash": "d1f7a1b8",
-      "size": 41892,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_flagi_usa.63a30a14.webp",
-      "hash": "63a30a14",
-      "size": 31386,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_herby.5f572f7b.webp",
-      "hash": "5f572f7b",
-      "size": 40184,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_mapa.7e030b5f.webp",
-      "hash": "7e030b5f",
-      "size": 39390,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_mapa_polska.4e1f63cb.webp",
-      "hash": "4e1f63cb",
-      "size": 36476,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_mapa_usa.0e88b8b9.webp",
-      "hash": "0e88b8b9",
-      "size": 37018,
-      "urlHashed": true
-    },
-    {
-      "url": "assets/assets/v2/tile_stolice.d6264127.webp",
-      "hash": "d6264127",
-      "size": 35924,
-      "urlHashed": true
-    },
-    {
       "url": "assets/assets/v2/token_nieprzykunowanie.bf759ea9.webp",
       "hash": "bf759ea9",
       "size": 18286,
@@ -28479,8 +28491,8 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "32da7105",
-      "size": 14688,
+      "hash": "3f53b79f",
+      "size": 14687,
       "urlHashed": false
     },
     {
@@ -28514,9 +28526,9 @@
       "urlHashed": false
     },
     {
-      "url": "main.dart.71552038.js",
-      "hash": "71552038",
-      "size": 4249824,
+      "url": "main.dart.9fc95a33.js",
+      "hash": "9fc95a33",
+      "size": 4266281,
       "urlHashed": true
     },
     {
@@ -28539,7 +28551,7 @@
     },
     {
       "url": "version.json",
-      "hash": "3035f4d6",
+      "hash": "665a2116",
       "size": 86,
       "urlHashed": false
     }
