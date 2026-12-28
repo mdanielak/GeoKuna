@@ -9,6 +9,7 @@ import 'package:latlong2/latlong.dart';
 
 import 'catalog.dart';
 import 'continent.dart';
+import 'map_edge_fade.dart';
 import 'map_style.dart';
 import 'quiz_map_frame.dart';
 import 'region_bounds.dart';
@@ -570,7 +571,11 @@ class _CountryMapState extends State<CountryMap> {
           ],
         ),
       ),
-      IgnorePointer(child: PolygonLayer(polygons: _edgeFade())),
+      MapEdgeFade(
+        window: _bounds,
+        core: portraitBoundsFor(widget.catalog.continent),
+        sea: _palette.ocean,
+      ),
       if (widget.catalog.insetFrames.isNotEmpty) ...[
         _insetBorderLayer(),
         _insetLabels(),
@@ -971,32 +976,6 @@ class _CountryMapState extends State<CountryMap> {
     box(b.south, -180, b.north, b.west);
     box(b.south, b.east, b.north, 180);
     return boxes;
-  }
-
-  /// Soft edge of the data window: stacked translucent sea bands so land cut
-  /// by the window fades into the sea instead of ending in a straight line.
-  List<Polygon> _edgeFade() {
-    final b = _bounds;
-    final latStep = (b.north - b.south) * .012;
-    final lngStep = (b.east - b.west) * .01;
-    final sea = _palette.ocean.withValues(alpha: .3);
-    LatLng at(double lat, double lng) =>
-        LatLng(lat.clamp(-90, 90), lng.clamp(-180, 180));
-    List<LatLng> rect(double inset) => [
-      at(b.north - inset * latStep, b.west + inset * lngStep),
-      at(b.north - inset * latStep, b.east - inset * lngStep),
-      at(b.south + inset * latStep, b.east - inset * lngStep),
-      at(b.south + inset * latStep, b.west + inset * lngStep),
-    ];
-    return [
-      for (var band = 1; band <= 4; band++)
-        Polygon(
-          points: rect(-.5),
-          holePointsList: [rect(band.toDouble())],
-          color: sea,
-          borderStrokeWidth: 0,
-        ),
-    ];
   }
 
   Widget _control(IconData icon, String tooltip, VoidCallback action) =>

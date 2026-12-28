@@ -6,6 +6,8 @@
   wpisane odpowiedzi liczą się po polsku i po angielsku. Dotychczasowi użytkownicy zostają przy polskim.
 - 293 krótsze ciekawostki (do 150 znaków); Majuro, Tarawa i Funafuti są zaliczane.
 - Wydanie na GitHub Pages z GitHub Actions („Release web”).
+- Po wydaniu, na `main`: nagłówek bez szarej smugi, miękka krawędź mapy (`map_edge_fade.dart`),
+  pasek obszarów otwiera się na wybranym, pola i paski postępu z kontrastem 3:1.
 
 ## Wersja 0.10.1 — 2026-12-25
 

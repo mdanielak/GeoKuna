@@ -771,13 +771,17 @@ class _MapBadge extends ConsumerWidget {
                   const SizedBox(height: 6),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(4),
-                    child: SizedBox(
-                      height: 6,
+                    child: Container(
+                      height: 8,
                       width: double.infinity,
+                      foregroundDecoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: GeoTheme.fieldBorder),
+                      ),
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          const ColoredBox(color: Color(0xFFE5DEC8)),
+                          const ColoredBox(color: GeoTheme.progressTrack),
                           if (activeRatio > qualifiedRatio)
                             FractionallySizedBox(
                               alignment: Alignment.centerLeft,
