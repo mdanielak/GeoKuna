@@ -109,10 +109,19 @@ class PostcardToday extends StatelessWidget {
               elevation: 4,
               child: Padding(
                 padding: const EdgeInsets.all(10),
-                child: RegionPicture(
-                  continent: data.continent,
-                  localDay: data.localDay,
-                  width: MediaQuery.sizeOf(context).width.clamp(180, 680),
+                // Smooths the slanted edge; the picture itself would be ragged.
+                child: ClipRect(
+                  clipBehavior: Clip.antiAlias,
+                  child: Transform.scale(
+                    scale: 1.015,
+                    child: RegionPicture(
+                      continent: data.continent,
+                      localDay: data.localDay,
+                      width: MediaQuery.sizeOf(context).width.clamp(180, 680),
+                      // A long note leaves a low picture: keep both ears.
+                      alignment: const Alignment(0, -.45),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -163,7 +172,8 @@ class _WrittenSide extends StatelessWidget {
                           if (plan != null)
                             plan.ready
                                 ? l10n.postcardPlan(plan.note)
-                                : '${plan.headline}\n${plan.note}',
+                                : '${_sentence(plan.headline)}\n'
+                                      '${_sentence(plan.note)}',
                         ].join('\n'),
                         style: const TextStyle(
                           fontFamily: 'Kalam',
@@ -181,6 +191,7 @@ class _WrittenSide extends StatelessWidget {
               const SizedBox(height: 8),
               TodayActions(
                 data: data,
+                color: PostcardColors.pen,
                 button: (_, action) =>
                     LargeWords(child: _button(context, look, action)),
               ),
@@ -190,6 +201,13 @@ class _WrittenSide extends StatelessWidget {
       ),
     );
   }
+
+  /// The plan's phrases as sentences of a letter.
+  static String _sentence(String text) => text.isEmpty
+      ? text
+      : text[0].toUpperCase() +
+            text.substring(1) +
+            (RegExp(r'[.!?…]$').hasMatch(text) ? '' : '.');
 
   Widget _button(BuildContext context, GeoLook look, TodayAction action) {
     final calm = action.calmIcon != null;

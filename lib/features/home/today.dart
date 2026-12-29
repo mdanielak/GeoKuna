@@ -398,11 +398,13 @@ class TodayActions extends StatelessWidget {
     super.key,
     required this.data,
     required this.button,
-    this.onDark = false,
+    this.color,
   });
   final TodayData data;
   final Widget Function(TodayPlan plan, TodayAction action) button;
-  final bool onDark;
+
+  /// Of the words under the button, when they lie on a paper of its own.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => data.daily.when(
@@ -413,7 +415,6 @@ class TodayActions extends StatelessWidget {
     error: (_, _) => LoadFailed(ref: data.ref),
     data: (overview) {
       final plan = TodayPlan.of(context, overview);
-      final color = onDark ? Colors.white : null;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -432,11 +433,11 @@ class TodayActions extends StatelessWidget {
             ),
           if (plan.otherDue > 0)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
                 context.l10n.otherLevelsDue(plan.otherDue),
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall
+                style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: color),
               ),
             ),

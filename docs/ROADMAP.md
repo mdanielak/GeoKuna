@@ -1,7 +1,9 @@
 # Stan i plan
 
-## Stan — 2026-12-29 (wersja 0.15.0, kompilacja 18)
+## Stan — 2026-12-29 (wersja 0.15.1, kompilacja 19)
 
+- 0.15.1: czytelne napisy pod przyciskiem na kartce, dolny pasek Androida ciemny zamiast zielonego
+  (`theme_color` w `manifest.json`: jeden kolor dla wszystkich stylów), kadr z uszami Kuny.
 - **Pocztówka i znaczki to tryb ciemny**: wszystkie ekrany i cztery wyglądy mapy mają nocne kolory
   (`GeoLook.night`, `GeoColors.night`, `MapPalette(night:)`). Włącza się tylko wyborem stylu.
 - **Atlas szkolny i Szlak** mają własne nagłówki: zakładka z ramką mapy i tabliczka szlaku (`style_headers.dart`).
