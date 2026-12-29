@@ -224,10 +224,9 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
                   tooltip: l10n.finishConfirm(_kind),
                   onPressed: _busy ? null : _finishQuiz,
                   style: IconButton.styleFrom(
-                    // Keeps the cross legible on a landscape; a drawn header
-                    // needs no plate.
+                    // Keeps the cross legible on a landscape.
                     backgroundColor: switch (GeoLook.of(context)) {
-                      GeoLook(style: AppStyle.atlas || AppStyle.trail) => null,
+                      GeoLook(style: AppStyle.atlas) => null,
                       final look => look.bar.withValues(alpha: .9),
                     },
                   ),

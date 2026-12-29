@@ -206,16 +206,18 @@ AppBar regionAppBar(
     flexibleSpace: ExcludeSemantics(
       child: switch (look.style) {
         AppStyle.atlas => AtlasHeader(continent),
-        AppStyle.trail => TrailHeader(mark),
+        AppStyle.trail => TrailHeader(continent, mark: mark),
         _ => _LandscapeHeader(continent),
       },
     ),
-    title: Text(
-      title,
-      style: look
-          .heading(Theme.of(context).textTheme.titleMedium)
-          ?.copyWith(fontSize: 18, color: look.onBar),
-    ),
+    title: look.style == AppStyle.trail
+        ? TrailTitle(title, mark: mark)
+        : Text(
+            title,
+            style: look
+                .heading(Theme.of(context).textTheme.titleMedium)
+                ?.copyWith(fontSize: 18, color: look.onBar),
+          ),
     actions: actions,
   );
 }

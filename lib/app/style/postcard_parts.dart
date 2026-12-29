@@ -9,6 +9,10 @@ import 'style_parts.dart';
 abstract final class PostcardColors {
   static const paper = Color(0xFFE6DCC4);
   static const ink = Color(0xFF1C2B38);
+
+  /// The written side and the ink of the kuna's pen.
+  static const letter = Color(0xFFD8CBAC);
+  static const pen = Color(0xFF1B3A73);
   static const cream = Color(0xFFF0E9D8);
 }
 

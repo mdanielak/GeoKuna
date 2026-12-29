@@ -278,7 +278,9 @@ class Wordmark extends StatelessWidget {
     label: 'GeoKuna',
     excludeSemantics: true,
     child: Image.asset(
-      'assets/v2/logo_wordmark.webp',
+      GeoLook.of(context).night
+          ? 'assets/v2/logo_wordmark_night.webp'
+          : 'assets/v2/logo_wordmark.webp',
       height: height,
       cacheHeight: 96,
       fit: BoxFit.contain,

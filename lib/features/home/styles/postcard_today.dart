@@ -8,6 +8,8 @@ import '../../../app/style/style_parts.dart';
 import '../../../l10n/l10n.dart';
 import '../today.dart';
 
+var tmpVariant = 0;
+
 /// Today as mail from the kuna: a picture postcard, its written side with the
 /// plan and a postmark, and the trainings as postage stamps.
 class PostcardToday extends StatelessWidget {
@@ -26,14 +28,7 @@ class PostcardToday extends StatelessWidget {
     final total = data.map?.totalCount;
     return Scaffold(
       backgroundColor: look.bar,
-      appBar: todayAppBar(
-        context,
-        title: Container(
-          color: PostcardColors.paper,
-          padding: const EdgeInsets.fromLTRB(9, 5, 9, 3),
-          child: const Wordmark(height: 25),
-        ),
-      ),
+      appBar: todayAppBar(context),
       body: SafeArea(
         top: false,
         child: Center(
@@ -151,7 +146,7 @@ class _WrittenSide extends StatelessWidget {
     return Transform.rotate(
       angle: .009,
       child: Material(
-        color: look.surface,
+        color: tmpVariant == 0 ? PostcardColors.letter : const Color(0xFF34546E),
         elevation: 4,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 14, 13),
@@ -172,12 +167,12 @@ class _WrittenSide extends StatelessWidget {
                                 ? l10n.postcardPlan(plan.note)
                                 : '${plan.headline}\n${plan.note}',
                         ].join('\n'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Kalam',
                           fontFamilyFallback: GeoLook.fontFallback,
                           fontSize: 18,
                           height: 1.3,
-                          color: PostcardColors.cream,
+                          color: tmpVariant == 0 ? PostcardColors.pen : PostcardColors.cream,
                         ),
                       ),
                     ),
@@ -273,6 +268,7 @@ class _Postage extends StatelessWidget {
                 child: Transform.rotate(
                   angle: -.24,
                   child: Postmark(
+                    color: tmpVariant == 0 ? const Color(0xFF23435C) : const Color(0xFFC9D3DA),
                     size: 84,
                     top: l10n.regionShort(data.continent.name).toUpperCase(),
                     middle: postmarkDate(data.localDay),

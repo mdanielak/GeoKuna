@@ -47,51 +47,88 @@ class _NeatStripPainter extends CustomPainter {
   bool shouldRepaint(_NeatStripPainter old) => old.look != look;
 }
 
-/// Edge of a hiking map: contour lines and the trail mark of the training.
+var tmpHeader = 0;
+
+/// Trail sign with the title: the board of a signpost in front of the area.
 class TrailHeader extends StatelessWidget {
-  const TrailHeader(this.mark, {super.key});
+  const TrailHeader(this.continent, {super.key, required this.mark});
+  final Continent continent;
   final Color mark;
 
   @override
   Widget build(BuildContext context) {
     final look = GeoLook.of(context);
-    return ColoredBox(
-      color: look.bar,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: ClipRect(
-              child: CustomPaint(
-                painter: const ContourPainter(opacity: .55),
-                foregroundPainter: _FadePainter(look.bar),
-              ),
-            ),
-          ),
-          Container(height: 5, color: mark),
-          const SizedBox(height: 3),
-          Container(height: look.lineWidth, color: look.border),
-        ],
-      ),
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(border: Border(bottom: look.line)),
+      child: tmpHeader == 0
+          ? Image.asset(
+              'assets/v2/quiz_header_${continent.artId}.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.bottomRight,
+              cacheWidth: 1080,
+            )
+          : ColoredBox(color: mark),
     );
   }
 }
 
-/// Clears the left side for the title.
-class _FadePainter extends CustomPainter {
-  const _FadePainter(this.color);
-  final Color color;
+class TrailTitle extends StatelessWidget {
+  const TrailTitle(this.title, {super.key, required this.mark});
+  final String title;
+  final Color mark;
 
   @override
-  void paint(Canvas canvas, Size size) => canvas.drawRect(
-    Offset.zero & size,
-    Paint()
-      ..shader = LinearGradient(
-        stops: const [.45, .85],
-        colors: [color, color.withValues(alpha: 0)],
-      ).createShader(Offset.zero & size),
-  );
-
-  @override
-  bool shouldRepaint(_FadePainter old) => old.color != color;
+  Widget build(BuildContext context) {
+    final look = GeoLook.of(context);
+    if (tmpHeader == 1) {
+      final light = mark.computeLuminance() < .4;
+      return Row(
+        spacing: 10,
+        children: [
+          Blaze(mark, size: 22),
+          Expanded(
+            child: Text(
+              title,
+              overflow: TextOverflow.ellipsis,
+              style: look.title(21, color: light ? Colors.white : look.ink),
+            ),
+          ),
+        ],
+      );
+    }
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: look.surface,
+          shape: SignBorder(side: look.line),
+          shadows: const [
+            BoxShadow(
+              color: Color(0x40000000),
+              blurRadius: 3,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(9, 6, SignBorder.point + 4, 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 9,
+            children: [
+              Blaze(mark, size: 20),
+              Flexible(
+                child: Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: look.title(20),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
