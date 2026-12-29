@@ -1,6 +1,11 @@
 # Stan i plan
 
-## Stan — 2026-12-29 (wersja 0.15.1, kompilacja 19)
+## Stan — 2026-12-29 (wersja 0.16.0, kompilacja 20)
+
+- **Nowy żeton Nieprzykunowanie** w okienku z obracającą się monetą i jednym zdaniem, co daje
+  (`token_popup.dart`); przy ograniczonych animacjach moneta stoi.
+
+## Wersje 0.15.0 i 0.15.1 — 2026-12-29
 
 - 0.15.1: czytelne napisy pod przyciskiem na kartce, dolny pasek Androida ciemny zamiast zielonego
   (`theme_color` w `manifest.json`: jeden kolor dla wszystkich stylów), kadr z uszami Kuny.

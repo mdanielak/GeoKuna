@@ -34,11 +34,14 @@ void main() {
               ),
             ),
           ],
-          child: const MaterialApp(
-            locale: Locale('pl'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+          child: MaterialApp(
+            locale: const Locale('pl'),
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
             supportedLocales: AppLocalizations.supportedLocales,
-            home: TokenCelebration(child: Text('Podsumowanie')),
+            home: const TokenCelebration(child: Text('Podsumowanie')),
           ),
         ),
       );

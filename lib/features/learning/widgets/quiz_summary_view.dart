@@ -55,129 +55,133 @@ class QuizSummaryView extends ConsumerWidget {
       correctCount: correctScoredCount,
       seed: session.row.id,
     );
-    return TokenCelebration(child: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 620),
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            const SizedBox(height: 8),
-            Text(
-              isPartial
-                  ? l10n.summaryPartial(kind)
-                  : session.isErrorsPractice
-                  ? l10n.summaryErrors
-                  : l10n.summaryDone(kind),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              textAlign: TextAlign.center,
-              isChoiceOnly
-                  ? l10n.summaryChoice(correctScoredCount, scoreCount)
-                  : isPartial
-                  ? confirmedCount == 0
-                        ? l10n.summaryNothing
-                        : [
-                            l10n.summaryAnswered(
-                              confirmedCount,
-                              session.countryIds.length,
-                            ),
-                            l10n.summaryScore(correctScoredCount, scoreCount),
-                          ].join('\n')
-                  : l10n.summaryScore(correctScoredCount, scoreCount),
-            ),
-            const SizedBox(height: 16),
-            // One centred column: title, result, then the kuna's reaction.
-            QuizMascotFeedbackView(feedback: mascotFeedback),
-            if (ref.watch(streakProvider).asData?.value.rewardToday
-                case final days?) ...[
-              const SizedBox(height: 16),
-              _StreakReward(days: days),
-            ] else if (ref.watch(streakProvider).asData?.value.current
-                case final days? when days > 0) ...[
-              const SizedBox(height: 16),
-              _StreakDays(
-                days: days,
-                continent: ref.watch(selectedContinentProvider),
-              ),
-            ],
-            if (ref.watch(streakProvider).asData?.value case final streak?
-                when streak.tokenEarnedToday) ...[
-              const SizedBox(height: 12),
-              _TokenEarned(tokens: streak.tokens),
-            ],
-            if (retryCount > 0) ...[
-              const SizedBox(height: 8),
-              Text(l10n.summaryPractice(retryCount)),
-            ],
-            if (session.assistedIndices.isNotEmpty) ...[
+    return TokenCelebration(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 620),
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
               const SizedBox(height: 8),
               Text(
-                l10n.summaryHelped(session.assistedIndices.length),
-                style: Theme.of(context).textTheme.bodyMedium,
+                isPartial
+                    ? l10n.summaryPartial(kind)
+                    : session.isErrorsPractice
+                    ? l10n.summaryErrors
+                    : l10n.summaryDone(kind),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
-            ],
-            const SizedBox(height: 24),
-            if (session.attempts.isNotEmpty)
-              _ResultList(
-                rows: [
-                  for (final attempt in session.attempts)
-                    _resultRow(l10n, catalog, session, attempt),
-                ],
+              const SizedBox(height: 8),
+              Text(
+                textAlign: TextAlign.center,
+                isChoiceOnly
+                    ? l10n.summaryChoice(correctScoredCount, scoreCount)
+                    : isPartial
+                    ? confirmedCount == 0
+                          ? l10n.summaryNothing
+                          : [
+                              l10n.summaryAnswered(
+                                confirmedCount,
+                                session.countryIds.length,
+                              ),
+                              l10n.summaryScore(correctScoredCount, scoreCount),
+                            ].join('\n')
+                    : l10n.summaryScore(correctScoredCount, scoreCount),
               ),
-            const SizedBox(height: 24),
-            // One primary action: another round after real answers,
-            // otherwise going back.
-            if (daily && confirmedCount > 0) ...[
-              scoredAttempts.any((a) => !a.correct)
-                  ? FilledButton.icon(
-                      onPressed: () =>
-                          context.pushReplacement('/daily?mode=errors'),
-                      icon: const Icon(Icons.replay),
-                      label: Text(l10n.practiseErrors),
-                    )
-                  : FilledButton.icon(
-                      onPressed: () =>
-                          context.pushReplacement('/daily?mode=extra'),
-                      icon: const Icon(Icons.explore_outlined),
-                      label: Text(l10n.newExpedition),
-                    ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () => context.go('/'),
-                child: Text(l10n.backToStart),
-              ),
-            ] else
-              FilledButton(
-                onPressed: () => context.go('/'),
-                child: Text(l10n.backToStart),
-              ),
-            if (!daily) ...[
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () {
-                  if (session.isFlagAt(0)) {
-                    if (context.canPop()) {
-                      context.pop();
-                    } else {
-                      context.go('/');
-                      context.push('/flags');
-                    }
-                  } else {
-                    context.go('/atlas');
-                  }
-                },
-                child: Text(
-                  session.isFlagAt(0) ? l10n.chooseOtherLevel : l10n.viewAtlas,
+              const SizedBox(height: 16),
+              // One centred column: title, result, then the kuna's reaction.
+              QuizMascotFeedbackView(feedback: mascotFeedback),
+              if (ref.watch(streakProvider).asData?.value.rewardToday
+                  case final days?) ...[
+                const SizedBox(height: 16),
+                _StreakReward(days: days),
+              ] else if (ref.watch(streakProvider).asData?.value.current
+                  case final days? when days > 0) ...[
+                const SizedBox(height: 16),
+                _StreakDays(
+                  days: days,
+                  continent: ref.watch(selectedContinentProvider),
                 ),
-              ),
+              ],
+              if (ref.watch(streakProvider).asData?.value case final streak?
+                  when streak.tokenEarnedToday) ...[
+                const SizedBox(height: 12),
+                _TokenEarned(tokens: streak.tokens),
+              ],
+              if (retryCount > 0) ...[
+                const SizedBox(height: 8),
+                Text(l10n.summaryPractice(retryCount)),
+              ],
+              if (session.assistedIndices.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.summaryHelped(session.assistedIndices.length),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+              const SizedBox(height: 24),
+              if (session.attempts.isNotEmpty)
+                _ResultList(
+                  rows: [
+                    for (final attempt in session.attempts)
+                      _resultRow(l10n, catalog, session, attempt),
+                  ],
+                ),
+              const SizedBox(height: 24),
+              // One primary action: another round after real answers,
+              // otherwise going back.
+              if (daily && confirmedCount > 0) ...[
+                scoredAttempts.any((a) => !a.correct)
+                    ? FilledButton.icon(
+                        onPressed: () =>
+                            context.pushReplacement('/daily?mode=errors'),
+                        icon: const Icon(Icons.replay),
+                        label: Text(l10n.practiseErrors),
+                      )
+                    : FilledButton.icon(
+                        onPressed: () =>
+                            context.pushReplacement('/daily?mode=extra'),
+                        icon: const Icon(Icons.explore_outlined),
+                        label: Text(l10n.newExpedition),
+                      ),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () => context.go('/'),
+                  child: Text(l10n.backToStart),
+                ),
+              ] else
+                FilledButton(
+                  onPressed: () => context.go('/'),
+                  child: Text(l10n.backToStart),
+                ),
+              if (!daily) ...[
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () {
+                    if (session.isFlagAt(0)) {
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go('/');
+                        context.push('/flags');
+                      }
+                    } else {
+                      context.go('/atlas');
+                    }
+                  },
+                  child: Text(
+                    session.isFlagAt(0)
+                        ? l10n.chooseOtherLevel
+                        : l10n.viewAtlas,
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
-    ));
+    );
   }
 }
 

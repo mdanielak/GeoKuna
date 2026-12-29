@@ -71,9 +71,10 @@ Future<void> showTokenPopup(
   transitionBuilder: (_, animation, _, child) => FadeTransition(
     opacity: animation,
     child: ScaleTransition(
-      scale: Tween(begin: .9, end: 1.0).animate(
-        CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-      ),
+      scale: Tween(
+        begin: .9,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
       child: child,
     ),
   ),
@@ -123,21 +124,19 @@ class _TokenPopup extends StatelessWidget {
                             style: text.headlineSmall,
                           ),
                           const SizedBox(height: 8),
-                          Text(
+                          Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(
                             earned
                                 ? l10n.tokenMeaning
                                 : l10n.tokenInfo(tokenEveryDays),
                             textAlign: TextAlign.center,
                             style: text.bodyLarge,
-                          ),
+                          )),
                           const SizedBox(height: 16),
                           _Slots(tokens),
                           const SizedBox(height: 20),
                           FilledButton(
                             onPressed: () => Navigator.of(context).pop(),
-                            child: Text(
-                              earned ? l10n.tokenThanks : l10n.gotIt,
-                            ),
+                            child: Text(earned ? l10n.tokenThanks : l10n.gotIt),
                           ),
                         ],
                       ),
@@ -388,8 +387,11 @@ class _RimPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = size.width / 2 - .5, c = size.center(Offset.zero);
-    Rect oval(double x) =>
-        Rect.fromCenter(center: c.translate(x, 0), width: 2 * r * face, height: 2 * r);
+    Rect oval(double x) => Rect.fromCenter(
+      center: c.translate(x, 0),
+      width: 2 * r * face,
+      height: 2 * r,
+    );
     final band = Rect.fromLTRB(
       c.dx - near.abs(),
       c.dy - r,
@@ -441,7 +443,7 @@ class _PawPainter extends CustomPainter {
     canvas
       ..drawCircle(c, r, gold(const [_Gold.light, _Gold.middle, _Gold.deep]))
       ..drawCircle(c, r * .86, gold(const [_Gold.dark, _Gold.middle]))
-      ..drawCircle(c, r * .83, gold(const [_Gold.middle, _Gold.light]));
+      ..drawCircle(c, r * .82, gold(const [_Gold.deep, _Gold.middle]));
     void paw(Offset shift, Paint paint) {
       void pad(double x, double y, double w, double h, double turn) => canvas
         ..save()
@@ -459,8 +461,8 @@ class _PawPainter extends CustomPainter {
       pad(.4, -.08, .23, .34, .5);
     }
 
-    paw(Offset(r * .02, r * .025), Paint()..color = _Gold.dark);
-    paw(Offset.zero, gold(const [_Gold.middle, _Gold.deep]));
+    paw(Offset(r * .022, r * .028), Paint()..color = _Gold.dark);
+    paw(Offset.zero, gold(const [_Gold.light, _Gold.middle]));
   }
 
   @override
@@ -511,7 +513,8 @@ class _GlowPainter extends CustomPainter {
     final paint = Paint()..color = _Gold.middle.withValues(alpha: 1 - t * t);
     for (var i = 0; i < 14; i++) {
       final a = i * 2 * math.pi / 14 + (i.isEven ? .12 : -.1);
-      final far = coin * (.9 + (i % 3) * .16 + .75 * Curves.easeOut.transform(t));
+      final far =
+          coin * (.9 + (i % 3) * .16 + .75 * Curves.easeOut.transform(t));
       final p = c + Offset(math.cos(a), math.sin(a)) * far;
       canvas.drawPath(_star(p, (4.5 + (i % 3) * 2) * (1 - t * .5)), paint);
     }
