@@ -1926,5 +1926,16 @@
   },
   "enlarge": "Powiększ",
   "closePreview": "Zamknij podgląd",
-  "rotatePreview": "Obróć"
+  "rotatePreview": "Obróć",
+  "tokenTitle": "Żeton Nieprzykunowanie",
+  "tokenMeaning": "Gdy opuścisz dzień nauki, uratuje Twoją passę.",
+  "tokenInfo": "Dostajesz go za każde {days} dni passy, a gdy opuścisz dzień nauki, ratuje ją przed przerwaniem.",
+  "@tokenInfo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tokenThanks": "Super!"
 }

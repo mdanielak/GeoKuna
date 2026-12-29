@@ -232,6 +232,8 @@ Osobna dla każdego kontynentu, widoczna na Dziś dla wybranego kontynentu
 - **Przerwa przerywa passę**, chyba że użyjesz żetonu **Nieprzykunowanie**
   (na razie złota ikona monety; emoji wymagałoby czcionki z sieci w wersji web).
   Żeton za każde 7 dni passy (7., 14., 21. dzień), najwyżej 3 na kontynent;
+  nowy pokazuje się raz w okienku z obracającą się monetą nad podsumowaniem
+  serii (`token_popup.dart`), a dotknięcie żetonów w Mojej nauce je objaśnia;
   przy komplecie licznik stoi, po zużyciu nowy po kolejnych 7 dniach. Dzień po
   przerwie Dziś pokazuje smutną kunę: „Wczoraj Cię tu nie było!” z wyborem
   „Użyj żetonu” / „Nie, zacznę passę od nowa”. Jeden żeton ratuje jeden

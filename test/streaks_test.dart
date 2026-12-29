@@ -5,6 +5,7 @@ import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/continent.dart';
 import 'package:geokuna/features/learning/learning_reset.dart';
 import 'package:geokuna/features/learning/streaks.dart';
+import 'package:geokuna/features/settings/app_preferences.dart';
 
 void main() {
   test(
@@ -96,6 +97,15 @@ void main() {
     final day8 = await on(Continent.europe, 8);
     expect((day8.tokens, day8.daysToNextToken), (1, 6));
     expect((await on(Continent.europe, 7)).tokenEarnedToday, isTrue);
+    // The popup greets it once a day in each area.
+    final shown = AppPreferencesStore(db);
+    expect(await shown.claimTokenPopup(Continent.europe, '2026-12-29'), isTrue);
+    expect(
+      await shown.claimTokenPopup(Continent.europe, '2026-12-29'),
+      isFalse,
+    );
+    expect(await shown.claimTokenPopup(Continent.asia, '2026-12-29'), isTrue);
+    expect(await shown.claimTokenPopup(Continent.europe, '2027-01-05'), isTrue);
     // Day 9 missed: on day 10 the streak waits for a decision.
     final day10 = await on(Continent.europe, 10);
     expect(day10.current, 0);
