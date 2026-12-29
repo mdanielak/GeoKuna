@@ -1,30 +1,79 @@
+# Jedna kontrola dla pull requestów, main i wydania. Wydanie („Release web”)
+# wywołuje ten sam plik i publikuje dokładnie tę paczkę, która go przeszła.
 name: Checks
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# Nowszy commit w pull requeście przerywa sprawdzanie starszego.
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash # z pipefail: błąd w środku potoku też zatrzymuje krok
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
           cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow
-      - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
-      - run: flutter analyze --no-pub
-      - run: flutter test --no-pub
+      - run: python -m pip install Pillow==13.0.0
+      - run: flutter pub get --enforce-lockfile
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Analyze
+        run: flutter analyze --no-pub
+      - name: Test
+        run: flutter test --no-pub
       - name: Validate bundled data
         run: |
-          for dataset in map capitals names_en flags africa asia relief trivia context; do
-            python tools/data_pipeline/build_$dataset.py --check
+          for s in map capitals names_en flags africa asia relief trivia context relief_hd; do
+            python tools/data_pipeline/build_$s.py --check
           done
-      - run: flutter build web --release --no-pub --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
-      - run: test -s build/web/precache_manifest.json
-      - run: python tools/build_offline_packs.py build/web && python tools/build_offline_packs.py build/web --check
+          for r in north_america south_america oceania; do
+            python tools/data_pipeline/build_region.py $r --check
+          done
+          for r in poland usa; do
+            python tools/data_pipeline/build_subdivisions.py $r --check
+            python tools/data_pipeline/build_subdivision_symbols.py $r --check
+          done
+          python tools/build_icons.py --check
+      - name: Build web
+        run: flutter build web --release --no-pub --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
+      - name: Pack offline materials
+        run: |
+          python tools/build_offline_packs.py build/web
+          python tools/build_offline_packs.py build/web --check
+      - name: Check the package
+        run: |
+          cd build/web
+          grep -q 'base href="/GeoKuna/"' index.html
+          grep -q 'https://brodacz.goatcounter.com/count' index.html
+          for f in precache_manifest.json sqlite3.wasm drift_worker.dart.js sw.js offline.js; do test -s $f; done
+          # Every file promised for offline use is there.
+          jq -r '.entries[].url' precache_manifest.json | while read -r f; do test -f "$f" || { echo "missing $f"; exit 1; }; done
+          tar -cf "$RUNNER_TEMP/web.tar" .
+      # Only a release needs it; inputs of the calling workflow show there.
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: ${{ runner.temp }}/web.tar
+          retention-days: 7
+          if-no-files-found: error

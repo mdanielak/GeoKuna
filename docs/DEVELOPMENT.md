@@ -49,7 +49,8 @@ flutter build web --no-web-resources-cdn   # przy wydaniu
 ### Wdrożenie na GitHub Pages
 
 Podbij wersję na `main` i uruchom Actions → „Release web” (`.github/workflows/release.yml`):
-testy, walidatory, budowa, kontrola paczki i commit na `gh-pages`. Bez nowszego numeru
+wywołuje on `checks.yml` (ten sam, który sprawdza pull requesty: format, analiza, testy, walidatory,
+budowa, kontrola paczki) i publikuje na `gh-pages` dokładnie sprawdzoną paczkę. Bez nowszego numeru
 kompilacji niż na stronie wydanie się zatrzyma. Ręcznie, bez GitHuba:
 
 ```bash
