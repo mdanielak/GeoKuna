@@ -8,6 +8,7 @@ const APP_SHELL_URLS = [
   'manifest.json',
   'favicon.png',
   'version.json',
+  'offline.js',
 ];
 
 const NETWORK_FIRST_PATHS = new Set([
@@ -19,15 +20,23 @@ const NETWORK_FIRST_PATHS = new Set([
   // Same name in every build (not content-hashed): cache-first would keep
   // an old database engine next to a new app after an update.
   '/flutter.js',
+  '/offline.js',
   '/sqlite3.wasm',
   '/drift_worker.dart.js',
 ]);
 
+// The engine flutter_bootstrap.js loads in this browser; see web/offline.js
+// (its ImageDecoder is not visible in a service worker).
+const CHROMIUM_ENGINE =
+  typeof Intl.v8BreakIterator !== 'undefined' &&
+  typeof Intl.Segmenter !== 'undefined';
+
 function isCorePrecacheUrl(url) {
   if (url.startsWith('assets/assets/maps/')) return false;
   if (url.startsWith('assets/assets/flags/')) return false;
-  if (url.startsWith('canvaskit/chromium/')) return false;
-  if (url.startsWith('canvaskit/skwasm')) return false;
+  if (url.startsWith('canvaskit/')) {
+    return url.startsWith(CHROMIUM_ENGINE ? 'canvaskit/chromium/' : 'canvaskit/canvaskit.');
+  }
   return true;
 }
 
@@ -39,7 +48,7 @@ async function cacheBatch(cache, urls, concurrency = 6) {
       try {
         const existing = await cache.match(url);
         if (existing) continue;
-        const response = await fetch(url, { cache: 'default' });
+        const response = await fetch(url, { cache: 'no-cache' });
         if (response && response.ok) {
           await cache.put(url, response);
         }
@@ -62,9 +71,19 @@ self.addEventListener('install', (event) => {
       try {
         const manifestRes = await fetch('precache_manifest.json', { cache: 'no-store' });
         if (manifestRes.ok) {
+          const before = await cache.match('precache_manifest.json');
+          const old = before ? await before.json().catch(() => null) : null;
           await cache.put('precache_manifest.json', manifestRes.clone());
           const manifest = await manifestRes.json();
           if (manifest && Array.isArray(manifest.entries)) {
+            // Files that keep their name (the drawing engine): a changed one
+            // would otherwise stay old next to a new app.
+            const hashes = new Map((old?.entries ?? []).map((entry) => [entry.url, entry.hash]));
+            for (const entry of manifest.entries) {
+              if (!entry.urlHashed && hashes.has(entry.url) && hashes.get(entry.url) !== entry.hash) {
+                await cache.delete(entry.url);
+              }
+            }
             const manifestUrls = manifest.entries
               .map((entry) => entry.url)
               .filter((url) => typeof url === 'string' && isCorePrecacheUrl(url));
@@ -98,7 +117,10 @@ self.addEventListener('activate', (event) => {
           const manifest = await manifestRes.json();
           if (manifest && Array.isArray(manifest.entries)) {
             const validUrls = new Set(
-              manifest.entries.map((entry) => new URL(entry.url, self.registration.scope).href)
+              manifest.entries
+                // Engines of other browsers, saved by versions before 0.13.
+                .filter(({ url }) => !url.startsWith('canvaskit/') || isCorePrecacheUrl(url))
+                .map((entry) => new URL(entry.url, self.registration.scope).href)
             );
             validUrls.add(new URL('precache_manifest.json', self.registration.scope).href);
             for (const shellUrl of APP_SHELL_URLS) {
@@ -127,8 +149,10 @@ async function networkFirst(request, fallbackUrl = null) {
     const response = await fetch(request, { cache: 'no-cache' });
     if (response && response.ok) {
       cache.put(request, response.clone()).catch(() => {});
+      return response;
     }
-    return response;
+    // A busy server (429, 5xx) is no reason to fail when a copy is here.
+    return (await cache.match(request)) ?? response;
   } catch (_) {
     const cached = await cache.match(request);
     if (cached) return cached;
@@ -167,6 +191,8 @@ self.addEventListener('fetch', (event) => {
   if (relativePath === '/precache_manifest.json' || relativePath === '/sw.js') {
     return;
   }
+  // „Nauka offline” (web/offline.js) saves its files itself.
+  if (request.headers.has('x-geokuna-offline')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, 'index.html'));
@@ -179,52 +205,4 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(cacheFirst(request));
-});
-
-
-// Explicit, resumable download. Report only files actually present in CacheStorage.
-async function materials(port, download) {
-  const cache = await caches.open(CACHE_NAME);
-  const scope = self.registration.scope;
-  const manifestUrl = new URL('precache_manifest.json', scope).href;
-  const response = await networkFirst(manifestUrl);
-  if (!response.ok) throw new Error('Manifest unavailable');
-  const { entries } = await response.json();
-  if (!entries?.length) throw new Error('Empty manifest');
-  const files = entries.filter(e => e.url !== 'sw.js').map(e => ({
-    url: new URL(e.url, scope).href, size: e.size
-  }));
-  if (files.some(f => !f.url.startsWith(scope))) throw new Error('Unexpected origin');
-  const missing = async () => {
-    const saved = new Set((await cache.keys()).map(req => req.url));
-    return files.filter(f => !saved.has(f.url));
-  };
-  let pending = await missing();
-  if (download && pending.length) {
-    let next = 0, done = 0;
-    async function worker() {
-      while (next < pending.length) {
-        const { url } = pending[next++];
-        try {
-          const result = await fetch(url);
-          if (result.ok) await cache.put(url, result);
-        } catch (_) { /* Retry only missing files next time. */ }
-        if (++done % 10 === 0 || done === pending.length) {
-          port.postMessage({ progress: done / pending.length });
-        }
-      }
-    }
-    await Promise.all(Array.from({ length: 6 }, worker));
-    pending = await missing();
-  }
-  // The app turns the numbers into a sentence in its language.
-  const bytes = list => list.reduce((sum, f) => sum + f.size, 0);
-  port.postMessage({ status: JSON.stringify({
-    missing: pending.length, total: files.length, missingSize: bytes(pending), size: bytes(files)
-  }) });
-}
-self.addEventListener('message', event => {
-  const port = event.ports[0];
-  if (event.data?.type !== 'materials' || !port) return;
-  event.waitUntil(materials(port, event.data.download).catch(() => port.postMessage({ error: true })));
 });

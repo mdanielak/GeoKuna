@@ -2,20 +2,20 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.79716353.bin",
-      "hash": "79716353",
-      "size": 569560,
+      "url": "assets/AssetManifest.924aba18.bin",
+      "hash": "924aba18",
+      "size": 571754,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.08019d10.json",
-      "hash": "08019d10",
-      "size": 759418,
+      "url": "assets/AssetManifest.bin.3e1ce79d.json",
+      "hash": "3e1ce79d",
+      "size": 762342,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.508aeaae.json",
-      "hash": "508aeaae",
+      "url": "assets/FontManifest.2c364442.json",
+      "hash": "2c364442",
       "size": 274,
       "urlHashed": true
     },
@@ -1889,6 +1889,96 @@
       "url": "assets/assets/fonts/OFL-Nunito.580df76c.txt",
       "hash": "580df76c",
       "size": 4385,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/AlegreyaSans-Bold.66c86274.ttf",
+      "hash": "66c86274",
+      "size": 88668,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/AlegreyaSans-Medium.3db48c25.ttf",
+      "hash": "3db48c25",
+      "size": 88896,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/AlegreyaSans-Regular.16a8cd72.ttf",
+      "hash": "16a8cd72",
+      "size": 88412,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Barlow-Medium.7bcdbdd6.ttf",
+      "hash": "7bcdbdd6",
+      "size": 70772,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Barlow-Regular.82a2a6d9.ttf",
+      "hash": "82a2a6d9",
+      "size": 71416,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Barlow-SemiBold.e4647be7.ttf",
+      "hash": "e4647be7",
+      "size": 74744,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/BarlowCondensed-Bold.cb2cbd86.ttf",
+      "hash": "cb2cbd86",
+      "size": 74712,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/BarlowCondensed-Medium.00a52bb0.ttf",
+      "hash": "00a52bb0",
+      "size": 69692,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/BarlowCondensed-SemiBold.1714aea7.ttf",
+      "hash": "1714aea7",
+      "size": 74644,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Brygada1918-Bold.2f33e3ab.ttf",
+      "hash": "2f33e3ab",
+      "size": 81804,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Brygada1918-Italic.6e581f51.ttf",
+      "hash": "6e581f51",
+      "size": 80708,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Brygada1918-Regular.8b19a415.ttf",
+      "hash": "8b19a415",
+      "size": 81448,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Brygada1918-SemiBold.6892483d.ttf",
+      "hash": "6892483d",
+      "size": 81824,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/Kalam-Regular.206b9d95.ttf",
+      "hash": "206b9d95",
+      "size": 62124,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/styles/OFL.53fe57cf.txt",
+      "hash": "53fe57cf",
+      "size": 4828,
       "urlHashed": true
     },
     {
@@ -28238,6 +28328,30 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/v2/map_atlas.836f4fd6.webp",
+      "hash": "836f4fd6",
+      "size": 12348,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/map_outline.73eaba08.webp",
+      "hash": "73eaba08",
+      "size": 14348,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/map_paper.1617abc1.webp",
+      "hash": "1617abc1",
+      "size": 14040,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/map_relief.200b3737.webp",
+      "hash": "200b3737",
+      "size": 17308,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/v2/medal_braz.181b41ff.webp",
       "hash": "181b41ff",
       "size": 14320,
@@ -28358,15 +28472,39 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/v2/style_atlas.9ab3b636.webp",
+      "hash": "9ab3b636",
+      "size": 39044,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/style_classic.d7ccb42d.webp",
+      "hash": "d7ccb42d",
+      "size": 41574,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/style_postcard.af583254.webp",
+      "hash": "af583254",
+      "size": 41888,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/v2/style_trail.5295ef61.webp",
+      "hash": "5295ef61",
+      "size": 46124,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/v2/token_nieprzykunowanie.bf759ea9.webp",
       "hash": "bf759ea9",
       "size": 18286,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.f87aa01b.otf",
-      "hash": "f87aa01b",
-      "size": 7292,
+      "url": "assets/fonts/MaterialIcons-Regular.5d4fe117.otf",
+      "hash": "5d4fe117",
+      "size": 7836,
       "urlHashed": true
     },
     {
@@ -28491,8 +28629,8 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "3f53b79f",
-      "size": 14687,
+      "hash": "4721c0c3",
+      "size": 14688,
       "urlHashed": false
     },
     {
@@ -28521,20 +28659,26 @@
     },
     {
       "url": "index.html",
-      "hash": "3341e879",
-      "size": 3759,
+      "hash": "cc4fc277",
+      "size": 2842,
       "urlHashed": false
     },
     {
-      "url": "main.dart.9fc95a33.js",
-      "hash": "9fc95a33",
-      "size": 4266281,
+      "url": "main.dart.41729491.js",
+      "hash": "41729491",
+      "size": 4383163,
       "urlHashed": true
     },
     {
       "url": "manifest.json",
       "hash": "6440af7e",
       "size": 825,
+      "urlHashed": false
+    },
+    {
+      "url": "offline.js",
+      "hash": "dc48cd11",
+      "size": 7258,
       "urlHashed": false
     },
     {
@@ -28545,13 +28689,13 @@
     },
     {
       "url": "sw.js",
-      "hash": "d73679c2",
-      "size": 7529,
+      "hash": "20c846b0",
+      "size": 6865,
       "urlHashed": false
     },
     {
       "url": "version.json",
-      "hash": "665a2116",
+      "hash": "44df2031",
       "size": 86,
       "urlHashed": false
     }
