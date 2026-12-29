@@ -1,6 +1,14 @@
 # Stan i plan
 
-## Stan — 2026-12-29 (wersja 0.14.0, kompilacja 17)
+## Stan — 2026-12-29 (wersja 0.15.0, kompilacja 18)
+
+- **Pocztówka i znaczki to tryb ciemny**: wszystkie ekrany i cztery wyglądy mapy mają nocne kolory
+  (`GeoLook.night`, `GeoColors.night`, `MapPalette(night:)`). Włącza się tylko wyborem stylu.
+- **Atlas szkolny i Szlak** mają własne nagłówki zamiast zdjęcia (`style_headers.dart`).
+- **Mapy**: rzeźba terenu pierwsza na liście, bliższy kadr w Atlasie, linie wybrzeża zależne od
+  przybliżenia, przyciski w kolorach mapy. Paski telefonu w kolorze stylu.
+
+## Wersja 0.14.0 — 2026-12-29
 
 - **Flagi i herby** w pytaniach są większe, a dotknięcie otwiera podgląd na prawie całym ekranie
   (przybliżanie, obrót szerokich flag, bez nazwy obszaru): `flag_frame.dart`.

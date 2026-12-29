@@ -42,7 +42,18 @@ void main() {
       final atlas = await cameraFor('atlas', landscape, quiz: false);
       final wide = await cameraFor('question-KOS', landscape);
       expect((await cameraFor('question-ISL', landscape)).center, wide.center);
-      expect(wide.zoom - atlas.zoom, inInclusiveRange(0, .12));
+      expect(wide.zoom, closeTo(atlas.zoom, .25));
+      // The map of the Atlas on a phone shows every country, closer.
+      final card = await cameraFor('atlas', const Size(342, 325), quiz: false);
+      final far = await cameraFor('question-KOS', const Size(342, 325));
+      expect(card.zoom, greaterThan(far.zoom + .3));
+      for (final country in catalog.countries) {
+        expect(
+          card.visibleBounds.contains(country.center),
+          isTrue,
+          reason: country.name,
+        );
+      }
       for (final country in catalog.countries) {
         expect(
           wide.visibleBounds.contains(country.center),

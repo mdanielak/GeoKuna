@@ -124,7 +124,7 @@ class ProgressMap extends StatefulWidget {
 
   /// Height of the map at [width]; the same before the shapes are loaded.
   static double heightFor(Continent area, double width) {
-    final frame = _frame(_boundsFor(area));
+    final frame = _frame(everyAreaBoundsFor(area));
     return (width * frame.height / frame.width).clamp(
       200.0,
       math.max(420.0, width * .9),
@@ -134,24 +134,6 @@ class ProgressMap extends StatefulWidget {
   @override
   State<ProgressMap> createState() => _ProgressMapState();
 }
-
-/// Every area is in view, unlike in [portraitBoundsFor]: Iceland, the
-/// islands around Africa and the atolls of Oceania count as well.
-LatLngBounds _boundsFor(Continent area) => switch (area) {
-  Continent.europe => LatLngBounds(
-    const LatLng(33.8, -25),
-    const LatLng(71.3, 48),
-  ),
-  Continent.africa => LatLngBounds(
-    const LatLng(-35.5, -26),
-    const LatLng(37.7, 60),
-  ),
-  Continent.oceania => LatLngBounds(
-    const LatLng(-48, -69),
-    const LatLng(14, 25),
-  ),
-  _ => portraitBoundsFor(area),
-};
 
 /// Web Mercator in radians, north up.
 Offset _project(LatLng p) => Offset(
@@ -225,7 +207,7 @@ class _ProgressMapState extends State<ProgressMap> {
 class _Geometry {
   _Geometry(Catalog catalog, this.view)
     : area = catalog.continent,
-      frame = _frame(_boundsFor(catalog.continent)) {
+      frame = _frame(everyAreaBoundsFor(catalog.continent)) {
     void add(Path path, List<List<LatLng>> rings) {
       for (final ring in rings) {
         path.addPolygon([for (final p in ring) place(p)], true);

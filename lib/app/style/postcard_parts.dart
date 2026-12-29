@@ -5,6 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'geo_look.dart';
 import 'style_parts.dart';
 
+/// Paper that lies on the dark desk: cream in lantern light, not white.
+abstract final class PostcardColors {
+  static const paper = Color(0xFFE6DCC4);
+  static const ink = Color(0xFF1C2B38);
+  static const cream = Color(0xFFF0E9D8);
+}
+
 /// Perforated edge of a postage stamp.
 class StampBorder extends ShapeBorder {
   const StampBorder();
@@ -63,7 +70,7 @@ class Postmark extends StatelessWidget {
     this.top = '',
     this.middle = '',
     this.bottom = '',
-    this.color = const Color(0xFF23435C),
+    this.color = const Color(0xFFC9D3DA),
   });
   final double size;
   final String top, middle, bottom;

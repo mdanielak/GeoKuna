@@ -4,6 +4,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/style/geo_look.dart';
 import '../settings/app_preferences.dart';
 import 'catalog.dart';
 import 'continent.dart';
@@ -15,81 +16,144 @@ String reliefTileTemplate(Continent continent) =>
     '${continent == Continent.oceania ? 'oceania' : 'world'}_{z}_{x}_{y}.webp';
 
 class MapPalette {
-  const MapPalette(this.appearance);
+  const MapPalette(this.appearance, {this.night = false});
   final MapAppearance appearance;
 
+  /// Colours for the dark app style: dark sea, muted land, bright answers.
+  final bool night;
+
+  /// Multiplied with the relief tiles at night; turns their sea into [ocean].
+  static const nightTiles = Color(0xFF576B80);
+
   Color get ocean => switch (appearance) {
-    MapAppearance.atlas => const Color(0xFFBCE0F1),
-    MapAppearance.paper => const Color(0xFFD9DCC4),
+    MapAppearance.atlas =>
+      night ? const Color(0xFF14293C) : const Color(0xFFBCE0F1),
+    MapAppearance.paper =>
+      night ? const Color(0xFF23251E) : const Color(0xFFD9DCC4),
     // Matches the lightened Natural Earth water around the relief tiles.
-    MapAppearance.relief => const Color(0xFF93C0DE),
-    MapAppearance.outline => const Color(0xFFEAF4FA),
+    MapAppearance.relief =>
+      night ? const Color(0xFF32516F) : const Color(0xFF93C0DE),
+    MapAppearance.outline =>
+      night ? const Color(0xFF12212C) : const Color(0xFFEAF4FA),
   };
 
   /// Country borders: darker and thicker than before so neighbours read
   /// clearly at a glance, while staying calmer than answer colours.
   Color get boundary => switch (appearance) {
-    MapAppearance.atlas => const Color(0xFF4F6470),
-    MapAppearance.paper => const Color(0xFF6B5A3E),
-    MapAppearance.relief => const Color(0xFF4F6352),
-    MapAppearance.outline => const Color(0xFF2B3A44),
+    MapAppearance.atlas =>
+      night ? const Color(0xFF0A131B) : const Color(0xFF4F6470),
+    MapAppearance.paper =>
+      night ? const Color(0xFF100E08) : const Color(0xFF6B5A3E),
+    MapAppearance.relief =>
+      night ? const Color(0xFF101B24) : const Color(0xFF4F6352),
+    // At night chalk on a blackboard.
+    MapAppearance.outline =>
+      night ? const Color(0xFFB9C6CB) : const Color(0xFF2B3A44),
   };
 
   /// Strokes drawn under the land, outermost first; the fills cover their
   /// inner half, so only the sea side shows. Paper: engraved water lines
   /// along every coast; modern atlas: a soft shadow; relief: none;
   /// outline map: a blue pencil line.
-  List<(double, Color)> get coastRings => switch (appearance) {
-    // Each ink stroke is followed by a slightly narrower sea stroke, leaving
-    // a thin engraved line 2, 4.5 and 7.5 px off the coast.
-    MapAppearance.paper => const [
-      (15, Color(0x596B5A3E)),
-      (13.6, Color(0xFFD9DCC4)),
-      (9, Color(0x736B5A3E)),
-      (7.8, Color(0xFFD9DCC4)),
-      (4, Color(0x8C6B5A3E)),
-    ],
-    MapAppearance.atlas => const [
-      (9, Color(0x0F1F4E66)),
-      (6, Color(0x141F4E66)),
-      (3.5, Color(0x1F1F4E66)),
-    ],
-    MapAppearance.relief => const [],
-    // The blue pencil along the coast.
-    MapAppearance.outline => const [
-      (9, Color(0x3373B4DA)),
-      (5, Color(0x8073B4DA)),
-    ],
-  };
+  List<(double, Color)> coastRings(double zoom) {
+    final scale = ((zoom - 1) / 3.5).clamp(.35, 1.0);
+    final water = night ? const Color(0xFFA8976B) : const Color(0xFF6B5A3E);
+    final shadow = night ? const Color(0xFF6FA3C7) : const Color(0xFF1F4E66);
+    final rings = switch (appearance) {
+      // Each ink stroke is followed by a slightly narrower sea stroke, leaving
+      // a thin engraved line 2, 4.5 and 7.5 px off the coast.
+      MapAppearance.paper => [
+        (15.0, water.withValues(alpha: .35)),
+        (13.6, ocean),
+        (9.0, water.withValues(alpha: .45)),
+        (7.8, ocean),
+        (4.0, water.withValues(alpha: .55)),
+      ],
+      MapAppearance.atlas => [
+        (9.0, shadow.withValues(alpha: .06)),
+        (6.0, shadow.withValues(alpha: .08)),
+        (3.5, shadow.withValues(alpha: .12)),
+      ],
+      MapAppearance.relief => const <(double, Color)>[],
+      // The blue pencil along the coast.
+      MapAppearance.outline => const [
+        (9.0, Color(0x3373B4DA)),
+        (5.0, Color(0x8073B4DA)),
+      ],
+    };
+    // A small map keeps only the line next to the coast.
+    return [
+      for (final (width, color) in scale < .5 ? rings.reversed.take(1) : rings)
+        (width * scale, color),
+    ];
+  }
 
   /// Relief style: fill of moved insets, where the tiles show only sea.
-  Color get insetLand => const Color(0xFFE6E2C6);
+  Color get insetLand =>
+      night ? const Color(0xFF66705F) : const Color(0xFFE6E2C6);
+
+  /// Edge and caption of an inset.
+  Color get insetInk => night ? const Color(0xFFD3DADC) : boundary;
+
+  /// Relief style: over the tiles; at night it lifts the land off the sea.
+  Color get reliefLand => night ? const Color(0x33E8D9A8) : Colors.transparent;
 
   /// Ink of the paper atlas frame, compass rose and vignette.
-  Color get ink => const Color(0xFF5B4A31);
-  Color get paperLight => const Color(0xFFF4ECD6);
+  Color get ink => night ? const Color(0xFF14110B) : const Color(0xFF5B4A31);
+  Color get paperLight =>
+      night ? const Color(0xFFB5A67F) : const Color(0xFFF4ECD6);
 
   /// Land outside the quiz: neutral, so it reads as "not asked here".
   Color get contextLand => switch (appearance) {
-    MapAppearance.atlas => const Color(0xFFE9E7E1),
-    MapAppearance.paper => const Color(0xFFE4D8BC),
-    MapAppearance.relief => const Color(0x40F2EFE6),
-    MapAppearance.outline => const Color(0xFFEDEEEB),
+    MapAppearance.atlas =>
+      night ? const Color(0xFF2B3842) : const Color(0xFFE9E7E1),
+    MapAppearance.paper =>
+      night ? const Color(0xFF38372C) : const Color(0xFFE4D8BC),
+    MapAppearance.relief =>
+      night ? const Color(0x14F2EFE6) : const Color(0x40F2EFE6),
+    MapAppearance.outline =>
+      night ? const Color(0xFF192A35) : const Color(0xFFEDEEEB),
   };
   double get boundaryWidth => appearance == MapAppearance.relief ? 1.3 : 1.2;
-  Color get markerFill => const Color(0xFFFAF7E9);
+  Color get markerFill =>
+      night ? const Color(0xFF2F4F6A) : const Color(0xFFFAF7E9);
 
   // Answer states, the same in every style: they must beat any land fill.
-  Color get correct => const Color(0xFF146B3A);
-  Color get wrong => const Color(0xFFA12626);
-  Color get selected => const Color(0xFFD0A751);
-  Color get markerBorder => const Color(0xFF365643);
+  Color get correct =>
+      night ? const Color(0xFF4CC987) : const Color(0xFF146B3A);
+  Color get wrong => night ? const Color(0xFFF2604C) : const Color(0xFFA12626);
+  Color get selected =>
+      night ? const Color(0xFFF0C36A) : const Color(0xFFD0A751);
+  Color get markerBorder =>
+      night ? const Color(0xFFF0E9D8) : const Color(0xFF365643);
   Color get correctLabel => const Color(0xFF185B2A);
   Color get wrongLabel => const Color(0xFF8C1D18);
   Color get labelShadow => const Color(0x55000000);
 
+  /// Zoom buttons, in the colours of the map they lie on.
+  Color get control => night
+      ? const Color(0xFF243F57)
+      : appearance == MapAppearance.paper
+      ? paperLight
+      : const Color(0xFFFBFCF8);
+  Color get onControl => night
+      ? const Color(0xFFF0E9D8)
+      : switch (appearance) {
+          MapAppearance.relief => const Color(0xFF2F4A3A),
+          MapAppearance.atlas => const Color(0xFF27495C),
+          MapAppearance.paper => ink,
+          MapAppearance.outline => const Color(0xFF2B3A44),
+        };
+
   /// Fills of the areas; [countryColoring] gives neighbours different ones.
   List<Color> get fills => switch (appearance) {
+    MapAppearance.paper when night => const [
+      Color(0xFF6B5E3C),
+      Color(0xFF585B37),
+      Color(0xFF6F5340),
+      Color(0xFF615946),
+      Color(0xFF505B43),
+    ],
     MapAppearance.paper => const [
       Color(0xFFE9D7A6), // ochre
       Color(0xFFD3D5A2), // olive
@@ -98,7 +162,16 @@ class MapPalette {
       Color(0xFFCAD5AE), // pale moss
     ],
     // White as paper to write on: here the borders tell areas apart.
-    MapAppearance.outline => const [Color(0xFFFFFFFF)],
+    MapAppearance.outline => [
+      night ? const Color(0xFF243844) : const Color(0xFFFFFFFF),
+    ],
+    _ when night => const [
+      Color(0xFF6E6440),
+      Color(0xFF4B6642),
+      Color(0xFF75563F),
+      Color(0xFF5C5576),
+      Color(0xFF3F675F),
+    ],
     _ => const [
       Color(0xFFF6E3A6), // sun
       Color(0xFFC4E5A9), // leaf
@@ -107,6 +180,37 @@ class MapPalette {
       Color(0xFFAEE0CF), // aqua
     ],
   };
+}
+
+/// Builds its layers again only when the map passes a half of a zoom level,
+/// not on every frame of a gesture.
+class ZoomSteps extends StatefulWidget {
+  const ZoomSteps({super.key, required this.builder});
+  final Widget Function(double zoom) builder;
+
+  @override
+  State<ZoomSteps> createState() => _ZoomStepsState();
+}
+
+class _ZoomStepsState extends State<ZoomSteps> {
+  double? _step;
+  Widget? _child;
+
+  @override
+  void didUpdateWidget(ZoomSteps old) {
+    super.didUpdateWidget(old);
+    _step = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final step = (MapCamera.of(context).zoom * 2).round() / 2;
+    if (step != _step) {
+      _step = step;
+      _child = widget.builder(step);
+    }
+    return _child!;
+  }
 }
 
 final _colorings = Expando<Map<String, int>>();
@@ -165,7 +269,12 @@ class MapSurface extends StatelessWidget {
   final MapAppearance appearance;
   @override
   Widget build(BuildContext context) {
-    final palette = MapPalette(appearance);
+    final night = GeoLook.of(context).night;
+    // The relief sea is darkened together with the tiles.
+    final palette = MapPalette(
+      appearance,
+      night: night && appearance != MapAppearance.relief,
+    );
     return IgnorePointer(
       child: RepaintBoundary(
         child: DecoratedBox(
@@ -174,7 +283,11 @@ class MapSurface extends StatelessWidget {
                 ? RadialGradient(
                     radius: 1.1,
                     colors: [
-                      Color.lerp(palette.ocean, palette.paperLight, .45)!,
+                      Color.lerp(
+                        palette.ocean,
+                        palette.paperLight,
+                        night ? .12 : .45,
+                      )!,
                       palette.ocean,
                     ],
                   )
@@ -183,7 +296,11 @@ class MapSurface extends StatelessWidget {
                     end: Alignment.bottomRight,
                     colors: [
                       palette.ocean,
-                      Color.lerp(palette.ocean, Colors.white, .14)!,
+                      Color.lerp(
+                        palette.ocean,
+                        Colors.white,
+                        palette.night ? .04 : .14,
+                      )!,
                     ],
                   ),
           ),
@@ -246,20 +363,24 @@ class PaperAtlasFrame extends StatelessWidget {
     child: ExcludeSemantics(
       child: CustomPaint(
         size: Size.infinite,
-        painter: _FramePainter(MapCamera.of(context)),
+        painter: _FramePainter(
+          MapCamera.of(context),
+          night: GeoLook.of(context).night,
+        ),
       ),
     ),
   );
 }
 
 class _FramePainter extends CustomPainter {
-  const _FramePainter(this.camera);
+  const _FramePainter(this.camera, {required this.night});
   final MapCamera camera;
+  final bool night;
   static const _outer = 4.0, _band = 5.0;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const palette = MapPalette(MapAppearance.paper);
+    final palette = MapPalette(MapAppearance.paper, night: night);
     final rect = Offset.zero & size;
     canvas.drawRect(
       rect,
@@ -313,7 +434,8 @@ class _FramePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FramePainter oldDelegate) => oldDelegate.camera != camera;
+  bool shouldRepaint(_FramePainter old) =>
+      old.camera != camera || old.night != night;
 }
 
 /// Eight-point compass rose of the paper atlas; north is always up.
@@ -323,16 +445,20 @@ class CompassRose extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: ExcludeSemantics(
-      child: CustomPaint(size: Size.square(size), painter: const _Rose()),
+      child: CustomPaint(
+        size: Size.square(size),
+        painter: _Rose(night: GeoLook.of(context).night),
+      ),
     ),
   );
 }
 
 class _Rose extends CustomPainter {
-  const _Rose();
+  const _Rose({required this.night});
+  final bool night;
   @override
   void paint(Canvas canvas, Size size) {
-    const palette = MapPalette(MapAppearance.paper);
+    final palette = MapPalette(MapAppearance.paper, night: night);
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2 - 7;
     final ink = Paint()..color = palette.ink;
@@ -390,7 +516,7 @@ class _Rose extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Rose oldDelegate) => false;
+  bool shouldRepaint(_Rose old) => old.night != night;
 }
 
 /// A real Web Mercator graticule, projected by the same camera as the countries.
@@ -400,18 +526,22 @@ class MapGraticule extends StatelessWidget {
   Widget build(BuildContext context) => IgnorePointer(
     child: CustomPaint(
       size: Size.infinite,
-      painter: _GraticulePainter(MapCamera.of(context)),
+      painter: _GraticulePainter(
+        MapCamera.of(context),
+        night: GeoLook.of(context).night,
+      ),
     ),
   );
 }
 
 class _GraticulePainter extends CustomPainter {
-  const _GraticulePainter(this.camera);
+  const _GraticulePainter(this.camera, {required this.night});
   final MapCamera camera;
+  final bool night;
   @override
   void paint(Canvas canvas, Size size) {
     final pen = Paint()
-      ..color = const Color(0x20827C62)
+      ..color = night ? const Color(0x1FF0E9D8) : const Color(0x20827C62)
       ..strokeWidth = .7;
     for (var lon = -180; lon <= 180; lon += 15) {
       final x = camera.latLngToScreenOffset(LatLng(0, lon.toDouble())).dx;
@@ -428,6 +558,6 @@ class _GraticulePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GraticulePainter oldDelegate) =>
-      oldDelegate.camera != camera;
+  bool shouldRepaint(_GraticulePainter old) =>
+      old.camera != camera || old.night != night;
 }

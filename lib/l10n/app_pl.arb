@@ -1800,7 +1800,7 @@
       }
     }
   },
-  "appStyleDescription": "{style, select, classic{Zieleń i ciepły krem.} atlas{Ramka mapy, zakładki i podziałka.} trail{Drogowskaz, szlaki i poziomice.} other{Kartka od Kuny i klaser ze znaczkami.}}",
+  "appStyleDescription": "{style, select, classic{Zieleń i ciepły krem.} atlas{Ramka mapy, zakładki i podziałka.} trail{Drogowskaz, szlaki i poziomice.} other{Ciemny: nocna kartka od Kuny i klaser.}}",
   "@appStyleDescription": {
     "placeholders": {
       "style": {

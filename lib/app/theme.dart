@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../features/atlas/continent.dart';
 import 'style/app_style.dart';
 import 'style/geo_look.dart';
+import 'style/style_headers.dart';
+import 'style/trail_parts.dart';
 
 /// GeoKuna design tokens (look v2: GeoKuna_Production_v2_1
 /// `design/color_tokens.json`). Material roles come from the brand green on
@@ -36,8 +38,12 @@ abstract final class GeoTheme {
         ColorScheme.fromSeed(
           seedColor: look.seed,
           surface: look.paper,
+          brightness: look.night ? Brightness.dark : Brightness.light,
         ).copyWith(
           primary: look.primary,
+          onPrimary: look.onPrimary,
+          secondaryContainer: look.night ? const Color(0xFF2F4F6A) : null,
+          onSecondaryContainer: look.night ? look.ink : null,
           onSurface: look.ink,
           onSurfaceVariant: look.mutedInk,
           outline: look.outline,
@@ -179,61 +185,30 @@ abstract final class GeoTheme {
           ),
         ),
       ),
-      extensions: [GeoColors.light, look],
+      extensions: [look.night ? GeoColors.night : GeoColors.light, look],
     );
   }
 }
 
-/// AppBar with the region's v2 landscape banner and a warm left paper fade so
-/// the back button and title stay legible at any text size.
+/// AppBar of the screens about one region. The atlas and the trail draw their
+/// own head; [mark] is the trail mark of the training.
 AppBar regionAppBar(
   BuildContext context, {
   required Continent continent,
   required String title,
   List<Widget> actions = const [],
+  Color mark = TrailColors.green,
 }) {
   final look = GeoLook.of(context);
   return AppBar(
     toolbarHeight: 52,
     systemOverlayStyle: look.overlay,
     flexibleSpace: ExcludeSemantics(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            'assets/v2/quiz_header_${continent.artId}.webp',
-            fit: BoxFit.cover,
-            alignment: Alignment.bottomRight,
-            cacheWidth: 1080,
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                stops: const [0, .58, .92],
-                colors: [
-                  look.bar.withValues(alpha: .96),
-                  look.bar.withValues(alpha: .88),
-                  look.bar.withValues(alpha: .15),
-                ],
-              ),
-            ),
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: const [0, .42],
-                colors: [
-                  look.bar.withValues(alpha: .7),
-                  // Not Colors.transparent: that is black and greys the fade.
-                  look.bar.withValues(alpha: 0),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: switch (look.style) {
+        AppStyle.atlas => AtlasHeader(continent),
+        AppStyle.trail => TrailHeader(mark),
+        _ => _LandscapeHeader(continent),
+      },
     ),
     title: Text(
       title,
@@ -243,6 +218,55 @@ AppBar regionAppBar(
     ),
     actions: actions,
   );
+}
+
+/// The region's v2 landscape with a left paper fade, so the back button and
+/// title stay legible at any text size.
+class _LandscapeHeader extends StatelessWidget {
+  const _LandscapeHeader(this.continent);
+  final Continent continent;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = GeoLook.of(context);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset(
+          'assets/v2/quiz_header_${continent.artId}.webp',
+          fit: BoxFit.cover,
+          alignment: Alignment.bottomRight,
+          cacheWidth: 1080,
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              stops: const [0, .58, .92],
+              colors: [
+                look.bar.withValues(alpha: .96),
+                look.bar.withValues(alpha: .88),
+                look.bar.withValues(alpha: .15),
+              ],
+            ),
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: const [0, .42],
+              colors: [
+                look.bar.withValues(alpha: .7),
+                // Not Colors.transparent: that is black and greys the fade.
+                look.bar.withValues(alpha: 0),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// App-specific colour roles; read with `GeoColors.of(context)`.
@@ -285,6 +309,26 @@ class GeoColors extends ThemeExtension<GeoColors> {
     flagFrameBorder: Color(0xFF7C887E),
     speechBubble: Color(0xFFFFFDF6),
     streak: Color(0xFFC25A00),
+  );
+
+  static const night = GeoColors(
+    correct: Color(0xFF7FCF9F),
+    correctContainer: Color(0xFF17402F),
+    onCorrectContainer: Color(0xFFC4ECD3),
+    wrong: Color(0xFFFF9C8B),
+    wrongContainer: Color(0xFF50262A),
+    onWrongContainer: Color(0xFFFFD6CF),
+    typoContainer: Color(0xFF463A17),
+    onTypoContainer: Color(0xFFFFE7A6),
+    triviaContainer: Color(0xFF2D2C26),
+    triviaBorder: Color(0xFF8C7335),
+    triviaTitle: Color(0xFFF0C36A),
+    onTriviaContainer: Color(0xFFF0E9D8),
+    // Dark enough for white flag fields, light enough for black ones.
+    flagFrame: Color(0xFF3B5265),
+    flagFrameBorder: Color(0xFF8496A4),
+    speechBubble: Color(0xFF223A4E),
+    streak: Color(0xFFFFAE57),
   );
 
   final Color correct, correctContainer, onCorrectContainer;

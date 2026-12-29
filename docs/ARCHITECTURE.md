@@ -30,7 +30,7 @@ Kolory: role Material z jednego ziarna (`GeoLook.seed`) na papierowym tle;
 role spoza Material (odpowiedź dobra/zła/literówka, ciekawostka, ramka flagi,
 dymek kuny, passa, medale) tylko w `GeoColors`. `GeoLook.overlay`
 ustawia ciemne ikony paska statusu i dolnego paska nawigacji Androida na jasnym
-tle, a `regionAppBar` nakłada wzmocniony gradient z lewej oraz górny scrim pod
+tle (styl z `GeoLook.night`: jasne na ciemnym), a `regionAppBar` nakłada na zdjęcie wzmocniony gradient z lewej oraz górny scrim pod
 pasek statusu. Palety map są osobno w `map_style.dart`. Typografia: Roboto z SDK (offline);
 pogrubione są nagłówki z tematem pytania lub ekranu, pytania pomocnicze
 („Stolica?”) zostają zwykłe.
@@ -67,6 +67,7 @@ i zakres repozytorium; ID krajów i kart są kanoniczne (bez prefiksu kontynentu
 - Repozytorium nie zastępuje uszkodzonej bazy pustą.
 - Preferencje: osobna tabela klucz/wartość; `AsyncNotifier` serializuje zapisy.
 - Relief to lokalne kafelki XYZ (`TileLayer` + `AssetTileProvider`, z2–6; Polska do z8, USA do z7; `reliefTileTemplate`) pod interaktywnymi poligonami; poza oknem kontynentu maska morza.
+- Nocne kolory map: `MapPalette(night:)`; kafelki rzeźby przyciemnia warstwa mnożąca `nightTiles`. Linie wybrzeża cieńsze przy oddaleniu, przeliczane co pół poziomu (`ZoomSteps`).
 - Papierowy atlas: `coastRings` (linie wody), `MapGraticule`, `PaperAtlasFrame`, `CompassRose` (lewy górny róg) — wszystko w `map_style.dart`, bez gestów.
 
 ## Schemat SQLite (wersja 12)

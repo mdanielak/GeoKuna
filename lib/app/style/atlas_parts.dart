@@ -409,7 +409,7 @@ class AtlasIndex extends StatelessWidget {
   final ValueChanged<Continent> onSelected;
   final Widget child;
 
-  static const _colors = {
+  static const colors = {
     Continent.europe: Color(0xFFB9D3DD),
     Continent.africa: Color(0xFFE7C46A),
     Continent.asia: Color(0xFFDDA08A),
@@ -488,7 +488,7 @@ class AtlasIndex extends StatelessWidget {
                     bottom: 1,
                   ),
                   alignment: Alignment.center,
-                  color: area == continent ? look.accent : _colors[area],
+                  color: area == continent ? look.accent : colors[area],
                   child: RotatedBox(
                     quarterTurns: 1,
                     child: Padding(
