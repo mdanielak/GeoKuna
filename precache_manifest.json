@@ -2,15 +2,15 @@
   "version": 1,
   "entries": [
     {
-      "url": "assets/AssetManifest.924aba18.bin",
-      "hash": "924aba18",
-      "size": 571754,
+      "url": "assets/AssetManifest.bin.bf4cbd7f.json",
+      "hash": "bf4cbd7f",
+      "size": 762466,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.3e1ce79d.json",
-      "hash": "3e1ce79d",
-      "size": 762342,
+      "url": "assets/AssetManifest.d364fd3e.bin",
+      "hash": "d364fd3e",
+      "size": 571846,
       "urlHashed": true
     },
     {
@@ -28328,6 +28328,12 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/v2/logo_wordmark_night.c116a67c.webp",
+      "hash": "c116a67c",
+      "size": 43010,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/v2/map_atlas.836f4fd6.webp",
       "hash": "836f4fd6",
       "size": 12348,
@@ -28484,9 +28490,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/assets/v2/style_postcard.af583254.webp",
-      "hash": "af583254",
-      "size": 41888,
+      "url": "assets/assets/v2/style_postcard.a2798e39.webp",
+      "hash": "a2798e39",
+      "size": 46024,
       "urlHashed": true
     },
     {
@@ -28629,8 +28635,8 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "8a0ca4ed",
-      "size": 14687,
+      "hash": "5dcae823",
+      "size": 14688,
       "urlHashed": false
     },
     {
@@ -28664,9 +28670,9 @@
       "urlHashed": false
     },
     {
-      "url": "main.dart.3a2771aa.js",
-      "hash": "3a2771aa",
-      "size": 4398663,
+      "url": "main.dart.58fe76b0.js",
+      "hash": "58fe76b0",
+      "size": 4409291,
       "urlHashed": true
     },
     {
@@ -28695,7 +28701,7 @@
     },
     {
       "url": "version.json",
-      "hash": "c82020d7",
+      "hash": "d1cb0d66",
       "size": 86,
       "urlHashed": false
     }
