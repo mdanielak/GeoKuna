@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geokuna/app/providers.dart';
 import 'package:geokuna/app/style/app_style.dart';
 import 'package:geokuna/app/style/geo_look.dart';
+import 'package:geokuna/app/style/postcard_parts.dart';
 import 'package:geokuna/app/theme.dart';
 import 'package:geokuna/core/database/database.dart';
 import 'package:geokuna/features/atlas/catalog.dart';
@@ -70,6 +71,7 @@ void main() {
         ('trivia', colors.onTriviaContainer, colors.triviaContainer, 4.5),
         ('trivia title', colors.triviaTitle, colors.triviaContainer, 4.5),
         ('wrong button', colors.wrong, look.paper, 4.5),
+        ('letter', PostcardColors.pen, PostcardColors.letter, 4.5),
       ]) {
         expect(
           contrast(front, back),

@@ -4,7 +4,7 @@
   "start_url": ".",
   "display": "standalone",
   "background_color": "#FAF8F0",
-  "theme_color": "#335C45",
+  "theme_color": "#0B1620",
   "description": "Nauka geografii przez mapę i quizy. Learn geography with maps and quizzes.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,

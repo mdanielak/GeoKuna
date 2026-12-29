@@ -132,6 +132,7 @@ class TrailToday extends StatelessWidget {
                 continent: data.continent,
                 localDay: data.localDay,
                 width: MediaQuery.sizeOf(context).width.clamp(180, 720),
+                alignment: const Alignment(0, -.45),
               ),
             ),
           ),
