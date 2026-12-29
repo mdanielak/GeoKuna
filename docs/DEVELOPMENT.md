@@ -54,6 +54,7 @@ kompilacji niż na stronie wydanie się zatrzyma. Ręcznie, bez GitHuba:
 
 ```bash
 flutter build web --release --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
+python3 tools/build_offline_packs.py build/web   # paczki dla „Nauki offline”
 ```
 
 Zawartość `build/web/` zastępuje całą gałąź `gh-pages` przez tymczasowy worktree

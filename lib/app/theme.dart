@@ -1,23 +1,17 @@
-import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
 import '../features/atlas/continent.dart';
+import 'style/app_style.dart';
+import 'style/geo_look.dart';
 
 /// GeoKuna design tokens (look v2: GeoKuna_Production_v2_1
 /// `design/color_tokens.json`). Material roles come from the brand green on
 /// cream paper; [GeoColors] holds the few app-specific roles Material lacks
 /// (answer states, trivia, streak). Map palettes live in
 /// `map_style.dart`, because each map style has its own cartographic colours.
+/// The constants describe the classic style; shared widgets read [GeoLook].
 abstract final class GeoTheme {
-  static const systemOverlayStyle = SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-    statusBarBrightness: Brightness.light,
-    systemNavigationBarColor: paper,
-    systemNavigationBarIconBrightness: Brightness.dark,
-    systemNavigationBarContrastEnforced: false,
-  );
-
   static const seed = Color(0xFF0B6B3A);
   static const paper = Color(0xFFFFF9E9);
   static const ivory = Color(0xFFFFFDF6);
@@ -34,103 +28,124 @@ abstract final class GeoTheme {
   static const progressTrack = Color(0xFFE5DEC8);
   static const bannerScrim = Color(0x59082616);
 
-  /// Rounded letters of headings, close to the logo (bundled, one weight).
-  static TextStyle? heading(TextStyle? style) => style?.copyWith(
-    fontFamily: 'Nunito',
-    fontWeight: FontWeight.w800,
-    letterSpacing: -.2,
-  );
+  static ThemeData light() => of(AppStyle.classic);
 
-  static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(seedColor: seed, surface: paper)
-        .copyWith(
-          primary: seed,
-          onSurface: ink,
-          onSurfaceVariant: mutedInk,
-          outline: const Color(0xFF8AA878),
-          outlineVariant: border,
-          surfaceContainerLowest: ivory,
-          surfaceContainerLow: creamElevated,
-          surfaceContainer: creamCard,
-          surfaceContainerHigh: creamCard,
-          surfaceContainerHighest: creamCard,
+  static ThemeData of(AppStyle style) {
+    final look = GeoLook.forStyle(style);
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: look.seed,
+          surface: look.paper,
+        ).copyWith(
+          primary: look.primary,
+          onSurface: look.ink,
+          onSurfaceVariant: look.mutedInk,
+          outline: look.outline,
+          outlineVariant: look.border,
+          surfaceContainerLowest: look.surface,
+          surfaceContainerLow: look.elevated,
+          surfaceContainer: look.card,
+          surfaceContainerHigh: look.card,
+          surfaceContainerHighest: look.card,
         );
-    final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-    // Type scale: Roboto (bundled, offline); headings that carry the
-    // question or a screen's subject in Nunito.
+    final base = ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      fontFamily: look.bodyFamily,
+      fontFamilyFallback: look.bodyFamily == null ? null : GeoLook.fontFallback,
+      typography: look.textFactor == 1
+          ? null
+          : Typography.material2021(
+              platform: defaultTargetPlatform,
+              colorScheme: scheme,
+              englishLike: Typography.englishLike2021.apply(
+                fontSizeFactor: look.textFactor,
+              ),
+            ),
+    );
+    // Type scale: the body letters of the style (Roboto, bundled, in the
+    // classic one); headings that carry the question or a screen's subject
+    // in its heading letters.
     final text = base.textTheme.copyWith(
-      headlineMedium: heading(base.textTheme.headlineMedium),
-      headlineSmall: heading(base.textTheme.headlineSmall),
-      titleLarge: heading(base.textTheme.titleLarge),
+      headlineMedium: look.heading(base.textTheme.headlineMedium),
+      headlineSmall: look.heading(base.textTheme.headlineSmall),
+      titleLarge: look.heading(base.textTheme.titleLarge),
       labelMedium: base.textTheme.labelMedium?.copyWith(
         fontWeight: FontWeight.w600,
       ),
     );
     return base.copyWith(
       textTheme: text,
-      scaffoldBackgroundColor: paper,
+      scaffoldBackgroundColor: look.paper,
       appBarTheme: AppBarTheme(
-        backgroundColor: paper,
+        backgroundColor: look.bar,
         surfaceTintColor: Colors.transparent,
-        systemOverlayStyle: systemOverlayStyle,
+        systemOverlayStyle: look.overlay,
         centerTitle: false,
-        iconTheme: const IconThemeData(color: ink),
-        titleTextStyle: heading(base.textTheme.titleLarge)
-            ?.copyWith(fontSize: 22, color: scheme.onSurface),
+        foregroundColor: look.onBar,
+        iconTheme: IconThemeData(color: look.onBar),
+        titleTextStyle: look
+            .heading(base.textTheme.titleLarge)
+            ?.copyWith(fontSize: 22, color: look.onBar),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: border),
+          borderRadius: BorderRadius.circular(look.cardRadius),
+          side: look.line,
         ),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: ivory,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: look.surface,
         surfaceTintColor: Colors.transparent,
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: ivory,
+        backgroundColor: look.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: border),
+          borderRadius: BorderRadius.circular(look.dialogRadius),
+          side: look.line,
         ),
       ),
       dividerTheme: DividerThemeData(
-        color: border.withValues(alpha: .7),
+        color: look.border.withValues(alpha: .7),
         thickness: 1,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: ivory,
+        fillColor: look.surface,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: fieldBorder),
+          borderRadius: BorderRadius.circular(look.fieldRadius),
+          borderSide: BorderSide(color: look.fieldBorder),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: fieldBorder),
+          borderRadius: BorderRadius.circular(look.fieldRadius),
+          borderSide: BorderSide(color: look.fieldBorder),
         ),
       ),
       chipTheme: ChipThemeData(
-        shape: const StadiumBorder(side: BorderSide(color: border)),
-        backgroundColor: ivory,
-        selectedColor: seed,
-        secondarySelectedColor: seed,
+        shape: look.roundChips
+            ? StadiumBorder(side: look.line)
+            : RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(look.cardRadius),
+                side: look.line,
+              ),
+        backgroundColor: look.surface,
+        selectedColor: look.accent,
+        secondarySelectedColor: look.accent,
         labelStyle: base.textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w700,
           color: WidgetStateColor.resolveWith(
             (states) =>
-                states.contains(WidgetState.selected) ? Colors.white : ink,
+                states.contains(WidgetState.selected) ? Colors.white : look.ink,
           ),
         ),
       ),
       // Compact bottom bar: icons and labels, without the tall M3 default.
       navigationBarTheme: NavigationBarThemeData(
         height: 56,
-        backgroundColor: creamCard,
+        backgroundColor: look.navBar,
         indicatorColor: const Color(0xFFDDEFC6),
         labelPadding: const EdgeInsets.only(top: 2),
         labelTextStyle: WidgetStatePropertyAll(
@@ -143,28 +158,28 @@ abstract final class GeoTheme {
           IconThemeData(size: 22, color: ink),
         ),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: progress,
-        linearTrackColor: progressTrack,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: look.progress,
+        linearTrackColor: look.progressTrack,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(look.buttonRadius),
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(48, 48),
-          side: const BorderSide(color: border, width: 1.5),
+          side: BorderSide(color: look.border, width: 1.5),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(look.buttonRadius),
           ),
         ),
       ),
-      extensions: const [GeoColors.light],
+      extensions: [GeoColors.light, look],
     );
   }
 }
@@ -176,55 +191,59 @@ AppBar regionAppBar(
   required Continent continent,
   required String title,
   List<Widget> actions = const [],
-}) => AppBar(
-  toolbarHeight: 52,
-  systemOverlayStyle: GeoTheme.systemOverlayStyle,
-  flexibleSpace: ExcludeSemantics(
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        Image.asset(
-          'assets/v2/quiz_header_${continent.artId}.webp',
-          fit: BoxFit.cover,
-          alignment: Alignment.bottomRight,
-          cacheWidth: 1080,
-        ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              stops: const [0, .58, .92],
-              colors: [
-                GeoTheme.paper.withValues(alpha: .96),
-                GeoTheme.paper.withValues(alpha: .88),
-                GeoTheme.paper.withValues(alpha: .15),
-              ],
+}) {
+  final look = GeoLook.of(context);
+  return AppBar(
+    toolbarHeight: 52,
+    systemOverlayStyle: look.overlay,
+    flexibleSpace: ExcludeSemantics(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            'assets/v2/quiz_header_${continent.artId}.webp',
+            fit: BoxFit.cover,
+            alignment: Alignment.bottomRight,
+            cacheWidth: 1080,
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                stops: const [0, .58, .92],
+                colors: [
+                  look.bar.withValues(alpha: .96),
+                  look.bar.withValues(alpha: .88),
+                  look.bar.withValues(alpha: .15),
+                ],
+              ),
             ),
           ),
-        ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: const [0, .42],
-              colors: [
-                GeoTheme.paper.withValues(alpha: .7),
-                // Not Colors.transparent: that is black and greys the fade.
-                GeoTheme.paper.withValues(alpha: 0),
-              ],
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0, .42],
+                colors: [
+                  look.bar.withValues(alpha: .7),
+                  // Not Colors.transparent: that is black and greys the fade.
+                  look.bar.withValues(alpha: 0),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
-  ),
-  title: Text(
-    title,
-    style: GeoTheme.heading(Theme.of(context).textTheme.titleMedium)
-        ?.copyWith(fontSize: 18),
-  ),
-  actions: actions,
-);
+    title: Text(
+      title,
+      style: look
+          .heading(Theme.of(context).textTheme.titleMedium)
+          ?.copyWith(fontSize: 18, color: look.onBar),
+    ),
+    actions: actions,
+  );
+}
 
 /// App-specific colour roles; read with `GeoColors.of(context)`.
 @immutable

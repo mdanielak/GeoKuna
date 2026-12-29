@@ -9,6 +9,7 @@ z lokalną geometrią GeoJSON — bez kafelków i bez backendu.
 | Katalog | Odpowiedzialność |
 |---|---|
 | `app/` | motyw, tokeny i wspólny nagłówek regionalny (`theme.dart`: `GeoTheme`, `GeoColors`, `regionAppBar`), routing (`app.dart`), providery (`providers.dart`) |
+| `app/style/` | style aplikacji: `AppStyle` (wybór), `GeoLook` (tokeny stylu, `GeoLook.of(context)`), `styleFontsProvider` (litery czytane dopiero po wyborze), rysowane części: `atlas_parts`, `trail_parts`, `postcard_parts`, `style_parts` |
 | `l10n/` | teksty aplikacji: `app_pl.arb` (szablon) i `app_en.arb`, `context.l10n` (`l10n.dart`), `AppLanguage`; wybór daje `languageProvider`, który przeładowuje też nazwy i ciekawostki; `app_localizations*.dart` generuje `flutter pub get` i nie ma ich w repo |
 | `core/database/` | schemat Drift, migracje; `database.g.dart` jest w repo |
 | `features/atlas/` | katalogi (`Catalog` i lekkie `CatalogMeta` bez GeoJSON) oraz parser GeoJSON (`catalog.dart`), `Continent`, `ContinentChips`, `CountryMap`, granice regionów (`region_bounds.dart`), style map, `QuizMapFrame` (kadr łatwych poziomów) |
@@ -17,12 +18,17 @@ z lokalną geometrią GeoJSON — bez kafelków i bez backendu.
 | `features/progress/` | Moja nauka (kontynent → kraje dla aktywnego poziomu z dziedziczeniem) i szczegóły umiejętności (`/progress?continent=...&country=...`) |
 | `features/settings/` | preferencje (`app_preferences.dart`), arkusz wyboru poziomu (`difficulty_sheet.dart`), kopia postępu (`progress_backup.dart`), ekran ustawień z resetem |
 
-Kształty: przyciski akcji mają promień 16, karty 20, dialogi 24 (motyw); pigułki tylko
+Kształty (styl klasyczny; inne: `GeoLook.corner`): przyciski akcji mają promień 16, karty 20, dialogi 24 (motyw); pigułki tylko
 dla chipów obszarów i przycisku na ilustracji Dziś.
 
-Kolory: role Material z jednego ziarna (`GeoTheme.seed`) na papierowym tle;
+Style: `GeoTheme.of(style)` buduje motyw z `GeoLook`. Co Dziś mówi i proponuje, liczy
+`features/home/today.dart` (`TodayPlan`, `TodayData`), a dane obszaru `features/progress/region_progress.dart`;
+widoki w `styles/` tylko je rysują, więc regułę zmienia się raz. Nowy styl = wpis w `AppStyle`, `GeoLook`,
+`styleFonts`, dwa widoki i miniatura `assets/v2/style_<nazwa>.webp`. Test: `test/app_style_test.dart`.
+
+Kolory: role Material z jednego ziarna (`GeoLook.seed`) na papierowym tle;
 role spoza Material (odpowiedź dobra/zła/literówka, ciekawostka, ramka flagi,
-dymek kuny, passa, medale) tylko w `GeoColors`. `GeoTheme.systemOverlayStyle`
+dymek kuny, passa, medale) tylko w `GeoColors`. `GeoLook.overlay`
 ustawia ciemne ikony paska statusu i dolnego paska nawigacji Androida na jasnym
 tle, a `regionAppBar` nakłada wzmocniony gradient z lewej oraz górny scrim pod
 pasek statusu. Palety map są osobno w `map_style.dart`. Typografia: Roboto z SDK (offline);
@@ -126,7 +132,12 @@ Bez SharedWorker (Chrome na Androidzie) Drift używa `unsafeIndexedDb`: dwie kar
 mogą nadpisać sobie zapis, więc Ustawienia proszą o jedną kartę (`browserOneTab`).
 `sqlite3.wasm`, `drift_worker.dart.js` i `flutter.js` nie mają hasha w nazwie —
 `web/sw.js` pobiera je najpierw z sieci, inaczej telefon zostałby ze starym
-silnikiem bazy po aktualizacji Drift.
+silnikiem bazy po aktualizacji Drift. Inne pliki bez hasha (CanvasKit) usuwa, gdy zmieni się ich hash w manifeście.
+
+„Nauka offline” (`web/offline.js`, karta w `offline_materials_web.dart`) pobiera na stronie, nie w service
+workerze, bo przeglądarka przerywa jego długie zadania. Kafelki i flagi (4533 pliki) idą w paczkach z
+`tools/build_offline_packs.py`: tysiące osobnych żądań GitHub Pages odrzuca (429). Pomija nieużywane w danej
+przeglądarce wersje CanvasKit; ponawia, wznawia i liczy tylko pliki obecne w CacheStorage.
 
 ## Paczki
 

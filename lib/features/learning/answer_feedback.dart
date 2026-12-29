@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/style/geo_look.dart';
 import '../../app/theme.dart';
 import '../../l10n/l10n.dart';
 import '../atlas/continent.dart';
@@ -20,6 +21,7 @@ class AnswerFeedback extends StatelessWidget {
   /// What [solution] names; a capital when not given.
   final String? subject;
   Widget _block(
+    BuildContext context,
     String key,
     Color background,
     Color foreground,
@@ -30,7 +32,7 @@ class AnswerFeedback extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: background,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(GeoLook.of(context).corner(16)),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,6 +56,7 @@ class AnswerFeedback extends StatelessWidget {
         children: [
           if (typoAccepted) ...[
             _block(
+              context,
               'answer-feedback-typo',
               colors.typoContainer,
               colors.onTypoContainer,
@@ -63,6 +66,7 @@ class AnswerFeedback extends StatelessWidget {
             const SizedBox(height: 8),
           ] else if (!correct) ...[
             _block(
+              context,
               'answer-feedback-wrong',
               colors.wrongContainer,
               colors.onWrongContainer,
@@ -74,6 +78,7 @@ class AnswerFeedback extends StatelessWidget {
             const SizedBox(height: 8),
           ],
           _block(
+            context,
             'answer-feedback-correct',
             colors.correctContainer,
             colors.onCorrectContainer,

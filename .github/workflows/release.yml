@@ -49,12 +49,13 @@ jobs:
           done
           python tools/build_icons.py --check
       - run: flutter build web --release --no-pub --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
+      - run: python tools/build_offline_packs.py build/web && python tools/build_offline_packs.py build/web --check
       - name: Check the package
         run: |
           cd build/web
           grep -q 'base href="/GeoKuna/"' index.html
           grep -q 'https://brodacz.goatcounter.com/count' index.html
-          for f in precache_manifest.json sqlite3.wasm drift_worker.dart.js sw.js; do test -s $f; done
+          for f in precache_manifest.json sqlite3.wasm drift_worker.dart.js sw.js offline.js; do test -s $f; done
           # Every file promised for offline use is there.
           jq -r '.entries[].url' precache_manifest.json | while read -r f; do test -f "$f" || { echo "missing $f"; exit 1; }; done
       - name: Publish to gh-pages

@@ -235,7 +235,7 @@
       }
     }
   },
-  "mapAppearanceName": "{appearance, select, atlas{Nowoczesny atlas} paper{Papierowy atlas} other{Rzeźba terenu}}",
+  "mapAppearanceName": "{appearance, select, atlas{Nowoczesny atlas} paper{Papierowy atlas} outline{Mapa konturowa} other{Rzeźba terenu}}",
   "@mapAppearanceName": {
     "placeholders": {
       "appearance": {
@@ -243,7 +243,7 @@
       }
     }
   },
-  "mapAppearanceDescription": "{appearance, select, atlas{Żywe kolory państw i miękki cień wybrzeży.} paper{Stary druk: sepia, linie wody i róża wiatrów.} other{Góry, rzeki i jeziora jak na mapie terenu.}}",
+  "mapAppearanceDescription": "{appearance, select, atlas{Żywe kolory państw i miękki cień wybrzeży.} paper{Stary druk: sepia, linie wody i róża wiatrów.} outline{Same granice, jak na klasówce z geografii.} other{Góry, rzeki i jeziora jak na mapie terenu.}}",
   "@mapAppearanceDescription": {
     "placeholders": {
       "appearance": {
@@ -428,11 +428,11 @@
     }
   },
   "offlineTitle": "Nauka offline",
-  "offlineHelp": "Zapisz mapy, flagi i materiały wszystkich obszarów w tej przeglądarce. Pozostań na ekranie do końca pobierania. Po aktualizacji sprawdź kompletność.",
+  "offlineHelp": "Zapisz mapy, flagi i ilustracje wszystkich obszarów w tej przeglądarce, a nauka zadziała bez internetu. Pobieraj najlepiej przez Wi‑Fi i nie zamykaj aplikacji. Po aktualizacji może być coś do dopobrania.",
   "offlineProgress": "Materiały offline",
-  "offlineCheck": "Sprawdź rozmiar i kompletność",
-  "offlineDownload": "Pobierz brakujące materiały",
-  "offlineError": "Nie udało się sprawdzić materiałów. Sprawdź połączenie, miejsce w przeglądarce i odśwież stronę.",
+  "offlineCheck": "Sprawdź ponownie",
+  "offlineDownload": "Pobierz",
+  "offlineError": "Nie udało się sprawdzić zapisanych plików. Sprawdź połączenie i spróbuj ponownie.",
   "storageWarningTitle": "Ta przeglądarka nie zapisuje postępu",
   "storageWarning": "Po zamknięciu aplikacji nauka zacznie się od nowa. Otwórz GeoKunę w innej przeglądarce lub zapisz kopię w Ustawieniach.",
   "todayLoadError": "Nie udało się wczytać dzisiejszej wyprawy.",
@@ -1716,7 +1716,7 @@
   },
   "languageHelp": "Postęp, medale i passa zostają te same. Wpisane nazwy liczą się w obu językach. Rozpoczęta seria zachowuje odpowiedzi w poprzednim języku.",
   "languageSaveError": "Nie udało się zapisać języka.",
-  "offlineComplete": "Zapisano wszystkie materiały do nauki offline. Cała paczka zajmuje {size} MB.",
+  "offlineComplete": "Gotowe. Wszystko jest zapisane ({size} MB) i działa bez internetu.",
   "@offlineComplete": {
     "placeholders": {
       "size": {
@@ -1728,15 +1728,9 @@
       }
     }
   },
-  "offlineMissing": "Brakuje {count} z {total} plików ({missing} MB). Cała paczka zajmuje {size} MB.",
+  "offlineMissing": "Do pobrania: {missing} z {size} MB.",
   "@offlineMissing": {
     "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
       "missing": {
         "type": "double",
         "format": "decimalPatternDigits",
@@ -1793,6 +1787,140 @@
       },
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "appStyleTitle": "Styl aplikacji",
+  "appStyleHint": "Zmienia wygląd ekranów. Nauka i postęp zostają te same.",
+  "appStyleName": "{style, select, classic{Klasyczny} atlas{Atlas szkolny} trail{Szlak turystyczny} postcard{Pocztówka i znaczki} other{{style}}}",
+  "@appStyleName": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "appStyleDescription": "{style, select, classic{Zieleń i ciepły krem.} atlas{Ramka mapy, zakładki i podziałka.} trail{Drogowskaz, szlaki i poziomice.} other{Kartka od Kuny i klaser ze znaczkami.}}",
+  "@appStyleDescription": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "appStyleSaveError": "Nie udało się zapisać stylu.",
+  "regionShort": "{region, select, europe{Europa} africa{Afryka} asia{Azja} northAmerica{Ameryka Płn.} southAmerica{Ameryka Płd.} oceania{Oceania} poland{Polska} usa{USA} other{{region}}}",
+  "@regionShort": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "practiseSeparately": "Ćwicz osobno",
+  "qualifiedAreas": "{region, select, poland{Zaliczone województwa} usa{Zaliczone stany} other{Zaliczone państwa}}",
+  "@qualifiedAreas": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "qualifiedOutOf": "zaliczone z {total}",
+  "@qualifiedOutOf": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "streakLine": "Passa: {days}",
+  "@streakLine": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Zmień",
+  "medalShort": "{medal, select, bronze{brąz} silver{srebro} other{złoto}}",
+  "@medalShort": {
+    "placeholders": {
+      "medal": {
+        "type": "String"
+      }
+    }
+  },
+  "postcardGreeting": "Pozdrowienia z {region, select, europe{Europy} africa{Afryki} asia{Azji} northAmerica{Ameryki Północnej} southAmerica{Ameryki Południowej} oceania{Australii i Oceanii} poland{Polski} usa{USA} other{{region}}}!",
+  "@postcardGreeting": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "postcardPlan": "Dziś czeka nas: {plan}.",
+  "@postcardPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "postcardStreak": "PASSA {count}",
+  "@postcardStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "albumCount": "{done} z {total} w klaserze",
+  "@albumCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "albumRefresh": "Do odświeżenia",
+  "albumEmpty": "Jeszcze puste miejsca",
+  "albumHint": "Znaczek dostajesz za zaliczenie. Wyblakły czeka na powtórkę.",
+  "offlineDownloading": "Pobrano {done} z {size} MB",
+  "@offlineDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "offlineStop": "Przerwij",
+  "offlineStopped": "Przerwano. Zapisane pliki zostają, resztę pobierzesz później.",
+  "offlineNetwork": "Połączenie zawiodło. Zapisane pliki zostają, spróbuj ponownie za chwilę.",
+  "offlineSpace": "Przeglądarka nie ma już miejsca. Zwolnij pamięć telefonu i spróbuj ponownie.",
+  "appearanceTitle": "Wygląd",
+  "appearanceSummary": "{style} · {map}",
+  "@appearanceSummary": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      },
+      "map": {
+        "type": "String"
       }
     }
   }

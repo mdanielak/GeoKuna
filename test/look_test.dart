@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:geokuna/app/theme.dart';
+import 'package:geokuna/app/style/app_style.dart';
+import 'package:geokuna/app/style/geo_look.dart';
 import 'package:geokuna/features/atlas/continent.dart';
 import 'package:geokuna/features/atlas/continent_chips.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,12 +13,20 @@ void main() {
       return x > y ? x / y : y / x;
     }
 
-    expect(
-      contrast(GeoTheme.progress, GeoTheme.progressTrack),
-      greaterThanOrEqualTo(2.99),
-    );
-    for (final surface in [GeoTheme.ivory, GeoTheme.paper]) {
-      expect(contrast(GeoTheme.fieldBorder, surface), greaterThan(3));
+    for (final style in AppStyle.values) {
+      final look = GeoLook.forStyle(style);
+      expect(
+        contrast(look.progress, look.progressTrack),
+        greaterThanOrEqualTo(2.99),
+        reason: style.name,
+      );
+      for (final surface in [look.surface, look.paper]) {
+        expect(contrast(look.fieldBorder, surface), greaterThan(3));
+        expect(contrast(look.mutedInk, surface), greaterThan(4.5));
+      }
+      expect(contrast(look.accent, Colors.white), greaterThan(4.5));
+      expect(contrast(look.onBar, look.bar), greaterThan(4.5));
+      expect(contrast(look.onNavBar, look.navBar), greaterThan(4.5));
     }
   });
 

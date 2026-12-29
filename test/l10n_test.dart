@@ -27,7 +27,7 @@ void main() {
   test('English counts', () {
     expect([0, 1, 2].map(en.daysCount), ['0 days', '1 day', '2 days']);
     expect(en.streakMissed(1, en.daysCount(1)), 'We missed you yesterday!');
-    expect(en.offlineMissing(3, 9, 1.25, 1234.5), contains('1,234.5 MB'));
+    expect(en.offlineMissing(1.25, 1234.5), contains('1,234.5 MB'));
     expect(pl.offlineComplete(12.34), contains('12,3 MB'));
   });
 

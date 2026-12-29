@@ -37,7 +37,9 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - `lib/features/learning/quiz_controller.dart` — otwarcie/odpowiedź/koniec serii; drogie widoki (plan, medale) odświeża dopiero na końcu serii
 - `lib/features/learning/achievements.dart` — zaliczenia i medale; `streaks.dart` — passa
 - `lib/l10n/app_pl.arb` i `app_en.arb` — teksty aplikacji (każdy klucz w obu) (nie wpisuj ich w kodzie); `context.l10n`, liczebniki przez `plural`, formy obszarów przez `select`
+- `lib/app/style/geo_look.dart` — tokeny stylu aplikacji (`GeoLook.of(context)`); widoki stylów: `features/home/styles/`, `features/progress/styles/`, wspólne reguły Dziś: `features/home/today.dart`
 - `lib/app/theme.dart` — tokeny: role Material + `GeoColors` (nie wpisuj `Color(0x…)` w UI; mapy: `map_style.dart`)
+- `web/offline.js` + `tools/build_offline_packs.py` — „Nauka offline” (paczki po budowie web, wznawianie); `web/sw.js` — pamięć podręczna PWA
 - `lib/features/atlas/country_map.dart` + `quiz_map_frame.dart` — mapa quizu, kadr łatwych poziomów
 - `lib/features/progress/progress_map.dart` — nieruchoma mapa postępu (Moja nauka); bez zoomu, żeby nie blokowała przewijania
 - `test/adaptive_learning_test.dart` — symulacja ucznia; pierwszy test do uruchomienia po zmianie reguł
@@ -55,6 +57,7 @@ Testy i dokumentację utrzymuj zwięzłe: rozbudowuj istniejące `docs/*.md`, hi
 - Wielokąt flutter_map szerszy niż 180° długości jest „rozwijany” jak przez antypołudnik — dziel na pasy (`_outsideWindow`)
 - Zrzuty z kafelkami rzeźby: najpierw `precacheImage` kafelków w `runAsync` i większy `imageCache`, inaczej mapa pusta
 - Drift nie generuje `database.g.dart`, gdy w `database.dart` jest enum — trzymaj go w osobnym pliku (`progress_storage.dart`)
+- W `FillingPage` (Dziś w stylach) nie używaj `LayoutBuilder` — strona liczy wysokość z góry (`IntrinsicHeight`)
 - Hook po edycji formatuje pliki `.dart` (`.claude/hooks/dart-format.sh`): SDK z `~/.local/share/geokuna`
   albo `dart` z PATH; bez `jq` czyta ścieżkę `sed`-em (Windows). Edycje skryptami Pythona go omijają
 

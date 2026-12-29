@@ -17,6 +17,7 @@ import '../features/learning/retention.dart';
 import '../features/settings/app_preferences.dart';
 import '../features/settings/progress_backup.dart';
 import '../l10n/app_language.dart';
+import 'style/app_style.dart';
 
 class SelectedContinent extends Notifier<Continent> {
   @override
@@ -46,6 +47,15 @@ final languageProvider = FutureProvider<AppLanguage>((ref) async {
     return device;
   }
 });
+
+/// Look of the screens; the classic one until the settings are read.
+final appStyleProvider = Provider<AppStyle>(
+  (ref) => ref.watch(
+    appPreferencesProvider.select(
+      (preferences) => preferences.value?.style ?? AppStyle.classic,
+    ),
+  ),
+);
 final catalogProvider = FutureProvider<Catalog>((ref) async {
   final continent = ref.watch(selectedContinentProvider);
   final language = await ref.watch(languageProvider.future);

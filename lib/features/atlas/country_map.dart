@@ -13,6 +13,7 @@ import 'map_edge_fade.dart';
 import 'map_style.dart';
 import 'quiz_map_frame.dart';
 import 'region_bounds.dart';
+import '../../app/style/geo_look.dart';
 import '../../l10n/l10n.dart';
 import '../settings/app_preferences.dart';
 
@@ -269,9 +270,11 @@ class _CountryMapState extends State<CountryMap> {
         ? Colors.transparent
         : widget.appearance == MapAppearance.relief
         ? _palette.insetLand
-        : _palette.fills[countryColoring(
+        : palette.fills.length == 1
+        ? palette.fills.first
+        : palette.fills[countryColoring(
             widget.catalog,
-            _palette.fills.length,
+            palette.fills.length,
           )[id]!];
   }
 
@@ -359,7 +362,7 @@ class _CountryMapState extends State<CountryMap> {
       },
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(GeoLook.of(context).corner(24)),
           border: _hasKeyboardFocus
               ? Border.all(
                   color: Theme.of(context).colorScheme.primary,
@@ -368,7 +371,7 @@ class _CountryMapState extends State<CountryMap> {
               : null,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(GeoLook.of(context).corner(24)),
           child: Semantics(
             container: true,
             explicitChildNodes: true,
@@ -509,12 +512,18 @@ class _CountryMapState extends State<CountryMap> {
             ],
           ),
         ),
-      if (widget.appearance == MapAppearance.paper) const MapGraticule(),
-      ..._coastRingLayers([
-        ...widget.catalog.context,
-        for (final shape in widget.catalog.shapes)
-          if (!_insetAreaIds.contains(shape.countryId)) shape.rings,
-      ]),
+      if (widget.appearance == MapAppearance.paper ||
+          widget.appearance == MapAppearance.outline)
+        const MapGraticule(),
+      if (_palette.coastRings.isNotEmpty)
+        MapWindowClip(
+          window: _bounds,
+          children: _coastRingLayers([
+            ...widget.catalog.context,
+            for (final shape in widget.catalog.shapes)
+              if (!_insetAreaIds.contains(shape.countryId)) shape.rings,
+          ]),
+        ),
       if (widget.catalog.context.isNotEmpty)
         IgnorePointer(
           child: PolygonLayer(

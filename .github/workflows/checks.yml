@@ -27,3 +27,4 @@ jobs:
           done
       - run: flutter build web --release --no-pub --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
       - run: test -s build/web/precache_manifest.json
+      - run: python tools/build_offline_packs.py build/web && python tools/build_offline_packs.py build/web --check

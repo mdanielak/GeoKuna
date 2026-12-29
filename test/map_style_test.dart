@@ -59,7 +59,10 @@ void main() {
         final paper = style == MapAppearance.paper
             ? findsOneWidget
             : findsNothing;
-        expect(find.byType(MapGraticule), paper);
+        expect(
+          find.byType(MapGraticule),
+          style == MapAppearance.outline ? findsOneWidget : paper,
+        );
         expect(find.byType(PaperAtlasFrame), paper);
         expect(find.byType(CompassRose), paper);
         expect(tester.takeException(), isNull);

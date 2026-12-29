@@ -9,8 +9,11 @@ import 'continent.dart';
 /// Keeps the active chip scrolled into view, shows edge fade affordances when
 /// content extends beyond the viewport, and respects reduced-motion.
 class ContinentChips extends ConsumerStatefulWidget {
-  const ContinentChips({super.key, required this.continent});
+  const ContinentChips({super.key, required this.continent, this.onSelected});
   final Continent continent;
+
+  /// Null: selects the area of the whole app.
+  final ValueChanged<Continent>? onSelected;
 
   @override
   ConsumerState<ContinentChips> createState() => _ContinentChipsState();
@@ -96,8 +99,11 @@ class _ContinentChipsState extends ConsumerState<ContinentChips> {
                 selected: continent == option,
                 showCheckmark: false,
                 materialTapTargetSize: MaterialTapTargetSize.padded,
-                onSelected: (_) =>
-                    ref.read(selectedContinentProvider.notifier).select(option),
+                onSelected: (_) => widget.onSelected == null
+                    ? ref
+                          .read(selectedContinentProvider.notifier)
+                          .select(option)
+                    : widget.onSelected!(option),
               ),
               if (option != Continent.values.last) const SizedBox(width: 8),
             ],

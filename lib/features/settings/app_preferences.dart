@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../app/style/app_style.dart';
 import '../../core/database/database.dart';
 import '../../l10n/app_language.dart';
 import '../../l10n/l10n.dart';
@@ -9,7 +10,10 @@ import '../atlas/continent.dart';
 enum MapAppearance {
   atlas,
   paper,
-  relief;
+  relief,
+
+  /// Blank school map: only coasts and borders.
+  outline;
 
   String label(AppLocalizations l10n) => l10n.mapAppearanceName(name);
   String description(AppLocalizations l10n) =>
@@ -61,11 +65,13 @@ class AppPreferences {
     this.appearance = MapAppearance.relief,
     this.pace = DailyPace.medium,
     this.language = LanguageChoice.system,
+    this.style = AppStyle.classic,
     Map<Continent, LearningDifficulty> difficulties = const {},
   }) : difficulties = Map.unmodifiable(difficulties);
   final MapAppearance appearance;
   final DailyPace pace;
   final LanguageChoice language;
+  final AppStyle style;
   final Map<Continent, LearningDifficulty> difficulties;
   LearningDifficulty difficultyFor(Continent continent) =>
       difficulties[continent] ?? LearningDifficulty.auto;
@@ -112,6 +118,11 @@ class AppPreferencesStore {
               .where((v) => v.name == entries[_languageKey])
               .firstOrNull ??
           LanguageChoice.system,
+      style:
+          AppStyle.values
+              .where((v) => v.name == entries['app_style'])
+              .firstOrNull ??
+          AppStyle.classic,
       difficulties: {
         for (final continent in Continent.values)
           continent:
@@ -135,6 +146,7 @@ class AppPreferencesStore {
   Future<void> setPace(DailyPace pace) => _write('daily_pace', pace.name);
   Future<void> setLanguage(LanguageChoice language) =>
       _write(_languageKey, language.name);
+  Future<void> setStyle(AppStyle style) => _write('app_style', style.name);
   Future<void> setDifficulty(
     Continent continent,
     LearningDifficulty difficulty,
@@ -168,6 +180,7 @@ class AppPreferencesController extends AsyncNotifier<AppPreferences> {
   Future<void> setPace(DailyPace pace) => _save(() => _store.setPace(pace));
   Future<void> setLanguage(LanguageChoice language) =>
       _save(() => _store.setLanguage(language));
+  Future<void> setStyle(AppStyle style) => _save(() => _store.setStyle(style));
   Future<void> setDifficulty(
     Continent continent,
     LearningDifficulty difficulty,

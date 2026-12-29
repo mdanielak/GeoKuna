@@ -3,6 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../app/style/app_style.dart';
+import '../../app/style/atlas_parts.dart';
+import '../../app/style/geo_look.dart';
+import '../../app/style/trail_parts.dart';
 import '../../app/theme.dart';
 import '../../l10n/l10n.dart';
 import '../atlas/catalog.dart';
@@ -14,7 +18,12 @@ import '../learning/skill.dart';
 import '../learning/streaks.dart';
 import '../learning/token_icon.dart';
 import '../settings/app_preferences.dart';
+import 'area_symbol.dart';
 import 'progress_map.dart';
+import 'region_progress.dart';
+import 'styles/atlas_region.dart';
+import 'styles/postcard_region.dart';
+import 'styles/trail_region.dart';
 
 /// A transparent practice indicator, not a claim of long-term mastery.
 class KnowledgeSummary {
@@ -57,40 +66,75 @@ class LearningOverviewScreen extends ConsumerWidget {
   final Continent? continent;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: continent == null
-        ? AppBar(
-            title: Text(context.l10n.navLearning),
-            actions: [
-              IconButton(
-                tooltip: context.l10n.howItWorksTooltip,
-                onPressed: () => context.push('/how-it-works'),
-                icon: const Icon(Icons.help_outline),
-              ),
-            ],
-          )
-        : regionAppBar(
-            context,
-            continent: continent!,
-            title: context.l10n.learningOf(continent!.label(context.l10n)),
-          ),
-    body: SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: continent == null
-              ? ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  children: [
-                    for (final region in Continent.values)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _RegionOverviewCard(region: region),
-                      ),
-                  ],
-                )
-              : _RegionDetails(key: ValueKey(continent), region: continent!),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final style = GeoLook.of(context).style;
+    final region = continent;
+    if (region == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(context.l10n.navLearning),
+          actions: [
+            IconButton(
+              tooltip: context.l10n.howItWorksTooltip,
+              onPressed: () => context.push('/how-it-works'),
+              icon: const Icon(Icons.help_outline),
+            ),
+          ],
         ),
+        body: _page(
+          ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            children: [
+              for (final region in Continent.values)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _RegionOverviewCard(region: region),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+    final details = _RegionDetails(key: ValueKey(region), region: region);
+    return Scaffold(
+      backgroundColor: style == AppStyle.postcard
+          ? GeoLook.of(context).bar
+          : null,
+      appBar: style == AppStyle.classic
+          ? regionAppBar(
+              context,
+              continent: region,
+              title: context.l10n.learningOf(region.label(context.l10n)),
+            )
+          : AppBar(
+              toolbarHeight: 50,
+              titleSpacing: ModalRoute.of(context)?.canPop ?? false ? 0 : 16,
+              title: Text(
+                region.label(context.l10n),
+                style: GeoLook.of(context)
+                    .title(26, color: GeoLook.of(context).onBar),
+              ),
+            ),
+      body: switch (style) {
+        AppStyle.atlas => _page(
+          AtlasIndex(
+            continent: region,
+            onSelected: (area) =>
+                context.pushReplacement('/learning/${area.name}'),
+            child: details,
+          ),
+        ),
+        AppStyle.trail => ContourPage(child: _page(details)),
+        _ => _page(details),
+      },
+    );
+  }
+
+  Widget _page(Widget child) => SafeArea(
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: child,
       ),
     ),
   );
@@ -160,127 +204,164 @@ class _RegionDetailsState extends ConsumerState<_RegionDetails> {
                   ? percentage
                   : a.first.country.name.compareTo(b.first.country.name);
             });
+          final progress = _collect(
+            level,
+            levelEntries,
+            countries,
+            areaSummary,
+            started: entries.any((e) => e.reviewCount > 0),
+          );
+          final style = GeoLook.of(context).style;
+          final panel = style == AppStyle.classic
+              ? null
+              : GeoLook.of(context).surface;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            padding: EdgeInsets.only(
+              top: style == AppStyle.trail ? 0 : 12,
+              bottom: 24,
+            ),
             children: [
-              _progressCard(level, levelEntries, areaSummary),
-              if (entries.any((e) => e.reviewCount > 0)) ...[
-                const SizedBox(height: 16),
-                _toReview(countries, areaSummary),
-              ],
-              const SizedBox(height: 16),
-              _rewards(),
-              const SizedBox(height: 12),
-              Card.outlined(
-                margin: EdgeInsets.zero,
-                child: ExpansionTile(
-                  title: Text(context.l10n.retentionTitle),
-                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              switch (style) {
+                AppStyle.atlas => AtlasRegion(progress),
+                AppStyle.trail => TrailRegion(progress),
+                AppStyle.postcard => PostcardRegion(progress),
+                AppStyle.classic => _ClassicRegion(progress),
+              },
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Consumer(
-                      builder: (context, ref, _) => ref
-                          .watch(retentionProvider(region))
-                          .when(
-                            loading: () => const LinearProgressIndicator(),
-                            error: (_, _) => TextButton(
-                              onPressed: () =>
-                                  ref.invalidate(retentionProvider(region)),
-                              child: Text(context.l10n.retryLoad),
-                            ),
-                            data: (stats) => Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Text(context.l10n.retentionHelp),
-                                for (final (label, value) in [
-                                  (
-                                    context.l10n.retentionWeek,
-                                    stats.week.label(context.l10n),
+                    const SizedBox(height: 16),
+                    _rewards(),
+                    const SizedBox(height: 12),
+                    Card.outlined(
+                      color: panel,
+                      margin: EdgeInsets.zero,
+                      child: ExpansionTile(
+                        title: Text(context.l10n.retentionTitle),
+                        childrenPadding: const EdgeInsets.fromLTRB(
+                          16,
+                          0,
+                          16,
+                          16,
+                        ),
+                        children: [
+                          Consumer(
+                            builder: (context, ref, _) => ref
+                                .watch(retentionProvider(region))
+                                .when(
+                                  loading: () =>
+                                      const LinearProgressIndicator(),
+                                  error: (_, _) => TextButton(
+                                    onPressed: () => ref.invalidate(
+                                      retentionProvider(region),
+                                    ),
+                                    child: Text(context.l10n.retryLoad),
                                   ),
-                                  (
-                                    context.l10n.retentionMonth,
-                                    stats.month.label(context.l10n),
+                                  data: (stats) => Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Text(context.l10n.retentionHelp),
+                                      for (final (label, value) in [
+                                        (
+                                          context.l10n.retentionWeek,
+                                          stats.week.label(context.l10n),
+                                        ),
+                                        (
+                                          context.l10n.retentionMonth,
+                                          stats.month.label(context.l10n),
+                                        ),
+                                        (
+                                          context.l10n.retentionRecall,
+                                          stats.recall.label(context.l10n),
+                                        ),
+                                        (
+                                          context.l10n.retentionHelpUsed,
+                                          stats.help.label(context.l10n),
+                                        ),
+                                        (
+                                          context.l10n.retentionAfterMiss,
+                                          stats.afterMiss.label(context.l10n),
+                                        ),
+                                        (
+                                          context.l10n.retentionRepeated,
+                                          stats.repeated.toString(),
+                                        ),
+                                      ])
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 12,
+                                          ),
+                                          child: Text('$label — $value'),
+                                        ),
+                                      const SizedBox(height: 12),
+                                      Text(context.l10n.retentionNote),
+                                    ],
                                   ),
-                                  (
-                                    context.l10n.retentionRecall,
-                                    stats.recall.label(context.l10n),
-                                  ),
-                                  (
-                                    context.l10n.retentionHelpUsed,
-                                    stats.help.label(context.l10n),
-                                  ),
-                                  (
-                                    context.l10n.retentionAfterMiss,
-                                    stats.afterMiss.label(context.l10n),
-                                  ),
-                                  (
-                                    context.l10n.retentionRepeated,
-                                    stats.repeated.toString(),
-                                  ),
-                                ])
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 12),
-                                    child: Text('$label — $value'),
-                                  ),
-                                const SizedBox(height: 12),
-                                Text(context.l10n.retentionNote),
-                              ],
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Card.outlined(
+                      color: panel,
+                      margin: EdgeInsets.zero,
+                      clipBehavior: Clip.antiAlias,
+                      child: ExpansionTile(
+                        key: PageStorageKey('areas-${region.name}'),
+                        title: Text(
+                          context.l10n.allAreas(region.name, countries.length),
+                        ),
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: () => _openProgress(const {}),
+                              child: Text(context.l10n.allSkills),
                             ),
                           ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              Card.outlined(
-                margin: EdgeInsets.zero,
-                clipBehavior: Clip.antiAlias,
-                child: ExpansionTile(
-                  key: PageStorageKey('areas-${region.name}'),
-                  title: Text(
-                    context.l10n.allAreas(region.name, countries.length),
-                  ),
-                  children: [
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () => _openProgress(const {}),
-                        child: Text(context.l10n.allSkills),
+                          for (final (index, country) in countries.indexed) ...[
+                            if (index > 0) const Divider(height: 1),
+                            Builder(
+                              builder: (context) {
+                                final summary = KnowledgeSummary(country);
+                                return ListTile(
+                                  minTileHeight: 56,
+                                  title: Text(
+                                    country.first.country.name,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    _countryStatus(context.l10n, summary),
+                                  ),
+                                  trailing: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        '${summary.percent}%',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelLarge,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      const Icon(Icons.chevron_right),
+                                    ],
+                                  ),
+                                  onTap: () {
+                                    _openCountry(country.first.country);
+                                  },
+                                );
+                              },
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                    for (final (index, country) in countries.indexed) ...[
-                      if (index > 0) const Divider(height: 1),
-                      Builder(
-                        builder: (context) {
-                          final summary = KnowledgeSummary(country);
-                          return ListTile(
-                            minTileHeight: 56,
-                            title: Text(
-                              country.first.country.name,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            subtitle: Text(
-                              _countryStatus(context.l10n, summary),
-                            ),
-                            trailing: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  '${summary.percent}%',
-                                  style: Theme.of(context).textTheme.labelLarge,
-                                ),
-                                const SizedBox(width: 4),
-                                const Icon(Icons.chevron_right),
-                              ],
-                            ),
-                            onTap: () {
-                              _openCountry(country.first.country);
-                            },
-                          );
-                        },
-                      ),
-                    ],
                   ],
                 ),
               ),
@@ -289,11 +370,13 @@ class _RegionDetailsState extends ConsumerState<_RegionDetails> {
         },
       );
 
-  Widget _progressCard(
+  RegionProgress _collect(
     LearningDifficulty level,
     List<LearningProgressEntry> entries,
-    KnowledgeSummary summary,
-  ) {
+    List<List<LearningProgressEntry>> countries,
+    KnowledgeSummary summary, {
+    required bool started,
+  }) {
     final l10n = context.l10n;
     final states = <String, AreaState>{};
     final due = <String>{};
@@ -308,182 +391,35 @@ class _RegionDetailsState extends ConsumerState<_RegionDetails> {
         due.add(entry.country.id);
       }
     }
-    int count(AreaState state) => states.values.where((s) => s == state).length;
-    final legend = [
-      (count(AreaState.qualified), l10n.mapStateQualified, AreaState.qualified),
-      (count(AreaState.learning), l10n.mapStateLearning, AreaState.learning),
-      (count(AreaState.fresh), l10n.mapStateNew, AreaState.fresh),
-      (due.length, l10n.mapStateReview, null),
-    ];
-    final data = ref.watch(areaMapProvider(region)).asData?.value;
-    final muted = Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: GeoTheme.mutedInk);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            spacing: 8,
-            children: [
-              for (final category in SkillCategory.values)
-                ChoiceChip(
-                  label: Text(_categoryLabel(l10n, category, region)),
-                  selected: category == _category,
-                  showCheckmark: false,
-                  onSelected: (_) => setState(() => _category = category),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Card(
-          margin: EdgeInsets.zero,
-          color: GeoTheme.ivory,
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                container: true,
-                image: true,
-                label: [
-                  l10n.progressMapLabel(region.label(l10n)),
-                  for (final (n, name, _) in legend) '$name: $n',
-                ].join('. '),
-                child: LayoutBuilder(
-                  builder: (context, constraints) => SizedBox(
-                    height: ProgressMap.heightFor(region, constraints.maxWidth),
-                    child: data == null
-                        ? null
-                        : ProgressMap(
-                            catalog: data.catalog,
-                            states: states,
-                            due: due,
-                            onSelected: _openCountry,
-                          ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                child: ExcludeSemantics(
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceAround,
-                    spacing: 12,
-                    runSpacing: 8,
-                    children: [
-                      for (final (n, name, state) in legend)
-                        _LegendItem(count: n, name: name, state: state),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
-                child: Text(
-                  '${l10n.levelLabel(level.label(l10n))} · '
-                  '${l10n.statusCurrentPercent(summary.percent)}\n'
-                  '${l10n.progressMapHint(region.name)}',
-                  textAlign: TextAlign.center,
-                  style: muted,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Areas with a review waiting in any category, hard ones first.
-  Widget _toReview(
-    List<List<LearningProgressEntry>> countries,
-    KnowledgeSummary summary,
-  ) {
-    final l10n = context.l10n;
-    final waiting = [
-      for (final country in countries)
-        if (country.any((e) => e.status == LearningProgressStatus.review))
-          country,
-    ];
-    final flags = ref.watch(areaMapProvider(region)).asData?.value.flags;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.toReviewTitle,
-                style: GeoTheme.heading(Theme.of(context).textTheme.titleMedium)
-                    ?.copyWith(fontSize: 18),
-              ),
-            ),
-            if (summary.hard > 0)
-              ActionChip(
-                avatar: const Icon(Icons.warning_amber_rounded, size: 18),
-                label: Text(l10n.statusHardCount(summary.hard)),
-                onPressed: () => _openProgress(const {'hard': '1'}),
-              ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        if (waiting.isEmpty)
-          Text(l10n.toReviewNone)
-        else
-          Card(
-            margin: EdgeInsets.zero,
-            color: GeoTheme.ivory,
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (index, country) in waiting.take(3).indexed) ...[
-                  if (index > 0) const Divider(height: 1),
-                  ListTile(
-                    leading: _AreaSymbol(
-                      flags?[country.first.country.id],
-                      framed: region != Continent.poland,
-                    ),
-                    title: Text(
-                      country.first.country.name,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: Text(
-                      [
-                        for (final entry in country)
-                          if (entry.status == LearningProgressStatus.review)
-                            _categoryLabel(
-                              l10n,
-                              _categoryOf(entry),
-                              region,
-                            ).toLowerCase(),
-                      ].join(', '),
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _openCountry(country.first.country),
-                  ),
-                ],
-                if (waiting.length > 3) ...[
-                  const Divider(height: 1),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      shape: const RoundedRectangleBorder(),
-                    ),
-                    onPressed: () => _openProgress(const {'review': '1'}),
-                    child: Text(l10n.showAll(waiting.length)),
-                  ),
-                ],
+    return RegionProgress(
+      region: region,
+      category: _category,
+      onCategory: (category) => setState(() => _category = category),
+      countries: [for (final country in countries) country.first.country],
+      states: states,
+      due: due,
+      // In any category, hard ones first.
+      waiting: [
+        for (final country in countries)
+          if (country.any((e) => e.status == LearningProgressStatus.review))
+            (
+              country: country.first.country,
+              categories: [
+                for (final entry in country)
+                  if (entry.status == LearningProgressStatus.review)
+                    _categoryOf(entry),
               ],
             ),
-          ),
       ],
+      started: started,
+      hard: summary.hard,
+      status:
+          '${l10n.levelLabel(level.label(l10n))} · '
+          '${l10n.statusCurrentPercent(summary.percent)}',
+      map: ref.watch(areaMapProvider(region)).asData?.value,
+      openCountry: _openCountry,
+      openReviews: () => _openProgress(const {'review': '1'}),
+      openHard: () => _openProgress(const {'hard': '1'}),
     );
   }
 
@@ -525,7 +461,7 @@ class _RegionDetailsState extends ConsumerState<_RegionDetails> {
           size: 30,
           color: days > 0 || (streak?.earnedRewards.isNotEmpty ?? false)
               ? colors.streak
-              : GeoTheme.mutedInk,
+              : GeoLook.of(context).mutedInk,
         ),
         title: l10n.streakCard,
         value: l10n.daysCount(days),
@@ -569,16 +505,179 @@ class _RegionDetailsState extends ConsumerState<_RegionDetails> {
 SkillCategory _categoryOf(LearningProgressEntry entry) =>
     Skill.of(entry.topic, entry.country.id, entry.difficulty).category;
 
-String _categoryLabel(
-  AppLocalizations l10n,
-  SkillCategory category,
-  Continent area,
-) => switch (category) {
-  SkillCategory.map => l10n.tileMap,
-  SkillCategory.capitals => l10n.tileCapitals(area.name),
-  SkillCategory.flags => area.symbolsLabel(l10n),
-  SkillCategory.flagMap => l10n.symbolOnMap(area.name),
-};
+/// The classic style: the map with its legend and the list of reviews.
+class _ClassicRegion extends StatelessWidget {
+  const _ClassicRegion(this.progress);
+  final RegionProgress progress;
+
+  Continent get region => progress.region;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _map(context),
+        if (progress.started) ...[
+          const SizedBox(height: 16),
+          _toReview(context),
+        ],
+      ],
+    ),
+  );
+
+  Widget _map(BuildContext context) {
+    final l10n = context.l10n;
+    final muted = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: GeoTheme.mutedInk);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            spacing: 8,
+            children: [
+              for (final category in SkillCategory.values)
+                ChoiceChip(
+                  label: Text(categoryLabel(l10n, category, region)),
+                  selected: category == progress.category,
+                  showCheckmark: false,
+                  onSelected: (_) => progress.onCategory(category),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          margin: EdgeInsets.zero,
+          color: GeoTheme.ivory,
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                container: true,
+                image: true,
+                label: progress.spoken(l10n),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SizedBox(
+                    height: ProgressMap.heightFor(region, constraints.maxWidth),
+                    child: progress.map == null
+                        ? null
+                        : ProgressMap(
+                            catalog: progress.map!.catalog,
+                            states: progress.states,
+                            due: progress.due,
+                            onSelected: progress.openCountry,
+                          ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                child: ExcludeSemantics(
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceAround,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      for (final (n, name, state) in progress.legend(l10n))
+                        _LegendItem(count: n, name: name, state: state),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+                child: Text(
+                  '${progress.status}\n'
+                  '${l10n.progressMapHint(region.name)}',
+                  textAlign: TextAlign.center,
+                  style: muted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _toReview(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.toReviewTitle,
+                style: GeoLook.classic
+                    .heading(Theme.of(context).textTheme.titleMedium)
+                    ?.copyWith(fontSize: 18),
+              ),
+            ),
+            if (progress.hard > 0)
+              ActionChip(
+                avatar: const Icon(Icons.warning_amber_rounded, size: 18),
+                label: Text(l10n.statusHardCount(progress.hard)),
+                onPressed: progress.openHard,
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        if (progress.waiting.isEmpty)
+          Text(l10n.toReviewNone)
+        else
+          Card(
+            margin: EdgeInsets.zero,
+            color: GeoTheme.ivory,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (index, area)
+                    in progress.waiting.take(3).indexed) ...[
+                  if (index > 0) const Divider(height: 1),
+                  ListTile(
+                    leading: AreaSymbol(
+                      progress.map?.flags[area.country.id],
+                      framed: region != Continent.poland,
+                    ),
+                    title: Text(
+                      area.country.name,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(progress.waitingFor(l10n, area)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => progress.openCountry(area.country),
+                  ),
+                ],
+                if (progress.waiting.length > 3) ...[
+                  const Divider(height: 1),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                    onPressed: progress.openReviews,
+                    child: Text(l10n.showAll(progress.waiting.length)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 class _LegendItem extends StatelessWidget {
   const _LegendItem({required this.count, required this.name, this.state});
@@ -596,7 +695,9 @@ class _LegendItem extends StatelessWidget {
       children: [
         Text(
           '$count',
-          style: GeoTheme.heading(text.titleLarge)?.copyWith(height: 1.1),
+          style: GeoLook.classic
+              .heading(text.titleLarge)
+              ?.copyWith(height: 1.1),
         ),
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -623,34 +724,6 @@ class _LegendItem extends StatelessWidget {
   }
 }
 
-/// Flag or coat of arms; the space stays while the pack is loading.
-class _AreaSymbol extends StatelessWidget {
-  const _AreaSymbol(this.asset, {required this.framed});
-  final String? asset;
-
-  /// A flag needs an edge on a light card; a coat of arms has its own.
-  final bool framed;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 40,
-    height: 28,
-    child: asset == null
-        ? null
-        : FittedBox(
-            child: DecoratedBox(
-              position: DecorationPosition.foreground,
-              decoration: BoxDecoration(
-                border: framed
-                    ? Border.all(color: GeoTheme.fieldBorder, width: .8)
-                    : null,
-              ),
-              child: Image.asset(asset!, height: 28, cacheHeight: 84),
-            ),
-          ),
-  );
-}
-
 class _RewardCard extends StatelessWidget {
   const _RewardCard({
     required this.icon,
@@ -672,7 +745,7 @@ class _RewardCard extends StatelessWidget {
       expanded: open,
       child: Card(
         margin: EdgeInsets.zero,
-        color: GeoTheme.ivory,
+        color: GeoLook.of(context).surface,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -686,7 +759,10 @@ class _RewardCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title, style: GeoTheme.heading(text.titleMedium)),
+                      Text(
+                        title,
+                        style: GeoLook.of(context).heading(text.titleMedium),
+                      ),
                       Text(value, style: text.bodySmall),
                     ],
                   ),
@@ -973,7 +1049,9 @@ class _RegionOverviewCard extends ConsumerWidget {
                     children: [
                       ExcludeSemantics(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(
+                            GeoLook.of(context).corner(14),
+                          ),
                           child: SizedBox(
                             width: 56,
                             height: 64,

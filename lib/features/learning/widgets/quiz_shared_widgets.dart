@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/style/geo_look.dart';
 import '../../../app/theme.dart';
 import '../../../l10n/l10n.dart';
 
@@ -172,7 +173,9 @@ class ChoiceOptionList extends StatelessWidget {
                         ? scheme.primaryContainer.withValues(alpha: .45)
                         : null,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(
+                        GeoLook.of(context).buttonRadius + 2,
+                      ),
                       side: BorderSide(
                         color:
                             correctAnswer != null && options[i] == correctAnswer
@@ -181,7 +184,7 @@ class ChoiceOptionList extends StatelessWidget {
                             ? GeoColors.of(context).onWrongContainer
                             : selected == options[i]
                             ? scheme.primary
-                            : GeoTheme.border,
+                            : GeoLook.of(context).border,
                         width:
                             selected == options[i] ||
                                 (correctAnswer != null &&

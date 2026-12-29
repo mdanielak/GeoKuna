@@ -71,6 +71,7 @@ Zbuduj paczkę produkcyjną z `main` (`--web-content-hash` jest obowiązkowe prz
 
 ```bash
 flutter build web --release --no-web-resources-cdn --web-content-hash --base-href /GeoKuna/
+python3 tools/build_offline_packs.py build/web && python3 tools/build_offline_packs.py build/web --check
 ```
 
 Zweryfikuj paczkę przed publikacją:
@@ -82,6 +83,7 @@ test -f build/web/precache_manifest.json
 test -f build/web/sqlite3.wasm
 test -f build/web/drift_worker.dart.js
 test -f build/web/sw.js
+test -f build/web/offline.js
 ```
 
 Wdróż zawartość `build/web/` na `gh-pages` przez tymczasowy `git worktree` (bez ruszania katalogu roboczego `main`):
