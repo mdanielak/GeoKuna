@@ -124,13 +124,16 @@ class _TokenPopup extends StatelessWidget {
                             style: text.headlineSmall,
                           ),
                           const SizedBox(height: 8),
-                          Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(
-                            earned
-                                ? l10n.tokenMeaning
-                                : l10n.tokenInfo(tokenEveryDays),
-                            textAlign: TextAlign.center,
-                            style: text.bodyLarge,
-                          )),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              earned
+                                  ? l10n.tokenMeaning
+                                  : l10n.tokenInfo(tokenEveryDays),
+                              textAlign: TextAlign.center,
+                              style: text.bodyLarge,
+                            ),
+                          ),
                           const SizedBox(height: 16),
                           _Slots(tokens),
                           const SizedBox(height: 20),
