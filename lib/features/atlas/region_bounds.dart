@@ -62,3 +62,21 @@ LatLngBounds portraitBoundsFor(Continent continent) => switch (continent) {
     const LatLng(49.5, -66),
   ),
 };
+
+/// Every area is in view, unlike in [portraitBoundsFor]: Iceland, the
+/// islands around Africa and the atolls of Oceania count as well.
+LatLngBounds everyAreaBoundsFor(Continent area) => switch (area) {
+  Continent.europe => LatLngBounds(
+    const LatLng(33.8, -25),
+    const LatLng(71.3, 48),
+  ),
+  Continent.africa => LatLngBounds(
+    const LatLng(-35.5, -26),
+    const LatLng(37.7, 60),
+  ),
+  Continent.oceania => LatLngBounds(
+    const LatLng(-48, -69),
+    const LatLng(14, 25),
+  ),
+  _ => portraitBoundsFor(area),
+};

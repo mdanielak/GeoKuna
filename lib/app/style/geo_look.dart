@@ -14,6 +14,8 @@ class GeoLook extends ThemeExtension<GeoLook> {
     required this.style,
     required this.seed,
     required this.primary,
+    this.onPrimary = Colors.white,
+    this.night = false,
     required this.accent,
     required this.paper,
     required this.surface,
@@ -122,7 +124,7 @@ class GeoLook extends ThemeExtension<GeoLook> {
     border: Color(0xFF161A17),
     fieldBorder: Color(0xFF5E6B60),
     progress: Color(0xFF17693A),
-    progressTrack: Color(0xFFD5DFC8),
+    progressTrack: Color(0xFFBCCAAB),
     bar: Color(0xFFFFFFFF),
     onBar: Color(0xFF161A17),
     systemBar: Color(0xFFFFFFFF),
@@ -137,27 +139,31 @@ class GeoLook extends ThemeExtension<GeoLook> {
     bodyFamily: 'Barlow',
   );
 
+  /// The dark style: the kuna writes at night, by the light of its lantern.
+  /// Paper things (stamps, the picture's edge) stay light but toned down.
   static const postcard = GeoLook._(
     style: AppStyle.postcard,
-    seed: Color(0xFF1F4766),
-    primary: Color(0xFF1F4766),
-    accent: Color(0xFFC1351F),
-    paper: Color(0xFFF1EEE4),
-    surface: Color(0xFFFCFBF6),
-    elevated: Color(0xFFFCFBF6),
-    card: Color(0xFFFCFBF6),
-    ink: Color(0xFF1C2B38),
-    mutedInk: Color(0xFF46535E),
-    outline: Color(0xFF66737D),
-    border: Color(0xFFCFC9B8),
-    fieldBorder: Color(0xFF66737D),
-    progress: Color(0xFF1F4766),
-    progressTrack: Color(0xFFDDD8C9),
-    bar: Color(0xFF1F4766),
-    onBar: Color(0xFFFFFFFF),
-    systemBar: Color(0xFF173850),
-    navBar: Color(0xFF173850),
-    onNavBar: Color(0xFFFFFFFF),
+    night: true,
+    seed: Color(0xFFE9B44C),
+    primary: Color(0xFFF0C36A),
+    onPrimary: Color(0xFF23190A),
+    accent: Color(0xFFCC402B),
+    paper: Color(0xFF101E2B),
+    surface: Color(0xFF1B3042),
+    elevated: Color(0xFF1B3042),
+    card: Color(0xFF1B3042),
+    ink: Color(0xFFF0E9D8),
+    mutedInk: Color(0xFFB7C2CA),
+    outline: Color(0xFF8496A4),
+    border: Color(0xFF3A5266),
+    fieldBorder: Color(0xFF8496A4),
+    progress: Color(0xFFE9B44C),
+    progressTrack: Color(0xFF34495B),
+    bar: Color(0xFF14283A),
+    onBar: Color(0xFFF0E9D8),
+    systemBar: Color(0xFF0B1620),
+    navBar: Color(0xFF0B1620),
+    onNavBar: Color(0xFFF0E9D8),
     lineWidth: 1,
     cardRadius: 2,
     buttonRadius: 2,
@@ -181,7 +187,10 @@ class GeoLook extends ThemeExtension<GeoLook> {
 
   /// [seed] gives the Material containers; [primary] fills buttons; [accent]
   /// marks the chosen tab or chip and the learner's progress.
-  final Color seed, primary, accent;
+  final Color seed, primary, onPrimary, accent;
+
+  /// Light letters on dark paper; also darkens the maps.
+  final bool night;
   final Color paper, surface, elevated, card;
   final Color ink, mutedInk;
 

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/style/geo_look.dart';
 import '../../../app/theme.dart';
 import '../../../l10n/l10n.dart';
 
@@ -39,7 +40,9 @@ class FlagFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = GeoColors.of(context);
     void open() => showFlagPreview(context, assetPath, semanticLabel);
-    final radius = BorderRadius.circular(borderRadius);
+    final radius = BorderRadius.circular(
+      GeoLook.of(context).corner(borderRadius),
+    );
     final frame = ConstrainedBox(
       constraints: width == null
           ? BoxConstraints(maxHeight: height, maxWidth: maxWidth)

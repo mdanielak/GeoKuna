@@ -7,10 +7,11 @@ import '../../l10n/app_language.dart';
 import '../../l10n/l10n.dart';
 import '../atlas/continent.dart';
 
+/// Shown in this order; the first is the default.
 enum MapAppearance {
+  relief,
   atlas,
   paper,
-  relief,
 
   /// Blank school map: only coasts and borders.
   outline;

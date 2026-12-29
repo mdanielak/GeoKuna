@@ -27,7 +27,9 @@ class TriviaCard extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.triviaContainer,
-          borderRadius: BorderRadius.circular(compact ? 14 : 16),
+          borderRadius: BorderRadius.circular(
+            GeoLook.of(context).corner(compact ? 14 : 16),
+          ),
           border: Border.all(color: colors.triviaBorder),
         ),
         child: Padding(

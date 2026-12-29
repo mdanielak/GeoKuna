@@ -22,18 +22,11 @@ class PostcardToday extends StatelessWidget {
     final look = GeoLook.of(context);
     final l10n = context.l10n;
     final white = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(color: Colors.white);
+        ?.copyWith(color: PostcardColors.cream);
     final total = data.map?.totalCount;
     return Scaffold(
       backgroundColor: look.bar,
-      appBar: todayAppBar(
-        context,
-        title: Container(
-          color: look.surface,
-          padding: const EdgeInsets.fromLTRB(9, 5, 9, 3),
-          child: const Wordmark(height: 25),
-        ),
-      ),
+      appBar: todayAppBar(context),
       body: SafeArea(
         top: false,
         child: Center(
@@ -56,7 +49,7 @@ class PostcardToday extends StatelessWidget {
                       header: true,
                       child: Text(
                         l10n.practiseSeparately,
-                        style: look.title(19, color: Colors.white),
+                        style: look.title(19, color: PostcardColors.cream),
                       ),
                     ),
                     if (total != null)
@@ -75,9 +68,9 @@ class PostcardToday extends StatelessWidget {
                           child: _TrainingStamp(
                             item: item,
                             color: const [
-                              Color(0xFFBFD8B0),
-                              Color(0xFFF0C9A0),
-                              Color(0xFFC5D9E8),
+                              Color(0xFFA9C29B),
+                              Color(0xFFDDB48A),
+                              Color(0xFFAEC4D4),
                             ][index],
                             onTap: () => data.open(context, item.path),
                           ),
@@ -87,7 +80,7 @@ class PostcardToday extends StatelessWidget {
                 ),
                 Material(
                   type: MaterialType.transparency,
-                  child: LevelLine(data, color: Colors.white),
+                  child: LevelLine(data, color: PostcardColors.cream),
                 ),
               ],
             ),
@@ -112,7 +105,7 @@ class PostcardToday extends StatelessWidget {
           child: Transform.rotate(
             angle: -.028,
             child: Material(
-              color: GeoLook.of(context).surface,
+              color: PostcardColors.paper,
               elevation: 4,
               child: Padding(
                 padding: const EdgeInsets.all(10),
@@ -151,7 +144,7 @@ class _WrittenSide extends StatelessWidget {
     return Transform.rotate(
       angle: .009,
       child: Material(
-        color: look.surface,
+        color: PostcardColors.letter,
         elevation: 4,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 14, 13),
@@ -177,7 +170,7 @@ class _WrittenSide extends StatelessWidget {
                           fontFamilyFallback: GeoLook.fontFallback,
                           fontSize: 18,
                           height: 1.3,
-                          color: Color(0xFF1D3F8A),
+                          color: PostcardColors.pen,
                         ),
                       ),
                     ),
@@ -204,7 +197,8 @@ class _WrittenSide extends StatelessWidget {
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(54),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-        backgroundColor: calm ? look.primary : look.accent,
+        backgroundColor: calm ? const Color(0xFF2F5573) : look.accent,
+        foregroundColor: PostcardColors.cream,
       ),
       onPressed: () => data.open(context, action.path),
       child: Row(
@@ -212,7 +206,7 @@ class _WrittenSide extends StatelessWidget {
           Expanded(
             child: Text(
               action.label,
-              style: look.title(21, color: Colors.white),
+              style: look.title(21, color: PostcardColors.cream),
             ),
           ),
           const SizedBox(width: 8),
@@ -239,7 +233,7 @@ class _Postage extends StatelessWidget {
       child: GestureDetector(
         onTap: open,
         child: SizedBox(
-          width: 126,
+          width: 146,
           height: 112,
           child: Stack(
             children: [
@@ -247,7 +241,7 @@ class _Postage extends StatelessWidget {
                 right: 0,
                 top: 0,
                 child: Material(
-                  color: Colors.white,
+                  color: PostcardColors.paper,
                   shape: const StampBorder(),
                   elevation: 2,
                   child: Container(
@@ -306,7 +300,7 @@ class _TrainingStamp extends StatelessWidget {
       label: context.l10n.trainingLabel(item.name),
       excludeSemantics: true,
       child: Material(
-        color: look.surface,
+        color: PostcardColors.paper,
         shape: const StampBorder(),
         clipBehavior: Clip.antiAlias,
         elevation: 2,
@@ -324,13 +318,16 @@ class _TrainingStamp extends StatelessWidget {
                   Text(
                     '${item.progress?.qualifiedCount ?? ''}',
                     textScaler: TextScaler.noScaling,
-                    style: look.title(17),
+                    style: look.title(17, color: PostcardColors.ink),
                   ),
                   Expanded(child: Image.asset(item.art, fit: BoxFit.contain)),
                   const SizedBox(height: 4),
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(item.name, style: look.title(17)),
+                    child: Text(
+                      item.name,
+                      style: look.title(17, color: PostcardColors.ink),
+                    ),
                   ),
                 ],
               ),

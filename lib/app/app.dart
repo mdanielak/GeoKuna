@@ -186,6 +186,7 @@ class _GeoKunaAppState extends ConsumerState<GeoKunaApp>
     final language = ref.watch(languageProvider).value ?? device;
     setPageLanguage(language.name);
     final style = ref.watch(appStyleProvider);
+    setPageColor(GeoLook.forStyle(style).bar.toARGB32() & 0xFFFFFF);
     // Kept alive while the style is on; its letters appear when ready.
     ref.watch(styleFontsProvider(style));
     return AnnotatedRegion<SystemUiOverlayStyle>(

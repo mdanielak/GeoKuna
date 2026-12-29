@@ -114,15 +114,21 @@ class _CountryMapState extends State<CountryMap> {
       portraitBoundsFor(widget.catalog.continent);
 
   Size? _viewport;
-  LatLngBounds get _frameBounds =>
-      widget.quizMode && _viewport != null && _viewport!.aspectRatio < 1
+  LatLngBounds get _frameBounds => !widget.quizMode
+      ? everyAreaBoundsFor(widget.catalog.continent)
+      : _viewport != null && _viewport!.aspectRatio < 1
       ? _portraitBounds
       : _bounds;
 
   double get _minZoom => 1;
 
-  // A tiny scale difference only; framing never depends on the answer.
-  EdgeInsets get _initialPadding => EdgeInsets.all(widget.quizMode ? 16 : 24);
+  /// Framing never depends on the answer.
+  EdgeInsets get _initialPadding => widget.quizMode
+      ? const EdgeInsets.all(16)
+      // The small states of the east coast lie under the zoom buttons.
+      : widget.catalog.continent == Continent.usa
+      ? const EdgeInsets.fromLTRB(10, 10, 48, 10)
+      : const EdgeInsets.all(10);
 
   @override
   void didUpdateWidget(CountryMap oldWidget) {
@@ -255,7 +261,9 @@ class _CountryMapState extends State<CountryMap> {
     _select(country.id);
   }
 
-  MapPalette get _palette => MapPalette(widget.appearance);
+  bool get _night => GeoLook.of(context).night;
+
+  MapPalette get _palette => MapPalette(widget.appearance, night: _night);
 
   Color _color(String id) {
     final palette = _palette;
@@ -267,7 +275,7 @@ class _CountryMapState extends State<CountryMap> {
     // Relief tiles show sea under the moved insets: they need a fill.
     return widget.appearance == MapAppearance.relief &&
             !_insetAreaIds.contains(id)
-        ? Colors.transparent
+        ? palette.reliefLand
         : widget.appearance == MapAppearance.relief
         ? _palette.insetLand
         : palette.fills.length == 1
@@ -439,8 +447,9 @@ class _CountryMapState extends State<CountryMap> {
                 ),
                 if (!widget.quizMode)
                   Positioned(
-                    left: 10,
-                    bottom: 8,
+                    // Inside the neatline of the paper atlas.
+                    left: widget.appearance == MapAppearance.paper ? 16 : 10,
+                    bottom: widget.appearance == MapAppearance.paper ? 14 : 8,
                     child: IgnorePointer(
                       child: Text(
                         context.l10n.mapFootnote(
@@ -506,24 +515,32 @@ class _CountryMapState extends State<CountryMap> {
               for (final band in _outsideWindow())
                 Polygon(
                   points: band,
-                  color: _palette.ocean,
+                  color: MapPalette(widget.appearance).ocean,
                   borderStrokeWidth: 0,
                 ),
             ],
           ),
         ),
+      if (widget.appearance == MapAppearance.relief && _night)
+        const IgnorePointer(
+          child: SizedBox.expand(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: MapPalette.nightTiles,
+                backgroundBlendMode: BlendMode.multiply,
+              ),
+            ),
+          ),
+        ),
       if (widget.appearance == MapAppearance.paper ||
           widget.appearance == MapAppearance.outline)
         const MapGraticule(),
-      if (_palette.coastRings.isNotEmpty)
-        MapWindowClip(
-          window: _bounds,
-          children: _coastRingLayers([
-            ...widget.catalog.context,
-            for (final shape in widget.catalog.shapes)
-              if (!_insetAreaIds.contains(shape.countryId)) shape.rings,
-          ]),
-        ),
+      if (widget.appearance != MapAppearance.relief)
+        _coastRings([
+          ...widget.catalog.context,
+          for (final shape in widget.catalog.shapes)
+            if (!_insetAreaIds.contains(shape.countryId)) shape.rings,
+        ], window: _bounds),
       if (widget.catalog.context.isNotEmpty)
         IgnorePointer(
           child: PolygonLayer(
@@ -541,7 +558,7 @@ class _CountryMapState extends State<CountryMap> {
         ),
       if (widget.catalog.insetFrames.isNotEmpty) _insetFillLayer(),
       if (widget.catalog.insetFrames.isNotEmpty)
-        ..._coastRingLayers([
+        _coastRings([
           for (final shape in widget.catalog.shapes)
             if (_insetAreaIds.contains(shape.countryId)) shape.rings,
         ]),
@@ -607,7 +624,7 @@ class _CountryMapState extends State<CountryMap> {
                   // do not hide their larger neighbours.
                   margin: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: _color(country.id) == Colors.transparent
+                    color: _color(country.id).a < 1
                         ? _palette.markerFill
                         : _color(country.id),
                     shape: BoxShape.circle,
@@ -863,22 +880,34 @@ class _CountryMapState extends State<CountryMap> {
     return result;
   }
 
-  List<Widget> _coastRingLayers(Iterable<List<List<LatLng>>> polygons) => [
-    for (final (width, color) in _palette.coastRings)
-      IgnorePointer(
-        child: PolygonLayer(
-          polygons: [
-            for (final rings in polygons)
-              Polygon(
-                points: rings.first,
-                color: Colors.transparent,
-                borderColor: color,
-                borderStrokeWidth: width,
-              ),
-          ],
-        ),
-      ),
-  ];
+  /// Lines along the coasts, thinner on a small map: there they would run
+  /// into one blot between islands.
+  Widget _coastRings(
+    List<List<List<LatLng>>> polygons, {
+    LatLngBounds? window,
+  }) => ZoomSteps(
+    builder: (zoom) {
+      final layers = [
+        for (final (width, color) in _palette.coastRings(zoom))
+          IgnorePointer(
+            child: PolygonLayer(
+              polygons: [
+                for (final rings in polygons)
+                  Polygon(
+                    points: rings.first,
+                    color: Colors.transparent,
+                    borderColor: color,
+                    borderStrokeWidth: width,
+                  ),
+              ],
+            ),
+          ),
+      ];
+      return window == null
+          ? Stack(children: layers)
+          : MapWindowClip(window: window, children: layers);
+    },
+  );
 
   /// Ocean background fills for moved insets (Alaska, Hawaii).
   Widget _insetFillLayer() => IgnorePointer(
@@ -912,7 +941,7 @@ class _CountryMapState extends State<CountryMap> {
               frame.bounds.southWest,
             ],
             color: Colors.transparent,
-            borderColor: _palette.boundary.withValues(alpha: .7),
+            borderColor: _palette.insetInk.withValues(alpha: .7),
             borderStrokeWidth: 1.2,
           ),
       ],
@@ -950,7 +979,7 @@ class _CountryMapState extends State<CountryMap> {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     text,
-                    style: TextStyle(fontSize: 10, color: _palette.boundary),
+                    style: TextStyle(fontSize: 10, color: _palette.insetInk),
                   ),
                 ),
               ),
@@ -993,6 +1022,11 @@ class _CountryMapState extends State<CountryMap> {
         child: IconButton.filledTonal(
           onPressed: action,
           tooltip: tooltip,
+          style: IconButton.styleFrom(
+            backgroundColor: _palette.control,
+            foregroundColor: _palette.onControl,
+            side: BorderSide(color: _palette.onControl.withValues(alpha: .35)),
+          ),
           icon: Icon(icon),
         ),
       );

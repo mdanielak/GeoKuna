@@ -170,8 +170,7 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
                         const SizedBox(height: 18),
                         Text(
                           widget.catalog.continent.symbolQuestion(l10n),
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.w500),
+                          style: Theme.of(context).textTheme.headlineSmall,
                         ),
                       ] else ...[
                         Text(

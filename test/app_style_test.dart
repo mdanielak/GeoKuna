@@ -36,6 +36,50 @@ void main() {
     }
   });
 
+  test('letters and edges of every style keep their contrast', () {
+    double contrast(Color a, Color b) {
+      final light = [a.computeLuminance(), b.computeLuminance()]..sort();
+      return (light.last + .05) / (light.first + .05);
+    }
+
+    for (final style in AppStyle.values) {
+      final theme = GeoTheme.of(style);
+      final look = GeoLook.forStyle(style);
+      final colors = theme.extension<GeoColors>()!;
+      final scheme = theme.colorScheme;
+      for (final (name, front, back, least) in [
+        for (final (name, paper) in [
+          ('paper', look.paper),
+          ('surface', look.surface),
+          ('card', look.card),
+        ]) ...[
+          ('ink on $name', look.ink, paper, 7),
+          ('muted on $name', look.mutedInk, paper, 4.5),
+          ('field on $name', look.fieldBorder, paper, 2.7),
+        ],
+        ('link', look.primary, look.paper, 4.5),
+        ('button', look.onPrimary, look.primary, 4.5),
+        ('chip', Colors.white, look.accent, 4.5),
+        ('bar', look.onBar, look.bar, 7),
+        ('tabs', look.onNavBar, look.navBar, 7),
+        ('progress', look.progress, look.progressTrack, 3),
+        ('tonal', scheme.onSecondaryContainer, scheme.secondaryContainer, 4.5),
+        ('good', colors.onCorrectContainer, colors.correctContainer, 4.5),
+        ('bad', colors.onWrongContainer, colors.wrongContainer, 4.5),
+        ('typo', colors.onTypoContainer, colors.typoContainer, 4.5),
+        ('trivia', colors.onTriviaContainer, colors.triviaContainer, 4.5),
+        ('trivia title', colors.triviaTitle, colors.triviaContainer, 4.5),
+        ('wrong button', colors.wrong, look.paper, 4.5),
+      ]) {
+        expect(
+          contrast(front, back),
+          greaterThanOrEqualTo(least),
+          reason: '${style.name}: $name',
+        );
+      }
+    }
+  });
+
   for (final style in AppStyle.values) {
     testWidgets('${style.name}: Today and the area work on any phone', (
       tester,

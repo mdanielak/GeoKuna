@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/providers.dart';
+import '../../app/style/app_style.dart';
 import '../../app/style/geo_look.dart';
+import '../../app/style/trail_parts.dart';
 import '../../app/theme.dart';
 import '../../l10n/l10n.dart';
 import '../atlas/catalog.dart';
@@ -198,6 +200,15 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
       appBar: regionAppBar(
         context,
         continent: continent,
+        mark: widget.daily
+            ? TrailColors.red
+            : TrailColors.ofTopic(
+                widget.flagDifficulty != null
+                    ? 'flags'
+                    : widget.capitalDifficulty != null
+                    ? 'capitals'
+                    : 'map',
+              ),
         title: _errors
             ? l10n.errorsOf(continent.label(l10n))
             : widget.daily
@@ -213,8 +224,11 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
                   tooltip: l10n.finishConfirm(_kind),
                   onPressed: _busy ? null : _finishQuiz,
                   style: IconButton.styleFrom(
-                    backgroundColor: GeoLook.of(context).bar
-                        .withValues(alpha: .9),
+                    // Keeps the cross legible on a landscape.
+                    backgroundColor: switch (GeoLook.of(context)) {
+                      GeoLook(style: AppStyle.atlas) => null,
+                      final look => look.bar.withValues(alpha: .9),
+                    },
                   ),
                   icon: const Icon(Icons.close),
                 ),

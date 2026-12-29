@@ -429,7 +429,7 @@
   "appStyleTitle": "App style",
   "appStyleHint": "Changes how the screens look. Learning and progress stay the same.",
   "appStyleName": "{style, select, classic{Classic} atlas{School atlas} trail{Hiking trail} postcard{Postcard and stamps} other{{style}}}",
-  "appStyleDescription": "{style, select, classic{Green and warm cream.} atlas{Map frame, index tabs and a scale bar.} trail{Signpost, trail marks and contour lines.} other{A card from the kuna and a stamp album.}}",
+  "appStyleDescription": "{style, select, classic{Green and warm cream.} atlas{Map frame, index tabs and a scale bar.} trail{Signpost, trail marks and contour lines.} other{Dark: a night card from the kuna and a stamp album.}}",
   "appStyleSaveError": "The style could not be saved.",
   "regionShort": "{region, select, europe{Europe} africa{Africa} asia{Asia} northAmerica{N. America} southAmerica{S. America} oceania{Oceania} poland{Poland} usa{USA} other{{region}}}",
   "practiseSeparately": "Practise separately",

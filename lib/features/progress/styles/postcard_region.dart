@@ -24,7 +24,7 @@ class PostcardRegion extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final white = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(color: Colors.white);
+        ?.copyWith(color: PostcardColors.cream);
     final countries =
         [
           for (final country in progress.countries)
@@ -61,12 +61,13 @@ class PostcardRegion extends StatelessWidget {
                       progress.count(AreaState.qualified),
                       progress.states.length,
                     ),
-                    style: GeoLook.of(context).title(20, color: Colors.white),
+                    style: GeoLook.of(context)
+                        .title(20, color: PostcardColors.cream),
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(l10n.albumHint, style: white),
-                CategoryTabs(progress, color: Colors.white),
+                CategoryTabs(progress, color: PostcardColors.cream),
               ],
             ),
           ),
@@ -92,7 +93,7 @@ class PostcardRegion extends StatelessWidget {
                         child: Text(
                           title,
                           style: GeoLook.of(context)
-                              .title(18, color: Colors.white),
+                              .title(18, color: PostcardColors.cream),
                         ),
                       ),
                     ),
@@ -112,7 +113,9 @@ class PostcardRegion extends StatelessWidget {
                 Text(progress.status, style: white),
                 if (progress.waiting.isNotEmpty)
                   TextButton(
-                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    style: TextButton.styleFrom(
+                      foregroundColor: PostcardColors.cream,
+                    ),
                     onPressed: progress.openReviews,
                     child: Text(
                       '${l10n.toReviewTitle} (${progress.waiting.length})',
@@ -120,7 +123,9 @@ class PostcardRegion extends StatelessWidget {
                   ),
                 if (progress.hard > 0)
                   TextButton(
-                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    style: TextButton.styleFrom(
+                      foregroundColor: PostcardColors.cream,
+                    ),
                     onPressed: progress.openHard,
                     child: Text(l10n.statusHardCount(progress.hard)),
                   ),
@@ -251,11 +256,10 @@ class _Slot extends StatelessWidget {
   );
 
   Widget _stamp(BuildContext context, bool due, VoidCallback open) {
-    final look = GeoLook.of(context);
     return Transform.rotate(
       angle: const [-.026, .014, -.009, .028, 0.0][index % 5],
       child: Material(
-        color: look.surface,
+        color: PostcardColors.paper,
         shape: const StampBorder(),
         clipBehavior: Clip.antiAlias,
         elevation: 2,
@@ -280,7 +284,7 @@ class _Slot extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    _name(context, look.ink),
+                    _name(context, PostcardColors.ink),
                   ],
                 ),
               ),
@@ -306,7 +310,7 @@ class _Slot extends StatelessWidget {
       color: learning ? const Color(0x24FFFFFF) : Colors.transparent,
       shape: RoundedRectangleBorder(
         side: BorderSide(
-          color: Colors.white.withValues(alpha: learning ? .8 : .42),
+          color: PostcardColors.cream.withValues(alpha: learning ? .8 : .42),
         ),
       ),
       child: InkWell(
@@ -326,7 +330,7 @@ class _Slot extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-              Flexible(child: _name(context, Colors.white)),
+              Flexible(child: _name(context, PostcardColors.cream)),
             ],
           ),
         ),
