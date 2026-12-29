@@ -12,6 +12,7 @@ import '../capitals.dart' show CapitalFact;
 import '../country_trivia.dart';
 import '../learning_session.dart';
 import 'map_quiz_view.dart';
+import 'flag_frame.dart';
 import 'quiz_shared_widgets.dart';
 
 class TextQuizView extends ConsumerStatefulWidget {
@@ -105,104 +106,123 @@ class _TextQuizViewState extends ConsumerState<TextQuizView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          widget.questionLabel,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant,
+              child: LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            widget.questionLabel,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
+                          ),
+                          if (session.isAutoEasierAt(session.index))
+                            AutoEasierChip(
+                              countryName: flag
+                                  ? null
+                                  : widget.catalog
+                                        .country(session.targetId)
+                                        .name,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 6,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      const SizedBox(height: 20),
+                      if (flag) ...[
+                        // The room is kept before the picture is read, so that
+                        // the answers do not jump.
+                        SizedBox(
+                          height: FlagFrame.questionHeight(
+                            constraints.maxHeight,
+                          ),
+                          child: Center(
+                            child: FlagFrame(
+                              assetPath: session
+                                  .flagQuestionAt(session.index)
+                                  .assetPath,
+                              semanticLabel: l10n.symbolToRecognise(
+                                ref.watch(selectedContinentProvider).name,
                               ),
-                        ),
-                        if (session.isAutoEasierAt(session.index))
-                          AutoEasierChip(
-                            countryName: flag
-                                ? null
-                                : widget.catalog.country(session.targetId).name,
+                              height: FlagFrame.questionHeight(
+                                constraints.maxHeight,
+                              ),
+                              showZoom: true,
+                            ),
                           ),
+                        ),
+                        const SizedBox(height: 18),
+                        Text(
+                          widget.catalog.continent.symbolQuestion(l10n),
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(fontWeight: FontWeight.w500),
+                        ),
+                      ] else ...[
+                        Text(
+                          _capitalized(
+                            widget.catalog
+                                .country(session.targetId)
+                                .questionName,
+                          ),
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          question!.fact.prompt == CapitalFact.defaultPrompt
+                              ? widget.catalog.continent.capitalPrompt(l10n)
+                              : question.fact.prompt,
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(fontWeight: FontWeight.w400),
+                        ),
                       ],
-                    ),
-                    const SizedBox(height: 6),
-                    LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 6,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    const SizedBox(height: 20),
-                    if (flag) ...[
-                      Center(
-                        child: FlagFrame(
-                          assetPath: session
-                              .flagQuestionAt(session.index)
-                              .assetPath,
-                          semanticLabel: l10n.symbolToRecognise(
-                            ref.watch(selectedContinentProvider).name,
-                          ),
+                      const SizedBox(height: 20),
+                      if (attempt == null) _capitalInput(session),
+                      if (attempt != null && session.gaveUpCurrent)
+                        _gaveUpPractice(session)
+                      else if (attempt != null)
+                        AnswerFeedback(
+                          correct: attempt.correct,
+                          typoAccepted: attempt.typoAccepted,
+                          answer: attempt.answer,
+                          solution: flag
+                              ? session
+                                    .flagQuestionAt(session.index)
+                                    .countryName
+                              : question!.fact.name,
+                          note: flag ? '' : question!.fact.note,
+                          subject: flag
+                              ? widget.catalog.continent.areaSubject(l10n)
+                              : widget.catalog.continent.capitalSubject(l10n),
                         ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        widget.catalog.continent.symbolQuestion(l10n),
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w500),
-                      ),
-                    ] else ...[
-                      Text(
-                        _capitalized(
-                          widget.catalog.country(session.targetId).questionName,
+                      if (attempt != null &&
+                          session.isContrastAt(session.index) &&
+                          flag)
+                        _contrastFlags(session),
+                      if (revealed)
+                        InsightNote(catalog: widget.catalog, session: session),
+                      if (revealed && widget.trivia != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: TriviaCard(text: widget.trivia!.text),
                         ),
-                        style: Theme.of(context).textTheme.headlineMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        question!.fact.prompt == CapitalFact.defaultPrompt
-                            ? widget.catalog.continent.capitalPrompt(l10n)
-                            : question.fact.prompt,
-                        style: Theme.of(context).textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.w400),
-                      ),
                     ],
-                    const SizedBox(height: 20),
-                    if (attempt == null) _capitalInput(session),
-                    if (attempt != null && session.gaveUpCurrent)
-                      _gaveUpPractice(session)
-                    else if (attempt != null)
-                      AnswerFeedback(
-                        correct: attempt.correct,
-                        typoAccepted: attempt.typoAccepted,
-                        answer: attempt.answer,
-                        solution: flag
-                            ? session.flagQuestionAt(session.index).countryName
-                            : question!.fact.name,
-                        note: flag ? '' : question!.fact.note,
-                        subject: flag
-                            ? widget.catalog.continent.areaSubject(l10n)
-                            : widget.catalog.continent.capitalSubject(l10n),
-                      ),
-                    if (attempt != null &&
-                        session.isContrastAt(session.index) &&
-                        flag)
-                      _contrastFlags(session),
-                    if (revealed)
-                      InsightNote(catalog: widget.catalog, session: session),
-                    if (revealed && widget.trivia != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: TriviaCard(text: widget.trivia!.text),
-                      ),
-                  ],
+                  ),
                 ),
               ),
             ),

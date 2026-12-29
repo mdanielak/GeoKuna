@@ -10,6 +10,7 @@ import '../atlas/continent.dart';
 import '../atlas/continent_chips.dart';
 import '../atlas/country_map.dart';
 import '../atlas/country_picker.dart';
+import '../learning/widgets/flag_frame.dart';
 import '../learning/widgets/quiz_shared_widgets.dart';
 import '../settings/app_preferences.dart';
 

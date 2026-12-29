@@ -1923,5 +1923,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "enlarge": "Powiększ",
+  "closePreview": "Zamknij podgląd",
+  "rotatePreview": "Obróć"
 }

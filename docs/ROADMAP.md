@@ -1,6 +1,13 @@
 # Stan i plan
 
-## Stan — 2026-12-29 (wersja 0.13.0, kompilacja 16)
+## Stan — 2026-12-29 (wersja 0.14.0, kompilacja 17)
+
+- **Flagi i herby** w pytaniach są większe, a dotknięcie otwiera podgląd na prawie całym ekranie
+  (przybliżanie, obrót szerokich flag, bez nazwy obszaru): `flag_frame.dart`.
+- **Checks** na GitHubie sprawdzają też wszystkie paczki danych i gotową stronę; „Release web” publikuje
+  dokładnie tę paczkę, która je przeszła.
+
+## Wersja 0.13.0 — 2026-12-29
 
 - **Wygląd**: osobny ekran w Ustawieniach z podglądami stylu aplikacji i mapy. Nowy, czwarty styl mapy:
   konturowa. Rysowane mapy nie mają już linii wzdłuż uciętej krawędzi danych.

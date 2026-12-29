@@ -451,5 +451,8 @@
   "offlineNetwork": "The connection failed. The saved files stay; try again in a moment.",
   "offlineSpace": "The browser has no more space. Free some storage on the phone and try again.",
   "appearanceTitle": "Appearance",
-  "appearanceSummary": "{style} · {map}"
+  "appearanceSummary": "{style} · {map}",
+  "enlarge": "Enlarge",
+  "closePreview": "Close the preview",
+  "rotatePreview": "Rotate"
 }
