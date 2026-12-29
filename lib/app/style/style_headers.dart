@@ -47,32 +47,39 @@ class _NeatStripPainter extends CustomPainter {
   bool shouldRepaint(_NeatStripPainter old) => old.look != look;
 }
 
-var tmpHeader = 0;
-
-/// Trail sign with the title: the board of a signpost in front of the area.
+/// The area's landscape behind a [TrailTitle]; the left side of the picture
+/// is empty and takes the green of the page.
 class TrailHeader extends StatelessWidget {
-  const TrailHeader(this.continent, {super.key, required this.mark});
+  const TrailHeader(this.continent, {super.key});
   final Continent continent;
-  final Color mark;
 
   @override
   Widget build(BuildContext context) {
     final look = GeoLook.of(context);
-    return DecoratedBox(
-      position: DecorationPosition.foreground,
-      decoration: BoxDecoration(border: Border(bottom: look.line)),
-      child: tmpHeader == 0
-          ? Image.asset(
-              'assets/v2/quiz_header_${continent.artId}.webp',
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomRight,
-              cacheWidth: 1080,
-            )
-          : ColoredBox(color: mark),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset(
+          'assets/v2/quiz_header_${continent.artId}.webp',
+          fit: BoxFit.cover,
+          alignment: Alignment.bottomRight,
+          cacheWidth: 1080,
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              stops: const [.5, .7],
+              colors: [look.paper, look.paper.withValues(alpha: 0)],
+            ),
+            border: Border(bottom: look.line),
+          ),
+        ),
+      ],
     );
   }
 }
 
+/// Title on the board of a signpost, with the trail mark of the training.
 class TrailTitle extends StatelessWidget {
   const TrailTitle(this.title, {super.key, required this.mark});
   final String title;
@@ -81,22 +88,6 @@ class TrailTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final look = GeoLook.of(context);
-    if (tmpHeader == 1) {
-      final light = mark.computeLuminance() < .4;
-      return Row(
-        spacing: 10,
-        children: [
-          Blaze(mark, size: 22),
-          Expanded(
-            child: Text(
-              title,
-              overflow: TextOverflow.ellipsis,
-              style: look.title(21, color: light ? Colors.white : look.ink),
-            ),
-          ),
-        ],
-      );
-    }
     return Align(
       alignment: Alignment.centerLeft,
       child: DecoratedBox(

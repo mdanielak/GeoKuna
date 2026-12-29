@@ -206,7 +206,7 @@ AppBar regionAppBar(
     flexibleSpace: ExcludeSemantics(
       child: switch (look.style) {
         AppStyle.atlas => AtlasHeader(continent),
-        AppStyle.trail => TrailHeader(continent, mark: mark),
+        AppStyle.trail => TrailHeader(continent),
         _ => _LandscapeHeader(continent),
       },
     ),

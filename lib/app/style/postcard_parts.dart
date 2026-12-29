@@ -74,7 +74,7 @@ class Postmark extends StatelessWidget {
     this.top = '',
     this.middle = '',
     this.bottom = '',
-    this.color = const Color(0xFFC9D3DA),
+    this.color = const Color(0xFF23435C),
   });
   final double size;
   final String top, middle, bottom;

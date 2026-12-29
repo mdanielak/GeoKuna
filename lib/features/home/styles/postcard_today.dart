@@ -8,8 +8,6 @@ import '../../../app/style/style_parts.dart';
 import '../../../l10n/l10n.dart';
 import '../today.dart';
 
-var tmpVariant = 0;
-
 /// Today as mail from the kuna: a picture postcard, its written side with the
 /// plan and a postmark, and the trainings as postage stamps.
 class PostcardToday extends StatelessWidget {
@@ -146,7 +144,7 @@ class _WrittenSide extends StatelessWidget {
     return Transform.rotate(
       angle: .009,
       child: Material(
-        color: tmpVariant == 0 ? PostcardColors.letter : const Color(0xFF34546E),
+        color: PostcardColors.letter,
         elevation: 4,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 14, 13),
@@ -167,12 +165,12 @@ class _WrittenSide extends StatelessWidget {
                                 ? l10n.postcardPlan(plan.note)
                                 : '${plan.headline}\n${plan.note}',
                         ].join('\n'),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontFamily: 'Kalam',
                           fontFamilyFallback: GeoLook.fontFallback,
                           fontSize: 18,
                           height: 1.3,
-                          color: tmpVariant == 0 ? PostcardColors.pen : PostcardColors.cream,
+                          color: PostcardColors.pen,
                         ),
                       ),
                     ),
@@ -268,7 +266,6 @@ class _Postage extends StatelessWidget {
                 child: Transform.rotate(
                   angle: -.24,
                   child: Postmark(
-                    color: tmpVariant == 0 ? const Color(0xFF23435C) : const Color(0xFFC9D3DA),
                     size: 84,
                     top: l10n.regionShort(data.continent.name).toUpperCase(),
                     middle: postmarkDate(data.localDay),
