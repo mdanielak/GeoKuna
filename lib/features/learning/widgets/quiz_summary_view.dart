@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../app/style/geo_look.dart';
 import '../../../app/theme.dart';
 import '../../../core/database/database.dart';
 import '../../../l10n/l10n.dart';
@@ -300,7 +301,7 @@ class _ResultListState extends State<_ResultList> {
             if (index > 0) const Divider(height: 1),
             Material(
               color: row.practiceTag != null
-                  ? GeoTheme.creamCard.withValues(alpha: .45)
+                  ? GeoLook.of(context).card.withValues(alpha: .45)
                   : Colors.transparent,
               child: InkWell(
                 onTap: row.given == null

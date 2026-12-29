@@ -6,7 +6,8 @@
 - „Kuna wie, gdzie!”; maskotka: `assets/mascot/kuna-globe.png` (wybrany wariant 1).
 - Nauka ma rozwijać przypominanie i trwałość wiedzy. Animacje, punkty i serie
   nie mogą blokować powtórek, zasłaniać feedbacku ani zastępować nauki.
-- Zachowaj leśną zieleń/ciepły krem, Material 3 i prostą architekturę feature-first.
+- Styl klasyczny: leśna zieleń/ciepły krem. Pozostałe style są w `lib/app/style/`; różnią się
+  tylko wyglądem. Zachowaj Material 3 i prostą architekturę feature-first.
 - Riverpod: stan/zależności; GoRouter: nawigacja; Drift/SQLite: lokalny postęp;
   flutter_map + lokalna geometria. Nie dodawaj warstwy lub biblioteki bez konkretnej korzyści.
 

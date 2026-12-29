@@ -23,6 +23,7 @@ class MapPalette {
     MapAppearance.paper => const Color(0xFFD9DCC4),
     // Matches the lightened Natural Earth water around the relief tiles.
     MapAppearance.relief => const Color(0xFF93C0DE),
+    MapAppearance.outline => const Color(0xFFEAF4FA),
   };
 
   /// Country borders: darker and thicker than before so neighbours read
@@ -31,11 +32,13 @@ class MapPalette {
     MapAppearance.atlas => const Color(0xFF4F6470),
     MapAppearance.paper => const Color(0xFF6B5A3E),
     MapAppearance.relief => const Color(0xFF4F6352),
+    MapAppearance.outline => const Color(0xFF2B3A44),
   };
 
   /// Strokes drawn under the land, outermost first; the fills cover their
   /// inner half, so only the sea side shows. Paper: engraved water lines
-  /// along every coast; modern atlas: a soft shadow; relief: none.
+  /// along every coast; modern atlas: a soft shadow; relief: none;
+  /// outline map: a blue pencil line.
   List<(double, Color)> get coastRings => switch (appearance) {
     // Each ink stroke is followed by a slightly narrower sea stroke, leaving
     // a thin engraved line 2, 4.5 and 7.5 px off the coast.
@@ -52,6 +55,11 @@ class MapPalette {
       (3.5, Color(0x1F1F4E66)),
     ],
     MapAppearance.relief => const [],
+    // The blue pencil along the coast.
+    MapAppearance.outline => const [
+      (9, Color(0x3373B4DA)),
+      (5, Color(0x8073B4DA)),
+    ],
   };
 
   /// Relief style: fill of moved insets, where the tiles show only sea.
@@ -66,6 +74,7 @@ class MapPalette {
     MapAppearance.atlas => const Color(0xFFE9E7E1),
     MapAppearance.paper => const Color(0xFFE4D8BC),
     MapAppearance.relief => const Color(0x40F2EFE6),
+    MapAppearance.outline => const Color(0xFFEDEEEB),
   };
   double get boundaryWidth => appearance == MapAppearance.relief ? 1.3 : 1.2;
   Color get markerFill => const Color(0xFFFAF7E9);
@@ -79,22 +88,25 @@ class MapPalette {
   Color get wrongLabel => const Color(0xFF8C1D18);
   Color get labelShadow => const Color(0x55000000);
 
-  /// Five fills per style; [countryColoring] gives neighbours different ones.
-  List<Color> get fills => appearance == MapAppearance.paper
-      ? const [
-          Color(0xFFE9D7A6), // ochre
-          Color(0xFFD3D5A2), // olive
-          Color(0xFFE9C6A2), // light terracotta
-          Color(0xFFDCCDB0), // stone
-          Color(0xFFCAD5AE), // pale moss
-        ]
-      : const [
-          Color(0xFFF6E3A6), // sun
-          Color(0xFFC4E5A9), // leaf
-          Color(0xFFF8CBA8), // apricot
-          Color(0xFFDCCDF0), // lilac
-          Color(0xFFAEE0CF), // aqua
-        ];
+  /// Fills of the areas; [countryColoring] gives neighbours different ones.
+  List<Color> get fills => switch (appearance) {
+    MapAppearance.paper => const [
+      Color(0xFFE9D7A6), // ochre
+      Color(0xFFD3D5A2), // olive
+      Color(0xFFE9C6A2), // light terracotta
+      Color(0xFFDCCDB0), // stone
+      Color(0xFFCAD5AE), // pale moss
+    ],
+    // White as paper to write on: here the borders tell areas apart.
+    MapAppearance.outline => const [Color(0xFFFFFFFF)],
+    _ => const [
+      Color(0xFFF6E3A6), // sun
+      Color(0xFFC4E5A9), // leaf
+      Color(0xFFF8CBA8), // apricot
+      Color(0xFFDCCDF0), // lilac
+      Color(0xFFAEE0CF), // aqua
+    ],
+  };
 }
 
 final _colorings = Expando<Map<String, int>>();

@@ -1,6 +1,16 @@
 # Stan i plan
 
-## Stan — 2026-12-28 (wersja 0.12.0, kompilacja 15)
+## Stan — 2026-12-29 (wersja 0.13.0, kompilacja 16)
+
+- **Wygląd**: osobny ekran w Ustawieniach z podglądami stylu aplikacji i mapy. Nowy, czwarty styl mapy:
+  konturowa. Rysowane mapy nie mają już linii wzdłuż uciętej krawędzi danych.
+- **Nauka offline** pobiera w 7 paczkach zamiast 4500 plików, z ponawianiem, wznawianiem i przerwaniem;
+  całość 72 MB zamiast 94. Wcześniej GitHub odrzucał część żądań i pobranie kończyło się z brakami.
+- **Styl aplikacji**: Klasyczny (domyślny), Atlas szkolny, Szlak turystyczny
+  oraz Pocztówka i znaczki. Własne Dziś i szczegóły obszaru w Mojej nauce; reszta ekranów
+  bierze ze stylu kolory, litery i rogi. Nauka, postęp i ilustracje kuny są wspólne.
+
+## Wersja 0.12.0 — 2026-12-28
 
 - **Mapa postępu** w szczegółach obszaru (Moja nauka): zaliczone, w nauce, nowe i kropka przy powtórce,
   osobno dla mapy, stolic, flag i flag na mapie. Pod nią powtórki; medale i passa zwinięte.

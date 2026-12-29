@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'providers.dart';
+import 'style/app_style.dart';
+import 'style/geo_look.dart';
+import 'style/style_parts.dart';
 import 'theme.dart';
 import '../features/settings/app_preferences.dart';
 import '../l10n/app_language.dart';
@@ -16,6 +19,7 @@ import '../features/home/atlas_screen.dart';
 import '../features/home/how_it_works_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/progress/learning_overview_screen.dart';
+import '../features/settings/appearance_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/atlas/continent.dart';
 import '../features/learning/learning_screen.dart';
@@ -83,6 +87,7 @@ GoRouter _createRouter() => GoRouter(
       ),
     ),
     GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+    GoRoute(path: '/appearance', builder: (_, _) => const AppearanceScreen()),
     GoRoute(path: '/how-it-works', builder: (_, _) => const HowItWorksScreen()),
     GoRoute(path: '/flags', builder: (_, _) => const FlagsSetupScreen()),
     GoRoute(path: '/capitals', redirect: (_, _) => '/learn?topic=capitals'),
@@ -180,8 +185,11 @@ class _GeoKunaAppState extends ConsumerState<GeoKunaApp>
     final device = ref.watch(deviceLanguageProvider);
     final language = ref.watch(languageProvider).value ?? device;
     setPageLanguage(language.name);
+    final style = ref.watch(appStyleProvider);
+    // Kept alive while the style is on; its letters appear when ready.
+    ref.watch(styleFontsProvider(style));
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: GeoTheme.systemOverlayStyle,
+      value: GeoLook.forStyle(style).overlay,
       child: MaterialApp.router(
         title: 'GeoKuna',
         debugShowCheckedModeBanner: false,
@@ -191,7 +199,7 @@ class _GeoKunaAppState extends ConsumerState<GeoKunaApp>
           AppLocalizations.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        theme: GeoTheme.light(),
+        theme: GeoTheme.of(style),
         routerConfig: _router,
       ),
     );
@@ -203,6 +211,9 @@ class _TabShell extends StatelessWidget {
   const _TabShell({required this.shell});
   final StatefulNavigationShell shell;
 
+  void _open(int index) =>
+      shell.goBranch(index, initialLocation: index == shell.currentIndex);
+
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: shell.currentIndex == 0,
@@ -211,28 +222,37 @@ class _TabShell extends StatelessWidget {
     },
     child: Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (index) =>
-            shell.goBranch(index, initialLocation: index == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.today_outlined),
-            selectedIcon: const Icon(Icons.today),
-            label: context.l10n.navToday,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.map_outlined),
-            selectedIcon: const Icon(Icons.map),
-            label: context.l10n.navAtlas,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.insights_outlined),
-            selectedIcon: const Icon(Icons.insights),
-            label: context.l10n.navLearning,
-          ),
-        ],
-      ),
+      bottomNavigationBar: GeoLook.of(context).style != AppStyle.classic
+          ? StyleNavBar(
+              labels: [
+                context.l10n.navToday,
+                context.l10n.navAtlas,
+                context.l10n.navLearning,
+              ],
+              selected: shell.currentIndex,
+              onSelected: _open,
+            )
+          : NavigationBar(
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: _open,
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.today_outlined),
+                  selectedIcon: const Icon(Icons.today),
+                  label: context.l10n.navToday,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.map_outlined),
+                  selectedIcon: const Icon(Icons.map),
+                  label: context.l10n.navAtlas,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.insights_outlined),
+                  selectedIcon: const Icon(Icons.insights),
+                  label: context.l10n.navLearning,
+                ),
+              ],
+            ),
     ),
   );
 }

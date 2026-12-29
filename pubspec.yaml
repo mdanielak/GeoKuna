@@ -2,7 +2,7 @@ name: geokuna
 description: "GeoKuna — offline nauka geografii przez mapę i quizy."
 publish_to: 'none'
 
-version: 0.12.0+15
+version: 0.13.0+16
 
 environment:
   sdk: ^3.14.0
@@ -55,6 +55,8 @@ flutter:
     - assets/maps/styles/relief/tiles/
     - assets/v2/
     - assets/fonts/OFL-Nunito.txt
+    # Letters of the other app styles, loaded when one is chosen.
+    - assets/fonts/styles/
     - assets/flags/europe-0.1.0/
     - assets/flags/africa-0.1.0/
     - assets/flags/asia-0.1.0/

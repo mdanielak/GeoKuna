@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/style/geo_look.dart';
 import '../../l10n/l10n.dart';
 
 enum QuizMascotMood { neutral, happy, sad, thoughtful, encouraging, heart }
@@ -152,7 +153,9 @@ class QuizMascotFeedbackView extends StatelessWidget {
             decoration: BoxDecoration(
               color: fill,
               border: Border.all(color: edge, width: 1.5),
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(
+                GeoLook.of(context).corner(22),
+              ),
             ),
             child: Text(
               feedback.message,

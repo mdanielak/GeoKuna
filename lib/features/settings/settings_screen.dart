@@ -126,11 +126,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  Future<void> _setAppearance(MapAppearance value) => _savePreference(
-    (p) => p.setAppearance(value),
-    context.l10n.mapStyleSaveError,
-  );
-
   Future<void> _setPace(DailyPace value) =>
       _savePreference((p) => p.setPace(value), context.l10n.paceSaveError);
 
@@ -224,14 +219,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onChanged: _setLanguage,
                   ),
                   const SizedBox(height: 24),
+                  Card.filled(
+                    margin: EdgeInsets.zero,
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      leading: const Icon(Icons.palette_outlined),
+                      title: Text(l10n.appearanceTitle),
+                      subtitle: Text(
+                        l10n.appearanceSummary(
+                          value.style.label(l10n),
+                          value.appearance.label(l10n),
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/appearance'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                 ],
-                Text(
-                  l10n.mapLookTitle,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 4),
-                Text(l10n.mapLookHint),
-                const SizedBox(height: 12),
                 preferences.when(
                   loading: () => const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
@@ -240,29 +245,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   error: (_, _) => Text(l10n.settingsLoadError),
                   data: (value) => Column(
                     children: [
-                      RadioGroup<MapAppearance>(
-                        groupValue: value.appearance,
-                        onChanged: (appearance) {
-                          if (!_busy &&
-                              appearance != null &&
-                              appearance != value.appearance) {
-                            _setAppearance(appearance);
-                          }
-                        },
-                        child: AbsorbPointer(
-                          absorbing: _busy,
-                          child: Column(
-                            children: [
-                              for (final appearance in MapAppearance.values)
-                                _AppearanceCard(
-                                  appearance: appearance,
-                                  selected: value.appearance == appearance,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
                       Card.filled(
                         margin: EdgeInsets.zero,
                         clipBehavior: Clip.antiAlias,
@@ -504,39 +486,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _AppearanceCard extends StatelessWidget {
-  const _AppearanceCard({required this.appearance, required this.selected});
-  final MapAppearance appearance;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = switch (appearance) {
-      MapAppearance.atlas => Icons.public,
-      MapAppearance.paper => Icons.map_outlined,
-      MapAppearance.relief => Icons.terrain,
-    };
-    final scheme = Theme.of(context).colorScheme;
-    return Card.filled(
-      margin: const EdgeInsets.only(bottom: 10),
-      clipBehavior: Clip.antiAlias,
-      color: selected ? scheme.secondaryContainer : null,
-      child: RadioListTile<MapAppearance>(
-        value: appearance,
-        title: Text(appearance.label(context.l10n)),
-        subtitle: Text(appearance.description(context.l10n)),
-        secondary: Icon(icon, size: 30),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-        selected: selected,
-        // The default (secondary) is lighter than unselected text, so the
-        // chosen style looked disabled.
-        activeColor: scheme.primary,
-        controlAffinity: ListTileControlAffinity.trailing,
       ),
     );
   }

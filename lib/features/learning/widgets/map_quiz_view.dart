@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/style/geo_look.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/database/database.dart';
@@ -304,7 +305,10 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
                                               decoration: BoxDecoration(
                                                 color: colors.wrongContainer,
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(
+                                                      GeoLook.of(context)
+                                                          .corner(12),
+                                                    ),
                                               ),
                                               child: Row(
                                                 children: [

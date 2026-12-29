@@ -18,10 +18,7 @@ class MapEdgeFade extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final camera = MapCamera.of(context);
-    Rect onScreen(LatLngBounds b) => Rect.fromPoints(
-      camera.latLngToScreenOffset(LatLng(b.north, b.west)),
-      camera.latLngToScreenOffset(LatLng(b.south, b.east)),
-    );
+    Rect onScreen(LatLngBounds b) => _onScreen(camera, b);
     return IgnorePointer(
       child: CustomPaint(
         size: Size.infinite,
@@ -29,6 +26,40 @@ class MapEdgeFade extends StatelessWidget {
       ),
     );
   }
+}
+
+Rect _onScreen(MapCamera camera, LatLngBounds b) => Rect.fromPoints(
+  camera.latLngToScreenOffset(LatLng(b.north, b.west)),
+  camera.latLngToScreenOffset(LatLng(b.south, b.east)),
+);
+
+/// Layers drawn only inside the [window] of the map data. Without it the
+/// lines along the coast would also run along the straight cut of the land.
+class MapWindowClip extends StatelessWidget {
+  const MapWindowClip({
+    super.key,
+    required this.window,
+    required this.children,
+  });
+  final LatLngBounds window;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    clipper: _WindowClipper(_onScreen(MapCamera.of(context), window)),
+    child: Stack(children: children),
+  );
+}
+
+class _WindowClipper extends CustomClipper<Rect> {
+  const _WindowClipper(this.window);
+  final Rect window;
+
+  @override
+  Rect getClip(Size size) => window;
+
+  @override
+  bool shouldReclip(_WindowClipper old) => old.window != window;
 }
 
 class _EdgeFadePainter extends CustomPainter {
