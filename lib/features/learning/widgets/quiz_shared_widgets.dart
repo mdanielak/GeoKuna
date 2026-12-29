@@ -84,46 +84,6 @@ class TriviaCard extends StatelessWidget {
   }
 }
 
-/// Flag/coat-of-arms frame with subtle grey fill so white fields stay visible.
-class FlagFrame extends StatelessWidget {
-  const FlagFrame({
-    super.key,
-    required this.assetPath,
-    required this.semanticLabel,
-    this.width,
-    this.height = 156,
-    this.padding = 8,
-    this.borderRadius = 12,
-  });
-
-  final String assetPath;
-  final String semanticLabel;
-  final double? width;
-  final double height;
-  final double padding;
-  final double borderRadius;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = GeoColors.of(context);
-    return Container(
-      width: width,
-      height: height,
-      padding: EdgeInsets.all(padding),
-      decoration: BoxDecoration(
-        color: colors.flagFrame,
-        border: Border.all(color: colors.flagFrameBorder),
-        borderRadius: BorderRadius.circular(borderRadius),
-      ),
-      child: Image.asset(
-        assetPath,
-        fit: BoxFit.contain,
-        semanticLabel: semanticLabel,
-      ),
-    );
-  }
-}
-
 /// Outlined A–D radio card list shared between choice questions and practice.
 class ChoiceOptionList extends StatelessWidget {
   const ChoiceOptionList({

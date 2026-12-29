@@ -13,6 +13,7 @@ import '../answer_consequences.dart';
 import '../country_trivia.dart';
 import '../learning_session.dart';
 import '../memory.dart';
+import 'flag_frame.dart';
 import 'quiz_shared_widgets.dart';
 
 class MapQuizView extends ConsumerStatefulWidget {
@@ -130,7 +131,9 @@ class _MapQuizViewState extends ConsumerState<MapQuizView> {
                   semanticLabel: l10n.symbolToRecognise(
                     ref.watch(selectedContinentProvider).name,
                   ),
-                  height: 56,
+                  height: 76,
+                  maxWidth: 128,
+                  padding: 6,
                 ),
                 const SizedBox(width: 12),
                 Expanded(

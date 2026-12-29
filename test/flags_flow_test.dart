@@ -13,6 +13,7 @@ import 'package:geokuna/features/atlas/continent.dart';
 import 'package:geokuna/features/learning/flags.dart';
 import 'package:geokuna/features/learning/flags_setup_screen.dart';
 import 'package:geokuna/features/learning/learning_screen.dart';
+import 'package:geokuna/features/learning/widgets/flag_frame.dart';
 import 'package:geokuna/features/learning/capitals.dart';
 import 'package:geokuna/features/settings/app_preferences.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,6 +73,20 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel('Flaga do rozpoznania'), findsOneWidget);
+      // A tap shows the flag alone, without its name; closing returns.
+      final size = tester.getSize(find.byType(FlagFrame));
+      await tester.tap(find.byType(FlagFrame));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Zamknij podgląd'), findsOneWidget);
+      expect(find.text('Polska'), findsNothing);
+      await tester.tap(find.byTooltip('Obróć'));
+      await tester.pumpAndSettle();
+      final large = tester.getSize(find.byType(InteractiveViewer));
+      expect(large.width, greaterThan(size.width));
+      expect(large.height, greaterThan(size.height * 2));
+      await tester.tap(find.byTooltip('Zamknij podgląd'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Zamknij podgląd'), findsNothing);
       if (mode == FlagDifficulty.map) {
         expect(find.text('Polska'), findsNothing);
         final layer = find.byType(PolygonLayer<String>);
