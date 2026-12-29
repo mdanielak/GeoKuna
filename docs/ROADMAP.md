@@ -4,7 +4,7 @@
 
 - **Pocztówka i znaczki to tryb ciemny**: wszystkie ekrany i cztery wyglądy mapy mają nocne kolory
   (`GeoLook.night`, `GeoColors.night`, `MapPalette(night:)`). Włącza się tylko wyborem stylu.
-- **Atlas szkolny i Szlak** mają własne nagłówki zamiast zdjęcia (`style_headers.dart`).
+- **Atlas szkolny i Szlak** mają własne nagłówki: zakładka z ramką mapy i tabliczka szlaku (`style_headers.dart`).
 - **Mapy**: rzeźba terenu pierwsza na liście, bliższy kadr w Atlasie, linie wybrzeża zależne od
   przybliżenia, przyciski w kolorach mapy. Paski telefonu w kolorze stylu.
 
