@@ -14,6 +14,7 @@ import '../learning_types.dart';
 import '../mascot_feedback.dart';
 import '../streaks.dart';
 import '../token_icon.dart';
+import '../token_popup.dart';
 
 class QuizSummaryView extends ConsumerWidget {
   const QuizSummaryView({
@@ -54,7 +55,7 @@ class QuizSummaryView extends ConsumerWidget {
       correctCount: correctScoredCount,
       seed: session.row.id,
     );
-    return Center(
+    return TokenCelebration(child: Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 620),
         child: ListView(
@@ -176,7 +177,7 @@ class QuizSummaryView extends ConsumerWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -533,8 +534,10 @@ class _TokenEarned extends StatelessWidget {
     liveRegion: true,
     child: Card.filled(
       color: GeoColors.of(context).triviaContainer,
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        onTap: () => showTokenPopup(context, tokens: tokens, earned: true),
         leading: const TokenIcon(size: 36),
         title: Text(context.l10n.newToken),
         subtitle: Text(

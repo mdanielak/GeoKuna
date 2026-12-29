@@ -17,6 +17,7 @@ import '../learning/learning_types.dart';
 import '../learning/skill.dart';
 import '../learning/streaks.dart';
 import '../learning/token_icon.dart';
+import '../learning/token_popup.dart';
 import '../settings/app_preferences.dart';
 import 'area_symbol.dart';
 import 'progress_map.dart';
@@ -874,9 +875,15 @@ class _StreakDetails extends StatelessWidget {
                     ? l10n.tokensFull
                     : l10n.tokensNext(l10n.daysCount(toNext)),
               ].join(' '),
+              button: true,
+              onTap: () =>
+                  showTokenPopup(context, tokens: tokens, earned: false),
               excludeSemantics: true,
-              child: Wrap(
+              child: InkWell(onTap: () =>
+                  showTokenPopup(context, tokens: tokens, earned: false),
+              child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
+                runAlignment: WrapAlignment.center,
                 spacing: 4,
                 children: [
                   Text(l10n.tokensHeading),
@@ -889,8 +896,13 @@ class _StreakDetails extends StatelessWidget {
                           : l10n.tokensNextShort(l10n.daysCount(toNext)),
                     ].join(' · '),
                   ),
+                  Icon(
+                    Icons.info_outline,
+                    size: 18,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ],
-              ),
+              ))),
             ),
           ),
           const SizedBox(height: 12),

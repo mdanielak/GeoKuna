@@ -454,5 +454,9 @@
   "appearanceSummary": "{style} · {map}",
   "enlarge": "Enlarge",
   "closePreview": "Close the preview",
-  "rotatePreview": "Rotate"
+  "rotatePreview": "Rotate",
+  "tokenTitle": "Kuna Pardon token",
+  "tokenMeaning": "When you miss a day, it will save your streak.",
+  "tokenInfo": "You earn one for every {days} days of a streak, and it saves the streak when you miss a day.",
+  "tokenThanks": "Great!"
 }

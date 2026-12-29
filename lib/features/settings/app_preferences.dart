@@ -152,6 +152,18 @@ class AppPreferencesStore {
     Continent continent,
     LearningDifficulty difficulty,
   ) => _write('difficulty_${continent.name}', difficulty.name);
+
+  /// True once per [day] and area: the new token is shown only the first time.
+  Future<bool> claimTokenPopup(Continent continent, String day) =>
+      db.transaction(() async {
+        final key = 'token_popup_${continent.name}';
+        final shown = await (db.select(
+          db.appPreferenceEntries,
+        )..where((e) => e.key.equals(key))).getSingleOrNull();
+        if (shown?.value == day) return false;
+        await _write(key, day);
+        return true;
+      });
 }
 
 class AppPreferencesController extends AsyncNotifier<AppPreferences> {
